@@ -1,0 +1,15 @@
+<div class="Ayeh">
+    <div style="font-size:smaller; font-weight: bold">
+        <a [href]="getTadaborLink()" target="_blank" hreflang="fa-ir">سوره مبارکه {{ayeh.sooreh}}، آيه {{ayeh.ayeh}}</a>
+    </div>
+    <a [href]="getTadaborLink()" target="_blank" hreflang="fa-ir">
+        <div style="margin-top: 8px">{{ ayeh.arabi }}</div>
+    </a>
+    <div style="margin-top: 8px" *ngIf="ayeh.farsi">{{ ayeh.farsi }}</div>
+    <div style="margin-top: 8px">
+        <audio controls>
+            <source [src]="ayeh.tafsirLink" type="audio/mpeg">
+        </audio>
+    </div>
+    <div style="margin-top:25px" *ngIf="ayeh.tafsir">{{ ayeh.tafsir }}</div>
+</div>

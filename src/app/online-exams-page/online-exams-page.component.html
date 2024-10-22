@@ -1,0 +1,25 @@
+<div class="OnlineExams">
+    <!--<title-text info="Test.control"></title-text>-->
+    @if (exams.length > 0) {
+        <table class="table table-hover table-condensed">
+            <thead>
+                <tr>
+                    <td *ngIf="screenmode !== 'xs'">رديف</td>
+                    <td>عنوان</td>
+                    <td>...</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let exam of exams; index as i">
+                    <td *ngIf="screenmode !== 'xs'">{{i + 1}}</td>
+                    <td>{{exam.title}}</td>
+                    <td>
+                        <button (onClick)="loadExam(i)" [class]="(screenmode === 'xs') ? 'pull-left btn btn-primary' : 'btn btn-primary'" style="min-width:100px">{{exam.linkTitle}}</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    } @else if (examsreceived) {
+        <app-no-item-found></app-no-item-found>
+    }
+</div>

@@ -1,0 +1,66 @@
+import { CommonModule } from '@angular/common';
+import { Component, Input } from '@angular/core';
+import { ReportList } from '../models/report/report-list.model';
+import { NoItemFoundComponent } from "../no-item-found/no-item-found.component";
+import { TitleTextComponent } from "../title-text/title-text.component";
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { PageControl } from '../models/common/page-control.model';
+import { SessionService } from '../services/session.service';
+import { WebService } from '../services/web.service';
+import { AuthService } from '../services/auth.service';
+import { DeviceService } from '../services/device.service';
+
+@Component({
+    selector: 'app-report-page',
+    standalone: true,
+    templateUrl: './report-page.component.html',
+    styles: ``,
+    imports: [CommonModule, NoItemFoundComponent, TitleTextComponent, NgbModule]
+})
+export class ReportPageComponent {
+  reports: Array<ReportList> = [];
+  wt: string = "";
+  screenmode: string = "";
+  control: PageControl = new PageControl();
+  @Input() type!: string;
+  
+  constructor(private deviceService: DeviceService, 
+    private authService: AuthService,
+    private sessionService: SessionService,
+    private webService: WebService
+  ) { }
+
+  async ngOnChanges() {
+    await this.webService.getReports(this.type).subscribe(
+      response => {
+        let pdata = response.entity;
+
+        for (let i = 0; i < pdata.length; i++) {
+          var year = pdata[i];
+          for (let j = 0; j < year.reports.length; j++)
+          {
+              year.reports[j].file = "Ajax.aspx?Function=GetReportFile&wt=" + this.wt + "&screen=" + this.screenmode + "&RID=" + this.type + "___" + year.reports[j].file + "___" + year.reports[j].all;
+          }
+          this.reports.push(year);
+      }
+
+        this.control.itemsreceived = true;
+      }
+    );
+  }
+
+  onNgInit() {
+    this.sessionService.setPageVisibleColumns(false, false, true, false, true);
+    this.wt = this.authService.user.token;
+    this.screenmode = this.deviceService.screenMode;
+
+    if (this.type === "R") this.control.msg = "ليست گزارشهای سالانه";
+    else if (this.type === "M") this.control.msg = "ليست گزارشهای ماهانه";
+    else if (this.type === "MT") this.control.msg = "ليست گزارشهای تجمعی ماهانه";
+    else if (this.type === "P") this.control.msg = "ليست گزارشهای دوره ای";
+    else if (this.type === "PT") this.control.msg = "ليست گزارشهای تجمعی دوره ای";
+    else if (this.type === "D") this.control.msg = "ليست گزارشهای توصيفی ماهانه";
+    else if (this.type === "PD") this.control.msg = "ليست گزارشهای توصيفی دوره ای";
+    this.control.msgtype = "text-info";
+  }
+}

@@ -1,0 +1,9 @@
+<div class="FriendBox">
+    <div *ngFor="let friend of friends">
+        @if (friend.route) {
+            <a [routerLink]="friend.url" hreflang="fa-ir">{{friend.ftitle}}</a>
+        } @else {
+            <a target="_blank" [href]="friend.url" hreflang="fa-ir">{{friend.ftitle}}</a>
+        }
+    </div>
+</div>

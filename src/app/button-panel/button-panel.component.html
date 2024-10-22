@@ -1,0 +1,20 @@
+<div class="buttonPanel">
+    <div *ngIf="info.op === 'submit'">
+        <button type="submit" [disabled]="!info.enabled" class="btn btn-primary btn-lg btn-block">تاييد</button>
+    </div>
+    <div *ngIf="info.op === 'edit'">
+        <button type="submit" [disabled]="!info.enabled" class="btn btn-primary btn-lg btn-block">ويرايش</button>
+    </div>
+    <div *ngIf="info.op === 'delete'">
+        <button type="submit" [disabled]="!info.enabled" class="btn btn-primary btn-lg btn-block">حذف</button>
+    </div>
+    <div *ngIf="info.op === 'search'">
+        <button type="submit" [disabled]="!info.enabled" class="btn btn-primary btn-lg btn-block">جستجو</button>
+    </div>
+    <div *ngIf="info.op === 'send'">
+        <button type="submit" [disabled]="!info.enabled" class="btn btn-primary btn-lg btn-block">ارسال</button>
+    </div>
+    <div *ngIf="info.op === 'add'">
+        <button type="submit" [disabled]="!info.enabled" class="btn btn-primary btn-lg btn-block">ارسال</button>
+    </div>
+</div>

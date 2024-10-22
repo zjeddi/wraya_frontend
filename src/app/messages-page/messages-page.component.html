@@ -1,0 +1,17 @@
+<div class="UserMessages">
+    @if (messages.length > 0) {
+        <div>
+            <div *ngFor="let msg of messages; index as i" [class]="msg.class" [hidden]="msg.hidden">
+                <hr *ngIf="(i > 0)" />
+                <div>
+                    <span class="glyphicon glyphicon-trash DeleteMessage" *ngIf="msg.deletable" (click)="deleteMessage(msg.id, i)"></span>
+                    <label class="MessageSender"> از طرف : {{msg.sender}}</label>
+                    <label class="MessageDate"> تاريخ : {{msg.edate}}</label>
+                </div>
+                <div class="MessageContent" [innerHTML]="msg.context"></div>
+            </div>
+        </div>
+    } @else {
+        <app-no-item-found></app-no-item-found>
+    }
+</div>

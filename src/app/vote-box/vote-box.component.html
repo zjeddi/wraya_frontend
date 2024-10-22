@@ -1,0 +1,10 @@
+<div>
+    <div style="margin: 5px; font-weight: bold">{{vote.title}}</div>
+    <form name="info.voteForm">
+        <div style="margin: 2px 5px;" *ngFor="let answer of vote.answers; index as i">
+            <label style="font-weight:normal"><input name="SVote" id="voteOption{{i + 1}}" type="{{(vote.maxAnswers == 1) ? 'radio' : 'checkbox'}}" /> {{answer}}</label>
+        </div>
+        <button style="margin:5px" class="btn btn-default btn-sm pull-right" [disabled]="vote.submited" type="submit" (click)="sendVote()">ارسال نظر</button>
+        <button style="margin:5px;" class="btn btn-default btn-sm pull-left" type="button" *ngIf="vote.showResult" (click)="showVoteResult()">نتيجه</button>
+    </form>
+</div>

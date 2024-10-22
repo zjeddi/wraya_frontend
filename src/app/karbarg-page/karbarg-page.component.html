@@ -1,0 +1,23 @@
+<div>
+    <app-title-text [info]="control"></app-title-text>
+    @if (report.length > 0) {
+        <ul ngbNav #nav="ngbNav" (activeId)="1" class="nav-tabs">
+            @for (month of report; track $index) {
+            <li>
+                <button ngbNavLink>{{month.month}}</button>
+                <ng-template ngbNavContent>
+                    <p>&nbsp;</p>
+                    @for (report of month.reports; track $index) {
+                        <p style="margin:10px;" class="Info">
+                            <a [href]="report.link(wt, screenmode)" target="_blank">{{report.title(month.month)}}</a>
+                        </p>
+                    }
+                </ng-template>
+            </li>
+            }
+        </ul>
+        <div [ngbNavOutlet]="nav" class="mt-2"></div>
+    } @else {
+        <app-no-item-found></app-no-item-found>
+    }
+</div>

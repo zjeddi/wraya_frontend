@@ -1,0 +1,16 @@
+<div [class]="(scroll ? 'ExternalScrollingNewsBox' : 'ExternalNewsBox')">
+    <div class="Icon">
+        <img [src]="getLogoUrl()" />
+    </div>
+    <ul nticker *ngIf="scroll">
+        <li *ngFor="let item of news; index as i" [class]="'item' + i" style="border-bottom:1px solid #aaa">
+            &bull; 
+            <a [href]="item.link" hreflang="fa-ir" target="_blank">{{item.title}}</a>
+        </li>
+    </ul>
+    <ul *ngIf="!scroll">
+        <li *ngFor="let item of news; index as i" [class]="'item' + i">
+            <a [href]="item.link" hreflang="fa-ir" target="_blank">{{item.title}}</a>
+        </li>
+    </ul>
+</div>

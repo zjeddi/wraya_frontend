@@ -1,0 +1,96 @@
+@for (item of items; track $index) {
+    @if (item.visible) {
+        <div [class]="item.class">
+            <div class="schMUp">
+                @if (item.img !== '') {
+                    <span [class]="(item.img + 'Icon')">&nbsp;</span>
+                    <span >&nbsp;{{item.title}}</span>
+                } @else {
+                    <span *ngIf="!item.img" class="ArbitraryHtmTitleIcon">&nbsp;</span>
+                    <span *ngIf="!item.img" class="ArbitraryHtmTitleSpan">&nbsp;{{item.title}}</span>
+                }
+            </div>
+            <div class="schMBody">
+                <div class="schMBodyContent">
+                    @if (item.type === "") {
+                        <app-htm-page [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></app-htm-page>
+                    } @else if (item.type === 'ADVS') {
+                        <app-adv-box [items]="item.advs"></app-adv-box>
+                    } @else if (item.type === 'FRIENDS') {
+                        <app-friends-box [friends]="item.friends"></app-friends-box>
+                    } @else if (item.type === 'VOTE') {
+                        <app-vote-box [vote]="item.vote"></app-vote-box>
+                    } @else if (item.type === 'GROUPS' || item.type === 'CGROUPS' || item.type === 'RGROUPS') {
+                        <app-groups-box [groups]="item.groups"></app-groups-box>
+                    } @else if (item.type === 'PRAY') {
+                        <app-pray-box [pray]="item.pray"></app-pray-box>
+                    } @else if (item.type === 'WEATHER') {
+                        <app-weather-box [weather]="item.weather"></app-weather-box>
+                    } @else if (item.type === 'COUNTER') {
+                        <app-counter-info [counter]="item.counter"></app-counter-info>
+                    } @else if (item.type === 'BDATE') {
+                        <app-birth-dates [bdates]="item.bdates"></app-birth-dates>
+                    } @else if (item.type === 'TIMEDATE') {
+                        <app-date-box [items]="item.dateItems"></app-date-box>
+                    } @else if (item.type === 'QURANNEWS') {
+                        <app-external-news [news]="item.quranNews" [scroll]="true"></app-external-news>
+                    } @else if (item.type === 'EDUNEWS') {
+                        <app-external-news [news]="item.eduNews" [scroll]="true"></app-external-news>
+                    } @else if (item.type === 'SANJESHNEWS') {
+                        <app-external-news [news]="item.sanjeshNews" [scroll]="true"></app-external-news>
+                    } @else if (item.type === 'STUDENTRESEARCHNEWS') {
+                        <app-external-news [news]="item.sresearchNews" [scroll]="true"></app-external-news>
+                    } @else if (item.type === 'SPORTNEWS') {
+                        <app-external-news [news]="item.sportNews" [scroll]="true"></app-external-news>
+                    } @else if (item.type === 'TEBYANKIDNEWS') {
+                        <app-external-news [news]="item.tebyaanKidNews" [scroll]="true"></app-external-news>
+                    } @else if (item.type === 'FOODNEWS') {
+                        <app-external-news [news]="item.foodNews" [scroll]="true"></app-external-news>
+                    } @else if (item.type === 'ITNEWS') {
+                        <app-external-news [news]="item.itNews" [scroll]="true"></app-external-news>
+                    } @else if (item.type === 'ARTNEWS') {
+                        <app-external-news [news]="item.artNews" [scroll]="true"></app-external-news>
+                    } @else if (item.type === 'HEALTHNEWS') {
+                        <app-external-news [news]="item.healthNews" [scroll]="true"></app-external-news>
+                    } @else if (item.type === 'MOLAVIPOEM') {
+                        <app-poem-box [poem]="item.molaviPoem"></app-poem-box>
+                    } @else if (item.type === 'SADIPOEM') {
+                        <app-poem-box [poem]="item.sadiPoem"></app-poem-box>
+                    } @else if (item.type === 'HAFEZPOEM') {
+                        <app-poem-box [poem]="item.hafezPoem"></app-poem-box>
+                    } @else if (item.type === 'MASHAHIR') {
+                        <app-mashahir-box [mashahir]="item.mashahir"></app-mashahir-box>
+                    } @else if (item.type === 'HADIS') {
+                        <app-hadis-box [hadis]="item.hadis"></app-hadis-box>
+                    } @else if (item.type === 'VERBOSE') {
+                        <app-verbose-box [verbose]="item.verbose"></app-verbose-box>
+                    } @else if (item.type === 'JOKE') {
+                        <app-joke-box *n[joke]="item.joke" showicon="true"></app-joke-box>
+                    } @else if (item.type === 'QUOTATION') {
+                        <app-quotation-box [quotation]="item.quotation"></app-quotation-box>
+                    } @else if (item.type === 'SUCCESSQUOTE') {
+                        <app-quotation-box [quotation]="item.successQuotation"></app-quotation-box>
+                    } @else if (item.type === 'LIGBARTAR') {
+                        <app-lig-bartar [teams]="item.teams"></app-lig-bartar>
+                    } @else if (item.type === 'YEARPOEM') {
+                        <app-tool-icon [ticon]="yearPoem"></app-tool-icon>
+                    } @else if (item.type === 'DOAFARAJ') {
+                        <app-tool-icon [ticon]="farajPray"></app-tool-icon>
+                    } @else if (item.type === 'CONTACTLINK') {
+                        <app-component-link type="Contact"></app-component-link>
+                    } @else if (item.type === 'REGLINK') {
+                        <app-component-link type="Reg"></app-component-link>
+                    } @else if (item.type === 'ALBUMLINK') {
+                        <app-component-link type="Album"></app-component-link>
+                    } @else if (item.type === 'SUCCESSLINK') {
+                        <app-component-link type="Success"></app-component-link>
+                    } @else if (item.type === 'FALHAFEZ') {
+                        <app-component-link type="FalHafez"></app-component-link>
+                    }
+                </div>
+            </div>
+            <div class="schMBtm"></div>
+            <br class="schSeperator" />
+        </div>
+    }
+}

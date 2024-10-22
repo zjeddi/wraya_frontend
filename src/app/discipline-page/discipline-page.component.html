@@ -1,0 +1,31 @@
+<div>
+    <app-title-text [info]="control"></app-title-text>
+    @if (disipline.length > 0) {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">تاريخ</th>
+                    <th scope="col">توضيحات</th>
+                </tr>
+            </thead>
+            @for (item of disipline; track $index) {
+                <tr>
+                    <th scope="row">{{($index + 1)}}</th>
+                    <td><span dir='ltr'>{{item.date}}</span></td>
+                    <td>
+                        @if (type < 2) {
+                            <span>{{item.movajah}}</span>
+                        }
+                        @if (item.lesson) {
+                            <span>( کلاس درس {{item.lesson}} ) </span>
+                        }
+                        <div>{{item.msg}}</div>
+                    </td>
+                </tr>
+            }
+        </table>
+    } @else {
+        <app-no-item-found></app-no-item-found>
+    }
+</div>

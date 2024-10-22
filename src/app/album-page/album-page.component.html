@@ -1,0 +1,49 @@
+<div>
+    @if (year === 'x') {
+        <div ngbAccordion [closeOthers]="true">
+            <div ngbAccordionItem *ngFor="let year of album.years">
+                <h2 ngbAccordionHeader>
+                    <button ngbAccordionButton>{{year.title}}</button>
+                </h2>
+                <div ngbAccordionCollapse>
+                    <div ngbAccordionBody>
+                        <div class="AlbumsBox">
+                            <div *ngFor="let cat of year.children" class="AlbumBox" [style.opacity]="(cat.setting == 1 || authService.authenticated) ? 1 : 0.4" title="{{(cat.setting == 1 || authService.authenticated) ? '' : 'برای مشاهده ابتدا بايد وارد سايت شويد'}}">
+                                <a [routerLink]="(cat.setting == 1 || authService.authenticated) ? ('/' + cat.link) : ''">
+                                    <img [src]="album.galleryicon" alt="آلبوم عکس" />
+                                </a>
+                                <div class="caption" style="font-size:smaller">
+                                    <a [routerLink]="(cat.setting == 1 || authService.authenticated) ? ('/' + cat.link) : ''">{{cat.title}}</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    } @else if (year === '0') {
+        <div class="AlbumsBox">
+            <div *ngFor="let cat of album.children" class="AlbumBox" [style.opacity]="(cat.setting == 1 || authService.authenticated) ? 1 : 0.4" title="{{(cat.setting == 1 || authService.authenticated) ? '' : 'برای مشاهده ابتدا بايد وارد سايت شويد'}}">
+                <a [routerLink]="(cat.setting == 1 || authService.authenticated) ? ('/' + cat.link) : ''">
+                    <img [src]="album.galleryicon" alt="آلبوم عکس" />
+                </a>
+                <div class="caption" style="font-size:smaller">
+                    <a [routerLink]="(cat.setting == 1 || authService.authenticated) ? ('/' + cat.link) : ''">{{cat.title}}</a>
+                </div>
+            </div>
+            <h3 style="margin: 20px; text-align:left">
+                <a [routerLink]="['/album/x']">مشاهده تمام آلبومها</a>
+            </h3>
+        </div>
+    } @else {
+        <div class="galleryWrapper">
+            <ul class="gallery">
+                <li *ngFor="let figure of figures; index as i" style="background-color:black">
+                    <div>
+                        <img [src]="figure.thumb" (click)="open(i)" [alt]="figure.caption" [title]="figure.caption">
+                    </div>
+                </li>
+            </ul>
+        </div>
+    }
+</div>

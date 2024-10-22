@@ -1,0 +1,11 @@
+<div class="BirtdatesBox">
+    <div class="BirtdateIcon"><app-tool-icon [ticon]="icon"></app-tool-icon></div>
+    <div class="BirtdateBox" *ngFor="let bdate of bdates">
+        <div>
+            <img [src]="bdate.img" />
+        </div>
+        <div>
+            {{bdate.name}} {{bdate.family}}
+        </div>
+    </div>
+</div>

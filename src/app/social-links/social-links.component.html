@@ -1,0 +1,77 @@
+@if (socialLinks.enamad !== "") {
+    <div class="Enamad" *ngIf="socialLinks.enamad.id">
+        <a referrerpolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id={{socialLinks.enamad.id}}&Code={{socialLinks.enamad.code}}">
+            <span [class]="getSocialIcon()">
+                <img style="width:100%; height:100%" referrerpolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id={{socialLinks.enamad.id}}&Code={{socialLinks.enamad.code}}" alt="">
+            </span>
+        </a>
+    </div>
+}
+@if (socialLinks.soroush !== "") {
+    <div class="Soroush" *ngIf="socialLinks.soroush">
+        <a title="soroush channel" [href]="socialLinks.soroushLink" target="_blank">
+            <span [class]="getSocialIcon()"></span>
+        </a>
+    </div>
+}
+@if (socialLinks.eitaa !== "") {
+    <div class="Eitaa">
+        <a title="eitaa channel" [href]="socialLinks.eitaaLink" target="_blank">
+            <span [class]="getSocialIcon()"></span>
+        </a>
+    </div>
+}
+@if (socialLinks.baleh !== "") {
+    <div class="Baleh">
+        <a title="baleh channel" [href]="socialLinks.balehLink" target="_blank">
+            <span [class]="getSocialIcon()"></span>
+        </a>
+    </div>
+}
+@if (socialLinks.gap !== "") {
+    <div class="Gap">
+        <a title="gap channel" [href]="socialLinks.gapLink" target="_blank">
+            <span [class]="getSocialIcon()"></span>
+        </a>
+    </div>
+}
+@if (socialLinks.igap !== "") {
+    <div class="Igap">
+        <a title="igap channel" [href]="socialLinks.igapLink" target="_blank">
+            <span [class]="getSocialIcon()"></span>
+        </a>
+    </div>
+}
+@if (socialLinks.rubika !== "") {
+    <div class="Rubika">
+        <a title="rubika channel" [href]="socialLinks.rubikaLink" target="_blank">
+            <span [class]="getSocialIcon()"></span>
+        </a>
+    </div>
+}
+@if (socialLinks.aparat !== "") {
+    <div class="Aparat">
+        <a title="aparat channel" [href]="socialLinks.aparatLink" target="_blank">
+            <span [class]="getSocialIcon()"></span>
+        </a>
+    </div>
+}
+@if (socialLinks.telegram !== "") {
+    <div class="Telegram">
+        <a title="telegram channel" [href]="socialLinks.telegramLink" target="_blank">
+            <span [class]="getSocialIcon()"></span>
+        </a>
+    </div>
+}
+@if (socialLinks.instagram !== "") {
+    <div class="Instagram" >
+        <a title="instagram channel" [href]="socialLinks.instagramLink" target="_blank">
+            <span [class]="getSocialIcon()"></span>
+        </a>
+    </div>
+}
+<div class="Phone">
+    <a title="Phone" [href]="socialLinks.phoneLink">
+        <span [class]="getSocialIcon()"></span>
+    </a>
+</div>

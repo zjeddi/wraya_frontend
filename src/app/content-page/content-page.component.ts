@@ -1,0 +1,122 @@
+import { SecurityService } from './../services/security.service';
+import { Component, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterOutlet } from '@angular/router';
+import { SessionService } from '../services/session.service';
+import { WebService } from '../services/web.service';
+import { UtilService } from '../services/util.service';
+
+@Component({
+  selector: 'app-content-page',
+  standalone: true,
+  imports: [CommonModule, RouterOutlet],
+  templateUrl: './content-page.component.html',
+  styles: ``
+})
+
+export class ContentPageComponent {
+  content: any = {};
+  @Input() id!: string;
+  TCRate: object = { CID: "", CType: "", CRate: 0, beenRated: false };
+
+  constructor(private webService: WebService, 
+    private sessionService: SessionService,
+    private securityService: SecurityService,
+    private utilService: UtilService) { }
+
+    async ngOnChanges() {
+      await this.webService.getContent(this.id).subscribe(
+        response => {
+          let jsonData = response.entity;
+          var crate = 0;
+          var raters = jsonData.raters;
+          var beenrated = false;
+          try
+          {
+              this.content.visit = jsonData.visit;
+              crate = parseFloat(raters);
+              beenrated = (raters.indexOf(this.sessionService.data.ip) >= 0);
+          }
+          catch (ex)
+          {
+              console.log((ex as Error).message);
+          }
+          let newsDataStr = this.securityService.decode_b64(jsonData.content);
+  
+          let parser = new DOMParser();
+          let newsData = parser.parseFromString(newsDataStr,"text/xml");
+
+          let cpassword = this.utilService.getXmlNodeValue(newsData, "password");
+          if (cpassword) {
+              var password = prompt("برای ادامه رمز مطلب را وارد نماييد");
+              if (password !== cpassword) {
+                  this.content.control.error = true;
+                  this.content.control.msgtype = "text-danger";
+                  this.content.control.msg = "شما مجاز به مشاهده مطلب نيستيد";
+                  return;
+              }
+          }
+          let cimg1 = this.utilService.getXmlNodeValue(newsData, "img1");
+          let cimg2 = this.utilService.getXmlNodeValue(newsData, "img2");
+          let cimg3 = this.utilService.getXmlNodeValue(newsData, "img3");
+          let cimg4 = this.utilService.getXmlNodeValue(newsData, "img4");
+          let cfile = this.utilService.getXmlNodeValue(newsData, "file");
+          let csetting = this.utilService.getXmlNodeValue(newsData, "setting");
+          let comments = this.utilService.getXmlNodeValue(newsData, "comments");
+
+          this.content.author = this.utilService.getXmlNodeValue(newsData, "author");
+          this.content.date = this.utilService.getXmlNodeValue(newsData, "date");
+          this.content.title = this.utilService.getXmlNodeValue(newsData, "title");
+          this.content.context = this.utilService.getXmlNodeValue(newsData, "context");;
+          this.content.file = decodeURIComponent(cfile!);
+          this.content.attachmentIcon = this.utilService.getAttachmentIcon(this.content.file);
+          if (this.content.file) {
+            this.content.file = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.file));
+          }
+          this.content.img1 = decodeURIComponent(cimg1!);
+          if (this.content.img1) {
+            this.content.img1 = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.img1));
+          }
+          this.content.img2 = decodeURIComponent(cimg2!);
+          if (this.content.img2) {
+            this.content.img2 = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.img2));
+          }
+          this.content.img3 = decodeURIComponent(cimg3!);
+          if (this.content.img3) {
+            this.content.img3 = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.img3));
+          }
+          this.content.img4 = decodeURIComponent(cimg4!);
+          if (this.content.img4) {
+            this.content.img4 = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.img4));
+          }
+          this.content.hasImage = (this.content.img1 || this.content.img2 || this.content.img3 || this.content.img4);
+  
+          this.getSetting(parseInt(csetting!));
+          this.TCRate = { CID: this.id, CType: "Content", CRate: crate, beenRated: beenrated };
+  
+          var ccomments = [];
+          if (this.content.showcomments) {
+              let icomments = comments!.split("!*)");
+              for (let i = 0; i < icomments.length; i++) {
+                  if (icomments[i]) {
+                      var items = icomments[i].split("^");
+                      var comment = { Name: items[0], Date: items[1], Time: items[2].substring(0, 5), Message: items[3], Link: "" };
+                      ccomments.push(comment);
+                  }
+              }
+          }
+        });
+    }
+  
+    ngOnInit() {
+      this.sessionService.setPageVisibleColumns(false, false, true, false, true);
+    }
+
+    getSetting(val: number) {
+      this.content.canrate = ((val & 1) === 1);
+      this.content.enablecomment = ((val & 2) === 2);
+      this.content.showcomments = ((val & 4) === 4);
+      this.content.publiccomment = ((val & 8) === 8);
+      this.content.hidestats = ((val & 16) === 16);
+  };
+}

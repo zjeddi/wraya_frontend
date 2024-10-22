@@ -1,0 +1,173 @@
+import { Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ConstantService {
+
+  constructor() { }
+
+  private resourceUrlBase : string = "https://resource.webthinker.net";
+  public webthinkerUri: string = "https://www.webthinker.net";
+
+  public links = 
+  {
+    regLink: "/introduce/reg",
+    albumLink: "/album/0",
+    contactLink: "/contact/contact",
+    successLink: "/news/Honour/0",
+    fpNewsLink: "/news/FPNews/0"
+  };
+  
+  public urls = 
+  { 
+    resourceUri: this.resourceUrlBase + "/rayaSchool",
+    iconUri: this.resourceUrlBase + "/rayaSchool/Icon_v1/",
+    newsLogoUri: this.resourceUrlBase + "/rayaSchool/Icon_v1/newsLogo/",
+    themeUri: this.resourceUrlBase + "/rayaSchool/themes_v1_337/",
+    textToLogoUri: this.resourceUrlBase + "/services/TextToLogo.aspx",
+    authenticationUri: this.webthinkerUri + "/wbutility/AuthenticateUser.aspx",
+    webformUrl: this.webthinkerUri +"/wbutility/showForm.aspx",
+    hafezOmenUri: "https://avazak.ir/abzar/fal/fal.htm",
+    openWeatherMapUri: "https://openweathermap.org/img/w/",
+    googleApiUri: "https://maps.googleapis.com/maps/api/js",
+    taddaborLink: "http://tadabbor.org/?page=tadabbor",
+  };
+
+  public foods =
+  {
+      1: { id: "GHORME_SABZI", title: "قرمه سبزی", cat: 1 },
+      2: { id: "GHEIME_BADEMJAN", title: "قيمه بادمجان", cat: 1 },
+      3: { id: "GHEIME_SIBZAMINI", title: "قيمه سيب زمينی", cat: 1 },
+      4: { id: "FESENJAN", title: "خورش فسنجان", cat: 1 },
+      5: { id: "KARAFS", title: "خورش کرفس", cat: 1 },
+      20: { id: "CHELO_KOOBIDEH", title: "چلوکوبيده", cat: 2 },
+      21: { id: "CHELO_JOOJEH", title: "چلوجوجه", cat: 2 },
+      22: { id: "CHELO_BARG", title: "چلوبرگ", cat: 2 },
+      23: { id: "CHELO_VAZIRI", title: "چلو وزيری", cat: 2 },
+      24: { id: "CHELO_SHISHLIK", title: "چلو شيشليک", cat: 2 },
+      40: { id: "CHELO_MAHI_GEZELALA", title: "چلو ماهی قزل آلا", cat: 3 },
+      41: { id: "GHALYEH_MAHI", title: "قليه ماهی", cat: 3 },
+      42: { id: "MEIGOO_POLO", title: "ميگو پلو", cat: 3 },
+      60: { id: "CHELO_KAREH", title: "چلوکره", cat: 4 },
+      61: { id: "BAGHALIPOLO_GOOSHT", title: "باقالی پلو با گوشت", cat: 4 },
+      62: { id: "BAGHALIPOLO_MAHI", title: "باقالی پلو با ماهی", cat: 4 },
+      63: { id: "BAGHALIPOLO_MORGH", title: "باقالی پلو با مرغ", cat: 4 },
+      64: { id: "LOOBIA_POLO", title: "لوبياپلو", cat: 4 },
+      65: { id: "SHIRIN_POLO", title: "شيرين پلو", cat: 4 },
+      66: { id: "ADAS_POLO", title: "عدس پلو", cat: 4 },
+      67: { id: "RESHTEH_POLO", title: "رشته پلو", cat: 4 },
+      68: { id: "CHELO_MAHICHEH", title: "چلو ماهيچه", cat: 4 },
+      69: { id: "ZERESHK_POLO", title: "زرشک پلو با مرغ", cat: 4 },
+      70: { id: "ALBALOO_POLO", title: "آلبالو پلو", cat: 4 },
+      71: { id: "TAHCHIN", title: "ته چين مرغ", cat: 4 },
+      80: { id: "KOOKO_SABZI", title: "کوکو سبزی", cat: 5 },
+      81: { id: "KOOKO_SIBZAMINI", title: "کوکو سيب زمينی", cat: 5 },
+      82: { id: "KASHK_BADEMJAN", title: "کشک بادمجان", cat: 5 },
+      83: { id: "DOLMEH", title: "دلمه", cat: 5 },
+      100: { id: "MAKARANI", title: "ماکارانی", cat: 6 },
+      101: { id: "PASTA", title: "پاستا", cat: 6 },
+      102: { id: "LAZANIA", title: "لازانيا", cat: 6 },
+      103: { id: "NOODEL_EGG", title: "نودل تخم مرغ", cat: 6 },
+      104: { id: "MAC_CHIZ", title: "ماکارانی و پنير", cat: 6 },
+      105: { id: "PASTA_RAVIOLI", title: "پاستا راويولی", cat: 6 },
+      120: { id: "SOUP", title: "سوپ", cat: 7 },
+      121: { id: "SOUP_JO", title: "سوپ جو", cat: 7 },
+      122: { id: "SOUP_SHIR", title: "سوپ شير", cat: 7 },
+      123: { id: "SOUP_RESHTEH", title: "سوپ رشته", cat: 7 },
+      124: { id: "DAAL_ADAS", title: "دال عدس", cat: 7 },
+      125: { id: "ADASI", title: "عدسی", cat: 7 },
+      126: { id: "KHORAK_LOOBIA", title: "خوراک لوبيا", cat: 7 },
+      127: { id: "ASH_RESHTEH", title: "آش رشته", cat: 7 },
+      128: { id: "ASH_SHOLEGHALAMKAR", title: "آش شله قلمکار", cat: 7 },
+      129: { id: "ASH_JO", title: "آش جو", cat: 7 },
+      130: { id: "ASH_DOOGH", title: "آش دوغ", cat: 7 },
+      131: { id: "ASH_GOJEH", title: "آش گوجه", cat: 7 },
+      140: { id: "ABGOOSHT", title: "آبگوشت", cat: 8 },
+      141: { id: "KOOFTEH_TABRIZI", title: "کوفته تبريزی", cat: 8 },
+      142: { id: "MIRZA_GHASEMI", title: "ميرزا قاسمی", cat: 8 },
+      143: { id: "BAGHALA_GHATOGH", title: "باقلا قاتق", cat: 8 },
+      160: { id: "SHINSEL", title: "شينسل مرغ", cat: 9 },
+      161: { id: "NUGHET_MORGH", title: "ناگت مرغ", cat: 9 },
+      180: { id: "EGG_OMLET", title: "املت", cat: 10 },
+      181: { id: "EGG_NIMROO", title: "تخم مرغ نيمرو", cat: 10 },
+      182: { id: "EGG_ABPAZ", title: "تخم مرغ آبپز", cat: 10 },
+      300: { id: "SALAD", title: "سالاد", cat: 20 },
+      301: { id: "SALAD_FASL", title: "سالاد فصل", cat: 20 },
+      302: { id: "SALAD_SHIRAZI", title: "سالاد شيرازی", cat: 20 },
+      303: { id: "SALAD_OLVIEH", title: "سالاد الويه", cat: 20 },
+      304: { id: "SALAD_SEZAR", title: "سالاد سزار", cat: 20 },
+      305: { id: "SALAD_MORGH", title: "سالاد مرغ", cat: 20 },
+      306: { id: "SALAD_MAKARANI", title: "سالاد ماکارانی", cat: 20 },
+      307: { id: "SALAD_ANDONEZI", title: "سالاد اندونزی", cat: 20 },
+  };
+
+  public holidays = ["1403/09/15", "1403/10/15", "1403/11/09", "1403/11/22", "1403/12/25", "1403/12/26", "1403/12/27", "1403/12/28", "1403/12/29", "1403/12/30",
+      "1404/01/02", "1404/01/03", "1404/01/04", "1404/01/05", "1404/01/06", "1404/01/07", "1404/01/08", "1404/01/09", "1404/01/10", "1404/01/11", "1404/01/12",
+      "1404/01/13", "1404/01/14", "1404/02/04", "1403/03/14", "1403/03/15", "1403/03/17", "1403/03/25", "1403/04/14", "1403/04/15"
+  ];
+
+  public messages = {
+      success: "تغييرات با موفقيت اِعمال شد",
+      successMsg: "پيام با موفقيت اِرسال شد",
+      successDelete: "حذف داده با موفقيت انجام شد",
+      error: "خطايی رخ داد. لطفا دوباره سعی نماييد",
+      incompleteForm: "ابتدا داده ها را وارد نماييد",
+      noImageFfile: "ابتدا فايل تصوير را انتخاب کنيد",
+      weekPassword: "گذرواژه ضعيفی را انتخاب کرده ايد",
+      unmatchPassword: "گذرواژه جديد و تکرار آن يکسان نيستند",
+      wrongCaptcha: "متن کد تصويری را اشتباه وارد کرده ايد",
+      wrongLogin: "کد يا گذرواژه اشتباه",
+      captchaError: "مقدار عبارت رياضی اشتباه است"
+  };
+  
+  public images = {
+      personely: { 
+        maxwidth: 200, 
+        maxheight: 300, 
+        quality: 0.6 
+      },
+      maxHtmlSize: 512000,
+      emptyImage: this.urls.resourceUri + "/images/Nophoto.jpg",
+      noThumbnail: this.urls.resourceUri + "/images/nothumbnail.png",
+      imageGalleryIcon: this.urls.resourceUri + "/images/imageGallery.png",
+      balloon: this.urls.resourceUri + "/tools/balloon.png",
+      pdfIcon: this.urls.iconUri + "/FileIcons/pdf.png",
+      docIcon: this.urls.iconUri + "/FileIcons/doc.png",
+      zipIcon: this.urls.iconUri + "/FileIcons/zip.png",
+      xlsIcon: this.urls.iconUri + "/FileIcons/xls.png",
+      swfIcon: this.urls.iconUri + "/FileIcons/swf.png",
+      mp3Icon: this.urls.iconUri + "/FileIcons/mp3.png",
+      aviIcon: this.urls.iconUri + "/FileIcons/avi.png",
+      atSign: "<img align=middle src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAB+ElEQVR42t3UTUjUQRjH8d2sjQpWEoIMifDUzWIr2EMHI9AwhF4QljC2Q7BkBy9LRWIZdInqFIHEbipBVFJipwgSRXvTLIQgg9CIoKwgqDSEsu/E7/Dsn9l2F28NfA4z8/yf/7yHQoVLBfbhAq4jgzS2hRZRYujAS/zCgnzFXezF8lISbkCvkkyiG0exB804j2HTHy8maR2+YwI7C8RuxlP8Rv2/AuMKcqNdUeTsVuEFPmGtL2A13uERlpr2/XiID+p3GxjFATxAJTZqWU74Ep9SZ7Vpu6S2Z0jikEbnpj+Kz2bzBrR8OSWqdc2YtiNKmvUMYkB9faYtrdOSU7YrcJc5uzN4j5WexK2KP2PaDuNnMPA05rFG9YQ+vJxnw06q3x6zFGaDgf14bert+nB3nsQ3MKcltIObCQYOYszUzylxzJN0nUbmbmPYtLvvR4LBd/DGc0IaPYmz6rtm2mrUlgoGp3Ux1qveoMB7JmYZLmJcl6HLnH93zKYCS/O3bFKipOpuijfV5qbYiWm8QhXuq69LP/mILb7NcDftCd6aq7wETejRTw4iYh6ps7iNFnOavGWrRtFb4tNaXkxQQmv9HDvyPEQRvQ1t+IIhlBWT3O3wY43+hx6aq1pPdyy/qc8lvaJlCZcyRfeDY/rYLc8tbeJx1OqU/EflD+jMgRm/Z0miAAAAAElFTkSuQmCC' border='0'/>",
+      dotSign: "<img align=middle src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAFCAYAAACJmvbYAAAAEklEQVR42mNgIBL8R8JUlMQAAH0wCPgithDlAAAAAElFTkSuQmCC' border='0'/>"
+  };
+
+  public icons = {
+    besmArabi: {class: "BesmArabic", url: "besm1.png", title: "به نام خدا"},
+    besmFarsi: {class: "BesmFarsi", url: "besm2.png", title: "به نام خدا"},
+    salavat: {class: "Salavat", url: "salavat1.png", title: "عبارت صلوات"},
+    ayehIcon: {class: "Icon", url: "tadabbor_quran.png", title: "تدبر در قرآن"},
+    farajPray: {class: "FarajPray", url: "doafaraj1.png", title: "دعای فرج"},
+    hadisIcon: {class: "Icon", url: "hadis.png", title: "حديث روز"},
+    yearPoem: {class: "YearPoem", url: "yearpoem03.png", title: "شعار سال"},
+    jokeIcon: {class: "Icon", url: "joke.png", title: "لطيفه روز"},
+    mashahirIcon: {class: "Icon", url: "mashahir.png", title: "مشاهير"},
+    baloonIcon: {class: "Icon", url: "mashahir.png", title: "مشاهير"},
+    quranNewsIcon: {class: "Icon", url: "qurannews.png", title: "اخبار قرآنی"},
+    eduNewsIcon: {class: "Icon", url: "edunews.png", title: "اخبار آموزش و پرورش"},
+    itNewsIcon: {class: "Icon", url: "artnews.png", title: "اخبار فن آوری"},
+    sportNewsIcon: {class: "Icon", url: "sportnews.png", title: "اخبار ورزشی"},
+    foodNewsIcon: {class: "Icon", url: "foodnews.png", title: "اخبار تغذيه و آشپزی"},
+    artNewsIcon: {class: "Icon", url: "artnews.png", title: "اخبار هنری"},
+    sanjeshNewsIcon: {class: "Icon", url: "sanjeshnews.png", title: "اخبار سازمان سنجش"},
+    sresearchNewsIcon: {class: "Icon", url: "studentresearchnews.png", title: "پژوهشهای دانش آموزی"},
+    kidNewsIcon: {class: "Icon", url: "tebyankidnews.png", title: "اخبار کودک و نوجوان"},
+    healthNewsIcon: {class: "Icon", url: "healthnews.png", title: "اخبار پزشکی و سلامت"}
+  };
+
+  public colors = {
+      successBgColor: "#D0F5A9",
+      errorBgColor: "#F5BCA9"
+  };
+}

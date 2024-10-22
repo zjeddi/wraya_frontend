@@ -1,0 +1,33 @@
+<div class="NewsContentBox">
+    <div>
+        <div>
+            <div style="display:inline-block; width:33%" *ngIf="!content.hidestats"><span class="glyphicon glyphicon-stats"></span>{{content.visit}} بازديد</div>
+            <div style="display:inline-block; width:33%;"><div style="margin: auto; width: 120px; direction: ltr" my-rating info="TCRate" *ngIf="content.canrate"></div></div>
+            <div style="display:inline-block; width:33%; direction:ltr">{{content.date}}</div>
+        </div>
+        <hr style="margin:10px" />
+        <div>
+            {{content.title}}
+        </div>
+    </div>
+    <div *ngIf="content.context || content.file || content.hasImage">
+        <div class="groupsRowSeperator"></div>
+        <div id="contextData" [innerHTML]="content.context"></div>
+        <div *ngIf="(content.file)" class="AttachmentBox">
+            <hr />
+            <a target="_blank" [href]="content.file"><img class="Icon" [src]="content.attachmentIcon" *ngIf="(content.attachmentIcon != '')" /><label>برای دريافت فايل ضميمه تيک کنيد</label></a>
+        </div>
+        <div id="imgDiv" *ngIf="content.hasImage" class="ImagesBox">
+            <hr />
+            <img style="display: block; max-width: 95%; margin-top: 10px;" [src]="content.img1" *ngIf="(content.img1)" />
+            <img style="display: block; max-width: 95%; margin-top: 10px;" [src]="content.img2" *ngIf="(content.img2)" />
+            <img style="display: block; max-width: 95%; margin-top: 10px;" [src]="content.img3" *ngIf="(content.img3)" />
+            <img style="display: block; max-width: 95%; margin-top: 10px;" [src]="content.img4" *ngIf="(content.img4)" />
+        </div>
+    </div>
+    <div class="CommentBox">
+        <div class="groupsRowSeperator"></div>
+        <!--<app-comment-box info="TCComment" session="Session"></app-comment-box>-->
+    </div>
+</div>
+

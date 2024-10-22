@@ -1,0 +1,47 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { DeviceService } from '../services/device.service';
+import { SessionService } from '../services/session.service';
+
+@Component({
+  selector: 'app-japp-page',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './japp-page.component.html',
+  styles: ``
+})
+
+export class JappPageComponent {
+  link: any;
+  ensueType: any;
+  context: string = "";
+  screenMode: string = "";
+
+  constructor(private router: Router, 
+    private deviceService: DeviceService,
+    private sessionService: SessionService
+  ) { }
+
+  jappEnsue() {
+    throw new Error('Method not implemented.');
+  }
+ 
+  jappFormPage() {
+    this.router.navigate([this.link]);
+  }
+
+  ngOnChanges() {
+    this.sessionService.setPageVisibleColumns(false, false, true, false, true);
+  }
+
+  ngOnCInit() {
+    this.screenMode = this.deviceService.screenMode;
+    this.link = this.sessionService.data.jappdata.link ? "/JobApp" : "";
+    this.ensueType = this.sessionService.data.jappdata.ensue;
+    this.context = this.sessionService.data.jappdata.context;
+    if (!this.ensueType && this.link && !this.context) {
+      this.jappFormPage();
+    }
+  }
+}

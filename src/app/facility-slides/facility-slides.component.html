@@ -1,0 +1,51 @@
+<div class="Facilities">
+    @if (multislide === 0 || info.length === 2) {
+        <ngb-carousel>
+            @for (item of info; track $index) {
+                <ng-template ngbSlide>
+                    @if (item.title) {
+                        <div class="carousel-caption">
+                            <h3>{{item.title}}</h3>
+                        </div>
+                    } 
+                    @if (item.link) {
+                        <a href="item.link">
+                            <img [src]="item.img" alt="{{item.title}}" />
+                        </a>
+                    } @else {
+                        <div class="picsum-img-wrapper">
+                            <img [src]="item.img" alt="{{item.title}}" />
+                        </div>
+                    }
+                </ng-template>
+            }
+        </ngb-carousel>
+    } @else if (multislide === 1 &&  info.length === 1) {
+        <div>
+            @for (item of info; track $index) {
+                <div>
+                    @if (item.link) {
+                        <a href="item.link">
+                            <img style="width:100%" [src]="item.img" alt="{{item.title}}" />
+                        </a>
+                    } @else {
+                        <div class="picsum-img-wrapper">
+                            <img style="width:100%" [src]="item.img" alt="{{item.title}}" />
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    } @else if (multislide === 1 &&  info.length > 2) {
+        <div multi-slider class="MultiSlider" slide_all="1" slide_continuous="0" min_slides="3" hover_pause="0" interval="5000" duration="2000" displays="3,2,1">
+            <div class="MS-content" ngIf="info.length > 2 ">
+                <div multi-slide *ngFor="let item of info" class="item">
+                    <a *ngIf="item.link != ''" [href]="item.link">
+                        <img [src]="item.img" [alt]="item.title" />
+                    </a>
+                    <img *ngIf="item.link == ''" [src]="item.img" [alt]="item.title" />
+                </div>
+            </div>
+        </div>
+    }
+</div>

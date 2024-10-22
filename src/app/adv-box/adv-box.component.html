@@ -1,0 +1,17 @@
+<div class="AdvBox">
+    <div *ngFor="let item of items">
+        @if (item.url) {
+            @if (item.route) {
+                <a [routerLink]="item.url" hreflang="fa-ir">
+                    <img [alt]="item.ftitle" [src]="item.img" />
+                </a>
+            } @else {
+                <a target="_blank" [href]="item.url" hreflang="fa-ir">
+                    <img [alt]="item.ftitle" [src]="item.img" />
+                </a>
+            }
+        } @else {
+            <img [alt]="item.ftitle" [src]="item.img" />
+        }
+    </div>
+</div>

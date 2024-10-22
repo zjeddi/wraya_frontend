@@ -1,0 +1,27 @@
+<div class="UserCalenders">
+    <div ngbAccordion [closeOthers]="true">
+        @for (month of calendar.months; track $index) {
+            <div ngbAccordionItem class="panel-default" [collapsed]="!isActive(month)">
+                <h2 ngbAccordionHeader>
+                    {{month.mname}}
+                    <i class="pull-left glyphicon glyphicon-chevron-down"></i>
+                </h2>
+                <div ngbAccordionCollapse>
+                    <div ngbAccordionBody>
+                        <ng-template>
+                            <table class="table table-striped">
+                                @for (day of month.mdays; track $index) {
+                                    <tr [style]="'vertical-align: top; color:' + day.color + ';' + day.style">
+                                        <td>{{($index + 1)}}</td>
+                                        <td>{{day.t}}</td>
+                                        <td>{{day.c}}</td>
+                                    </tr>
+                                }
+                            </table>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

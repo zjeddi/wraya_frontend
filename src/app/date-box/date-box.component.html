@@ -1,0 +1,8 @@
+<div class="media">
+    <div style="width: 140px; height: 140px; margin: auto; "><app-clock-widget></app-clock-widget></div>
+    <div style="margin-top: 10px">
+        @for (item of items; track $index) {
+            <div style="border-top:1px solid #aaa">&bull; {{item}}</div>
+        }
+    </div>
+</div>

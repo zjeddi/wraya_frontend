@@ -1,0 +1,63 @@
+<div [className]="className">
+    @for (pageItem of pageItems; track $index) {
+        @if (pageItem === 'نقشه سايت' && contactInfo.hasGeoInfo) {
+            <div style="height: 350px; width:100%" leaflet [leafletOptions]="mapOptions"></div>
+        }
+        @else if (pageItem === 'اسلايد امکانات مدرسه' && islides.length > 0) {
+            <app-facility-slides [info]="islides"></app-facility-slides>
+        }
+        @else if (pageItem === 'تصاوير مناسبت روز' && occasions.length > 0) {
+            <app-occasion-items [info]="occasions" [showtitle]="false"></app-occasion-items>
+        }
+        @else if (pageItem === 'سايت دوستان' && friends.length > 0) {
+            <div class="PageFooterItem schContainer">
+                <div style="padding: 15px">
+                    <fieldset>
+                        <legend>سايت دوستان</legend>
+                        <app-friends-box [friends]="friends"></app-friends-box>
+                    </fieldset>
+                </div>
+            </div>
+        }
+        @else if (pageItem === 'بازديدکنندگان سايت') {
+            <div class="PageFooterItem schContainer">
+                <div style="padding: 15px">
+                    <fieldset>
+                        <legend>بازديدکنندگان</legend>
+                        <app-counter-info [counter]="counter"></app-counter-info>
+                    </fieldset>
+                </div>
+            </div>
+        }
+        @else if (pageItem === 'نمايش اوقات شرعي') {
+            <div class="PageFooterItem schContainer">
+                <div style="padding: 15px">
+                    <fieldset>
+                        <legend>اوقات شرعي</legend>
+                        <app-pray-box [pray]="pray"></app-pray-box>
+                    </fieldset>
+                </div>
+            </div>
+        }
+        @else if (pageItem === 'وضعيت آب و هوا') {
+            <div class="PageFooterItem schContainer">
+                <div style="padding: 15px">
+                    <fieldset>
+                        <legend>وضعيت آب و هوا</legend>
+                        <app-weather-box [weather]="weather"></app-weather-box>
+                    </fieldset>
+                </div>
+            </div>   
+        }
+        @else if (pageItem === 'اطلاعات تماس') {
+            <div class="PageFooterItem schContainer">
+                <div style="padding: 15px">
+                    <fieldset>
+                        <legend>تماس با ما</legend>
+                        <app-contact-info [contactInfo]="contactInfo"></app-contact-info>
+                    </fieldset>
+                </div>
+            </div>
+        }
+    }
+</div>

@@ -1,0 +1,55 @@
+<div class="Occasins">
+    @for (occasion of info; track $index) {
+        <div [style]="'margin: ' + (showtitle ? '40px auto' : 'auto')">
+            @if (showtitle && occasion.title) {
+                <h3 style="text-align:center">{{occasion.title}}</h3>
+            }
+            
+            @if (occasion.type === 'slide' && (multislide == 0 || occasion.pics.length == 2)) {
+                <ngb-carousel>
+                    @for (pic of occasion.pics; track $index) {
+                        <ng-template ngbSlide>
+                            <div class="picsum-img-wrapper">
+                                <img [src]="pic.url" [alt]="pic.title" />
+                            </div>
+                            @if (pic.title) {
+                                <div class="carousel-caption">
+                                    <h3>{{pic.title}}</h3>
+                                </div>
+                            } 
+                        </ng-template>
+                    }
+                </ngb-carousel>
+            }
+            @else if (occasion.type === 'crossfade') {
+                <div style="width:{{occasion.width}}px;height:{{occasion.height}}px" class="crossfade">
+                    @for (pic of occasion.pics; track $index) {
+                        <figure style="width:100%;height:100%">
+                            <img style="width:{{occasion.width}}px;height:{{occasion.height}}px;max-width:100%" [src]="pic.url" [alt]="pic.title" />
+                        </figure>
+                    }
+                </div>
+            } 
+            @else if (occasion.type === 'image') {
+                <div>
+                    @for (pic of occasion.pics; track $index) {
+                        <figure style="width:100%;height:100%">
+                            <img style="width:100%" [src]="pic.url" [alt]="pic.title" />
+                        </figure>
+                    }
+                </div>
+            }
+            @if (showtitle) {
+                <div class="groupsRowSeperator"></div>
+            }
+            <!--<div multi-slider class="MultiSlider" slide_all="1" slide_continuous="0" min_slides="2" hover_pause="0" interval="5000" duration="2000" displays="2,2,1" ng-if="occasion.type === 'slide' && multislide == 1 &&  occasion.pics.length > 2">
+                <div class="MS-content">
+                    <div multi-slide ng-repeat="pic in occasion.pics" class="item">
+                        <img [src]="pic.url" [alt]="pic.title" />
+                    </div>
+                </div>
+                <div class="groupsRowSeperator" ng-if="showtitle"></div>
+            </div>!-->
+        </div>
+    }
+</div>

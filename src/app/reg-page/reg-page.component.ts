@@ -1,0 +1,48 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { DeviceService } from '../services/device.service';
+import { SessionService } from '../services/session.service';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-reg-page',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './reg-page.component.html',
+  styles: ``
+})
+export class RegPageComponent {
+  link: string = "";
+  print: boolean = false;
+  ensueType: any;
+  context: string = "";
+  screenMode: string = "";
+
+  constructor(private router: Router, 
+    private deviceService: DeviceService,
+    private sessionService: SessionService
+  ) { }
+
+  regEnsue() {
+    throw new Error('Method not implemented.');
+  }
+
+  regFormPage() {
+    this.router.navigate([this.link]);
+  }
+
+  ngOnChanges() {
+    this.sessionService.setPageVisibleColumns(false, false, true, false, true);
+  }
+
+  ngOnInit() {
+    this.screenMode = this.deviceService.screenMode;
+    this.link = this.sessionService.data.sregdata.link ? "/register/add" : "";
+    this.ensueType = this.sessionService.data.sregdata.ensue;
+    this.print = this.sessionService.data.sregdata.print;
+    this.context = this.sessionService.data.sregdata.context;
+    if (!this.ensueType && this.link && !this.context) {
+        this.regFormPage();
+    }
+  }
+}

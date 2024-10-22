@@ -1,3 +1,87 @@
-import { Routes } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
+import { FirstPageItemsComponent } from './first-page-items/first-page-items.component';
+import { NgModule } from '@angular/core';
+import { ContactPageComponent } from './contact-page/contact-page.component';
+import { NewsPageComponent } from './news-page/news-page.component';
+import { StaffPageComponent } from './staff-page/staff-page.component';
+import { AlbumPageComponent } from './album-page/album-page.component';
+import { OnlineExamsPageComponent } from './online-exams-page/online-exams-page.component';
+import { OnlineExamPageComponent } from './online-exam-page/online-exam-page.component';
+import { OnlineDexamPageComponent } from './online-dexam-page/online-dexam-page.component';
+import { KarbargPageComponent } from './karbarg-page/karbarg-page.component';
+import { NoexercisePageComponent } from './noexercise-page/noexercise-page.component';
+import { MessagesPageComponent } from './messages-page/messages-page.component';
+import { DisciplinePageComponent } from './discipline-page/discipline-page.component';
+import { ReportPageComponent } from './report-page/report-page.component';
+import { CalendarPageComponent } from './calendar-page/calendar-page.component';
+import { JappPageComponent } from './japp-page/japp-page.component';
+import { FoodReservePageComponent } from './food-reserve-page/food-reserve-page.component';
+import { ContentPageComponent } from './content-page/content-page.component';
+import { RegPageComponent } from './reg-page/reg-page.component';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    {
+        path: "firstpage",
+        component: FirstPageItemsComponent
+    }, {
+        path: "contact/:type",
+        component: ContactPageComponent 
+    }, {
+        path: "content/:id",
+        component: ContentPageComponent 
+    }, {
+        path: "news/:type/:page",
+        component: NewsPageComponent 
+    }, {
+        path: "introduce/:reg",
+        component: RegPageComponent 
+    }, {
+        path: "introduce/:japp",
+        component: JappPageComponent 
+    }, {
+        path: "staff/:type",
+        component: StaffPageComponent 
+    }, {
+        path: "album/:year",
+        component: AlbumPageComponent
+    }, {
+        path: "testExams/:type",
+        component: OnlineExamsPageComponent
+    }, {
+        path: "testExam/:intro/:ID/:wp/:token",
+        component: OnlineExamPageComponent
+    }, {
+        path: "testDExam/:intro/:ID/:wp/:token",
+        component: OnlineDexamPageComponent
+    }, {
+        path: "karbarg",
+        component: KarbargPageComponent
+    }, {
+        path: "noExercise",
+        component: NoexercisePageComponent
+    }, {
+        path: "messages",
+        component: MessagesPageComponent
+    }, {
+        path: "reports/:type",
+        component: ReportPageComponent
+    }, {
+        path: "discipline/:type",
+        component: DisciplinePageComponent
+    }, {
+        path: "calendar",
+        component: CalendarPageComponent
+    }, {
+        path: "foodReserve",
+        component: FoodReservePageComponent
+    }
+];
+
+@NgModule({ 
+    imports: [RouterModule.forRoot(routes)], 
+    exports: [RouterModule], 
+    providers: [] 
+  }) 
+
+export class AppRoutingModule { } 
+  

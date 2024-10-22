@@ -1,0 +1,25 @@
+<div class="UserReports">
+    <app-title-text [info]="control"></app-title-text>
+    @if (reports.length > 0) {
+        <div ngbAccordion [closeOthers]="true">
+            <div ngbAccordionItem *ngFor="let year of reports; index as i" [collapsed]="(i > 0)">
+                <h2 ngbAccordionHeader>
+                    سال تحصيلی {{year.num}}
+                    <i class="pull-left glyphicon glyphicon-chevron-down"></i>
+                </h2>
+                <div ngbAccordionCollapse>
+                    <div ngbAccordionBody>
+                        <ng-template>
+                            <p>&nbsp;</p>
+                            <p style="margin:10px" class="Info" *ngFor="let report of year.reports">
+                                <a [href]="report.file" target="_blank">{{report.title}}</a>
+                            </p>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    } @else {
+        <app-no-item-found></app-no-item-found>
+    }
+</div>

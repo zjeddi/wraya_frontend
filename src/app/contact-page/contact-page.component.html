@@ -1,0 +1,23 @@
+<div style="width: 98%; margin: auto; overflow: hidden">
+    <div>
+        <form name="commentfrm" (onsubmit)="submitComment()">
+            <div class="form-group">
+                <input style="margin: 10px" class="form-control" *ngIf="ispublic || authService.authenticated" placeholder="نام" required type="text" value="{{(authService.authenticated) ? authService.getFullName() : '' }}" ngModel="name" [disabled]="authService.authenticated" maxlength="30" />
+                <input style="margin: 10px" type="email" class="form-control" maxlength="60" *ngIf="(ispublic || !authService.authenticated)" placeholder="رايانامه" ngModel="email" />
+                <input style="margin: 10px" class="form-control" type="text" maxlength="11" pattern="09\d{9}" placeholder="شماره همراه" appAllowInput allowNumber="true" ngModel="mobile" />
+                <select style="margin: 10px" class="form-control" [hidden]="!selectReceiver" id="receiverBox" required ngModel="receiver">
+                    @for (receiver of receivers; track $index) {
+                        <option value="receiver.code">{{receiver.title}}</option>
+                    }
+                </select>
+                <textarea safe-persian style="margin: 10px" class="form-control" *ngIf="ispublic || authService.authenticated" placeholder="پيام" required ng-model="message" rows="5" maxlength="200"></textarea>
+                <textarea style="margin: 10px" class="form-control" [readonly]="true" *ngIf="!ispublic && !authService.authenticated" placeholder="برای ارسال پيام ابتدا بايد وارد سايت شويد" rows="6" maxlength="200"></textarea>
+                <!--<div *ngIf="info.ispublic && screenmode !== 'xs'">
+                    <captcha field1="{{info.field1}}" operator="{{info.operator}}" field2="{{info.field2}}"></captcha>
+                    <only-number class="eobj captchaanswer" ng-model="info.captchauserdata" size="10" ng-required="true"></only-number>
+                </div>-->
+                <button style="margin:10px" class="btn btn-primary {{showComments || (screenMode === 'xs') ? 'btn-block' : ''}}" [disabled]="(!ispublic && !authService.authenticated)" type="submit" id="sendBtn">  ارسال  </button>
+            </div>
+        </form>
+    </div>
+</div>

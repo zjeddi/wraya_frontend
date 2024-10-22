@@ -1,0 +1,27 @@
+<div class="UserExercises">
+    <app-title-text [info]="control"></app-title-text>
+    @if (noexercise.length > 0) {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">تاريخ</th>
+                    <th scope="col">نام درس</th>
+                    <th scope="col">توضيحات</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (item of noexercise; track $index) {
+                    <tr>
+                        <th scope="row">{{($index + 1)}}</th>
+                        <td><span dir='ltr'>{{item.date}}</span></td>
+                        <td>{{item.lesson}}</td>
+                        <td>{{item.comment}}</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    } @else {
+        <app-no-item-found></app-no-item-found>
+    }
+</div>

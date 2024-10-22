@@ -1,0 +1,373 @@
+<div>
+    <div style="text-align: center">
+        <h3 [class]="control.msgtype" [innerHTML]="control.msg"></h3>
+    </div>
+    <div *ngIf="control.submitted">
+        <form name="JApp.Form" ng-submit="Submit()">
+            <div class="panel panel-default" *ngIf="control.config.showuserinfo">
+                <div class="panel-heading">مشخصات</div>
+                <div class="panel-body">
+                    <div class="form-group form-inline">
+                        <label style="width:110px"><app-star-tag></app-star-tag>نام</label>
+                        <input safe-persian class="form-control" type="text" ng-model="JApp.name" style="width: {{ JApp.control.inputboxwidth}}" maxlength="25" required />
+                        <label style="width:110px"><app-star-tag></app-star-tag>نام خانوادگي</label>
+                        <input safe-persian class="form-control" type="text" ng-model="JApp.family" style="width: {{ JApp.control.inputboxwidth}}" maxlength="25" required />
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width:110px"><app-star-tag></app-star-tag>شماره شناسنامه</label>
+                        <snom-field ng-model="JApp.snom" style="width: {{ JApp.control.inputboxwidth}}" ng-required="true"></snom-field>
+                        <label style="width:110px"><app-star-tag></app-star-tag>محل صدور شناسنامه</label>
+                        <input safe-persian class="form-control" type="text" ng-model="JApp.sissue" style="width: {{ JApp.control.inputboxwidth}}" maxlength="25" required />
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width:110px"><app-star-tag></app-star-tag>تاريخ تولد</label>
+                        <persian-date ng-model="JApp.bdate" style="width: {{ JApp.control.inputboxwidth}}" ng-required="true"></persian-date>
+                        <label style="width:110px"><app-star-tag></app-star-tag>کد ملی</label>
+                        <national-code ng-model="JApp.ncode" style="width: {{ JApp.control.inputboxwidth}}" ng-required="true"></national-code>
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width:110px">دين و مذهب</label>
+                        <app-religion-select ng-model="JApp.religion" style="width: {{ JApp.control.inputboxwidth}}" required="required"></app-religion-select>
+                        <label style="width:110px">معرف</label>
+                        <input class="form-control" type="text" ng-model="JApp.introducer" maxlength="70" style="width: {{ JApp.control.inputboxwidth}}" />
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width:110px"><app-star-tag></app-star-tag>تلفن</label>
+                        <input restrict-input="^[0-9,-]*$" class="form-control eobj" type="text" ng-model="JApp.phone" style="width: {{ JApp.control.inputboxwidth}}" maxlength="25" required />
+                        <label style="width:110px"><app-star-tag></app-star-tag>تلفن همراه</label>
+                        <mobile-num ng-model="JApp.mobile" style="width: {{ JApp.control.inputboxwidth}}" ng-required="true"></mobile-num>
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width:110px"><app-star-tag></app-star-tag>آدرس</label>
+                        <input safe-persian class="form-control" type="text" ng-model="JApp.address" maxlength="100" size="29" style="width: {{ JApp.control.inputboxwidth}}" required />
+                        <label style="width:110px">آدرس ايميل</label>
+                        <email-field ng-model="JApp.email" style="width: {{ JApp.control.inputboxwidth}}"></email-field>
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width:110px">تصوير پرسنلی</label>
+                        <input class="form-control" type="file" accept="image/*" ng-model="JApp.image" image="JApp.image" style="width: {{ JApp.control.inputboxwidth}}" resize-max-height="{{JApp.control.maximgheight}}" resize-max-width="{{JApp.control.maximgwidth}}" resize-quality="{{JApp.control.imgquality}}" resize-type="image/jpg" image-compress />
+                        <img *ngif="JApp.image.compressed.dataURL != ''" ng-src="{{JApp.image.compressed.dataURL}}" alt="تصوير پرسنلی" />
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width: 110px">فايل ضميمه</label>
+                        <input *ngif="JApp.document == ''" class="form-control" type="file" file-upload limit="1000" style="width: {{ JApp.control.inputboxwidth}}" valid="jpg,png,zip" accept="image/jpeg,image/png,application/zip" />
+                        <a *ngif="JApp.document != ''" ng-href="../T/{{JApp.document}}" target="_blank">دريافت فايل ضميمه</a>
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width:110px">ديگر توضيحات</label>
+                        <textarea class="form-control" ng-model="JApp.comments" maxlength="200" cols="30" rows="3" style="width:{{ JApp.control.inputboxwidth}}"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-default" *ngif="JApp.control.config.showfamilyinfo">
+                <div class="panel-heading">خانواده</div>
+                <div class="panel-body">
+                    <div class="form-group form-inline">
+                        <label style="width:130px"><app-star-tag></app-star-tag>نام پدر</label>
+                        <input safe-persian class="form-control" type="text" ng-model="JApp.fname" style="width: 110px" maxlength="25" required />
+                        <label style="width:90px">تحصيلات پدر</label>
+                        <education-select ng-model="JApp.fedu" style="width: 110px"></education-select>
+                        <label style="width:60px">شغل پدر</label>
+                        <input safe-persian class="form-control" type="text" ng-model="JApp.fjob" style="width: 110px" maxlength="25" />
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width:130px"><app-star-tag></app-star-tag>نام و نام خانوادگی مادر</label>
+                        <input safe-persian class="form-control" type="text" ng-model="JApp.mname" style="width: 110px" maxlength="50" required />
+                        <label style="width:90px">تحصيلات مادر</label>
+                        <education-select ng-model="JApp.medu" style="width: 110px"></education-select>
+                        <label style="width:60px">شغل مادر</label>
+                        <input safe-persian class="form-control" type="text" ng-model="JApp.mjob" style="width: 110px" maxlength="25" />
+                    </div>
+                    <div class="form-group">
+                        <label style="width:140px">متاهل</label><input type="checkbox" ng-model="JApp.mariage">
+                    </div>
+                    <div class="form-group form-inline" ng-show="JApp.mariage">
+                        <label style="width:130px">نام و نام خانوادگی همسر</label>
+                        <input safe-persian class="form-control" type="text" ng-model="JApp.spname" style="width: 110px" maxlength="50" />
+                        <label style="width:90px">تحصيلات همسر</label>
+                        <education-select ng-model="JApp.spedu" style="width: 110px"></education-select>
+                        <label style="width:60px">شغل همسر</label>
+                        <input safe-persian class="form-control" type="text" ng-model="JApp.spjob" style="width: 110px" maxlength="25" />
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-default" *ngif="JApp.control.config.showexperienceinfo">
+                <div class="panel-heading">زمينه همکاری و سابقه کار</div>
+                <div class="panel-body">
+                    <div class="form-group">
+                        <label><app-star-tag></app-star-tag>مايل به همکاری در زمينه </label><br />
+                        <label> آموزشی <input type="checkbox" ng-model="JApp.eduinterest" /> </label>
+                        <label> اجرايی <input type="checkbox" ng-model="JApp.executiveinterest" /> </label>
+                        <label> دفتری <input type="checkbox" ng-model="JApp.officialinterest" /> </label>
+                        <label> مشاوره <input type="checkbox" ng-model="JApp.cosultinterest" /> </label>
+                        <label> انتشارات <input type="checkbox" ng-model="JApp.publishinterest" /> </label>
+                        <label> پژوهش <input type="checkbox" ng-model="JApp.researchinterest" /> </label>
+                    </div>
+                    <div class="form-group form-inline">
+                        <label>ميزان همکاری</label>
+                        <select class="form-control input-sm" ng-model="JApp.dwork" style="width: 60px">
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                            <option>5</option>
+                            <option>6</option>
+                        </select>
+                        <label>روز در هفته، هر روز</label>
+                        <select class="form-control input-sm" ng-model="JApp.hwork" style="width: 60px">
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                            <option>5</option>
+                            <option>6</option>
+                            <option>7</option>
+                            <option>8</option>
+                        </select>
+                        ساعت
+                    </div>
+                    <div class="form-group">
+                        <label>در صورت تمايل به تدريس، در کدام درسها و برای کدام پايه ها مهارت داريد؟</label>
+                        <textarea class="form-control" ng-model="JApp.lessoninterest" cols="50" style="width: {{ JApp.control.inputboxwidth }}" maxlength="200" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>حقوق درخواستی (ريال)</label>
+                        <only-number ng-model="JApp.askedsalary" maxlength="8" style="width: {{ JApp.control.inputboxwidth }}"></only-number>
+                    </div>
+                    <div class="form-group">
+                        <label>مشغول به کار<input ng-model="JApp.employed" type="checkbox"></label>
+                        <label>استخدام آموزش و پرورش<input ng-model="JApp.eduemployee" type="checkbox" /></label>
+                    </div>
+                    <div class="form-group">
+                        <label><app-star-tag></app-star-tag>شرح سوابق و فعاليتها (نوع فعاليت، محل خدمت، مدت زمان فعاليت، علت ترک کار)</label>
+                        <textarea class="form-control" ng-model="JApp.previouswork" cols="60" style="width:{{ JApp.control.inputboxwidth }}" maxlength="1000" rows="5" required></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-default" *ngif="JApp.control.config.showeduinfo">
+                <div class="panel-heading">تحصيلات</div>
+                <div class="panel-body">
+                    <table class="table table-hover table-condensed">
+                        <thead>
+                            <tr>
+                                <td></td>
+                                <td>رشته تحصيلی</td>
+                                <td>محل تحصيل</td>
+                                <td>سال اخذ مدرک</td>
+                                <td>حدود معدل</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ديپلم</td>
+                                <td>
+                                    <input class="form-control" type="text" ng-model="JApp.diploma" maxlength="25" style="width: 90px; padding: 3px" />
+                                </td>
+                                <td>
+                                    <input class="form-control" type="text" ng-model="JApp.diplomaplace" maxlength="50" style="width: 90px; padding: 3px" />
+                                </td>
+                                <td>
+                                    <only-number ng-model="JApp.diplomayear" maxlength="4" style="width: 55px; padding: 3px"></only-number>
+                                </td>
+                                <td>
+                                    <input restrict-input="^[0-9.]*$" class="form-control eobj" type="text" ng-model="JApp.diplomaavg" maxlength="5" style="width: 50px; padding: 3px" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>کاردانی</td>
+                                <td>
+                                    <input class="form-control" type="text" ng-model="JApp.ad" maxlength="25" style="width: 90px; padding: 3px" />
+                                </td>
+                                <td>
+                                    <input class="form-control" type="text" ng-model="JApp.adplace" maxlength="50" style="width: 90px; padding: 3px" />
+                                </td>
+                                <td>
+                                    <only-number ng-model="JApp.adyear" maxlength="4" style="width: 55px; padding: 3px"></only-number>
+                                </td>
+                                <td>
+                                    <input restrict-input="^[0-9.]*$" class="form-control eobj" type="text" ng-model="JApp.adavg" maxlength="5" style="width: 50px; padding: 3px" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>کارشناسی</td>
+                                <td>
+                                    <input class="form-control" type="text" ng-model="JApp.bs" maxlength="25" style="width: 90px; padding: 3px" />
+                                </td>
+                                <td>
+                                    <input class="form-control" type="text" ng-model="JApp.bsplace" maxlength="50" style="width: 90px; padding: 3px" />
+                                </td>
+                                <td>
+                                    <only-number ng-model="JApp.bsyear" maxlength="4" style="width: 55px; padding: 3px"></only-number>
+                                </td>
+                                <td>
+                                    <input restrict-input="^[0-9.]*$" class="form-control eobj" type="text" ng-model="JApp.bsavg" maxlength="5" style="width: 50px; padding: 3px" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>کارشناسی ارشد</td>
+                                <td>
+                                    <input class="form-control" type="text" ng-model="JApp.ms" maxlength="25" style="width: 90px; padding: 3px" />
+                                </td>
+                                <td>
+                                    <input class="form-control" type="text" ng-model="JApp.msplace" maxlength="50" style="width: 90px; padding: 3px" />
+                                </td>
+                                <td>
+                                    <only-number ng-model="JApp.msyear" maxlength="4" style="width: 55px; padding: 3px"></only-number>
+                                </td>
+                                <td>
+                                    <input restrict-input="^[0-9.]*$" class="form-control eobj" type="text" ng-model="JApp.msavg" maxlength="5" style="width: 50px; padding: 3px" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>دکترا</td>
+                                <td>
+                                    <input class="form-control" type="text" ng-model="JApp.phd" maxlength="25" style="width: 90px; padding: 3px" />
+                                </td>
+                                <td>
+                                    <input class="form-control" type="text" ng-model="JApp.phdplace" maxlength="50" style="width: 90px; padding: 3px" />
+                                </td>
+                                <td>
+                                    <only-number ng-model="JApp.phdyear" maxlength="4" style="width: 55px; padding:3px"></only-number>
+                                </td>
+                                <td>
+                                    <input restrict-input="^[0-9.]*$" class="form-control eobj" type="text" ng-model="JApp.phdavg" maxlength="5" style="width: 50px; padding: 3px" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="panel panel-default" *ngIf="JApp.control.config.showlanginfo">
+                <div class="panel-heading">زبانهای خارجی</div>
+                <div class="panel-body">
+                    <div class="form-group form-inline">
+                        <label style="width:{{ JApp.control.inputboxwidth}}">محاوره انگليسی</label>
+                        <select class="form-control" style="width: {{ JApp.control.inputboxwidth}}" ng-model="JApp.engs">
+                            <option value="0">ضعيف</option>
+                            <option value="1">متوسط</option>
+                            <option value="2">خوب</option>
+                            <option value="3">عالی</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width:{{ JApp.control.inputboxwidth}}">درک مفاهيم عمومی</label>
+                        <select class="form-control" style="width: {{ JApp.control.inputboxwidth}}" ng-model="JApp.engr">
+                            <option value="0">ضعيف</option>
+                            <option value="1">متوسط</option>
+                            <option value="2">خوب</option>
+                            <option value="3">عالی</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width:{{ JApp.control.inputboxwidth}}">نوشتن</label>
+                        <select class="form-control" style="width: {{ JApp.control.inputboxwidth}}" ng-model="JApp.engw">
+                            <option value="0">ضعيف</option>
+                            <option value="1">متوسط</option>
+                            <option value="2">خوب</option>
+                            <option value="3">عالی</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width:{{ JApp.control.inputboxwidth}}">درک مفاهيم رشته تخصصی</label>
+                        <select class="form-control" style="width: {{ JApp.control.inputboxwidth}}" ng-model="JApp.engpr">
+                            <option value="0">ضعيف</option>
+                            <option value="1">متوسط</option>
+                            <option value="2">خوب</option>
+                            <option value="3">عالی</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width:{{ JApp.control.inputboxwidth}}">مدرک يا دوره های زبان انگليسی</label>
+                        <textarea class="form-control" ng-model="JApp.engdegree" cols="27" style="width: {{ JApp.control.inputboxwidth}}" maxlength="100" rows="4"></textarea>
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width:{{ JApp.control.inputboxwidth}}">آشنايی با ديگر زبانها؟</label>
+                        <textarea class="form-control" ng-model="JApp.otherlangs" cols="27" style="width: {{ JApp.control.inputboxwidth}}" maxlength="200" rows="4"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-default" *ngif="JApp.control.config.showcomputerinfo">
+                <div class="panel-heading">مهارتهای رايانه</div>
+                <div class="panel-body">
+                    <div class="form-group form-inline">
+                        <label style="width: {{ JApp.control.inputboxwidth}}">سيستم عامل windows</label>
+                        <select class="form-control" style="width: {{ JApp.control.inputboxwidth}};" ng-model="JApp.windowsos">
+                            <option value="0">ضعيف</option>
+                            <option value="1">متوسط</option>
+                            <option value="2">خوب</option>
+                            <option value="3">عالی</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width: {{ JApp.control.inputboxwidth}}">سيستم عامل Linux</label>
+                        <select class="form-control" style="width:{{ JApp.control.inputboxwidth}};" ng-model="JApp.linuxos">
+                            <option value="0">ضعيف</option>
+                            <option value="1">متوسط</option>
+                            <option value="2">خوب</option>
+                            <option value="3">عالی</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width: {{ JApp.control.inputboxwidth}}">نرم افزارهای اداری<br />(Word, Powerpoint, Excell)</label>
+                        <select class="form-control" style="width:{{ JApp.control.inputboxwidth}};" ng-model="JApp.msoffice">
+                            <option value="0">ضعيف</option>
+                            <option value="1">متوسط</option>
+                            <option value="2">خوب</option>
+                            <option value="3">عالی</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width: {{ JApp.control.inputboxwidth}}">اينترنت</label>
+                        <select class="form-control" style="width:{{ JApp.control.inputboxwidth}};" ng-model="JApp.internet">
+                            <option value="0">ضعيف</option>
+                            <option value="1">متوسط</option>
+                            <option value="2">خوب</option>
+                            <option value="3">عالی</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-default" *ngif="JApp.control.config.showotherinfo">
+                <div class="panel-heading">فعاليتهای جانبی</div>
+                <div class="panel-body">
+                    <div class="form-group form-inline">
+                        <label style="width: {{ JApp.control.inputboxwidth}}">مشاوره</label>
+                        <input class="form-control" type="text" ng-model="JApp.consultactivity" maxlength="100" style="width: {{ JApp.control.inputboxwidth}}" />
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width: {{ JApp.control.inputboxwidth}}">پژوهش</label>
+                        <input class="form-control" type="text" ng-model="JApp.researchactivity" maxlength="100" style="width: {{ JApp.control.inputboxwidth}}" />
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width: {{ JApp.control.inputboxwidth}}">تاليف</label>
+                        <input class="form-control" type="text" ng-model="JApp.compilationactivity" maxlength="100" style="width: {{ JApp.control.inputboxwidth}}" />
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width: {{ JApp.control.inputboxwidth}}">ترجمه</label>
+                        <input class="form-control" type="text" ng-model="JApp.translateactivity" maxlength="100" style="width: {{ JApp.control.inputboxwidth}}" />
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width: {{ JApp.control.inputboxwidth}}">ورزشی</label>
+                        <input class="form-control" type="text" ng-model="JApp.sportactivity" maxlength="100" style="width: {{ JApp.control.inputboxwidth}}" />
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width: {{ JApp.control.inputboxwidth}}">هنری</label>
+                        <input class="form-control" type="text" ng-model="JApp.artactivity" maxlength="100" style="width: {{ JApp.control.inputboxwidth}}" />
+                    </div>
+                    <div class="form-group form-inline">
+                        <label style="width: {{ JApp.control.inputboxwidth}}">ديگر فعاليتها</label>
+                        <input class="form-control" type="text" ng-model="JApp.otheractivity" maxlength="100" style="width: {{ JApp.control.inputboxwidth}}" />
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-default panel-body" *ngif="JApp.control.screenmode !== 'xs'"><captcha field1="{{field1}}" operator="{{operator}}" field2="{{field2}}"></captcha><only-number style="padding:5px" class="eobj" ng-model="JApp.captchauserdata" size="10" ng-required="true"></only-number></div>
+            <div class="panel-body" [hidden]="JApp.control.submitting"><input type="checkbox" id="confirmCheck" ng-model="JApp.control.enabled" />&nbsp;<label class="text-info" for="confirmCheck">تاييد می شود که تمامی اطلاعات وارد شده صحيح است</label></div>
+            <app-button-panel [info]="control"></app-button-panel>
+        </form>
+    </div>
+    <p>&nbsp;</p>
+    <p>&nbsp;</p>
+    <p>&nbsp;</p>
+    <p>&nbsp;</p>
+    <p>&nbsp;</p>
+</div>

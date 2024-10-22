@@ -1,0 +1,120 @@
+<div disable-right-click class="OnlineExam">
+    <div *ngIf="texam.introduction" class="panel-group OnlineExamInfo">
+        <div class="panel panel-warning">
+            <div class="panel-heading">
+                به هيچ وجه قبل از ارسال پاسخها صفحه را نبنديد.
+            </div>
+        </div>
+        <div class="panel panel-danger" *ngIf="texam.wrongPenalty">
+            <div class="panel-heading">
+                در نظر داشته باشيد که پاسخ نادرست نمره منفی دارد.
+            </div>
+        </div>
+        <div class="panel panel-warning">
+            <div class="panel-heading">
+                ممکن است بارگذاری سوالات کمی طول بکشد. به همين دليل تا بارگزاری کامل سوالات صبر کنيد و پنجره را نبنديد.
+            </div>
+        </div>
+        <div class="panel panel-danger">
+            <div class="panel-heading">
+                در مدت پاسخگويی هرگز از کليد F5 يا refresh که صفحه را دوباره بارگذاری می کنند استفاده نکنيد.
+            </div>
+        </div>
+        <button (click)="startExam()" class="StartBtn btn btn-lg btn-primary pull-left"> شروع </button>
+    </div>
+    <div *ngIf="!texam.introduction">
+        <div ng-show="texam.warningBox">
+            <div class="WarningPanel modal-body">
+                <div *ngIf="texam.warningType === 'waiting'" class="Loading">&nbsp;</div>
+                <div class="WarningText text-{{texam.warningType}}">{{texam.warning}}</div>
+                <button ng-show="texam.warningType === 'warning' || texam.warningType === 'success'" class="WarningBtn btn btn-{{texam.warningType}}" (click)="closeWarningBox()">تاييد</button>
+            </div>
+        </div>
+        <div ng-show="texam.confirmBox && !texam.warningBox">
+            <div class="ConfirmPanel modal-body">
+                <div class="ConfirmText text-info">آيا ميخواهيد پاسخها را ارسال کنيد؟</div>
+                <div class="modal-footer">
+                    <button class="ConfirmOkBtn btn btn-success" (click)="submitAnswers()">بله</button>
+                    <button class="ConfirmCancelBtn btn btn-warning" (click)="closeConfirmBox()">خير</button>
+                </div>
+            </div>
+        </div>
+        <div ng-show="!texam.confirmBox && !texam.warningBox">
+            <form id="testExamForm">
+                <div id="Wrapper">
+                    <div *ngIf="texam.msg">
+                        <h2 class="HeaderMessage text-danger">{{(texam.msg)}}</h2>
+                    </div>
+                    <div id="answerDiv" *ngIf="texam.showOptionsPanel">
+                        <div *ngIf="texam.submitDate"><label> تاريخ ارسال : {{texam.submitDate}}</label></div>
+                        <div *ngIf="texam.answerTime"><label> مدت پاسخ : {{texam.answerTime}}</label></div>
+                        <div *ngIf="texam.tanswer >= 0"><label>پاسخ صحيح : {{texam.tanswer}}</label></div>
+                        <div *ngIf="texam.fanswer >= 0"><label>پاسخ غلط : {{texam.fanswer}}</label></div>
+                        <div *ngIf="texam.wanswer >= 0"><label>بدون پاسخ : {{texam.wanswer}}</label></div>
+                        <div *ngIf="texam.grade">
+                            <label>نمره : </label>
+                            <label class="GradeLabel">{{texam.grade}} %</label>
+                        </div>
+                        <table class="AnswerTable">
+                            <thead>
+                                <tr>
+                                    <td></td>
+                                    <td class="OptionHeaderCell" *ngFOr="let option1 of texam.options">
+                                        <div>گزينه{{option1}}</div>
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tr *ngFor="let question of texam.questions" style="background-color:{{ question.bgcolor }}">
+                                <td>
+                                    <span>سوال {{question.num}}</span>
+                                    <input *ngIf="(texam.status === 'Active')" title="عدم انتخاب" type="radio" class="NoOptionRadio pull-left" ng-disabled="texam.disableOptions" ng-value="0" (change)="markOptionRow({{question.num}}, '0')" ng-model="question.val">
+                                </td>
+                                <td class="OptionCell" *ngFor="let option2 of texam.Options" style="{{ ((question.tanswer == option2) && (!question.answered)) ? 'background-color:green' : '' }}">
+                                    <input type="radio" [disabled]="texam.disableOptions" class="OptionRadio" [value]="{{option2}}" (checked)="(option2 == 0)" (change)="markOptionRow({{question.num}}, '1')" ng-model="question.val">
+                                </td>
+                            </tr>
+                        </table>
+                        <button class="SubmitAnswerBtn btn btn-primary pull-left" *ngIf="(texam.status === 'Active')" [disabled]="texam.disableSubmit" (click)="openConfirmBox()">ارسال پاسخها</button>
+                    </div>
+                    <div id="questionDiv" *ngIf="texam.showQuestionPanel">
+                        <div class="ExamTitle">{{texam.title}}</div>
+                        <div *ngIf="(texam.status === 'Active')">
+                            <div class="ExamComment">{{texam.comment}}</div>
+                            <div class="TimerContainer">
+                                <div class="RemainingTime pull-right">زمان باقيمانده : {{texam.reminderSpan}}</div>
+                                <div class="TimerProgress pull-right">
+                                    <uib-progressbar animate="false" max="100" value="texam.progress" type="{{(texam.progress < 50) ? (texam.progress > 20 ? 'warning' : 'danger') : 'info'}}">{{texam.progress}}%</uib-progressbar>
+                                </div>
+                            </div>
+                            <div style="display: none">
+                                <input ng-model="texam.spanedTime" type="text" value="0" />
+                                <input ng-model="texam.time" type="text" />
+                                <input ng-model="texam.startTime" type="text" />
+                            </div>
+                        </div>
+                        <div *ngIf="(texam.status !== 'Active')">
+                            <button class="ShowQuestionsBtn btn btn-primary" (click)="showQuestions()">دريافت سوالها</button>
+                            <a *ngIf="texam.answerFile != ''" class="ShowTrueAnswersBtn btn btn-success" role="button" href="{{::texam.answerFileLink}}" target="_blank">پاسخنـامه</a>
+                        </div>
+                        <div class="QuestionContainer" *ngIf="texam.showQuestions">
+                            <div class="AudioQuestionContainer" *ngIf="(texam.QType === 'mp3')">
+                                <audio controls>
+                                    <source [src]="texam.audioQuestionFileLink" type="audio/mpeg">
+                                </audio>
+                            </div>
+                            <div class="JpgQuestionContainer" *ngIf="(texam.QType === 'jpg')">
+                                <img [src]="{{::(texam.imgQuestionFileLink)}}" />
+                            </div>
+                            <div class="PdfQuestionContainer" *ngIf="(texam.QType === 'pdf')">
+                                <!--<input id="questionFileLink" type="hidden" value="{{::texam.questionFileLink}}">-->
+                                <!--<iframe id="pdfViewer" style="width:100%; height:{{::texam.questionFileFrameHeight}}" onload="this.src = document.getElementById('questionFileLink').value"></iframe>-->
+                                <!--<iframe id="pdfViewer" style="width:100%; height:{{::texam.questionFileFrameHeight}}" onload="this.src = document.getElementById('questionFileLink').value"></iframe>-->
+                                <iframe [src]="texam.pdfQuestionFileLink" style="height:{{(texam.questionFileFrameHeight)}}" frameborder="0"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,8 @@
+<div class="ApplicationContent">
+    <div style="text-align: center">
+        <button *ngIf="link" class="btn btn-lg btn-primary" (click)="regFormPage()"> فرم پيش ثبت نام </button>
+        <button *ngIf="ensueType" class="btn btn-lg btn-primary" (click)="regEnsue()"> پيگيری با کد رهگيری </button>
+    </div>
+    <div *ngIf="ensueType" class="groupsRowSeperator"></div>
+    <div [innerHTML]="context"></div>
+</div>
