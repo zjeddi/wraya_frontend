@@ -1,12 +1,12 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NoItemFoundComponent } from "../no-item-found/no-item-found.component";
+import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 import { WebService } from '../services/web.service';
-import { SessionService } from '../services/session.service';
 import { AuthService } from '../services/auth.service';
 import { DeviceService } from '../services/device.service';
 import { Router } from '@angular/router';
 import { ExamItem } from '../models/exam/exam-item.model';
+import { UtilService } from '../services/util.service';
 
 @Component({
     selector: 'app-online-exam-page',
@@ -24,7 +24,7 @@ export class OnlineExamsPageComponent {
   constructor(private router: Router, 
     private deviceService: DeviceService,
     private authService: AuthService,
-    private sessionService: SessionService,
+    private utilService: UtilService,
     private webService: WebService
     ) {  }
 
@@ -76,6 +76,9 @@ export class OnlineExamsPageComponent {
   
   ngOnInit() {
     this.screenmode = this.deviceService.screenMode;
-    this.sessionService.setPageVisibleColumns(false, false, true, false, true);
+  }
+
+  ngAfterViewInit() {
+    this.utilService.setPageVisibleColumns(false, false, true, false, false);
   }
 }

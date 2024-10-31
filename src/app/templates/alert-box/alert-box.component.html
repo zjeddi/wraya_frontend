@@ -1,0 +1,25 @@
+
+<div class='modal-body'>
+    <div style='margin:10px; font-size:larger' class="text-{{type}}">
+        @if (type === "success") {
+            <bi style='font-size:30px' name='check-circle'></bi>
+        } @else if (type === "warning") {
+            <bi style='font-size:30px' name='exclamation-triangle'></bi>
+        } @else if (type === "info") {
+            <bi style='font-size:30px' name='exclamation-circle'></bi>
+        } @else if (type === "danger") {
+            <bi style='font-size:30px' name='exclamation-triangle'></bi>
+        }
+        {{message}}
+    </div>
+</div>
+@if (confirm) {
+    <div class='modal-footer'>
+        <button type='button' class='btn btn-danger' (click)="activeModal.close('Ok click')">Ok</button>
+        <button type='button' class='btn btn-{{type}}' (click)="activeModal.close('Cross click')">Cancel</button>
+    </div>
+} @else {
+    <div class='modal-footer'>
+        <button type='button' class='btn btn-{{type}}' (click)="activeModal.close('Cross click')">OK</button>
+    </div>
+}

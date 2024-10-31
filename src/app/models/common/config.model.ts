@@ -2,7 +2,7 @@ export class Config {
     id: number = 0;
     sid: number =0;
     tprefix: string = "";
-    schoolname: string = "";
+    title: string = "";
     url: string = "";
     schoolurl: string = "";
     stype: string = "";
@@ -10,7 +10,7 @@ export class Config {
     gender: string = "";
     usertitle: string = "";
     courses: Array<string> = [];
-    semesters: Array<string> = [];
+    semesters: Array<any> = [];
     terminalInfos: any = {};
     foodSetting: any = {};
   

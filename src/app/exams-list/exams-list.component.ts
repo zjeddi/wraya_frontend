@@ -2,7 +2,7 @@ import { ScreenMode } from './../enums/ScreenMode';
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { DeviceService } from '../services/device.service';
-import { NoItemFoundComponent } from "../no-item-found/no-item-found.component";
+import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 import { ExamItem } from '../models/exam/exam-item.model';
 
 @Component({

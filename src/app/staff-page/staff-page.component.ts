@@ -1,9 +1,9 @@
 import { ConstantService } from './../services/constant.service';
-import { SessionService } from './../services/session.service';
 import { WebService } from './../services/web.service';
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../services/auth.service';
+import { UtilService } from '../services/util.service';
 
 @Component({
   selector: 'app-staff-page',
@@ -18,7 +18,7 @@ export class StaffPageComponent {
 
   constructor(public authService: AuthService, 
     private webService: WebService,
-    private sessionService: SessionService,
+    private utilService: UtilService,
     private constantService: ConstantService) {
   };
 
@@ -47,7 +47,7 @@ export class StaffPageComponent {
       });
   }
 
-  ngOnInit() {
-    this.sessionService.setPageVisibleColumns(false, false, true, false, true);
+  ngAfterViewInit() {
+    this.utilService.setPageVisibleColumns(false, false, true, false, false);
   }
 }

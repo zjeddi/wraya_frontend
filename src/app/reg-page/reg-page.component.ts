@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { UtilService } from './../services/util.service';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DeviceService } from '../services/device.service';
 import { SessionService } from '../services/session.service';
@@ -11,7 +12,7 @@ import { Router } from '@angular/router';
   templateUrl: './reg-page.component.html',
   styles: ``
 })
-export class RegPageComponent {
+export class RegPageComponent implements OnInit, AfterViewInit {
   link: string = "";
   print: boolean = false;
   ensueType: any;
@@ -20,6 +21,7 @@ export class RegPageComponent {
 
   constructor(private router: Router, 
     private deviceService: DeviceService,
+    private UtilService: UtilService,
     private sessionService: SessionService
   ) { }
 
@@ -31,10 +33,6 @@ export class RegPageComponent {
     this.router.navigate([this.link]);
   }
 
-  ngOnChanges() {
-    this.sessionService.setPageVisibleColumns(false, false, true, false, true);
-  }
-
   ngOnInit() {
     this.screenMode = this.deviceService.screenMode;
     this.link = this.sessionService.data.sregdata.link ? "/register/add" : "";
@@ -44,5 +42,9 @@ export class RegPageComponent {
     if (!this.ensueType && this.link && !this.context) {
         this.regFormPage();
     }
+  }
+
+  ngAfterViewInit() {
+    this.UtilService.setPageVisibleColumns(false, false, true, false, false);
   }
 }

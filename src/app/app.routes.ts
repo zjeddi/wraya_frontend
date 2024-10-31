@@ -1,5 +1,5 @@
 import { RouterModule, Routes } from '@angular/router';
-import { FirstPageItemsComponent } from './first-page-items/first-page-items.component';
+import { FrontPageComponent } from './front-page/front-page.component';
 import { NgModule } from '@angular/core';
 import { ContactPageComponent } from './contact-page/contact-page.component';
 import { NewsPageComponent } from './news-page/news-page.component';
@@ -18,11 +18,16 @@ import { JappPageComponent } from './japp-page/japp-page.component';
 import { FoodReservePageComponent } from './food-reserve-page/food-reserve-page.component';
 import { ContentPageComponent } from './content-page/content-page.component';
 import { RegPageComponent } from './reg-page/reg-page.component';
+import { RegApplicationPageComponent } from './reg-application-page/reg-application-page.component';
 
 export const routes: Routes = [
     {
+        path: "",
+        redirectTo: "front-page",
+        pathMatch: "full"
+    }, {
         path: "firstpage",
-        component: FirstPageItemsComponent
+        component: FrontPageComponent
     }, {
         path: "contact/:type",
         component: ContactPageComponent 
@@ -35,6 +40,9 @@ export const routes: Routes = [
     }, {
         path: "introduce/:reg",
         component: RegPageComponent 
+    }, {
+        path: "register/add",
+        component: RegApplicationPageComponent 
     }, {
         path: "introduce/:japp",
         component: JappPageComponent 
@@ -78,7 +86,7 @@ export const routes: Routes = [
 ];
 
 @NgModule({ 
-    imports: [RouterModule.forRoot(routes)], 
+    imports: [RouterModule.forRoot(routes, { scrollPositionRestoration: "top" })], 
     exports: [RouterModule], 
     providers: [] 
   }) 

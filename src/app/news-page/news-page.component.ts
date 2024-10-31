@@ -1,9 +1,8 @@
 import { DateService } from './../services/date.service';
-import { SessionService } from './../services/session.service';
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
-import { NoItemFoundComponent } from "../no-item-found/no-item-found.component";
-import { PaginationComponent } from "../pagination/pagination.component";
+import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
+import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
+import { PaginationComponent } from "../templates/pagination/pagination.component";
 import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
 import { PaginationData } from '../models/pagination-data.model';
@@ -16,22 +15,21 @@ import { RouterOutlet, RouterLink } from '@angular/router';
     styles: ``,
     imports: [CommonModule, NoItemFoundComponent, PaginationComponent, RouterOutlet, RouterLink]
 })
-export class NewsPageComponent {
+export class NewsPageComponent implements OnChanges, AfterViewInit {
   contents: Array<any> = [];
   @Input() type!: string;
-  @Input() page!: number;
+  @Input() page: number = 0;
   paging: PaginationData = new PaginationData();
 
   constructor(private webService: WebService, 
-    private sessionService: SessionService,
     private dateService: DateService,
     private utilService: UtilService) { }
 
   async ngOnChanges() {
-    this.sessionService.setPageVisibleColumns(false, false, true, false, true);
     await this.webService.getContents(this.type, this.page).subscribe(
       response => {
         let pdata = response.entity;
+        this.contents = [];
 
         for (let i = 0; i < pdata.items.length; i++) {
             let item = pdata.items[i];
@@ -48,8 +46,13 @@ export class NewsPageComponent {
             this.contents.push(item);
         };
 
-        let pagingBase = "/news/" + this.type + "/";
-        this.paging = { pageCount: pdata.pages, prev: (this.page - 1), next: (this.page + 1), firstPage: pagingBase + "0", prevPage: pagingBase + (this.page - 1), nextPage: pagingBase + (this.page + 1), lastPage: pagingBase + (pdata.pages - 1) };
+        this.paging.count = pdata.pages;
+        this.paging.current = this.page;
+        this.paging.base = "/news/" + this.type + "/";
       });
+  }
+
+  ngAfterViewInit() {
+    this.utilService.setPageVisibleColumns(false, false, true, false, false);
   }
 }

@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
-import { StarTagComponent } from "../star-tag/star-tag.component";
+import { StarTagComponent } from "../templates/star-tag.component";
 import { CommonModule } from '@angular/common';
 import { PageControl } from '../models/common/page-control.model';
-import { ReligionSelectComponent } from "../religion-select/religion-select.component";
-import { ButtonPanelComponent } from "../button-panel/button-panel.component";
+import { ReligionSelectComponent } from "../templates/religion-select/religion-select.component";
+import { ButtonPanelComponent } from "../templates/button-panel/button-panel.component";
+import { RestrictInputDirective } from './../directives/restrict-input.directive';
 
 @Component({
     selector: 'app-job-application-page',

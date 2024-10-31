@@ -15,6 +15,7 @@ export class BootstrapData {
     stype: string = "";
     usertitle: string = "";
     ip: string = "";
+    sid: number = 0;
     tprefix: string = "";
     dimages: Array<SlideItem> = [];
     islides: Array<SlideItem> = [];

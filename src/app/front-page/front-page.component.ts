@@ -1,0 +1,71 @@
+import { UtilService } from '../services/util.service';
+import { SessionService } from '../services/session.service';
+import { ConstantService } from '../services/constant.service';
+import { CommonModule } from '@angular/common';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { ToolIconComponent } from "../templates/tool-icon/tool-icon.component";
+import { ToolIcon } from '../models/tool-icon.model';
+import { AyehBoxComponent } from "../templates/ayeh-box/ayeh-box.component";
+import { HadisBoxComponent } from "../templates/hadis-box/hadis-box.component";
+import { MashahirBoxComponent } from "../templates/mashahir-box/mashahir-box.component";
+import { QuotationBoxComponent } from "../templates/quotation-box/quotation-box.component";
+import { VerboseBoxComponent } from "../templates/verbose-box/verbose-box.component";
+import { JokeBoxComponent } from "../templates/joke-box/joke-box.component";
+import { BirthDatesComponent } from "../templates/birth-dates/birth-dates.component";
+import { GroupsBoxComponent } from "../templates/groups-box/groups-box.component";
+import { LigBartarComponent } from "../templates/lig-bartar/lig-bartar.component";
+import { ComponentLinkComponent } from "../templates/component-link/component-link.component";
+import { FirstPageNewsComponent } from "../templates/first-page-news/first-page-news.component";
+import { ExternalNewsComponent } from "../templates/external-news/external-news.component";
+import { FacilitySlidesComponent } from "../templates/facility-slides/facility-slides.component";
+import { GroupsNewsComponent } from "../templates/groups-news/groups-news.component";
+import { OccasionItemsComponent } from "../templates/occasion-items/occasion-items.component";
+import { DeviceService } from '../services/device.service';
+import { SessionData } from '../models/session-data.model';
+
+@Component({
+    selector: 'app-first-page-items',
+    standalone: true,
+    templateUrl: './front-page.component.html',
+    styles: ``,
+    imports: [CommonModule, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, MashahirBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, BirthDatesComponent, GroupsBoxComponent, LigBartarComponent, ComponentLinkComponent, FirstPageNewsComponent, ExternalNewsComponent, FacilitySlidesComponent, GroupsNewsComponent, OccasionItemsComponent]
+})
+
+export class FrontPageComponent implements OnInit, AfterViewInit {
+  constructor(private deviceService: DeviceService,
+    private constantService: ConstantService,
+    private UtilService: UtilService,
+    private sessionService: SessionService) { }
+
+  screenMode: string = "";
+  fullPageTheme: boolean = false;
+  besmArabi: ToolIcon = this.constantService.icons.besmArabi;
+  besmFarsi: ToolIcon = this.constantService.icons.besmFarsi;
+  salavat: ToolIcon = this.constantService.icons.salavat;
+  ayehIcon: ToolIcon = this.constantService.icons.ayehIcon;
+  hadisIcon: ToolIcon = this.constantService.icons.hadisIcon;
+  jokeIcon: ToolIcon = this.constantService.icons.jokeIcon;
+  mashahirIcon: ToolIcon = this.constantService.icons.mashahirIcon;
+  baloonIcon: ToolIcon = this.constantService.icons.baloonIcon;
+  quranNewsIcon: ToolIcon = this.constantService.icons.quranNewsIcon;
+  eduNewsIcon: ToolIcon = this.constantService.icons.eduNewsIcon;
+  itNewsIcon: ToolIcon = this.constantService.icons.itNewsIcon;
+  sportNewsIcon: ToolIcon = this.constantService.icons.sportNewsIcon;
+  foodNewsIcon: ToolIcon = this.constantService.icons.foodNewsIcon;
+  artNewsIcon: ToolIcon = this.constantService.icons.artNewsIcon;
+  sanjeshNewsIcon: ToolIcon = this.constantService.icons.sanjeshNewsIcon;
+  sresearchNewsIcon: ToolIcon = this.constantService.icons.sresearchNewsIcon;
+  kidNewsIcon: ToolIcon = this.constantService.icons.kidNewsIcon;
+  healthNewsIcon: ToolIcon = this.constantService.icons.healthNewsIcon;
+
+  data: SessionData = new SessionData();
+
+  ngOnInit() {
+    this.screenMode = this.deviceService.screenMode;
+    this.data = this.sessionService.data;
+  }
+
+  ngAfterViewInit() {
+    this.UtilService.setPageVisibleColumns(true, true, true, true, true);
+  }
+}

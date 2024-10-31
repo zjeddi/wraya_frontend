@@ -1,10 +1,10 @@
+import { Config } from './../models/common/config.model';
+import { ComplexType } from './../models/enums/ComplexType';
 import { DeviceType } from './../models/enums/DeviceType';
 import { UtilService } from './util.service';
-import { PageVisibleColumns } from './../models/common/page-visible-columns.model';
 import { CacheService } from './cache.service';
 import { Injectable } from '@angular/core';
 import { BootstrapData } from '../models/bootstrap/bootstrap-data.model';
-import { BehaviorSubject, Observable } from 'rxjs';
 import { ItemServiceService } from './item-service.service';
 import { ExternalItemServiceService } from './external-item-service.service';
 import { TinfoServiceService } from './tinfo-service.service';
@@ -14,7 +14,6 @@ import { SessionData } from '../models/session-data.model';
   providedIn: 'root'
 })
 export class SessionService {
-  //private pageVisibleColumns = new BehaviorSubject<{value: PageVisibleColumns}>({value: new PageVisibleColumns()});
   data: SessionData = new SessionData();
 
   constructor(private cacheService: CacheService, 
@@ -23,22 +22,8 @@ export class SessionService {
     private externalItemServiceService: ExternalItemServiceService,
     private tinfoServiceService: TinfoServiceService) { }
 
-  //getPageVisibleColumns(): Observable<{value: PageVisibleColumns}> {
-  getPageVisibleColumns() {
-        return this.data.pageVisibleColumns;
-  }
-
-  setPageVisibleColumns(first: boolean, left: boolean, center: boolean, right: boolean, last: boolean) {
-    //this.pageVisibleColumns.next({value: val});
-    this.data.pageVisibleColumns.firstRow = first;
-    this.data.pageVisibleColumns.left = left;
-    this.data.pageVisibleColumns.center = center;
-    this.data.pageVisibleColumns.right = right;
-    this.data.pageVisibleColumns.lastRow = last;
-  }
-
   loadData(bootstrapData: BootstrapData, deviceType: DeviceType) {
-    let tinfo: any = JSON.parse(bootstrapData.tinfo);
+    const tinfo: any = JSON.parse(bootstrapData.tinfo);
     this.setConfig(bootstrapData);
     this.setExternalData(tinfo);
     this.utilService.copySelectedElements(bootstrapData, this.data, 
@@ -55,10 +40,10 @@ export class SessionService {
     this.data.fpnews = this.tinfoServiceService.getFirstPageNews(tinfo);
     this.data.fppics = this.tinfoServiceService.getFirstPagePics(tinfo);
     this.data.fpalbums = this.tinfoServiceService.getFirstPageAlbums(tinfo);
-    this.data.sregdata.context = this.tinfoServiceService.getPageData(tinfo, "reg");
-    this.data.jappdata.context = this.tinfoServiceService.getPageData(tinfo, "japp");
     this.data.sregdata = bootstrapData.sregdata;
     this.data.jappdata = bootstrapData.jappdata;
+    this.data.sregdata.context = this.tinfoServiceService.getPageData(tinfo, "reg");
+    this.data.jappdata.context = this.tinfoServiceService.getPageData(tinfo, "japp");
     this.setItems(tinfo, bootstrapData, deviceType);
 
     /**this.cacheService.setBoostrapData(this.data);**/
@@ -139,9 +124,16 @@ export class SessionService {
   
   setConfig(bootstrapData: BootstrapData) {
     this.utilService.copyElements(bootstrapData, this.data.config);
-    this.data.config.schoolurl = "";
-    this.data.config.complextype = "";
-    this.data.config.courses = [];
-    this.data.config.semesters = [];
+    this.data.config.schoolurl = bootstrapData.url;
+    this.data.config.url = this.utilService.extractDomainUrl(this.data.config.schoolurl);
+    this.data.config.id = bootstrapData.sid;
+    this.data.config.id = bootstrapData.sid;
+    const tp = this.data.config.tprefix;
+    if (tp.indexOf("PS") === 0) this.data.config.semesters = [{ title: "پيش دبستان", code: "0" }];
+    else if (tp.indexOf("S") === 0) this.data.config.semesters = [{ title: "پيش دبستان", code: "0" }, { title: "پايه اول", code: "1" }, { title: "پايه دوم", code: "2" }, { title: "پايه سوم", code: "3" }, { title: "پايه چهارم", code: "4" }, { title: "پايه پنجم", code: "5" }, { title: "پايه ششم", code: "6" }];
+    else if (tp.indexOf("G") === 0) this.data.config.semesters = [{ title: "پايه هفتم", code: "7" }, { title: "پايه هشتم", code: "8" }, { title: "پايه نهم", code: "9" }];
+    else if (tp.indexOf("H") === 0) this.data.config.semesters = [{ title: "پايه دهم", code: "10" }, { title: "پايه يازدهم", code: "11" }, { title: "پايه دوازدهم", code: "12" }];
+    this.data.config.courses = bootstrapData.egroups.split(';').filter(function (v) { return v !== '' });
+
   }
 }

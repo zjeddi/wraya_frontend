@@ -1,21 +1,20 @@
 import { SessionService } from './../services/session.service';
 import { WebService } from './../services/web.service';
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { Message } from '../models/message.model';
 import { CommonModule } from '@angular/common';
-import { NoItemFoundComponent } from "../no-item-found/no-item-found.component";
+import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 import { UtilService } from '../services/util.service';
-import { PageContact } from '../models/bootstrap/page-contact.model';
 import { PageControl } from '../models/common/page-control.model';
 
 @Component({
     selector: 'app-messages-page',
     standalone: true,
     templateUrl: './messages-page.component.html',
-    styles: ``,
+    styles: `bi { width: 30px; height: 30px; display: inline-block }`,
     imports: [CommonModule, NoItemFoundComponent]
 })
-export class MessagesPageComponent {
+export class MessagesPageComponent implements OnInit, AfterViewInit {
 
   messages: Array<Message> = [];
   control: PageControl = new PageControl();
@@ -36,8 +35,6 @@ export class MessagesPageComponent {
   }
 
   async ngOnInit() {
-    this.sessionService.setPageVisibleColumns(false, false, true, false, true);
-
     await this.webService.getMessages().subscribe(
       response => {
         let pdata = response.entity;
@@ -56,5 +53,9 @@ export class MessagesPageComponent {
         this.control.itemsreceived = true;
       }
     );
+  }
+
+  ngAfterViewInit() {
+    this.utilService.setPageVisibleColumns(false, false, true, false, false);
   }
 }

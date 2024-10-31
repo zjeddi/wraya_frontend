@@ -55,6 +55,35 @@ export class WebService {
     );
   }
   
+  postData(func: string, param1: string, val1: string, param2: string, val2: string, 
+    formData: FormData, retryTimes: number = 0) {
+
+    const url = environment.apiPathRoot + "Api.aspx";
+    const devParams: HttpParams = new HttpParams()
+      .set("Function", func)
+      .set("device", this.deviceService.deviceType)
+      .set("screen", this.deviceService.screenMode)
+      .set("wt", this.authService.user.token)
+      .set(param1 ? param1: "a1", val1)
+      .set(param2 ? param2: "a2", val2)
+
+    const prodParams: HttpParams = new HttpParams()
+      .set("Function", func)
+      .set("device", this.deviceService.deviceType)
+      .set("screen", this.deviceService.screenMode);
+    
+    const headers: HttpHeaders = new HttpHeaders().set("wt", this.authService.user.token);
+    
+    const devOptions = {params: devParams};
+    const prodOptions = {params: prodParams, headers: headers};
+  
+    return this.httpClient.post<any>(url, formData, environment.production ? prodOptions : devOptions)
+    .pipe(
+      retry(retryTimes),
+      catchError(this.utilService.handleError)
+    );
+  }
+  
   getBootStrapData() {
     let httpData = this.httpData("Bootstrap", "", "", "", "");
     return this.getData(httpData);
@@ -125,4 +154,15 @@ export class WebService {
     return this.getData(httpData);
   }
 
+  postComment(op: string, name: string, email: string, mobile: string, message: string) {
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("email", email);
+    formData.append("mobile", mobile);
+    formData.append("sid", "");
+    formData.append("receiver", "Manager");
+    formData.append("message", message);
+
+    return this.postData(op, "", "", "", "", formData);
+  }
 }

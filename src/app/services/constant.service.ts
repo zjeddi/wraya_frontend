@@ -115,6 +115,7 @@ export class ConstantService {
       incompleteForm: "ابتدا داده ها را وارد نماييد",
       noImageFfile: "ابتدا فايل تصوير را انتخاب کنيد",
       weekPassword: "گذرواژه ضعيفی را انتخاب کرده ايد",
+      wrongPassword: "گذرواژه صحيحی را وارد نماييد",
       unmatchPassword: "گذرواژه جديد و تکرار آن يکسان نيستند",
       wrongCaptcha: "متن کد تصويری را اشتباه وارد کرده ايد",
       wrongLogin: "کد يا گذرواژه اشتباه",
@@ -125,7 +126,7 @@ export class ConstantService {
       personely: { 
         maxwidth: 200, 
         maxheight: 300, 
-        quality: 0.6 
+        quality: 60 
       },
       maxHtmlSize: 512000,
       emptyImage: this.urls.resourceUri + "/images/Nophoto.jpg",

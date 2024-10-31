@@ -1,4 +1,3 @@
-import { PageVisibleColumns } from './common/page-visible-columns.model';
 import { AdvItem } from "./adv-item.model";
 import { AlbumItem } from "./album-item.model";
 import { Ayeh } from "./ayeh.model";
@@ -30,7 +29,6 @@ import { Weather } from "./weather.model";
 import { RegisterationData } from './bootstrap/registeration-data.model';
 
 export class SessionData {
-    pageVisibleColumns: PageVisibleColumns = new PageVisibleColumns();
     loaded: boolean = false;
     counter: Counter = new Counter();
     weather: Weather = new Weather();

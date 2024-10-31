@@ -1,0 +1,70 @@
+<div class="LoginDiv pt5">
+    <ng-template #passwordModal let-modal>
+        <div class="modal-header">
+            <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+        </div>
+        <div class="modal-body">
+            <ngb-alert type="info" [dismissible]="false">
+                بعد از تغيير گذرواژه، کد ورود شما همان کد قبلی
+                است و فقط گذرواژه شما عوض شده است. مثلا اگر کد ورود شما
+                85435689 است، اگر گذرواژه ورود خود
+                را به kax6789 تغيير دهيد، کد ورود شما همان 85435689
+                و گذرواژه ورود شما kax6789 خواهد شد.
+            </ngb-alert>
+            <ngb-alert type="warning" [dismissible]="false">
+                    موقع تغيير گذرواژه به بزرگ و کوجک بودن حروف دقت کنيد. مثلا
+                    اگر گذرواژه خود را به Abad تغيير دهيد حتما بايد Abad را به عنوان گذرواژه وارد کنيد و در صورت وارد کردن abad سيستم پيغام خطای گذرواژه را خواهد داد.
+            </ngb-alert>
+            <ngb-alert type="warning" [dismissible]="false">
+                        عبارت گذرواژه حداقل بايد شش کاراکتر و ترکيبی از حرف و عدد باشد مثلا <mark>aqe56y</mark>
+            </ngb-alert>
+            <form  #passwordForm="ngForm" (submit)="changePassword(passwordForm)" [hidden]="passwordChanged" class="form-group">
+                <div class="mb-3">
+                    <input placeholder="گذرواژه فعلی" name="oldPass" [(ngModel)]="oldPass" type="password" class="form-control eobj" autocomplete="off" size="20" required />
+                    <input type="password" placeholder="گذرواژه جديد" name="newPass" [(ngModel)]="newPass" class="form-control eobj" size="20" required />
+                    <input type="password" placeholder="تکرار گذرواژه" name="repeatPass" [(ngModel)]="repeatPass" class="form-control eobj" size="20" required />
+                </div>
+                <button type="submit" class="btn btn-primary">تغيير گذرواژه</button>
+            </form>
+        </div>
+    </ng-template>    
+    <div style="cursor:pointer" (click)="toggleFormVisible()">
+        @if (!authService.authenticated) {
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-person-fill-lock" viewBox="0 0 16 16">
+                <path d="M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-9 8c0 1 1 1 1 1h5v-1a2 2 0 0 1 .01-.2 4.49 4.49 0 0 1 1.534-3.693Q8.844 9.002 8 9c-5 0-6 3-6 4m7 0a1 1 0 0 1 1-1v-1a2 2 0 1 1 4 0v1a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zm3-3a1 1 0 0 0-1 1v1h2v-1a1 1 0 0 0-1-1"/>
+            </svg>
+        } @else {
+            <bi name="person" style="width: 32px; height: 32px; display: inline-block"></bi>
+        }
+        <span>&nbsp;{{greeting()}}</span>&nbsp;
+        <span>{{formVisible ? "&#9650;" : "&#9660;"}}</span>
+    </div>
+    <div class="LoginForm" [hidden]="!formVisible">
+        @if (!authService.authenticated) {
+            <form name="loginInfo.loginfrm" (submit)="login()" class="form-group">
+                <div class="mb-3 pt5">
+                    <input appAllowInput restrict-input="^[a-zA-Z0-9_]*$" class="form-control eobj" required placeholder="کد" type="text" name="uname" [(ngModel)]="user.uname" autocomplete="off" />
+                    <input restrict-input="^[a-zA-Z0-9_]*$" class="form-control eobj" required placeholder="گذرواژه" type="password" name="upass" [(ngModel)]="user.pass" />
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-light" [disabled]="(errortries > 5)"> ورود </button>
+                    </div>
+                </div>
+            </form>
+        } @else {
+            <div>
+                <div class="UserInfo">
+                    <img [src]="authService.user.img" />
+                    <p style="text-align: center">
+                        {{authService.user.scourse}}<br />
+                        پايه: {{authService.user.ssemester}}<br />
+                        کلاس: {{authService.user.sclass}}
+                    </p>
+                </div>
+                <div class="d-grid gap-2">
+                    <button (click)="changePass(passwordModal)" class="btn btn-warning">تغيير گذرواژه</button>
+                    <button (click)="logout()" class="btn btn-light">خروج از سايت</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>

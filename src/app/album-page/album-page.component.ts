@@ -2,7 +2,7 @@ import { UtilService } from './../services/util.service';
 import { WebService } from './../services/web.service';
 import { CacheService } from './../services/cache.service';
 import { ConstantService } from './../services/constant.service';
-import { Component, Input } from '@angular/core';
+import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../services/auth.service';
 import { SessionService } from '../services/session.service';
@@ -18,7 +18,7 @@ import { Lightbox, LightboxModule } from 'ngx-lightbox';
   templateUrl: './album-page.component.html',
   styles: ``
 })
-export class AlbumPageComponent {
+export class AlbumPageComponent implements OnInit, AfterViewInit {
   @Input() year!: string;
   years: Array<any> = [];
   album: any = { years: [], children: [], loadCat: 1, galleryicon: "", cat: "" };
@@ -34,7 +34,6 @@ export class AlbumPageComponent {
     ) {  }
 
   async ngOnInit() {
-    this.sessionService.setPageVisibleColumns(false, false, true, false, true);
     this.album.galleryicon = this.constantService.images.imageGalleryIcon;
 
     let albumCacheData = this.cacheService.getAlbumData();
@@ -94,6 +93,10 @@ export class AlbumPageComponent {
           });
       }
     }
+  }
+
+  ngAfterViewInit() {
+    this.utilService.setPageVisibleColumns(false, false, true, false, false);
   }
 
   open(index: number) {

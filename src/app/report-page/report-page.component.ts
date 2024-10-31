@@ -1,14 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { ReportList } from '../models/report/report-list.model';
-import { NoItemFoundComponent } from "../no-item-found/no-item-found.component";
-import { TitleTextComponent } from "../title-text/title-text.component";
+import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
+import { TitleTextComponent } from "../templates/title-text/title-text.component";
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { PageControl } from '../models/common/page-control.model';
-import { SessionService } from '../services/session.service';
 import { WebService } from '../services/web.service';
 import { AuthService } from '../services/auth.service';
 import { DeviceService } from '../services/device.service';
+import { UtilService } from '../services/util.service';
 
 @Component({
     selector: 'app-report-page',
@@ -26,7 +26,7 @@ export class ReportPageComponent {
   
   constructor(private deviceService: DeviceService, 
     private authService: AuthService,
-    private sessionService: SessionService,
+    private utilService: UtilService,
     private webService: WebService
   ) { }
 
@@ -50,7 +50,6 @@ export class ReportPageComponent {
   }
 
   onNgInit() {
-    this.sessionService.setPageVisibleColumns(false, false, true, false, true);
     this.wt = this.authService.user.token;
     this.screenmode = this.deviceService.screenMode;
 
@@ -62,5 +61,9 @@ export class ReportPageComponent {
     else if (this.type === "D") this.control.msg = "ليست گزارشهای توصيفی ماهانه";
     else if (this.type === "PD") this.control.msg = "ليست گزارشهای توصيفی دوره ای";
     this.control.msgtype = "text-info";
+  }
+
+  ngAfterViewInit() {
+    this.utilService.setPageVisibleColumns(false, false, true, false, false);
   }
 }

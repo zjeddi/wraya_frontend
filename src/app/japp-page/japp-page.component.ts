@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { DeviceService } from '../services/device.service';
 import { SessionService } from '../services/session.service';
+import { UtilService } from '../services/util.service';
 
 @Component({
   selector: 'app-japp-page',
@@ -20,6 +21,7 @@ export class JappPageComponent {
 
   constructor(private router: Router, 
     private deviceService: DeviceService,
+    private utilService: UtilService,
     private sessionService: SessionService
   ) { }
 
@@ -31,10 +33,6 @@ export class JappPageComponent {
     this.router.navigate([this.link]);
   }
 
-  ngOnChanges() {
-    this.sessionService.setPageVisibleColumns(false, false, true, false, true);
-  }
-
   ngOnCInit() {
     this.screenMode = this.deviceService.screenMode;
     this.link = this.sessionService.data.jappdata.link ? "/JobApp" : "";
@@ -43,5 +41,9 @@ export class JappPageComponent {
     if (!this.ensueType && this.link && !this.context) {
       this.jappFormPage();
     }
+  }
+
+  ngAfterViewInit() {
+    this.utilService.setPageVisibleColumns(false, false, true, false, false);
   }
 }

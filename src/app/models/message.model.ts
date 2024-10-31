@@ -3,7 +3,7 @@ export class Message {
     class: string = "";
     sender: string = "";
     edate: string = "";
-    context: string = "";
+    content: string = "";
     deletable: boolean = false;
     hidden: boolean = false;
 }

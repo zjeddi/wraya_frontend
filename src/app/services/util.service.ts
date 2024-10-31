@@ -1,17 +1,18 @@
 import { SecurityService } from './security.service';
 import { environment } from '../../environments/environment.dev';
 import { ConstantService } from './constant.service';
-import { Injectable, inject } from '@angular/core';
+import { Injectable, Input, inject } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { HttpErrorResponse } from '@angular/common/http';
 import { throwError } from 'rxjs';
+import { AlertBoxComponent } from '../templates/alert-box/alert-box.component';
 
 @Injectable({
   providedIn: 'root'
 })
 
 export class UtilService {
-  private modalService = inject(NgbModal);
+	private modalService = inject(NgbModal);
   
   constructor(private constantService: ConstantService,
     private securityService: SecurityService) { }
@@ -21,26 +22,10 @@ export class UtilService {
   }
   
   modalAlert(message: string, type: string, confirm: boolean) {
-    let icon = "";
-    if (type === "success") icon = "<span style='font-size:30px' class='glyphicon glyphicon-ok'>&nbsp;</span>";
-    else if (type === "warning") icon = "<span style='font-size:30px' class='glyphicon glyphicon-warning-sign'>&nbsp;</span>";
-    else if (type === "info") icon = "<span style='font-size:30px' class='glyphicon glyphicon-info-sign'>&nbsp;</span>";
-    else if (type === "danger") icon = "<span style='font-size:30px' class='glyphicon glyphicon-warning-sign'>&nbsp;</span>";
-    let modalHtml = "<div class='modal-header'><button type='button' class='btn-close' aria-describedby='modal-title'	(click)=\"modal.dismiss('Cross click')\"></button>";
-		modalHtml += "<div class='modal-body'><div style='margin:10px; font-size:larger' class='text-" + type + "'>" + icon + message + "</div></div>";
-    if (confirm) {
-  		modalHtml += "<div class='modal-footer'>";
-			modalHtml += "<button type='button' ngbAutofocus class='btn btn-danger' (click)=\"modal.close('Ok click')\">Ok</button>";
-			modalHtml += "<button type='button' class='btn btn-outline-secondary' (click)=\"modal.dismiss('cancel click')\">Cancel</button>";
-  		modalHtml += "</div>";
-    } else {
-      modalHtml += "<div class='modal-footer'>";
-			modalHtml += "<button type='button' ngbAutofocus class='btn btn-danger' (click)=\"modal.close('Ok click')\">Ok</button>";
-  		modalHtml += "</div>";
-    }
-    modalHtml += "</div>";
-
-    this.modalService.open(modalHtml, { centered: true });
+		const modalRef = this.modalService.open(AlertBoxComponent);
+		modalRef.componentInstance.message = message;
+		modalRef.componentInstance.type = type;
+		modalRef.componentInstance.Confirm = confirm;
   };
 
   alertSuccess() {
@@ -80,6 +65,31 @@ export class UtilService {
     }
     return ret;
   };
+
+  setPageVisibleColumns(first: boolean, left: boolean, center: boolean, right: boolean, last: boolean) {
+    let firstRow = document.getElementById("firstRow");
+    let leftRow = document.getElementById("leftRow");
+    let centerRow = document.getElementById("centerRow");
+    let rightRow = document.getElementById("rightRow");
+    let lastRow = document.getElementById("lastRow");
+    if (firstRow) {
+      firstRow.style.display = first ? "inline" : "none";
+    }
+    if (leftRow) {
+      leftRow.style.display = left ? "inline" : "none";
+    }
+    if (centerRow) {
+      centerRow.style.display = center ? "inline" : "none";
+    }
+    if (rightRow) {
+      rightRow.style.display = right ? "inline" : "none";
+    }
+    if (lastRow) {
+      lastRow.style.display = last ? "inline" : "none";
+    }
+
+    window.scroll(0,0);
+  }
 
   getFilePath(fpath: string) {
     return environment.apiPathRoot + fpath;
@@ -171,12 +181,18 @@ export class UtilService {
     return "";
   };
 
-  nextlinetoBR(str: string) {
-    return str.replace(/\n/g, "<br/>");
-  };
-
   reverseStr(str: string) {
     return str.split('').reverse().join('');
+  };
+
+  extractDomainUrl (url: string) {
+    const reverseUrl = this.reverseStr(url);
+    const index = reverseUrl.indexOf('/');
+    return (url.substring(0, url.length - index - 1));
+  };
+
+  nextlinetoBR(str: string) {
+    return str.replace(/\n/g, "<br/>");
   };
 
   copyElements(src: any, dest: any) {

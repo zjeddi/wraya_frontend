@@ -1,14 +1,14 @@
 import { WebService } from './../services/web.service';
-import { SessionService } from './../services/session.service';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { KarbargList } from '../models/report/karbarg-list.model';
-import { TitleTextComponent } from "../title-text/title-text.component";
-import { NoItemFoundComponent } from "../no-item-found/no-item-found.component";
+import { TitleTextComponent } from "../templates/title-text/title-text.component";
+import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { DeviceService } from '../services/device.service';
 import { AuthService } from '../services/auth.service';
 import { PageControl } from '../models/common/page-control.model';
+import { UtilService } from '../services/util.service';
 
 @Component({
     selector: 'app-karbarg-page',
@@ -26,12 +26,11 @@ export class KarbargPageComponent {
 
   constructor(private deviceService: DeviceService, 
     private authService: AuthService,
-    private sessionService: SessionService,
+    private utilService: UtilService,
     private webService: WebService
   ) { }
 
   async onNgInit() {
-    this.sessionService.setPageVisibleColumns(false, false, true, false, true);
     this.wt = this.authService.user.token;
     this.screenmode = this.deviceService.screenMode;
     this.control.msg = "گزارش روزانه";
@@ -49,5 +48,9 @@ export class KarbargPageComponent {
         this.control.itemsreceived = true;
       }
     );
+  }
+
+  ngAfterViewInit()	{
+    this.utilService.setPageVisibleColumns(true, true, true, true, false);
   }
 }

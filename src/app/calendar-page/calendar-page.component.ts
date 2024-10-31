@@ -1,5 +1,6 @@
+import { UtilService } from './../services/util.service';
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { CalenderResponse } from '../models/calendar/calender-response.model';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { PageControl } from '../models/common/page-control.model';
@@ -9,7 +10,6 @@ import { AuthService } from '../services/auth.service';
 import { DeviceService } from '../services/device.service';
 import { DateService } from '../services/date.service';
 import { CalenderResponseMonth } from '../models/calendar/calender-response-month.model';
-import { retry } from 'rxjs';
 
 @Component({
   selector: 'app-calendar-page',
@@ -18,7 +18,7 @@ import { retry } from 'rxjs';
   templateUrl: './calendar-page.component.html',
   styles: ``
 })
-export class CalendarPageComponent {
+export class CalendarPageComponent implements OnInit, AfterViewInit {
 
   calendar: CalenderResponse = new CalenderResponse();
   wt: string = "";
@@ -30,11 +30,11 @@ export class CalendarPageComponent {
     private authService: AuthService,
     private sessionService: SessionService,
     private dateService: DateService,
+    private utilService: UtilService,
     private webService: WebService
   ) { }
 
-  async onNgInit() {
-    this.sessionService.setPageVisibleColumns(false, false, true, false, true);
+  async ngOnInit() {
     this.wt = this.authService.user.token;
     this.screenmode = this.deviceService.screenMode;
 
@@ -49,5 +49,9 @@ export class CalendarPageComponent {
 
   isActive(month: CalenderResponseMonth) {
     return (month.mname === this.monthName);
+  }
+
+  ngAfterViewInit() {
+    this.utilService.setPageVisibleColumns(false, false, true, false, false);
   }
 }

@@ -9,33 +9,36 @@ import { Router, RouterOutlet } from '@angular/router';
 import { WebService } from './services/web.service';
 import { SeoService } from './services/seo.service';
 import { DeviceService } from './services/device.service';
-import { SocialLinksComponent } from "./social-links/social-links.component";
-import { RowItemsComponent } from "./row-items/row-items.component";
+import { SocialLinksComponent } from "./templates/social-links/social-links.component";
+import { RowItemsComponent } from "./templates/row-items/row-items.component";
 import { DeviceType } from './models/enums/DeviceType';
 import { MetaTag } from './models/bootstrap/meta-tag.model';
 import { SessionData } from './models/session-data.model';
 import { MenuItemData } from './models/bootstrap/menu-item-data.model';
-import { MenuBarComponent } from "./menu-bar/menu-bar.component";
-import { LoginBarComponent } from "./login-bar/login-bar.component";
-import { PageHeaderComponent } from "./page-header/page-header.component";
-import { SideItemsComponent } from "./side-items/side-items.component";
+import { MenuBarComponent } from "./templates/menu-bar/menu-bar.component";
+import { LoginBarComponent } from "./templates/login-bar/login-bar.component";
+import { PageHeaderComponent } from "./templates/page-header/page-header.component";
+import { SideItemsComponent } from "./templates/side-items/side-items.component";
+import { FormsModule } from '@angular/forms'; 
 
 @Component({
     selector: 'app-root',
     standalone: true,
     templateUrl: './app.component.html',
     styles: ``,
-    imports: [CommonModule, RouterOutlet, SocialLinksComponent, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent]
+    imports: [ CommonModule, FormsModule, RouterOutlet, 
+      SocialLinksComponent, RowItemsComponent, MenuBarComponent, 
+      LoginBarComponent, PageHeaderComponent, SideItemsComponent ]
 })
 export class AppComponent {
   
-  //pageVisibleColumns: PageVisibleColumns = new PageVisibleColumns();
   topRowItems: Array<string> = [];
   btmRowItems: Array<string> = [];
   bootstrapData: BootstrapData = new BootstrapData();
   socialLinks: SocialLinks = new SocialLinks();
-  sessionData!: SessionData;
+  sessionData: SessionData = new SessionData();
   menus: Array<MenuItemData> = [];
+  loading = false;
 
   constructor(private router: Router, 
     private seoService: SeoService, 
@@ -44,12 +47,8 @@ export class AppComponent {
     private webService: WebService,
     private constantService: ConstantService,
     public sessionService: SessionService) {
-    //this.sessionService.setPageVisibleColumns(new PageVisibleColumns());
-    /*this.sessionService.getPageVisibleColumns().subscribe( pageVisibleColumns => {
-      this.pageVisibleColumns = pageVisibleColumns.value;
-    });*/
-  }
-  
+    }
+
   async ngOnInit() {  
     this.devicdService.setDimensions();
 
@@ -69,7 +68,7 @@ export class AppComponent {
     this.router.navigate(['/firstpage']);
   }
 
-  setRowItemsData() {
+  private setRowItemsData() {
     this.menus = this.sessionService.data.menus;
     this.sessionData = this.sessionService.data;
     this.topRowItems = this.sessionService.data.toporder;
@@ -77,7 +76,7 @@ export class AppComponent {
     this.socialLinks = this.sessionService.data.socialLinks;
   }
 
-  updateHeader(bootstrapData: BootstrapData) {
+  private updateHeader(bootstrapData: BootstrapData) {
     let dmetas: Array<string> = this.securityService.decode_b64(bootstrapData.contact.meta).split('|');
     let metas: Array<MetaTag> = [];
     for (let i = 0; i < dmetas.length; i++) {
@@ -92,7 +91,7 @@ export class AppComponent {
     this.seoService.updateHeader(bootstrapData.title, metas);
   }
 
-  loadStyle(themenum: number, customCss: string) {
+  private loadStyle(themenum: number, customCss: string) {
     let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
     if (this.devicdService.deviceType === DeviceType.MOBILE) {
       themeLink.href = this.constantService.urls.themeUri + "Theme" + themenum + "/FStyle_Mobile_v2.css";
@@ -109,7 +108,7 @@ export class AppComponent {
     }
   }
 
-  loadIcon(inlineIcon: string) {
+  private loadIcon(inlineIcon: string) {
     if (inlineIcon !== "") {
       const head = document.getElementsByTagName('head')[0];
 

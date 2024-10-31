@@ -1,13 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { TitleTextComponent } from "../title-text/title-text.component";
-import { NoItemFoundComponent } from "../no-item-found/no-item-found.component";
+import { TitleTextComponent } from "../templates/title-text/title-text.component";
+import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 import { PrincipalData } from '../models/principal/principal-data.model';
 import { PageControl } from '../models/common/page-control.model';
 import { DeviceService } from '../services/device.service';
 import { AuthService } from '../services/auth.service';
-import { SessionService } from '../services/session.service';
 import { WebService } from '../services/web.service';
+import { UtilService } from '../services/util.service';
 
 @Component({
     selector: 'app-discipline-page',
@@ -26,7 +26,7 @@ export class DisciplinePageComponent {
   
   constructor(private deviceService: DeviceService, 
     private authService: AuthService,
-    private sessionService: SessionService,
+    private utilService: UtilService,
     private webService: WebService
   ) { }
 
@@ -41,7 +41,6 @@ export class DisciplinePageComponent {
   }
 
   onNgInit() {
-    this.sessionService.setPageVisibleColumns(false, false, true, false, true);
     this.wt = this.authService.user.token;
     this.screenmode = this.deviceService.screenMode;
 
@@ -53,5 +52,9 @@ export class DisciplinePageComponent {
     else if (this.type === 5) this.control.msg = "ديگر موارد انضباطی";
     else if (this.type === 6) this.control.msg = "موارد انضباطی خاص";
     this.control.msgtype = "text-info";
+  }
+
+  ngAfterViewInit()	{
+    this.utilService.setPageVisibleColumns(true, true, true, true, false);
   }
 }
