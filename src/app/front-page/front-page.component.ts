@@ -15,7 +15,7 @@ import { BirthDatesComponent } from "../templates/birth-dates/birth-dates.compon
 import { GroupsBoxComponent } from "../templates/groups-box/groups-box.component";
 import { LigBartarComponent } from "../templates/lig-bartar/lig-bartar.component";
 import { ComponentLinkComponent } from "../templates/component-link/component-link.component";
-import { FirstPageNewsComponent } from "../templates/first-page-news/first-page-news.component";
+import { FrontPageNewsComponent } from "../templates/front-page-news/front-page-news.component";
 import { ExternalNewsComponent } from "../templates/external-news/external-news.component";
 import { FacilitySlidesComponent } from "../templates/facility-slides/facility-slides.component";
 import { GroupsNewsComponent } from "../templates/groups-news/groups-news.component";
@@ -28,7 +28,7 @@ import { SessionData } from '../models/session-data.model';
     standalone: true,
     templateUrl: './front-page.component.html',
     styles: ``,
-    imports: [CommonModule, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, MashahirBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, BirthDatesComponent, GroupsBoxComponent, LigBartarComponent, ComponentLinkComponent, FirstPageNewsComponent, ExternalNewsComponent, FacilitySlidesComponent, GroupsNewsComponent, OccasionItemsComponent]
+    imports: [CommonModule, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, MashahirBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, BirthDatesComponent, GroupsBoxComponent, LigBartarComponent, ComponentLinkComponent, FrontPageNewsComponent, ExternalNewsComponent, FacilitySlidesComponent, GroupsNewsComponent, OccasionItemsComponent]
 })
 
 export class FrontPageComponent implements OnInit, AfterViewInit {
