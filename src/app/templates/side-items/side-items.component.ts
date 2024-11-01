@@ -19,17 +19,17 @@ import { ComponentLinkComponent } from "../component-link/component-link.compone
 import { ToolIconComponent } from "../tool-icon/tool-icon.component";
 import { ToolIcon } from '../../models/tool-icon.model';
 import { AdvBoxComponent } from "../adv-box/adv-box.component";
-import { HtmPageComponent } from "../../htm-page/htm-page.component";
 import { VoteBoxComponent } from "../vote-box/vote-box.component"
 import { SideItem } from '../../models/bootstrap/side-item.model';
 import { MashahirBoxComponent } from "../mashahir-box/mashahir-box.component";
+import { HtmBoxComponent } from "../htm-box/htm-box.component";
 
 @Component({
     selector: 'app-side-items',
     standalone: true,
     templateUrl: './side-items.component.html',
     styles: ``,
-    imports: [CommonModule, VoteBoxComponent, CounterInfoComponent, PrayBoxComponent, FriendsBoxComponent, PoemBoxComponent, HadisBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, LigBartarComponent, ExternalNewsComponent, DateBoxComponent, WeatherBoxComponent, BirthDatesComponent, GroupsBoxComponent, ComponentLinkComponent, ToolIconComponent, AdvBoxComponent, HtmPageComponent, MashahirBoxComponent]
+    imports: [CommonModule, VoteBoxComponent, CounterInfoComponent, PrayBoxComponent, FriendsBoxComponent, PoemBoxComponent, HadisBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, LigBartarComponent, ExternalNewsComponent, DateBoxComponent, WeatherBoxComponent, BirthDatesComponent, GroupsBoxComponent, ComponentLinkComponent, ToolIconComponent, AdvBoxComponent, MashahirBoxComponent, HtmBoxComponent]
 })
 
 export class SideItemsComponent {

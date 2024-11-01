@@ -1,8 +1,8 @@
 <div class="UserExercises">
-    <app-title-text [info]="control"></app-title-text>
     @if (noexercise.length > 0) {
-        <table class="table table-striped">
-            <thead>
+        <app-title-text [info]="control"></app-title-text>
+        <table class="table">
+            <thead class="table-light">
                 <tr>
                     <th scope="col">#</th>
                     <th scope="col">تاريخ</th>
@@ -12,8 +12,8 @@
             </thead>
             <tbody>
                 @for (item of noexercise; track $index) {
-                    <tr>
-                        <th scope="row">{{($index + 1)}}</th>
+                    <tr scope="row">
+                        <td>{{($index + 1)}}</td>
                         <td><span dir='ltr'>{{item.date}}</span></td>
                         <td>{{item.lesson}}</td>
                         <td>{{item.comment}}</td>

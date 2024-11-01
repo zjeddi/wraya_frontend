@@ -19,6 +19,7 @@ import { FoodReservePageComponent } from './food-reserve-page/food-reserve-page.
 import { ContentPageComponent } from './content-page/content-page.component';
 import { RegPageComponent } from './reg-page/reg-page.component';
 import { RegApplicationPageComponent } from './reg-application-page/reg-application-page.component';
+import { HtmPageComponent } from './htm-page/htm-page.component';
 
 export const routes: Routes = [
     {
@@ -38,17 +39,20 @@ export const routes: Routes = [
         path: "news/:type/:page",
         component: NewsPageComponent 
     }, {
-        path: "introduce/:reg",
+        path: "introduce/reg",
         component: RegPageComponent 
     }, {
         path: "register/add",
         component: RegApplicationPageComponent 
     }, {
-        path: "introduce/:japp",
+        path: "introduce/japp",
         component: JappPageComponent 
     }, {
-        path: "staff/:type",
-        component: StaffPageComponent 
+        path: "introduce/japp",
+        component: JappPageComponent 
+    }, {
+        path: "introduce/:target",
+        component: HtmPageComponent 
     }, {
         path: "album/:year",
         component: AlbumPageComponent

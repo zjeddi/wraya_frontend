@@ -1,6 +1,6 @@
 <div class="UserReports">
-    <app-title-text [info]="control"></app-title-text>
     @if (reports.length > 0) {
+        <app-title-text [info]="control"></app-title-text>
         <div ngbAccordion [closeOthers]="true">
             <div ngbAccordionItem *ngFor="let year of reports; index as i" [collapsed]="(i > 0)">
                 <h2 ngbAccordionHeader>
@@ -20,6 +20,6 @@
             </div>
         </div>
     } @else {
-        <app-no-item-found></app-no-item-found>
+        <app-no-item-found subject="گزارش"></app-no-item-found>
     }
 </div>

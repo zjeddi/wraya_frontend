@@ -1,6 +1,3 @@
-import { DeviceService } from './../../services/device.service';
-import { DeviceType } from './../../models/enums/DeviceType';
-import { SessionService } from './../../services/session.service';
 import { BirthDate } from "../birth-date.model";
 import { Counter } from "../counter.model";
 import { FriendItem } from "../friend-item.model";

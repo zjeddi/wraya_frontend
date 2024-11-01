@@ -13,7 +13,7 @@
             <div class="schMBody">
                 <div class="schMBodyContent">
                     @if (item.type === "") {
-                        <app-htm-page [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></app-htm-page>
+                        <app-htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></app-htm-box>
                     } @else if (item.type === 'ADVS') {
                         <app-adv-box [items]="item.advs"></app-adv-box>
                     } @else if (item.type === 'FRIENDS') {

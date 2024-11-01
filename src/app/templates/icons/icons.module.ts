@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 
 import { BootstrapIconsModule } from 'ng-bootstrap-icons';
 import { CheckCircle, ExclamationTriangle, ExclamationCircle, 
-  SkipBackward, SkipForward, SkipStart, SkipEnd, Person, PersonBadge, Trash, CaretDown, CaretDownFill, List } from 'ng-bootstrap-icons/icons';
+  SkipBackward, SkipForward, SkipStart, SkipEnd, Person, PersonBadge, Trash, CaretDown, CaretDownFill, List, XLg } from 'ng-bootstrap-icons/icons';
 
 // Select some icons (use an object, not an array)
 const icons = {
@@ -18,7 +18,8 @@ const icons = {
   Trash,
   CaretDown,
   CaretDownFill,
-  List
+  List,
+  XLg
 };
 
 @NgModule({

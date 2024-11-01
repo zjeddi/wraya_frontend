@@ -26,5 +26,4 @@ export class PaginationData {
     public get lastPage() {
         return this.base + (this.count - 1);
     }
-
 }

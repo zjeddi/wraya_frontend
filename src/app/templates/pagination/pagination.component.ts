@@ -10,7 +10,7 @@ import { BootstrapIconsModule } from 'ng-bootstrap-icons';
   standalone: true,
   imports: [ CommonModule, RouterLink, IconsModule, BootstrapIconsModule ],
   templateUrl: './pagination.component.html',
-  styles: `bi { width: 30px; height: 30px }`
+  styles: ``
 })
 export class PaginationComponent {
   @Input() info!: PaginationData;

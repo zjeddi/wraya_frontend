@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
 import { ReportList } from '../models/report/report-list.model';
 import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 import { TitleTextComponent } from "../templates/title-text/title-text.component";
@@ -17,7 +17,7 @@ import { UtilService } from '../services/util.service';
     styles: ``,
     imports: [CommonModule, NoItemFoundComponent, TitleTextComponent, NgbModule]
 })
-export class ReportPageComponent {
+export class ReportPageComponent implements OnInit, AfterViewInit {
   reports: Array<ReportList> = [];
   wt: string = "";
   screenmode: string = "";
@@ -30,26 +30,7 @@ export class ReportPageComponent {
     private webService: WebService
   ) { }
 
-  async ngOnChanges() {
-    await this.webService.getReports(this.type).subscribe(
-      response => {
-        let pdata = response.entity;
-
-        for (let i = 0; i < pdata.length; i++) {
-          var year = pdata[i];
-          for (let j = 0; j < year.reports.length; j++)
-          {
-              year.reports[j].file = "Ajax.aspx?Function=GetReportFile&wt=" + this.wt + "&screen=" + this.screenmode + "&RID=" + this.type + "___" + year.reports[j].file + "___" + year.reports[j].all;
-          }
-          this.reports.push(year);
-      }
-
-        this.control.itemsreceived = true;
-      }
-    );
-  }
-
-  onNgInit() {
+  async ngOnInit() {
     this.wt = this.authService.user.token;
     this.screenmode = this.deviceService.screenMode;
 
@@ -61,6 +42,23 @@ export class ReportPageComponent {
     else if (this.type === "D") this.control.msg = "ليست گزارشهای توصيفی ماهانه";
     else if (this.type === "PD") this.control.msg = "ليست گزارشهای توصيفی دوره ای";
     this.control.msgtype = "text-info";
+
+    await this.webService.getReports(this.type).subscribe(
+      response => {
+        let pdata = response.entity;
+
+        for (let i = 0; i < pdata.length; i++) {
+          var year = pdata[i];
+          for (let j = 0; j < year.reports.length; j++)
+          {
+              year.reports[j].file = "Api.aspx?Function=GetReportFile&wt=" + this.wt + "&screen=" + this.screenmode + "&RID=" + this.type + "___" + year.reports[j].file + "___" + year.reports[j].all;
+          }
+          this.reports.push(year);
+      }
+
+        this.control.itemsreceived = true;
+      }
+    );
   }
 
   ngAfterViewInit() {

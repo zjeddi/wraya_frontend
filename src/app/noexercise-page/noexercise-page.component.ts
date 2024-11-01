@@ -1,7 +1,7 @@
 import { UtilService } from './../services/util.service';
 import { PageControl } from './../models/common/page-control.model';
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 import { TitleTextComponent } from "../templates/title-text/title-text.component";
 import { ExerciseData } from '../models/report/exercise-data.model';
@@ -14,7 +14,7 @@ import { WebService } from '../services/web.service';
     styles: ``,
     imports: [CommonModule, NoItemFoundComponent, TitleTextComponent]
 })
-export class NoexercisePageComponent {
+export class NoexercisePageComponent implements OnInit, AfterViewInit {
   noexercise: Array<ExerciseData> = [];
   control: PageControl = new PageControl();
 
@@ -23,7 +23,7 @@ export class NoexercisePageComponent {
 
   async ngOnInit() {
     this.control.msg = "گزارش عدم انجام تکليف درسی";
-    this.control.msgtype = "text-info";
+    this.control.msgtype = "text-primary";
   
     await this.webService.getNoExercises().subscribe(
       response => {
@@ -35,6 +35,6 @@ export class NoexercisePageComponent {
   }
 
   ngAfterViewInit()	{
-    this.utilService.setPageVisibleColumns(true, true, true, true, false);
+    this.utilService.setPageVisibleColumns(false, false, true, false, false);
   }
 }
