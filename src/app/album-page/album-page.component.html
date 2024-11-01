@@ -7,16 +7,18 @@
                 </h2>
                 <div ngbAccordionCollapse>
                     <div ngbAccordionBody>
-                        <div class="AlbumsBox">
-                            <div *ngFor="let cat of year.children" class="AlbumBox" [style.opacity]="(cat.setting == 1 || authService.authenticated) ? 1 : 0.4" title="{{(cat.setting == 1 || authService.authenticated) ? '' : 'برای مشاهده ابتدا بايد وارد سايت شويد'}}">
-                                <a [routerLink]="(cat.setting == 1 || authService.authenticated) ? ('/' + cat.link) : ''">
-                                    <img [src]="album.galleryicon" alt="آلبوم عکس" />
-                                </a>
-                                <div class="caption" style="font-size:smaller">
-                                    <a [routerLink]="(cat.setting == 1 || authService.authenticated) ? ('/' + cat.link) : ''">{{cat.title}}</a>
+                        <ng-template>
+                            <div class="AlbumsBox">
+                                <div *ngFor="let cat of year.children" class="AlbumBox" [style.opacity]="(cat.setting == 1 || authService.authenticated) ? 1 : 0.4" title="{{(cat.setting == 1 || authService.authenticated) ? '' : 'برای مشاهده ابتدا بايد وارد سايت شويد'}}">
+                                    <a [routerLink]="(cat.setting == 1 || authService.authenticated) ? ('/' + cat.link) : ''">
+                                        <img [src]="album.galleryicon" alt="آلبوم عکس" />
+                                    </a>
+                                    <div class="caption" style="font-size:smaller">
+                                        <a [routerLink]="(cat.setting == 1 || authService.authenticated) ? ('/' + cat.link) : ''">{{cat.title}}</a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </ng-template>
                     </div>
                 </div>
             </div>

@@ -7,13 +7,14 @@ import { MenuItemData } from '../../models/bootstrap/menu-item-data.model';
 import { AuthService } from '../../services/auth.service';
 import { LoginBarComponent } from "../login-bar/login-bar.component";
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
+import { IconsModule } from './../icons/icons.module';
 
 @Component({
     selector: 'app-menu-bar',
     standalone: true,
     templateUrl: './menu-bar.component.html',
-    styles: ``,
-    imports: [ NgbModule, CommonModule, LoginBarComponent, NgbCollapseModule ]
+    styles: `bi {display: inline-block; width: 18px; height: 18px}`,
+    imports: [ NgbModule, CommonModule, LoginBarComponent, NgbCollapseModule, IconsModule ]
 })
 export class MenuBarComponent {
   menus: Array<MenuItemData> = [];

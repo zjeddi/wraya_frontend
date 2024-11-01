@@ -134,6 +134,5 @@ export class SessionService {
     else if (tp.indexOf("G") === 0) this.data.config.semesters = [{ title: "پايه هفتم", code: "7" }, { title: "پايه هشتم", code: "8" }, { title: "پايه نهم", code: "9" }];
     else if (tp.indexOf("H") === 0) this.data.config.semesters = [{ title: "پايه دهم", code: "10" }, { title: "پايه يازدهم", code: "11" }, { title: "پايه دوازدهم", code: "12" }];
     this.data.config.courses = bootstrapData.egroups.split(';').filter(function (v) { return v !== '' });
-
   }
 }

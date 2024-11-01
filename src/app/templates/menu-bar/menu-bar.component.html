@@ -10,17 +10,16 @@
                         @for (menu of menus; track $index) {
                             <li *ngIf="menu.display" [hidden]="(!authService.authenticated && !menu.ispublic)">
                                 <a disabled="true" (click)="mobileMenuClick(menu)">
-                                    <span *ngIf="(menu.icon !== '')" [class]="menu.icon"></span>
+                                    <!--<span *ngIf="(menu.icon !== '')" [class]="menu.icon"></span>-->
                                     {{menu.title}}
-                                    <span *ngIf="menu.hasSubmenus" class="glyphicon glyphicon-chevron-down">&nbsp;</span>
+                                    <bi name="caret-down-fill" *ngIf="menu.hasSubmenus"></bi>
                                 </a>
                                 <ul *ngIf="menu.hasSubmenus" class="collapse" [ngbCollapse]="!menu.showmenu" [id]="menu.id">
                                     @for (submenu of menu.submenus; track $index) {
-                
                                         <li *ngIf="submenu.display" [hidden]="submenu.disabled || (!authService.authenticated && !submenu.ispublic)">
                                             <a disabled="true" (click)="mobileMenuClick(submenu)">
                                                 {{submenu.title}}
-                                                <span *ngIf="submenu.hasSubmenus" class="glyphicon glyphicon-chevron-down">&nbsp;</span>
+                                                <bi name="caret-down" *ngIf="submenu.hasSubmenus"></bi>
                                             </a>
                                             <ul *ngIf="submenu.hasSubmenus" class="collapse" [ngbCollapse]="!submenu.showmenu">
                                                 @for (subSubmenu of submenu.submenus; track $index) {
@@ -39,10 +38,8 @@
             </div>
         </ng-template>
         <button style="font-size: 1.1em" class="btn btn-link" (click)="openEnd(content)">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-list" viewBox="0 0 16 16">
-                <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
-            </svg>
-            <span>&nbsp;منو</span>
+            <bi name="list" style="width:40px; height: 40px"></bi>
+            <span>&nbsp;انتخاب</span>
         </button>
     </div>    
 }

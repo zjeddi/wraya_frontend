@@ -7,7 +7,6 @@ import { HttpGetData } from '../models/common/http-get-data.model';
 import { HttpResponseData } from '../models/common/http-response-data.model';
 import { catchError, retry } from 'rxjs';
 import { UtilService } from './util.service';
-import { SafeStyle } from '@angular/platform-browser';
 
 @Injectable({
   providedIn: 'root'

@@ -1,4 +1,3 @@
-import { WebService } from './web.service';
 import { UtilService } from './util.service';
 import { Injectable } from '@angular/core';
 import { SecurityService } from './security.service';

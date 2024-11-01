@@ -1,20 +1,19 @@
 <div class="UserCalenders">
     <div ngbAccordion [closeOthers]="true">
         @for (month of calendar.months; track $index) {
-            <div ngbAccordionItem class="panel-default" [collapsed]="!isActive(month)">
+            <div ngbAccordionItem [collapsed]="!isActive(month)">
                 <h2 ngbAccordionHeader>
-                    {{month.mname}}
-                    <i class="pull-left glyphicon glyphicon-chevron-down"></i>
+                    <button ngbAccordionButton>{{month.mname}}</button>
                 </h2>
                 <div ngbAccordionCollapse>
                     <div ngbAccordionBody>
                         <ng-template>
-                            <table class="table table-striped">
+                            <table class="table table-bordered">
                                 @for (day of month.mdays; track $index) {
                                     <tr [style]="'vertical-align: top; color:' + day.color + ';' + day.style">
                                         <td>{{($index + 1)}}</td>
                                         <td>{{day.t}}</td>
-                                        <td>{{day.c}}</td>
+                                        <td [innerHTML]="day.c"></td>
                                     </tr>
                                 }
                             </table>
