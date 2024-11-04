@@ -4,8 +4,7 @@
         <div ngbAccordion [closeOthers]="true">
             <div ngbAccordionItem *ngFor="let year of reports; index as i" [collapsed]="(i > 0)">
                 <h2 ngbAccordionHeader>
-                    سال تحصيلی {{year.num}}
-                    <i class="pull-left glyphicon glyphicon-chevron-down"></i>
+                    <button ngbAccordionButton>سال تحصيلی {{year.num}}</button>
                 </h2>
                 <div ngbAccordionCollapse>
                     <div ngbAccordionBody>

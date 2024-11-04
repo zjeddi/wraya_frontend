@@ -3,7 +3,6 @@ import { FrontPageComponent } from './front-page/front-page.component';
 import { NgModule } from '@angular/core';
 import { ContactPageComponent } from './contact-page/contact-page.component';
 import { NewsPageComponent } from './news-page/news-page.component';
-import { StaffPageComponent } from './staff-page/staff-page.component';
 import { AlbumPageComponent } from './album-page/album-page.component';
 import { OnlineExamsPageComponent } from './online-exams-page/online-exams-page.component';
 import { OnlineExamPageComponent } from './online-exam-page/online-exam-page.component';
@@ -20,6 +19,8 @@ import { ContentPageComponent } from './content-page/content-page.component';
 import { RegPageComponent } from './reg-page/reg-page.component';
 import { RegApplicationPageComponent } from './reg-application-page/reg-application-page.component';
 import { HtmPageComponent } from './htm-page/htm-page.component';
+import { JobApplicationPageComponent } from './job-application-page/job-application-page.component';
+import { StaffPageComponent } from './staff-page/staff-page.component';
 
 export const routes: Routes = [
     {
@@ -39,17 +40,17 @@ export const routes: Routes = [
         path: "news/:type/:page",
         component: NewsPageComponent 
     }, {
-        path: "introduce/reg",
+        path: "reg",
         component: RegPageComponent 
     }, {
-        path: "register/add",
+        path: "reg/add",
         component: RegApplicationPageComponent 
     }, {
-        path: "introduce/japp",
+        path: "japp",
         component: JappPageComponent 
     }, {
-        path: "introduce/japp",
-        component: JappPageComponent 
+        path: "japp/add",
+        component: JobApplicationPageComponent 
     }, {
         path: "introduce/:target",
         component: HtmPageComponent 
@@ -86,6 +87,9 @@ export const routes: Routes = [
     }, {
         path: "foodReserve",
         component: FoodReservePageComponent
+    }, {
+        path: "staff/:type",
+        component: StaffPageComponent
     }
 ];
 

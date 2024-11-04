@@ -39,8 +39,6 @@ export class ContactPageComponent implements OnInit {
                 }
             );
         }
-        else {
-        }
     }    
 
     ngOnInit() {

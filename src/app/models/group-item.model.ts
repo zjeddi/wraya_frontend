@@ -5,6 +5,6 @@ export class GroupItem {
     title: string = "";
 
     public get link(): string {
-        return "Teacher.aspx?TID=" + this.id + "#/THome";
+        return "Teacher.aspx?TID=" + this.id;
     }
   }

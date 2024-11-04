@@ -69,7 +69,7 @@ export class MenuService {
       for (let j = 0; j < imenu.submenus.length; j++) {
         let ismenu = imenu.submenus[j];
         let subm: SubmenuItemData = {
-          title: ismenu.title, setting: ismenu.setting, link: ismenu.link, icon: "", function: ismenu.function, display: true, ispublic: true, disabled: false, showmenu: (this.deviceService.screenMode != "xs"), submenus: [], items: [], hasSubmenus: false };
+          title: ismenu.title, setting: ismenu.setting, link: ismenu.link, icon: "", function: ismenu.function, display: true, ispublic: true, disabled: false, showmenu: false /*(this.deviceService.screenMode != "xs" && this.deviceService.screenMode !== "s")*/, submenus: [], items: [], hasSubmenus: false };
         this.setMenuDisplaySettings(subm);
         if (subm.display) {
             menu.submenus.push(subm);
@@ -168,5 +168,4 @@ export class MenuService {
         item.display = true;
     }
   }
-
 }

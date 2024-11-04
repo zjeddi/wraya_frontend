@@ -1,0 +1,7 @@
+<main>
+    <section class="clock-face">
+        <div class="hour" [style.--rotate.deg]="(hourRotation | async)"></div>
+        <div class="minute" [style.--rotate.deg]="(minuteRotation | async)"></div>
+        <div class="second" [style.--rotate.deg]="(secondRotation | async)"></div>
+    </section>
+</main>

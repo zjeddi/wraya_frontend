@@ -27,6 +27,7 @@
     "ng-bootstrap-icons": "^13.1.2-canary.1",
     "ng-persian-datepicker": "^8.0.1",
     "ngx-device-detector": "^7.0.0",
+    "ngx-extended-pdf-viewer": "^22.0.0-alpha.4",
     "ngx-image-compress": "^18.1.5",
     "ngx-lightbox": "^3.0.0",
     "primeng": "^17.18.1",

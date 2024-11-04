@@ -11,6 +11,7 @@ import { FriendItem } from '../models/friend-item.model';
 import { AdvItem } from '../models/adv-item.model';
 import { LibGroup } from '../models/lib-group.model';
 import { Counter } from '../models/counter.model';
+import { GroupItem } from '../models/group-item.model';
 
 @Injectable({
   providedIn: 'root'
@@ -22,19 +23,40 @@ export class TinfoServiceService {
     private utilService: UtilService) { }
 
   getPageData(tinfo: any, page: string): string {
-    let ret = "";
     if (page === "reg") {
-      ret = tinfo.regpage;
+      return this.securityService.decode_b64(tinfo.pagedata.regpage);
     } else if (page === "japp") {
-      ret = tinfo.japppage;
+      return this.securityService.decode_b64(tinfo.pagedata.japppage);
     }
 
-    return ret;
+    return "";
   }
 
   getLibGroups(tinfo: any): LibGroup[] {
     if (tinfo.pagedata.lib) {
       return tinfo.pagedata.lib;
+    } else {
+      return [];
+    }
+  }
+
+  getGroups(tinfo: any): GroupItem[] {
+    if (tinfo.pagedata.fpgroups) {
+      let ret = [];
+      for (let i = 0; i < tinfo.pagedata.fpgroups.length; i++) {
+        let group = tinfo.pagedata.fpgroups[i];
+        let gitem: GroupItem = new GroupItem();
+        gitem.id = group.id;
+        gitem.title = this.securityService.decode_b64(group.fname);
+        let gicon = group.icon;
+        if (!gicon) {
+          gicon = "00000";
+        }
+        gitem.icon = gicon;
+        gitem.web = group.web;
+        ret.push(gitem);
+      }
+      return ret;
     } else {
       return [];
     }

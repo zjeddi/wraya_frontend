@@ -7,12 +7,12 @@ import { HttpGetData } from '../models/common/http-get-data.model';
 import { HttpResponseData } from '../models/common/http-response-data.model';
 import { catchError, retry } from 'rxjs';
 import { UtilService } from './util.service';
+import { JobApplication } from '../models/application/job-application.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class WebService {
-
   constructor(private httpClient: HttpClient, 
     private authService: AuthService,
     private utilService: UtilService,
@@ -163,5 +163,8 @@ export class WebService {
     formData.append("message", message);
 
     return this.postData(op, "", "", "", "", formData);
+  }
+
+  postJobApplication(japp: JobApplication) {
   }
 }

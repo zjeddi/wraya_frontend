@@ -292,7 +292,7 @@
                 </div>
                 <div class="form-group form-inline" *ngIf="control.config.showlivingwith > 0">
                     <label style="width: 180px"><app-star-tag *ngIf="control.config.showlivingwith > 1"></app-star-tag>دانش آموز با چه کسی زندگی ميکند؟</label>
-                    <input safe-persian class="form-control" type="text" list="livingwithOptions" ng-model="reg.livingwith" style="width: {{ control.inputboxwidth}}" maxlength="50" ng-required="control.config.showlivingwith > 1" /><app-living-with-options></app-living-with-options>
+                    <input safe-persian class="form-control" type="text" list="livingwithOptions" ng-model="reg.livingwith" [style.width]="control.inputboxwidth" maxlength="50" ng-required="control.config.showlivingwith > 1" /><app-living-with-options></app-living-with-options>
                 </div>
                 <div class="form-group form-inline" *ngIf="control.config.showbirthseq > 0">
                     <label style="width: 180px"><app-star-tag *ngIf="control.config.showbirthseq > 1"></app-star-tag>فرزند چندم خانواده می باشد؟</label>

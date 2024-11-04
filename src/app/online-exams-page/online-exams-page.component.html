@@ -1,7 +1,7 @@
 <div class="OnlineExams">
-    <!--<title-text info="Test.control"></title-text>-->
     @if (exams.length > 0) {
-        <table class="table table-hover table-condensed">
+    <!--<title-text info="Test.control"></title-text>-->
+    <table class="table table-hover table-condensed">
             <thead>
                 <tr>
                     <td *ngIf="screenmode !== 'xs'">رديف</td>
@@ -20,6 +20,6 @@
             </tbody>
         </table>
     } @else if (examsreceived) {
-        <app-no-item-found></app-no-item-found>
+        <app-no-item-found subject="آزمون"></app-no-item-found>
     }
 </div>

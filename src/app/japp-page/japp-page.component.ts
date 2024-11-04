@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { DeviceService } from '../services/device.service';
@@ -13,7 +13,7 @@ import { UtilService } from '../services/util.service';
   styles: ``
 })
 
-export class JappPageComponent {
+export class JappPageComponent implements OnInit, AfterViewInit {
   link: any;
   ensueType: any;
   context: string = "";
@@ -33,9 +33,9 @@ export class JappPageComponent {
     this.router.navigate([this.link]);
   }
 
-  ngOnCInit() {
+  ngOnInit() {
     this.screenMode = this.deviceService.screenMode;
-    this.link = this.sessionService.data.jappdata.link ? "/JobApp" : "";
+    this.link = this.sessionService.data.jappdata.link ? "/japp/add" : "";
     this.ensueType = this.sessionService.data.jappdata.ensue;
     this.context = this.sessionService.data.jappdata.context;
     if (!this.ensueType && this.link && !this.context) {

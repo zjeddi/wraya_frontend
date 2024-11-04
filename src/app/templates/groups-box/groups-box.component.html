@@ -1,14 +1,16 @@
 <div class="GroupsBox">
     @for (item of groups; track item) {
-        <div class="GroupBox" *ngIf="(item.web > 0)">
-            <div *ngIf="item.web != 1 && authService.authenticated" class="DisabledGroup">
-                <img *ngIf="item.icon" align="middle" [src]="item.icon" [alt]="item.title" />
-                <span>{{item.title}}</span>
+        @if (item.web > 0) {
+            <div class="GroupBox">
+                <div *ngIf="item.web != 1 && authService.authenticated" class="DisabledGroup">
+                    <img *ngIf="item.icon" align="middle" [src]="iconPath(item.icon)" [alt]="item.title" />
+                    <span>{{item.title}}</span>
+                </div>
+                <div *ngIf="item.web == 1 || authService.authenticated" class="Group">
+                    <img *ngIf="item.icon" align="middle" [src]="iconPath(item.icon)" [alt]="item.title" />
+                    <a [href]="item.link" hreflang="fa-ir">{{item.title}}</a>
+                </div>
             </div>
-            <div *ngIf="item.web == 1 || authService.authenticated" class="Group">
-                <img *ngIf="item.icon" align="middle" [src]="item.icon" [alt]="item.title" />
-                <a [href]="item.link" hreflang="fa-ir">{{item.title}}</a>
-            </div>
-        </div>
+        }
     }
 </div>

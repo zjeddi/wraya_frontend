@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
+import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
 import { ReportList } from '../models/report/report-list.model';
 import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 import { TitleTextComponent } from "../templates/title-text/title-text.component";
@@ -17,7 +17,7 @@ import { UtilService } from '../services/util.service';
     styles: ``,
     imports: [CommonModule, NoItemFoundComponent, TitleTextComponent, NgbModule]
 })
-export class ReportPageComponent implements OnInit, AfterViewInit {
+export class ReportPageComponent implements OnChanges, AfterViewInit {
   reports: Array<ReportList> = [];
   wt: string = "";
   screenmode: string = "";
@@ -30,9 +30,10 @@ export class ReportPageComponent implements OnInit, AfterViewInit {
     private webService: WebService
   ) { }
 
-  async ngOnInit() {
+  async ngOnChanges() {
     this.wt = this.authService.user.token;
     this.screenmode = this.deviceService.screenMode;
+    this.reports = [];
 
     if (this.type === "R") this.control.msg = "ليست گزارشهای سالانه";
     else if (this.type === "M") this.control.msg = "ليست گزارشهای ماهانه";
@@ -51,7 +52,7 @@ export class ReportPageComponent implements OnInit, AfterViewInit {
           var year = pdata[i];
           for (let j = 0; j < year.reports.length; j++)
           {
-              year.reports[j].file = "Api.aspx?Function=GetReportFile&wt=" + this.wt + "&screen=" + this.screenmode + "&RID=" + this.type + "___" + year.reports[j].file + "___" + year.reports[j].all;
+              year.reports[j].file = this.utilService.getFilePath("Api.aspx?Function=GetReportFile&wt=" + this.wt + "&screen=" + this.screenmode + "&RID=" + this.type + "___" + year.reports[j].file + "___" + year.reports[j].all);
           }
           this.reports.push(year);
       }

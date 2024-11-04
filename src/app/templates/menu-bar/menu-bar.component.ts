@@ -27,16 +27,16 @@ export class MenuBarComponent {
     private deviceService: DeviceService) {}
 
   mainMenuClick(menu: any) {
-    if (menu.link !== '') {
+    if (menu.link) {
       this.menuService.menuClick(menu);
     }
   }
 
   mobileMenuClick(menu: any) {
-    if (menu.link === '') {
-      menu.showmenu = ! menu.showmenu;
-    } else {
+    if (menu.link) {
       this.menuService.menuClick(menu);
+    } else {
+      menu.showmenu = !menu.showmenu;
     }
   }
 
@@ -45,7 +45,7 @@ export class MenuBarComponent {
     this.menus = this.menuService.getMenus(this.info, false);
   }
 
-  openEnd(content: TemplateRef<any>) {
-    this.offcanvasService.open(content, { position: 'end' });
+  openOffcanvasMenu(content: TemplateRef<any>) {
+    this.offcanvasService.open(content, { position: 'start' });
   }
 }

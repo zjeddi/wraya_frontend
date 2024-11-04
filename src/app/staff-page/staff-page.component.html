@@ -1,13 +1,13 @@
 <div class="StaffList">
-    <div class="CardsBox">
-        <div *ngFor="let member of members" class="Card" uib-popover-html="member.comment" popover-trigger="'mouseenter'">
-            <div>
-                <img [src]="member.image" [alt]="(member.name + ' ' + member.family)" />
+    @for (member of members; track $index) {
+        <div class="card" [ngbTooltip]="member.comment">
+            <div class="img_div">
+                <img [src]="member.image" [alt]="member.title" />
             </div>
-            <div>
-                <a [hidden]="(member.showLink !== 1 && !authService.authenticated)" [href]="member.link">{{member.name}} {{member.family}}</a>
-                <span [hidden]="(member.showLink === 1 || authService.authenticated)">{{member.name}} {{member.family}}</span>
+            <div class="card-body">
+                <h4 class="card-title text-center">{{member.name}} {{member.family}}</h4>
+                <p class="card-text" [innerHTML]="member.comment"></p>
             </div>
         </div>
-    </div>
+    }
 </div>

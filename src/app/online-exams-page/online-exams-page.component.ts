@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 import { WebService } from '../services/web.service';
@@ -15,7 +15,7 @@ import { UtilService } from '../services/util.service';
     styles: ``,
     imports: [CommonModule, NoItemFoundComponent]
 })
-export class OnlineExamsPageComponent {
+export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
   @Input() type!: string;
   exams: Array<ExamItem> = [];
   screenmode: string = "";
@@ -74,11 +74,8 @@ export class OnlineExamsPageComponent {
     }
   }
   
-  ngOnInit() {
-    this.screenmode = this.deviceService.screenMode;
-  }
-
   ngAfterViewInit() {
+    this.screenmode = this.deviceService.screenMode;
     this.utilService.setPageVisibleColumns(false, false, true, false, false);
   }
 }

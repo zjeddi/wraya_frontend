@@ -4,11 +4,11 @@ export class PaginationData {
     base: string = "";
 
     public get prev() {
-        return this.current - 1;
+        return parseInt(this.current.toString()) - 1;
     }
 
     public get next() {
-        return this.current + 1;
+        return parseInt(this.current.toString()) + 1;
     }
 
     public get firstPage() {

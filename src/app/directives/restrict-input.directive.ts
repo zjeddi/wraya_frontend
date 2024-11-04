@@ -3,6 +3,7 @@ import { NG_VALUE_ACCESSOR, ControlValueAccessor } from "@angular/forms";
 
 @Directive({
   selector: "[restrict-input]",
+  standalone: true,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -29,7 +30,15 @@ export class RestrictInputDirective implements ControlValueAccessor {
   };
 
   patterns = {
-    numberOnly: "^[0-9]+$"
+    numberOnly: "^[0-9]+$",
+    letterOnly: "[A-z]*",
+    persianDate: "d{4}/\\d{2}/\\d{2}",
+    mobileNum: "09\\d{9}",
+    nationalCode: "\\d{10}",
+    passwordField: "(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z]).{6,10}",
+    emailField: "^[\w\.-]+@[a-zA-Z\d\.-]+\.[a-zA-Z]{2,}$",
+    smallLetter: "[a-z]*",
+    capitalLetter: "[A-Z]*"
   };
 
   _preValue: any = "";

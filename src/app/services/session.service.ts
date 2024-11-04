@@ -34,19 +34,20 @@ export class SessionService {
     this.data.bdates = this.tinfoServiceService.getBirthdates(tinfo);
     this.data.friends = this.tinfoServiceService.getFriends(tinfo);
     this.data.libGroups = this.tinfoServiceService.getLibGroups(tinfo);
+    this.data.groups = this.tinfoServiceService.getGroups(tinfo);
     this.data.calendarItems = this.tinfoServiceService.getCalendarItems(tinfo);
     this.data.contactInfo = this.tinfoServiceService.getContact(tinfo);
     this.data.socialLinks = this.tinfoServiceService.getSocialLinks(tinfo);
     this.data.fpnews = this.tinfoServiceService.getFirstPageNews(tinfo);
     this.data.fppics = this.tinfoServiceService.getFirstPagePics(tinfo);
     this.data.fpalbums = this.tinfoServiceService.getFirstPageAlbums(tinfo);
-    this.data.sregdata = bootstrapData.sregdata;
-    this.data.jappdata = bootstrapData.jappdata;
+    this.utilService.copyElements(bootstrapData.sregdata, this.data.sregdata);
+    this.utilService.copyElements(bootstrapData.jappdata, this.data.jappdata);
     this.data.sregdata.context = this.tinfoServiceService.getPageData(tinfo, "reg");
     this.data.jappdata.context = this.tinfoServiceService.getPageData(tinfo, "japp");
     this.setItems(tinfo, bootstrapData, deviceType);
 
-    /**this.cacheService.setBoostrapData(this.data);**/
+    /**this.cacheService.setBoostrapData(this.datjappdataa);**/
     this.data.loaded = true;
   }
 
