@@ -61,10 +61,10 @@ export const routes: Routes = [
         path: "testExams/:type",
         component: OnlineExamsPageComponent
     }, {
-        path: "testExam/:intro/:ID/:wp/:token",
+        path: "exam/:intro/:id/:wp/:token",
         component: OnlineExamPageComponent
     }, {
-        path: "testDExam/:intro/:ID/:wp/:token",
+        path: "dexam/:intro/:id/:wp/:token",
         component: OnlineDexamPageComponent
     }, {
         path: "karbarg",

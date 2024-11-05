@@ -2,7 +2,6 @@ import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 import { WebService } from '../services/web.service';
-import { AuthService } from '../services/auth.service';
 import { DeviceService } from '../services/device.service';
 import { Router } from '@angular/router';
 import { ExamItem } from '../models/exam/exam-item.model';
@@ -23,7 +22,6 @@ export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
 
   constructor(private router: Router, 
     private deviceService: DeviceService,
-    private authService: AuthService,
     private utilService: UtilService,
     private webService: WebService
     ) {  }
@@ -31,10 +29,11 @@ export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
   async ngOnChanges() {
     await this.webService.getExams(this.type).subscribe(
       response => {
-        let pdata = response.entity;
+        const pdata = response.entity;
 
+        this.exams = [];
         for (let i = 0; i < pdata.length; i++) {
-            let exam = pdata[i];
+            const exam = pdata[i];
             this.exams.push(exam);
         }
 
@@ -42,34 +41,33 @@ export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
     });
   }
 
-  loadExam(eindex: number) {
-    var exam = this.exams[eindex];
+  loadExam(exam: ExamItem) {
     if (exam.status === "ACTIVE") {
         if (this.type === "DExam" || this.type === "Homework") {
-          this.router.navigate(["TestDExam/1/" + exam.id + "_/" + exam.penalty + "/0"]);
+          this.router.navigate(["dexam/1/" + exam.id + "_/" + exam.penalty + "/0"]);
         } else {
-          this.router.navigate(["TestExam/1/" + exam.id + "_/" + exam.penalty + "/0"]);
+          this.router.navigate(["exam/1/" + exam.id + "_/" + exam.penalty + "/0"]);
         }
     }
     else if (exam.status === "PASSED") {
         if (this.type === "DExam" || this.type === "Homework") {
-            this.router.navigate(["TestDExam/0/" + exam.id + "_/0/0"]);
+            this.router.navigate(["dexam/0/" + exam.id + "_/0/0"]);
         } else {
-            this.router.navigate(["TestExam/0/" + exam.id + "_/0/0"]);
+            this.router.navigate(["exam/0/" + exam.id + "_/0/0"]);
         }
     }
     else if (exam.status === "BEEN_ANSWERED") {
         if (this.type === "DExam" || this.type === "Homework") {
-            this.router.navigate(["TestDExam/0/" + exam.id + "_" + exam.answers + "_" + exam.start + "_" + exam.end + "_" + exam.grade + "/0/0"]);
+            this.router.navigate(["dexam/0/" + exam.id + "_" + exam.answers + "_" + exam.start + "_" + exam.end + "_" + exam.grade + "/0/0"]);
         } else {
-            this.router.navigate(["TestExam/0/" + exam.id + "_" + exam.answers + "_" + exam.start + "_" + exam.end + "_/0/0"]);
+            this.router.navigate(["exam/0/" + exam.id + "_" + exam.answers + "_" + exam.start + "_" + exam.end + "_/0/0"]);
         }
     }
     else if (exam.status === "AVAILABLE_ANSWER") {
         if (this.type === "DExam" || this.type === "Homework") {
-            this.router.navigate(["TestDExam/0/" + exam.id + "_/0/0"]);
+            this.router.navigate(["dexam/0/" + exam.id + "_/0/0"]);
         } else {
-            this.router.navigate(["TestExam/0/" + exam.id + "_/0/0"]);
+            this.router.navigate(["exam/0/" + exam.id + "_/0/0"]);
         }
     }
   }
@@ -78,4 +76,18 @@ export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
     this.screenmode = this.deviceService.screenMode;
     this.utilService.setPageVisibleColumns(false, false, true, false, false);
   }
+
+  
+  public linkTitle(exam: ExamItem): string {
+    if (exam.status === "ACTIVE")
+    {
+        return (this.type === "Homework") ? "ارسال پاسخ" : "شروع";
+    }
+    else if (exam.status === "PASSED") return "غيرفعال";
+    else if (exam.status === "BEEN_ANSWERED") return "مشاهده";
+    else if (exam.status === "AVAILABLE_ANSWER") return "مشاهده";
+
+    return "";
+  }
+
 }

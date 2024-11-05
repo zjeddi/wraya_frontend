@@ -143,8 +143,8 @@ export class WebService {
     return this.getData(httpData);
   }
 
-  getDisiplineReports(type: number) {
-    let httpData = this.httpData("ListDiscipline", "CType", type.toString(), "", "");
+  getDisiplineReports(type: string) {
+    let httpData = this.httpData("ListDiscipline", "CType", type, "", "");
     return this.getData(httpData);
   }
 

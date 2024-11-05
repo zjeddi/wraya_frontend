@@ -1,7 +1,6 @@
-<div class="OnlineExams">
+<div class="OnlineExams table-responsive">
     @if (exams.length > 0) {
-    <!--<title-text info="Test.control"></title-text>-->
-    <table class="table table-hover table-condensed">
+    <table class="table table-condensed bg-body">
             <thead>
                 <tr>
                     <td *ngIf="screenmode !== 'xs'">رديف</td>
@@ -14,12 +13,12 @@
                     <td *ngIf="screenmode !== 'xs'">{{i + 1}}</td>
                     <td>{{exam.title}}</td>
                     <td>
-                        <button (onClick)="loadExam(i)" [class]="(screenmode === 'xs') ? 'pull-left btn btn-primary' : 'btn btn-primary'" style="min-width:100px">{{exam.linkTitle}}</button>
+                        <button (click)="loadExam(exam)" [class]="(screenmode === 'xs') ? 'pull-left btn btn-primary' : 'btn btn-primary'" style="min-width:100px">{{linkTitle(exam)}}</button>
                     </td>
                 </tr>
             </tbody>
         </table>
     } @else if (examsreceived) {
-        <app-no-item-found subject="آزمون"></app-no-item-found>
+        <app-no-item-found subject="{{type==='Homework' ? 'تکليف' : 'آزمون'}}"></app-no-item-found>
     }
 </div>
