@@ -38,7 +38,7 @@ export class ClockBoxComponent {
 
   get hourRotation() {
     return this.hours$.pipe(
-      map(hours => hours / 12 * 360)
+      map(hours => (parseFloat(hours.toString()) / 12) * 360)
     );
   }
 

@@ -35,6 +35,7 @@ export class MenuBarComponent {
   mobileMenuClick(menu: any) {
     if (menu.link) {
       this.menuService.menuClick(menu);
+      this.offcanvasService.dismiss('menu selected');
     } else {
       menu.showmenu = !menu.showmenu;
     }

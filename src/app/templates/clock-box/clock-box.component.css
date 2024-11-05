@@ -1,8 +1,10 @@
 .clock-face {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAAAAAXNSR0IB2cksfwAAAAlwSFlzAAALEwAACxMBAJqcGAAAA7VJREFUeJzt3UFupDAQBdDscqO5Qw41J8iVZzFCiiVEbAPdBrvMe1IvR1MN9W2TBvzxAQBM5Pv7+0/69K4F3rZu5lebevl3X19ff9tWBhP4/Pz8t/70rgeGscwc24BYWsGPXEAsteCHgECFJRZUCAhUWGJBhYBAhYBAhYBAhYBAxUwBcYNlANEaLHpAllq3dQvJYNIJifhbQvSA+A0ngMhNFvmHwvXsEe24P872REVqtKi3u0c+5o8TfTRbao1Wb+Tj/Ui5Ec1Jay+3LDR7BJAb1SItWaIwewRmFrmW2SO40gnsXdcszB4TcBKvYQk7CcuAa1i+TsQs0pbjOSGzSDtmjwnlRj0BeY1wTMpJbWM72BhoJuI5hTbS7TAGGgAAAAAAAAAAAAAAAKbkISQAXrfMIssjmGYTRjBUL24f5B+qOB4l14u9a8q+K2mY4niE0ls0h3glaqkwQeFqaWlf67/eNRZfZuxlbVzpSN+tB+fu/Sco3KG2nNq7Du7ee0emPMsuXtGit7oHJDmSckHhqJaD7jAhWex9MQFhz5EeOtP0QwUkKX1JAWFPrXdebfYhQ7IY8occhpZbrk/fN960zhnrN8rrGwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgHPSHoJnP73rhsWl/Xtk0/ba5+LvDkW5HXGb9m+L/2D6LXoZ1ruD+27/CgiRXR6QFv/JTccCfmkxwB+6FnGRTmT6FwAAAID5+YsWVAgIVAgIAAAAAAAAAAAAAAAAAAAAAAAAAADQWtok1G64nDH9PoK53XOFhCNe2ok2itrWvALCnlL/LL0TPih7e64LCHv29j4P2UN7wQj7xehimn7aS/s0UyO3OxKSoa9Ppkk5QwvXZ0dnjd51Mo+l58IExXKKXo4EpXeNxYAMkV4eoRaS3rX9Kk4w6GXYXkxTneUUvelFAAAAAAAAAAAAAAAAAIAij2K+b/3Mt+M4ke27u4Z5mD+Q3PvPetdEI0O+DiYY21dMyolto/QGTUutwGp7S/SuLSKDzWSEoz2zyCRKr6N0Mt9TOq696+Iks8d1HNvgrJWvVbq2610XB/hryz0MQkGZ/u9hIAoo8gVkuhUm0u0wZpFgIs8eEUdis8iglhOwPQmRR7Nco0VpssjHfXrrExG5ySLXvohc+/TWJyOt4dOnZ11nRA9IOt5mDy4RPSBwKQGBCgGBCgGBCgGBCgGBilxA/LkUfggIVAgIVAgIVLhIhx3ru2Lvnj1yd0fDY6VACAVsCAUA3OE/gQWUc1W2NSgAAAAASUVORK5CYII=");
+    background-size: cover;
     position: relative;
     width: 150px;
     height: 150px;
-    border: 6px solid #003b49;
+    border: 4px solid #002b39;
     border-radius: 50%;
     margin: 0 auto;
 }
@@ -13,7 +15,7 @@
     width: 2px;
     top: 10%;
     left: 50%;
-    background-color: #003b49;
+    background-color: #002b39;
     transform-origin: 50% 100%;
     transform: rotate(var(--rotate));
 }
