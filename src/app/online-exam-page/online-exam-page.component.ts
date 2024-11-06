@@ -1,98 +1,167 @@
+import { DeviceService } from './../services/device.service';
+import { SecurityService } from './../services/security.service';
+import { SessionService } from './../services/session.service';
+import { UtilService } from './../services/util.service';
 import { ConstantService } from './../services/constant.service';
-import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { ExamInfo } from '../models/exam/exam-info.model';
 import { WebService } from '../services/web.service';
 import { DateService } from '../services/date.service';
+import { Component, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule, NgForm } from '@angular/forms';
+import { ExamInfo } from '../models/exam/exam-info.model';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-online-exam-page',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './online-exam-page.component.html',
-  styles: ``
+  styleUrl: './online-exam-page.component.css'
 })
 export class OnlineExamPageComponent {
+  exam: ExamInfo = new ExamInfo();
+  qfileUrl!: SafeUrl;
+
   @Input() penalty!: boolean;
+  @Input() intro!: string;
+  @Input() id!: string;
+
   introduction: boolean = true;
   disableOptions: boolean = false;
   disableSubmit: boolean = false;
   showQuestionsPanel: boolean = false;
-  exam: ExamInfo = new ExamInfo();
   confirmBox: boolean = false;
   warningBox: boolean = false;
   warning: string = "";
   warningType: string = "";
+  screenMode: string = "";
+  showQuestionPanel: boolean = false;
+  showOptionsPanel: boolean = false;
+  msg!: string;
+  timerobj: any;
+  reminderSpan: string = "";
+  reminderSpanColor: string = "";
+  answerTime: string = "";
+  questionFileFrameHeight: string = "";
 
-  constructor(private dateService: DateService,
+  constructor(private sanitizer: DomSanitizer,
+    private dateService: DateService,
+    private deviceService: DeviceService,
     private constantService: ConstantService, 
+    private utilService: UtilService,
+    private sessionService: SessionService,
+    private securityService: SecurityService,
     private webService: WebService
     ) {  }
 
-  /*submitAnswers() {
+  async submitAnswers() {
+    this.exam.examId = this.id;
     this.warningBox = true;
     this.disableOptionsPanel();
-    $timeout.cancel(this.exam.timerobj);
+    window.clearTimeout(this.timerobj);
 
     this.warning = "لطفا منتظر بمانيد.";
     this.warningType = "waiting";
 
-    $http({
-        method: "POST",
-        url: utilProvider.getUrl("Ajax", "Function=SubmitExamAnswersV2", "wt=" + this.exam.wt, "", "", "", ""),
-        headers: { "Content-Type": "multipart/mixed", "wt": this.exam.wt },
-        transformRequest: function (data) {
-            var formData = new FormData();
-
-            formData.append("examId", this.exam.ID);
-            formData.append("startTime", this.exam.startTime);
-
-            var answer = "";
-            for (var i = 1; i <= this.exam.Questions.length; i++) {
-                if (this.exam.Questions[i - 1].val) {
-                    answer += this.exam.Questions[i - 1].val;
-                } else {
-                    answer += "0";
-                }
-            }
-            formData.append("answer", answer);
-
-            return formData;
+    await this.webService.postExamAnswers(this.exam).subscribe(
+      response => {
+        try
+        {
+          const pdata = response.entity;
+          if (pdata.error) {
+              this.confirmBox = false;
+              this.warningBox = true;
+              this.warningType = "danger";
+              this.warning = pdata.error;
+          } else {
+              this.confirmBox = false;
+              this.warningBox = true;
+              this.getTExamSummary(pdata);
+              this.warningType = "success";
+              this.warning = "پاسخهای شما با موفقيت ارسال شدند";
+          }
         }
-    }).
-    then(function (response) {
-        var pdata = response.data.entity;
-
-        if (pdata.error) {
-            this.confirmBox = false;
-            this.warningBox = true;
-            this.warningType = "danger";
-            this.warning = pdata.error;
-        } else {
-            this.confirmBox = false;
-            this.warningBox = true;
-            this.getTExamSummary(pdata);
-            this.warningType = "success";
-            this.warning = "پاسخهای شما با موفقيت ارسال شدند";
+        catch{
+          this.utilService.alertError();
         }
-    }).
-    catch(function (response) {
-        this.confirmBox = false;
-        this.warningBox = false;
-        this.warningType = "danger";
-        utilProvider.processErrorResponse(response, true);
-    });  
+      }
+    );
   }
 
-  starexam() {
-    throw new Error('Method not implemented.');
-  }
+  async starexam() {
+    this.introduction = false;
+    await this.webService.getExam(this.id).subscribe(
+      response => {
+        var pdata = response.entity;
+
+        this.exam.status = pdata.status;
+        if (this.exam.status === "Invalid") {
+          this.showQuestionPanel = false;
+          this.showOptionsPanel = false;
+          this.msg = "چنين آزمونی وجود ندارد";
+        }
+        else if (this.exam.status === "Inactive") {
+          this.showQuestionPanel = false;
+          this.showOptionsPanel = false;
+          this.msg = "آزمون فعال نيست";
+        }
+        else {
+          this.showQuestionPanel = true;
+          this.showOptionsPanel = true;
+
+          this.exam.title = pdata.title;
+          this.exam.type = pdata.type;
+          if (this.exam.type !== "multiVote" && pdata.answerFile) {
+              const answerFile = decodeURIComponent(pdata.answerFile);
+              this.exam.answerFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + answerFile);
+          }
+          this.exam.questionFile = decodeURIComponent(pdata.questionFile);
+
+          this.exam.questionFileType = pdata.questionFileType;
+          if (this.exam.questionFileType === "pdf") {
+            var pdfLink = "../../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile;
+            this.exam.questionFile = this.utilService.getFilePath("../Scripts/ViewerJS_v2/viewer.html?file=" + pdfLink);
+          } else {
+            this.exam.questionFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile);
+          }
+
+          this.qfileUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.exam.questionFile);
+          const questions = parseInt(pdata.questions);
+          const options = parseInt(pdata.options);
+          for (let i = 1; i <= questions; i++) {
+            this.exam.questions.push({ num: i, bgcolor: "white", val: "0", tag: "T" + i.toString(), TAnswer: -1 });
+          }
+          for (let ii = 1; ii <= options; ii++) {
+            this.exam.options.push(ii);
+          }
+
+          if (this.exam.status === "AlreadySubmitted") {
+              this.getTExamSummary(pdata);
+              this.disableOptionsPanel();
+              let alist = pdata.sanswers.split('');
+              for (let iii = 0; iii < alist.length; iii++) {
+                this.exam.questions[iii].val = parseInt(alist[iii]);
+              }
+          }
+          else if (this.exam.answerFile !== '') {
+            this.disableOptionsPanel();
+          }
+          else {
+            this.exam.comment = this.securityService.decode_b64(pdata.comment);
+            this.exam.time = parseInt(pdata.ttime);
+            this.exam.start = pdata.start;
+            this.exam.clientTime = Date.now();
+            this.startCounter();
+          }
+        }
+      });
+    }
 
   markOptionRow(row: number, mark: string) {
     this.exam.questions[row - 1].bgcolor = (mark === '0') ? "white" : "#eeeeee";
   }
 
-  $getTExamSummary(pdata: any) {
+  getTExamSummary(pdata: any) {
     if (pdata.g) {
       this.exam.grade = parseFloat(pdata.g).toFixed(0);
     }
@@ -109,7 +178,7 @@ export class OnlineExamPageComponent {
       this.exam.submitDate = pdata.submitDate;
     }
     if (pdata.answerTime) {
-      this.exam.answerTime = this.dateService.adornTime(pdata.answerTime);
+      this.answerTime = this.dateService.adornTime(pdata.answerTime);
     }
     if (pdata.titems) {
         let titems = pdata.titems.split(',');
@@ -161,42 +230,61 @@ export class OnlineExamPageComponent {
     this.showQuestionsPanel = true;
     let ctime = Date.now();
     if (ctime < this.exam.lastRecordedTime) {
-        $timeout.cancel(this.exam.timerobj);
+        window.clearTimeout(this.timerobj);
         this.disableOptions = true;
         this.confirmBox = false;
         this.warningBox = true;
+        this.warningType = "warning";
         this.warning = "زمان سيستم شما تغيير کرده است. به همين دليل شما بايد پاسخها را ارسال کنيد";
     } else {
         this.exam.lastRecordedTime = ctime;
         let elapsed = (ctime - this.exam.clientTime) / 1000;
-        let seconds = parseInt(this.exam.time) - elapsed;
+        let seconds = this.exam.time - elapsed;
         let continueCount = true;
         if (seconds < 0) {
             continueCount = false;
             seconds = 0;
         }
         try {
-            this.exam.progress = parseInt(seconds * 100 / this.exam.timeToAnswer);
-            this.exam.reminderSpan = this.dateService.adornTime(seconds);
+            this.reminderSpan = this.dateService.adornTime(seconds);
+            this.reminderSpanColor = (seconds < 300) ? "red" : "black";
 
             if (this.disableSubmit) {
                 return;
             }
 
             if (continueCount) {
-                this.exam.spanedTime = parseInt(this.exam.spanedTime) + 1;
-                this.exam.timerobj = $timeout(function () { this.startCounter(); }, 1000);
+                this.exam.spanedTime = this.exam.spanedTime + 1;
+                this.timerobj = setTimeout(() => {this.startCounter(); }, 1000);
             } else {
-                $timeout.cancel(this.exam.timerobj);
+              window.clearTimeout(this.timerobj);
                 this.disableOptions = true;
                 this.confirmBox = false;
                 this.warningBox = true;
+                this.warningType = "warning";
                 this.warning = "وقت شما به اتمام رسيده است. لطفا پاسخها را ارسال کنيد";
             }
         } catch (e) {
-            this.exam.timerobj = $timeout(function () { this.startCounter(); }, 1000);
+            this.timerobj = setTimeout(() => {this.startCounter(); }, 1000);
         }
     }
-  }*/
+  }
 
+  ngOnInit() {
+    this.screenMode = this.deviceService.screenMode;
+    if (this.screenMode === "xs") {
+      this.questionFileFrameHeight = "400px";
+    } else if (this.screenMode === "s") {
+      this.questionFileFrameHeight = "600px";
+    } else {
+      this.questionFileFrameHeight = "900px";
+    }
+
+    this.utilService.setPageVisibleColumns(false, false, true, false, false);
+
+    if (this.intro === "0") {
+      this.introduction = false;
+      this.starexam();
+    }
+  }
 }

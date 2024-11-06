@@ -11,7 +11,7 @@ import { ExamInfo } from '../models/exam/exam-info.model';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './online-dexam-page.component.html',
-  styles: ``
+  styleUrl: './online-dexam-page.component.css'
 })
 
 export class OnlineDexamPageComponent {

@@ -18,7 +18,8 @@ export class UtilService {
     private securityService: SecurityService) { }
 
   public handleError(error: HttpErrorResponse) {
-      return throwError(() => this.alertError());
+    return;
+      //return throwError(() => this.alertError());
   }
   
   modalAlert(message: string, type: string, confirm: boolean) {

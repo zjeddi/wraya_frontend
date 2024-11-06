@@ -2,7 +2,7 @@ import { UtilService } from './../services/util.service';
 import { WebService } from './../services/web.service';
 import { CacheService } from './../services/cache.service';
 import { ConstantService } from './../services/constant.service';
-import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../services/auth.service';
 import { SessionService } from '../services/session.service';

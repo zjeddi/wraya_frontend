@@ -47,9 +47,9 @@ export class DateService {
 
   adornTime(inseconds: number) {
     let tseconds: number = inseconds;
-    let hours: number = tseconds / 3600;
-    let minutes: number = ((tseconds - (3600 * hours)) / 60);
-    let seconds: number = tseconds - (3600 * hours) - (60 * minutes);
+    let hours: number = ~~(tseconds / 3600);
+    let minutes: number = ~~((tseconds - (3600 * hours)) / 60);
+    let seconds: number = Math.round(tseconds - (3600 * hours) - (60 * minutes));
     let ret: string = "";
     if (hours > 0) ret += hours + " ساعت ";
     if (minutes > 0) {
