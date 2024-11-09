@@ -2,19 +2,19 @@ import { DeviceService } from '../../services/device.service';
 import { MenuService } from '../../services/menu.service';
 import { CommonModule } from '@angular/common';
 import { Component, Input, TemplateRef, inject } from '@angular/core';
-import { NgbModule, NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
+import { NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
 import { MenuItemData } from '../../models/bootstrap/menu-item-data.model';
 import { AuthService } from '../../services/auth.service';
-import { LoginBarComponent } from "../login-bar/login-bar.component";
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
 import { IconsModule } from './../icons/icons.module';
+import { SubmenuItemData } from '../../models/bootstrap/submenu-item-data.model';
 
 @Component({
     selector: 'app-menu-bar',
     standalone: true,
     templateUrl: './menu-bar.component.html',
     styles: `bi {display: inline-block; width: 18px; height: 18px}`,
-    imports: [ NgbModule, CommonModule, LoginBarComponent, NgbCollapseModule, IconsModule ]
+    imports: [ CommonModule, NgbCollapseModule, IconsModule ]
 })
 export class MenuBarComponent {
   menus: Array<MenuItemData> = [];
@@ -32,11 +32,26 @@ export class MenuBarComponent {
     }
   }
 
-  mobileMenuClick(menu: any) {
+  mobileMenuClick(menu: any, pmenu: any, psmenu: any) {
     if (menu.link) {
       this.menuService.menuClick(menu);
       this.offcanvasService.dismiss('menu selected');
     } else {
+      if (!menu.showmenu) {
+        if (pmenu === null && psmenu === null) {
+          for (let i = 0; i < this.menus.length; i++) {
+            if (this.menus[i].hasSubmenus) {
+              this.menus[i].showmenu = false;
+            }
+          }
+        } else if (pmenu !== null) {
+          for (let j = 0; j < pmenu.submenus.length; j++) {
+            if (pmenu.submenus[j].hasSubmenus) {
+              pmenu.submenus[j].showmenu = false;
+            }
+          }
+        }
+      }
       menu.showmenu = !menu.showmenu;
     }
   }
