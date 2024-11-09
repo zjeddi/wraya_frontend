@@ -1,0 +1,25 @@
+.SearchPanel {
+    text-align: center
+}
+
+.CategoryPanel {
+    width: 30%;
+    vertical-align: top;
+}
+
+.LibItemsPanel {
+    width: 69%;
+    overflow: hidden;
+    vertical-align: top;
+}
+
+bi {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+}
+
+.BookPdf {
+    text-decoration: underline; 
+    font-size: 1.1em;
+}

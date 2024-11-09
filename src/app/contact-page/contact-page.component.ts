@@ -1,6 +1,6 @@
 import { WebService } from './../services/web.service';
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { AuthService } from '../services/auth.service';
 import { DeviceService } from '../services/device.service';
 import { UtilService } from '../services/util.service';
@@ -14,7 +14,7 @@ import { FormsModule, NgForm } from '@angular/forms';
     imports: [CommonModule, FormsModule]
 })
 
-export class ContactPageComponent implements OnInit {
+export class ContactPageComponent implements OnChanges {
     @Input() type!: string;
     ispublic!: boolean;
     screenMode: string = "";
@@ -41,7 +41,7 @@ export class ContactPageComponent implements OnInit {
         }
     }    
 
-    ngOnInit() {
+    ngOnChanges() {
         this.screenMode = this.deviceService.screenMode;
         this.utilService.setPageVisibleColumns(false, false, true, false, false);
     }

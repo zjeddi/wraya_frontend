@@ -1,33 +1,36 @@
-<div class="panel panel-default">
-    <div style="text-align: center" class="panel-heading">
-        <form name="library.searchform" (submit)="searchLibrary()" class="form-inline">
+<div class="card panel-default">
+    <div class="SearchPanel card-header">
+        <form #libForm="ngForm" (submit)="searchLibrary()" class="form-inline">
             <div class="input-group">
                 <span class="input-group-btn">
-                    <select class="form-control" ng-model="library.search.subject" style="width: 100px">
+                    <select class="form-control" name="subject" [(ngModel)]="subject" style="width: 100px">
                         <option value='All'>همه موارد</option>
                         <option value='Title'>عنوان</option>
                         <option value='Keyword'>کلمات کليدی</option>
-                        <option value='Author'>{{(library.type === 'Book' ? 'نويسنده' : 'پديد آورنده')}}</option>
-                        <option *ngIf="(library.type === 'Book')" value='Translator'>مترجم</option>
-                        <option *ngIf="(library.type === 'Book')" value='Publisher'>انتشارات</option>
+                        <option value='Author'>{{(type === 'Book' ? 'نويسنده' : 'پديد آورنده')}}</option>
+                        <option *ngIf="(type === 'Book')" value='Translator'>مترجم</option>
+                        <option *ngIf="(type === 'Book')" value='Publisher'>انتشارات</option>
                     </select>
                 </span>
-                <input safe-persian class="form-control" placeholder="عبارت جستجو" type="text" required ngModel="library.search.text" style="width:150px" />
+                <input safe-persian class="form-control" placeholder="عبارت جستجو" type="text" required name="text" [(ngModel)]="text" style="width:150px" />
                 <span class="input-group-btn">
                     <button type="submit" class="btn btn-default">جستجو</button>
                 </span>
             </div>
         </form>
     </div>
-    <div class="panel-body">
-        <div class="pull-right" style="width: 30%; vertical-align: top">
-            <h5 *ngFor="let group of library.fgroups" *ngIf="(group.type == library.typecode)">
-                <span class="glyphicon glyphicon-th">&nbsp;</span><a [href]="Lib/{{library.type}}/EBGroup/{{group.etitle}}/0">{{group.ftitle}}</a>
-            </h5>
+    <div class="card-body">
+        <div class="CategoryPanel pull-right">
+            @for (group of groups; track $index) {
+                <h5 *ngIf="(group.type == typecode)">
+                    <bi name="book-half"></bi>
+                    <a [routerLink]="['Lib/{{library.type}}/EBGroup/{{group.etitle}}/0']">{{group.ftitle}}</a>
+                </h5>
+            }
         </div>
-        @if (library.books.length > 0) {
-            <div class="pull-left" style="width: 69%; overflow: hidden; vertical-align: top;" *ngIf="library.books.length > 0">
-                <div *ngFor="let book of library.books" class="{{library.type}}" tooltip="{{book.abstract}}" ng-click="download({{book.pdf}})">
+        @if (library.items.length > 0) {
+            <div class="pull-left LibItemsPanel">
+                <div *ngFor="let book of library.items" [class]="type" (click)="download(book.pdf)">
                     <div class="code">
                         <span>{{book.code}}</span>
                     </div>
@@ -35,26 +38,26 @@
                         {{book.author}}
                     </div>
                     <div>
-                        <a style="text-decoration: underline; font-size: 1.1em" href="{{book.pdf}}" *ngIf="book.pdf" target="_blank">{{book.title}}</a>
+                        <a class="BookPdf" [href]="book.pdf" *ngIf="book.pdf" target="_blank">{{book.title}}</a>
                         <span *ngIf="!book.pdf">{{book.title}}</span>
                     </div>
-                    <div *ngIf="(book.translator && library.type === 'Book')" class="translator">
+                    <div *ngIf="(book.translator && type === 'Book')" class="translator">
                         <label>مترجم:</label><span>{{book.translator}}</span>
                     </div>
-                    <div *ngIf="(book.publisher && library.type === 'Book')" class="publisher">
+                    <div *ngIf="(book.publisher && type === 'Book')" class="publisher">
                         <label>انتشارات:</label><span>{{book.publisher}}</span>
-                        <span *ngIf="(book.publishyear != '0' && library.type === 'Book')" class="publishyear">{{::book.publishyear}}</span>
+                        <span *ngIf="(book.publishYear > 0 && type === 'Book')" class="publishyear">{{book.publishYear}}</span>
                     </div>
-                    <div *ngIf="(book.diooni && library.type === 'Book' )" class="diooni">
+                    <div *ngIf="(book.diooni && type === 'Book')" class="diooni">
                         <label>رده یندی:</label><span>{{book.diooni}}</span>
                     </div>
                 </div>
             </div>
-        } @else if (booksreceived) {
+        } @else if (itemsreceived) {
             <app-no-item-found></app-no-item-found>
         }
     </div>
-    <div class="panel-footer" *ngIf="(library.paging.pageCount > 1)">
-        <div navigation-page info="library.paging"></div>
+    <div class="card-footer" *ngIf="(paging.count > 1)">
+        <app-pagination [info]="paging"></app-pagination>
     </div>
 </div>

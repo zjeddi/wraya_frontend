@@ -23,7 +23,7 @@ export class WebService {
     private utilService: UtilService,
     private deviceService: DeviceService) { }
 
-  private httpData(func: string, param1: string, val1: string, param2: string, val2: string): HttpGetData {
+  private httpData(func: string, param1: string, val1: string, param2: string, val2: string, param3: string, val3: string): HttpGetData {
     const url = environment.apiPathRoot + "Api.aspx";
     const devParams: HttpParams = new HttpParams()
       .set("Function", func)
@@ -32,6 +32,7 @@ export class WebService {
       .set("wt", this.authService.user.token)
       .set(param1 ? param1: "a1", val1)
       .set(param2 ? param2: "a2", val2)
+      .set(param3 ? param3: "a3", val3)
 
     const prodParams: HttpParams = new HttpParams()
       .set("Function", func)
@@ -89,77 +90,82 @@ export class WebService {
   }
   
   getBootStrapData() {
-    let httpData = this.httpData("Bootstrap", "", "", "", "");
+    let httpData = this.httpData("Bootstrap", "", "", "", "", "", "");
     return this.getData(httpData);
   }
 
   getContent(id: string) {
-    let httpData = this.httpData("Content", "id", id, "", "");
+    let httpData = this.httpData("Content", "id", id, "", "", "", "");
     return this.getData(httpData);
   }
 
   getContents(type: string, page: number) {
-    let httpData = this.httpData("Contents", "Group", type, "Page", page.toString());
+    let httpData = this.httpData("Contents", "Group", type, "Page", page.toString(), "", "");
     return this.getData(httpData);
   }
 
   getStaffList(type: string) {
-    let httpData = this.httpData("Staff", "Stype", type, "", "");
+    let httpData = this.httpData("Staff", "Stype", type, "", "", "", "");
     return this.getData(httpData);
   }
 
   getAlbumData(loadCat: number, category: string) {
-    let httpData = this.httpData("Album", "Cat", category, "loadCat", loadCat.toString());
+    let httpData = this.httpData("Album", "Cat", category, "loadCat", loadCat.toString(), "", "");
     return this.getData(httpData);
   }
 
   getExams(type: string) {
-    let httpData = this.httpData("Exams", "EType", type, "", "");
+    let httpData = this.httpData("Exams", "EType", type, "", "", "", "");
     return this.getData(httpData);
   }
 
   getMessages() {
-    let httpData = this.httpData("SMessages", "startId", "0", "", "");
+    let httpData = this.httpData("SMessages", "startId", "0", "", "", "", "");
     return this.getData(httpData);
   }
 
   getIntroduce(target: string) {
-    let httpData = this.httpData("Introduce", "Target", target, "", "");
+    let httpData = this.httpData("Introduce", "Target", target, "", "", "", "");
     return this.getData(httpData);
   }
 
   deleteMessage(msgId: number) {
-    let httpData = this.httpData("DeleteMsg", "messageId", msgId.toString(), "", "");
+    let httpData = this.httpData("DeleteMsg", "messageId", msgId.toString(), "", "", "", "");
     return this.getData(httpData);
   }
 
   getNoExercises() {
-    let httpData = this.httpData("SNoExercise", "", "", "", "");
+    let httpData = this.httpData("SNoExercise", "", "", "", "", "", "");
     return this.getData(httpData);
   }
 
   getKarbargs() {
-    let httpData = this.httpData("SKarbarg", "", "", "", "");
+    let httpData = this.httpData("SKarbarg", "", "", "", "", "", "");
     return this.getData(httpData);
   }
 
   getReports(type: string) {
-    let httpData = this.httpData("S" + type, "", "", "", "");
+    let httpData = this.httpData("S" + type, "", "", "", "", "", "");
     return this.getData(httpData);
   }
 
   getDisiplineReports(type: string) {
-    let httpData = this.httpData("ListDiscipline", "CType", type, "", "");
+    let httpData = this.httpData("ListDiscipline", "CType", type, "", "", "", "");
     return this.getData(httpData);
   }
 
   getCalendar() {
-    let httpData = this.httpData("SExeCalender", "", "", "", "");
+    let httpData = this.httpData("SExeCalender", "", "", "", "", "", "");
     return this.getData(httpData);
   }
 
   getExam(id: string) {
-    let httpData = this.httpData("TestExam", "EID", id, "", "");
+    let httpData = this.httpData("TestExam", "EID", id, "", "", "", "");
+    return this.getData(httpData);
+  }
+
+  getLibItems(type: string, cat: string, search: string, page: any) {
+    let httpData = this.httpData(type, "Cat", cat, "Search", search, "Page", page);
     return this.getData(httpData);
   }
 

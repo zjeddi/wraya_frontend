@@ -7,7 +7,6 @@ import { MenuItemData } from '../../models/bootstrap/menu-item-data.model';
 import { AuthService } from '../../services/auth.service';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
 import { IconsModule } from './../icons/icons.module';
-import { SubmenuItemData } from '../../models/bootstrap/submenu-item-data.model';
 
 @Component({
     selector: 'app-menu-bar',
