@@ -21,7 +21,7 @@
                     در مدت پاسخگويی هرگز از کليد F5 يا refresh که صفحه را دوباره بارگذاری می کنند استفاده نکنيد.
                 </div>
             </div>
-            <button (click)="starexam()" class="StartBtn btn btn-lg btn-primary pull-left"> شروع </button>
+            <button (click)="startExam()" class="StartBtn btn btn-lg btn-primary pull-left"> شروع </button>
         </div>
     } @else {
         <div>
@@ -36,8 +36,8 @@
                 <div class="ConfirmPanel card-body">
                     <div class="ConfirmText text-info">آيا ميخواهيد پاسخها را ارسال کنيد؟</div>
                     <div>
-                        <button class="ConfirmOkBtn btn btn-success" (click)="submitAnswers()">بله</button>
-                        <button class="ConfirmCancelBtn btn btn-warning" (click)="closeConfirmBox()">خير</button>
+                        <button class="ConfirmOkBtn btn btn-lg btn-success" (click)="submitAnswers()">بله</button>
+                        <button class="ConfirmCancelBtn btn-lg btn btn-warning" (click)="closeConfirmBox()">خير</button>
                     </div>
                 </div>
             </div>
@@ -83,12 +83,12 @@
                             <div *ngIf="(exam.status === 'Active')">
                                 <div class="ExamComment">{{exam.comment}}</div>
                                 <div class="TimerContainer">
-                                    <div class="RemainingTime" style="{{'color:' + reminderSpanColor }}">زمان باقيمانده : {{reminderSpan}}</div>
+                                    <div class="RemainingTime" [style.color]="reminderSpanColor">زمان باقيمانده : {{reminderSpan}}</div>
                                 </div>
                                 <div style="display: none">
-                                    <input [(ngModel)]="exam.spanedTime" type="text" value="0" />
-                                    <input [(ngModel)]="exam.time" type="text" />
-                                    <input [(ngModel)]="exam.startTime" type="text" />
+                                    <input name="spanedTime" [(ngModel)]="exam.spanedTime" type="text" value="0" />
+                                    <input name="time" [(ngModel)]="exam.time" type="text" />
+                                    <input name="startTime" [(ngModel)]="exam.startTime" type="text" />
                                 </div>
                             </div>
                             <div *ngIf="(exam.status !== 'Active')">

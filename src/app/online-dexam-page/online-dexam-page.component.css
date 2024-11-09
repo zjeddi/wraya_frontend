@@ -3,7 +3,7 @@
     margin: 10px auto;
 }
 
-.OnlineExamInfo .panel {
+.OnlineExamInfo .card {
     background-color: transparent;
     margin: 17px;
     font-weight: bold;
@@ -78,9 +78,18 @@
     max-height: 800px;
 }
 
-.SubmitAnswerBtn {
-    margin: 10px;
+.AnswerBtn {
+    margin: 10px 0 10px 10px;
     width: 150px;
+}
+
+.DeleteAnswerBtn {
+    width: 100px;
+}
+
+.SubmitAnswerBtn {
+    margin: 10px 0 10px 10px;
+    width: 260px;
 }
 
 .GradeLabel {
@@ -129,16 +138,11 @@
 }
 
 .TimerContainer {
-    margin: 0px 10px;
+    margin: 0px 10px 10px 10px;
 }
 
 .RemainingTime {
     pointer-events: none;
-}
-
-.TimerProgress {
-    width: 200px;
-    margin-right: 10px;
 }
 
 .QuestionContainer {

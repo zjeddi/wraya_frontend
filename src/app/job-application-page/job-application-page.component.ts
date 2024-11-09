@@ -1,3 +1,4 @@
+import { JobApplication } from './../models/application/job-application.model';
 import { SafePersianDirective } from './../directives/safe-persian.directive';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -14,7 +15,6 @@ import { SessionService } from '../services/session.service';
 import { ConstantService } from '../services/constant.service';
 import { NgxImageCompressService } from 'ngx-image-compress';
 import { EducationSelectComponent } from "../templates/education-select/education-select.component";
-import { JobApplication } from '../models/application/job-application.model';
 
 @Component({
     selector: 'app-job-application-page',
@@ -29,7 +29,7 @@ export class JobApplicationPageComponent implements OnInit {
   imgResult: string = "";
   imgResultAfterCompression: string = "";
   imgResultBeforeCompression: string = "";
-  japp!: JobApplication;
+  japp: JobApplication = new JobApplication();
 
   constructor(private imageCompress: NgxImageCompressService,
     private constantService: ConstantService,

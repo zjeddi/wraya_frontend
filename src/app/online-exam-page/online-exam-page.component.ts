@@ -5,7 +5,7 @@ import { UtilService } from './../services/util.service';
 import { ConstantService } from './../services/constant.service';
 import { WebService } from '../services/web.service';
 import { DateService } from '../services/date.service';
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { ExamInfo } from '../models/exam/exam-info.model';
@@ -18,7 +18,7 @@ import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
   templateUrl: './online-exam-page.component.html',
   styleUrl: './online-exam-page.component.css'
 })
-export class OnlineExamPageComponent {
+export class OnlineExamPageComponent implements OnChanges {
   exam: ExamInfo = new ExamInfo();
   qfileUrl!: SafeUrl;
 
@@ -88,7 +88,7 @@ export class OnlineExamPageComponent {
     );
   }
 
-  async starexam() {
+  async startExam() {
     this.introduction = false;
     await this.webService.getExam(this.id).subscribe(
       response => {
@@ -270,7 +270,7 @@ export class OnlineExamPageComponent {
     }
   }
 
-  ngOnInit() {
+  ngOnChanges() {
     this.screenMode = this.deviceService.screenMode;
     if (this.screenMode === "xs") {
       this.questionFileFrameHeight = "400px";
@@ -284,7 +284,7 @@ export class OnlineExamPageComponent {
 
     if (this.intro === "0") {
       this.introduction = false;
-      this.starexam();
+      this.startExam();
     }
   }
 }

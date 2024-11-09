@@ -13,7 +13,7 @@
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
                         <label><app-star-tag></app-star-tag>نام</label>
-                        <input app-safe-persian class="form-control" type="text" name="name" [(ngModel)]="japp.name" [style.width] = "control.inputboxwidth" maxlength="25" required />
+                        <input app-safe-persian class="form-control" type="text" name="uname" [(ngModel)]="japp.name" [style.width] = "control.inputboxwidth" maxlength="25" required />
                         <label><app-star-tag></app-star-tag>نام خانوادگي</label>
                         <input app-safe-persian class="form-control" type="text" name="family" [(ngModel)]="japp.family" [style.width] = "control.inputboxwidth" maxlength="25" required />
                     </div>
@@ -78,7 +78,7 @@
                         <label style="width:90px">تحصيلات همسر</label>
                         <app-education-select name="spedu" [(ngModel)]="japp.spedu" style="width: 110px"></app-education-select>
                         <label style="width:60px">شغل همسر</label>
-                        <input app-safe-persian class="form-control" type="text" [(ngModel)]="japp.spjob" style="width: 110px" maxlength="25" />
+                        <input app-safe-persian class="form-control" type="text" name="spjob" [(ngModel)]="japp.spjob" style="width: 110px" maxlength="25" />
                     </div>
                 </div>
             </div>

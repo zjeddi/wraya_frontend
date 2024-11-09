@@ -124,6 +124,11 @@ export class ConstantService {
   };
   
   public images = {
+      exam: {
+        maxwidth: 1000, 
+        maxheight: 1400, 
+        quality: 65 
+      },
       personely: { 
         maxwidth: 200, 
         maxheight: 300, 

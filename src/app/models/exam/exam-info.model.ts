@@ -27,5 +27,4 @@ export class ExamInfo extends ExamSubmitAnswerResult{
     answerimage6: any;
     answerimage7: any;
     answerimage8: any;
-    
 }

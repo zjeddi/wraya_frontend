@@ -1,167 +1,166 @@
-<!--<div class="OnlineExam">
-    @if (introduce) {
-        <div class="panel-group OnlineExamInfo">
-            <div class="panel panel-warning">
-                <div class="panel-heading">
+<ng-template #answerModal let-modal>
+    <div class="modal-header">
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body" style="min-height: 400px">
+        <iframe frameborder="0" [src]="answerFilelink" style="width:100%; min-height:380px"></iframe>
+    </div>
+</ng-template>    
+<div class="OnlineExam">
+    @if (introduction) {
+        <div class="container OnlineExamInfo">
+            <div class="card">
+                <div class="card-header bg-warning">
                     به هيچ وجه قبل از ارسال پاسخها صفحه را نبنديد.
                 </div>
             </div>
-            <div class="panel panel-warning">
-                <div class="panel-heading">
+            <div class="card">
+                <div class="card-header bg-warning">
                     ممکن است بارگذاری سوالات کمی طول بکشد. به همين دليل تا بارگزاری کامل سوالات صبر کنيد و پنجره را نبنديد.
                 </div>
             </div>
-            <div class="panel panel-danger">
-                <div class="panel-heading">
+            <div class="card">
+                <div class="card-header bg-danger">
                     در مدت پاسخگويی هرگز از کليد <span dir="ltr" lang="en">F5</span> يا refresh که صفحه را دوباره بارگذاری می کنند استفاده نکنيد.
                 </div>
             </div>
-            <button (onClick)="startExam()" class="StartBtn btn btn-lg btn-primary pull-left"> شروع </button>
+            <button (click)="startExam()" class="StartBtn btn btn-lg btn-primary pull-left"> شروع </button>
         </div>
     } @else {
         <div>
-            <div [hidden]="!warningBox">
-                <div class="WarningPanel modal-body">
+            <div [hidden]="!warningBox" class="card">
+                <div class="WarningPanel card-body">
                     <div *ngIf="warningType === 'waiting'" class="Loading">&nbsp;</div>
                     <div class="WarningText text-{{warningType}}">{{warning}}</div>
-                    <button [hidden]="warningType !== 'warning'" class="WarningBtn btn btn-{{warningType}}" (onClick)="warningBox()">تاييد</button>
+                    <button [hidden]="warningType !== 'warning'" class="WarningBtn btn btn-{{warningType}}" (click)="closeWarningBox()">تاييد</button>
                 </div>
             </div>
             <div [hidden]="!confirmBox || warningBox">
-                <div class="ConfirmPanel modal-body">
+                <div class="ConfirmPanel card-body">
                     <div class="ConfirmText text-info">آيا ميخواهيد پاسخها را ارسال کنيد؟</div>
-                    <div class="modal-footer">
-                        <button class="ConfirmOkBtn btn btn-success" (onClick)="submitAnswers()">بله</button>
-                        <button class="ConfirmCancelBtn btn btn-warning" (onClick)="confirmBox()">خير</button>
+                    <div>
+                        <button class="ConfirmOkBtn btn btn-lg btn-success" (click)="submitAnswers()">بله</button>
+                        <button class="ConfirmCancelBtn btn btn-lg btn-warning" (click)="closeConfirmBox()">خير</button>
                     </div>
                 </div>
             </div>
             <div [hidden]="confirmBox || warningBox">
-                <form id="testExamForm">
+                <form #tesexamForm="ngForm">
                     <div id="Wrapper">
-                        <div *ngIf="exam.Msg !== ''"><h2 class="HeaderMessage text-danger">{{exam.Msg}}</h2></div>
-                        <div id="answerDiv" *ngIf="showOptionsPanel" class="panel-group">
-                            <div class="panel panel-default">
-                                <div class="panel-heading panel-primary" *ngIf="exam.feedback !== '0' && exam.Grade != ''">
+                        <div *ngIf="msg">
+                            <h2 class="HeaderMessage text-danger">{{msg}}</h2>
+                        </div>
+                        <div id="answerDiv" *ngIf="showOptionsPanel" class="container">
+                            <div class="card card-default">
+                                <div class="card-header card-primary" *ngIf="exam.feedback != 0 && exam.grade">
                                     <label>نمره :</label>
-                                    <label class="GradeLabel">{{exam.Grade}}</label>
+                                    <label class="GradeLabel">{{exam.grade}}</label>
                                 </div>
-                                <div class="panel-body" *ngIf="exam.submitDate != ''">
+                                <div class="card-body" *ngIf="exam.submitDate">
                                     <label> تاريخ ارسال : {{exam.submitDate}}</label>
                                 </div>
-                                <div class="panel-body" *ngIf="exam.Type === 'DExam' && exam.answerTime != ''">
-                                    <label> مدت پاسخ : {{exam.answerTime}}</label>
+                                <div class="card-body" *ngIf="exam.type === 'DExam' && answerTime">
+                                    <label> مدت پاسخ : {{answerTime}}</label>
                                 </div>
-                                <div class="panel-body" *ngIf="exam.Answers ||  exam.answerFile">
-                                    <button *ngIf="exam.Answers && exam.feedback === '2'" class="ShowAnswersBtn btn btn-info" (onClick)="showExamAnswers()">پاسخهای شما</button>
-                                    <button *ngIf="exam.Answers" class="ShowQuestionsBtn btn btn-primary" (onClick)="showQuestions()">سوالها</button>
-                                    <button *ngIf="exam.answerFile" class="ShowTrueAnswersBtn btn btn-success" (onClick)="showExamAnswers()">پاسخنامه</button>
+                                <div class="card-body" *ngIf="exam.sanswers ||  exam.answerFile">
+                                    <button *ngIf="exam.sanswers && exam.feedback === 2" class="ShowAnswersBtn btn btn-info" (click)="showUserAnswers(answerModal)">پاسخهای شما</button>
+                                    <button *ngIf="exam.sanswers" class="ShowQuestionsBtn btn btn-primary" (click)="showQuestions()">سوالها</button>
+                                    <button *ngIf="exam.answerFile" class="ShowTrueAnswersBtn btn btn-success" (click)="showExamAnswers(answerModal)">پاسخنامه</button>
                                 </div>
                             </div>
-                            <div *ngIf="(exam.status === 'Active' && !disableSubmit)" class="panel panel-default">
-                                <div class="panel-heading">
+                            <div *ngIf="(exam.status === 'Active' && !disableSubmit)" class="card card-default">
+                                <div class="card-header bg-info">
                                     <ul>
                                         <li>لطفا پاسخها را حداکثر در هشت برگ بنويسيد و پس از اتمام از آنها عکس گرفته و از طريق اين بخش ارسال نماييد</li>
                                         <li>سعی کنيد تصاوير را به صورت عمودی (Portrait) بگيريد تا تصحيح آنها هم راحتتر باشد</li>
                                         <li>اگر ميخواهيد تصويری را تغيير دهيد، کافی است گزينه انتخاب فايل را بزنيد و يک عکس جديد را انتخاب کنيد</li>
                                     </ul>
                                 </div>
-                                <div class="panel-body">
+                                <div class="card-body">
                                     <div class="form-group form-inline">
-                                        <label class="AnswerImageLabel">تصوير يک پاسخ</label>
-                                        <input id="answerFile1" ng-disabled="exam.disableOptions" class="form-control" type="file" accept="image/*" ngModel="exam.answerimage1" image="exam.answerimage1" resize-max-width="{{exam.control.maxanswerimgwidth}}" resize-max-height="{{exam.control.maxanswerimgheight}}" resize-quality="{{exam.control.answerimgquality}}" resize-type="image/jpg" ng-image-compress />
-                                        <div class="AnswerImageContaier" *ngIf="exam.answerimage1.compressed.dataURL">
-                                            <span class="DelIcon glyphicon glyphicon-trash" title="حذف تصوير" (onClick)="deleteAnswerImage('1')">&nbsp;</span>
-                                            <img id="uploadedimage1" [src]="exam.answerimage1.compressed.dataURL" />
+                                        <button class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(1)">تصوير يک پاسخ</button>
+                                        <button class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('1')" *ngIf="img1AfterCompression">حذف تصوير</button>
+                                        <div class="AnswerImageContaier" *ngIf="img1AfterCompression">
+                                            <img [src]="img1AfterCompression" id="uploadedimage1" />
                                         </div>
                                     </div>
                                     <div class="form-group form-inline">
-                                        <label class="AnswerImageLabel">تصوير دو پاسخ</label>
-                                        <input id="answerFile2" ng-disabled="exam.disableOptions" class="form-control" type="file" accept="image/*" ngModel="exam.answerimage2" image="exam.answerimage2" resize-max-width="{{exam.control.maxanswerimgwidth}}" resize-max-height="{{exam.control.maxanswerimgheight}}" resize-quality="{{exam.control.answerimgquality}}" resize-type="image/jpg" ng-image-compress />
-                                        <div class="AnswerImageContaier" *ngIf="exam.answerimage2.compressed.dataURL">
-                                            <span class="DelIcon glyphicon glyphicon-trash" title="حذف تصوير" (onClick)="deleteAnswerImage('2')">&nbsp;</span>
-                                            <img id="uploadedimage2" [src]="exam.answerimage2.compressed.dataURL" />
+                                        <button class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(2)">تصوير دو پاسخ</button>
+                                        <button class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('2')" *ngIf="img2AfterCompression">حذف تصوير</button>
+                                        <div class="AnswerImageContaier" *ngIf="img2AfterCompression">
+                                            <img [src]="img2AfterCompression" id="uploadedimage2" />
                                         </div>
                                     </div>
                                     <div class="form-group form-inline">
-                                        <label class="AnswerImageLabel">تصوير سه پاسخ</label>
-                                        <input id="answerFile3" [disabled]="disableOptions" class="form-control" type="file" accept="image/*" ngModel="exam.answerimage3" image="exam.answerimage3" resize-max-width="{{exam.control.maxanswerimgwidth}}" resize-max-height="{{exam.control.maxanswerimgheight}}" resize-quality="{{exam.control.answerimgquality}}" resize-type="image/jpg" ng-image-compress />
-                                        <div class="AnswerImageContaier" *ngIf="exam.answerimage3.compressed.dataURL">
-                                            <span class="DelIcon glyphicon glyphicon-trash" title="حذف تصوير" (onClick)="deleteAnswerImage('3')">&nbsp;</span>
-                                            <img id="uploadedimage3" [src]="exam.answerimage3.compressed.dataURL" />
+                                        <button class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(3)">تصوير سه پاسخ</button>
+                                        <button class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('3')" *ngIf="img3AfterCompression">حذف تصوير</button>
+                                        <div class="AnswerImageContaier" *ngIf="img3AfterCompression">
+                                            <img [src]="img3AfterCompression" id="uploadedimage3" />
                                         </div>
                                     </div>
                                     <div class="form-group form-inline">
-                                        <label class="AnswerImageLabel">تصوير چهار پاسخ</label>
-                                        <input id="answerFile4" [disabled]="disableOptions" class="form-control" type="file" accept="image/*" ngModel="exam.answerimage4" image="exam.answerimage4" resize-max-width="{{exam.control.maxanswerimgwidth}}" resize-max-height="{{exam.control.maxanswerimgheight}}" resize-quality="{{exam.control.answerimgquality}}" resize-type="image/jpg" ng-image-compress />
-                                        <div class="AnswerImageContaier" *ngIf="exam.answerimage4.compressed.dataURL">
-                                            <span class="DelIcon glyphicon glyphicon-trash" title="حذف تصوير" (onClick)="deleteAnswerImage('4')">&nbsp;</span>
-                                            <img id="uploadedimage4" [src]="exam.answerimage4.compressed.dataURL" />
+                                        <button class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(4)">تصوير چهار پاسخ</button>
+                                        <button class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('4')" *ngIf="img4AfterCompression">حذف تصوير</button>
+                                        <div class="AnswerImageContaier" *ngIf="img4AfterCompression">
+                                            <img [src]="img4AfterCompression" id="uploadedimage4" />
                                         </div>
                                     </div>
                                     <div class="form-group form-inline">
-                                        <label class="AnswerImageLabel">تصوير پنج پاسخ</label>
-                                        <input id="answerFile5" [disabled]="disableOptions" class="form-control" type="file" accept="image/*" ngModel="exam.answerimage5" image="exam.answerimage5" resize-max-width="{{exam.control.maxanswerimgwidth}}" resize-max-height="{{exam.control.maxanswerimgheight}}" resize-quality="{{exam.control.answerimgquality}}" resize-type="image/jpg" ng-image-compress />
-                                        <div class="AnswerImageContaier" *ngIf="exam.answerimage5.compressed.dataURL">
-                                            <span class="DelIcon glyphicon glyphicon-trash" title="حذف تصوير" (onClick)="deleteAnswerImage('5')">&nbsp;</span>
-                                            <img id="uploadedimage5" [src]="exam.answerimage5.compressed.dataURL" />
+                                        <button class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(5)">تصوير پنج پاسخ</button>
+                                        <button class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('5')" *ngIf="img5AfterCompression">حذف تصوير</button>
+                                        <div class="AnswerImageContaier" *ngIf="img5AfterCompression">
+                                            <img [src]="img5AfterCompression" id="uploadedimage5" />
                                         </div>
                                     </div>
                                     <div class="form-group form-inline">
-                                        <label class="AnswerImageLabel">تصوير شش پاسخ</label>
-                                        <input id="answerFile6" [disabled]="disableOptions" class="form-control" type="file" accept="image/*" ngModel="exam.answerimage6" image="exam.answerimage6" resize-max-width="{{exam.control.maxanswerimgwidth}}" resize-max-height="{{exam.control.maxanswerimgheight}}" resize-quality="{{exam.control.answerimgquality}}" resize-type="image/jpg" ng-image-compress />
-                                        <div class="AnswerImageContaier" *ngIf="exam.answerimage6.compressed.dataURL">
-                                            <span class="DelIcon glyphicon glyphicon-trash" title="حذف تصوير" (onClick)="deleteAnswerImage('6')">&nbsp;</span>
-                                            <img id="uploadedimage6" [src]="exam.answerimage6.compressed.dataURL" />
+                                        <button class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(6)">تصوير شش پاسخ</button>
+                                        <button class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('6')" *ngIf="img6AfterCompression">حذف تصوير</button>
+                                        <div class="AnswerImageContaier" *ngIf="img6AfterCompression">
+                                            <img [src]="img6AfterCompression" id="uploadedimage6" />
                                         </div>
                                     </div>
                                     <div class="form-group form-inline">
-                                        <label class="AnswerImageLabel">تصوير هفت پاسخ</label>
-                                        <input id="answerFile7" [disabled]="disableOptions" class="form-control" type="file" accept="image/*" ngModel="exam.answerimage7" image="exam.answerimage7" resize-max-width="{{exam.control.maxanswerimgwidth}}" resize-max-height="{{exam.control.maxanswerimgheight}}" resize-quality="{{exam.control.answerimgquality}}" resize-type="image/jpg" ng-image-compress />
-                                        <div class="AnswerImageContaier" *ngIf="exam.answerimage7.compressed.dataURL">
-                                            <span class="DelIcon glyphicon glyphicon-trash" title="حذف تصوير" (onClick)="deleteAnswerImage('7')">&nbsp;</span>
-                                            <img id="uploadedimage7" [src]="exam.answerimage7.compressed.dataURL" />
+                                        <button class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(7)">تصوير هفت پاسخ</button>
+                                        <button class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('7')" *ngIf="img7AfterCompression">حذف تصوير</button>
+                                        <div class="AnswerImageContaier" *ngIf="img7AfterCompression">
+                                            <img [src]="img7AfterCompression" id="uploadedimage7" />
                                         </div>
                                     </div>
                                     <div class="form-group form-inline">
-                                        <label class="AnswerImageLabel">تصوير هشت پاسخ</label>
-                                        <input id="answerFile8" [disabled]="disableOptions" class="form-control" type="file" accept="image/*" ngModel="exam.answerimage8" image="exam.answerimage8" resize-max-width="{{exam.control.maxanswerimgwidth}}" resize-max-height="{{exam.control.maxanswerimgheight}}" resize-quality="{{exam.control.answerimgquality}}" resize-type="image/jpg" ng-image-compress />
-                                        <div class="AnswerImageContaier" *ngIf="exam.answerimage8.compressed.dataURL">
-                                            <span class="DelIcon glyphicon glyphicon-trash" title="حذف تصوير" (onClick)="deleteAnswerImage('8')">&nbsp;</span>
-                                            <img id="uploadedimage8" [src]="exam.answerimage8.compressed.dataURL" />
+                                        <button class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(8)">تصوير هشت پاسخ</button>
+                                        <button class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('8')" *ngIf="img8AfterCompression">حذف تصوير</button>
+                                        <div class="AnswerImageContaier" *ngIf="img8AfterCompression">
+                                            <img [src]="img8AfterCompression" id="uploadedimage8" />
                                         </div>
                                     </div>
-                                    <button class="SubmitAnswerBtn btn btn-primary btn-lg pull-left" *ngIf="(exam.status === 'Active')" [disabled]="disableSubmit" (onClick)="openConfirmBox()">ارسال تصوير پاسخها</button>
+                                    <button class="SubmitAnswerBtn btn btn-primary btn-lg pull-left" *ngIf="(exam.status === 'Active')" [disabled]="disableSubmit" (click)="openConfirmBox()">ارسال تصوير پاسخها</button>
                                 </div>
                             </div>
                         </div>
                         <div id="questionDiv" *ngIf="showQuestionPanel">
-                            <div class="ExamTitle">{{exam.Title}}</div>
+                            <div class="ExamTitle">{{exam.title}}</div>
                             <div *ngIf="(exam.status === 'Active')">
-                                <div class="ExamComment">{{exam.Comment}}</div>
-                                <div class="TimerContainer" *ngIf="exam.Type === 'DExam'">
-                                    <div class="RemainingTime pull-right">زمان باقيمانده : {{exam.reminderSpan}}</div>
-                                    <div class="TimerProgress pull-right">
-                                        <uib-progressbar animate="false" max="100" value="exam.Progress" type="{{(exam.Progress < 50) ? (exam.Progress > 20 ? 'warning' : 'danger') : 'info'}}">{{exam.Progress}}%</uib-progressbar>
-                                    </div>
+                                <div class="ExamComment">{{exam.comment}}</div>
+                                <div class="TimerContainer" *ngIf="exam.type === 'DExam'">
+                                    <div class="RemainingTime" [style.color]="reminderSpanColor">زمان باقيمانده : {{reminderSpan}}</div>
                                 </div>
                                 <div style="display: none">
-                                    <input ngModel="exam.spanedTime" type="text" value="0" />
-                                    <input ngModel="exam.Time" type="text" />
-                                    <input ngModel="exam.startTime" type="text" />
+                                    <input name="spanedTime" [(ngModel)]="exam.spanedTime" type="text" value="0" />
+                                    <input name="time" [(ngModel)]="exam.time" type="text" />
+                                    <input name="startTime" [(ngModel)]="exam.startTime" type="text" />
                                 </div>
                             </div>
-                            <div class="QuestionContainer">
-                                <div class="AudioQuestionContainer" *ngIf="(exam.QType === 'mp3')">
+                            <div class="QuestionContainer" *ngIf="showQuestionsPanel">
+                                <div class="AudioQuestionContainer" *ngIf="(exam.questionFileType === 'mp3')">
                                     <audio controls>
-                                        <source [src]="exam.audioQuestionFileLink" type="audio/mpeg">
+                                        <source src="{{exam.questionFile}}" type="audio/mpeg">
                                     </audio>
                                 </div>
-                                <div class="JpgQuestionContainer" *ngIf="(exam.QType === 'jpg')">
-                                    <img [src]="exam.imgQuestionFileLink" />
+                                <div class="JpgQuestionContainer" *ngIf="(exam.questionFileType === 'jpg')">
+                                    <img src="{{exam.questionFile}}" />
                                 </div>
-                                <div class="PdfQuestionContainer" *ngIf="(exam.QType === 'pdf')">
-                                    <iframe [src]="exam.pdfQuestionFileLink" style="height:{{exam.questionFileFrameHeight}}" frameborder="0"></iframe>
+                                <div class="PdfQuestionContainer" *ngIf="(exam.questionFileType === 'pdf')">
+                                    <iframe [src]="qfileUrl" [style.height]="questionFileFrameHeight" frameborder="0"></iframe>
                                 </div>
                             </div>
                         </div>
@@ -170,4 +169,4 @@
             </div>
         </div>
     }
-</div>-->
+</div>

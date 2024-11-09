@@ -1,6 +1,6 @@
 export class ExamSubmitAnswerResult {
     error: string = "";
-    answerTime: number = 0;
+    answerTime: string = "";
     submitDate: string = "";
     sanswers: string = "";
     feedback: number = 0;
