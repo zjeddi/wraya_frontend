@@ -1,4 +1,3 @@
-import { bootstrapApplication } from '@angular/platform-browser';
 import { Component, inject, Input } from '@angular/core';
 import { IconsModule } from '../icons/icons.module'
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';

@@ -5,21 +5,13 @@ import { CommonModule } from '@angular/common';
 import { AuthService } from '../services/auth.service';
 import { UtilService } from '../services/util.service';
 import { StaffItem } from '../models/staff-item.model';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-staff-page',
   standalone: true,
-  imports: [CommonModule, NgbModule],
+  imports: [CommonModule],
   templateUrl: './staff-page.component.html',
-  styles: `.StaffList {text-align: center} 
-  .card{border-radius: 7px; display: inline-block; margin: 20px; width: 190px; height: 400px; max-height: 400px; overflow: hidden} 
-  .img_div {
-    overflow: hidden;
-    height: 220px;
-    width: 100%;
-  }
-  img{width: 100%}`
+  styleUrl: './staff-page.component.less'
 })
 export class StaffPageComponent implements OnChanges, AfterViewInit {
   members: Array<StaffItem> = [];
@@ -57,5 +49,12 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
 
   ngAfterViewInit() {
     this.utilService.setPageVisibleColumns(false, false, true, false, false);
+  }
+
+  memberComments(member: StaffItem) {
+    const comment = member.comment.trim();
+    if (comment) {
+      this.utilService.modalHtm(member.comment, true, "md");
+    }
   }
 }

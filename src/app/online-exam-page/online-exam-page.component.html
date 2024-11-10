@@ -21,7 +21,7 @@
                     در مدت پاسخگويی هرگز از کليد F5 يا refresh که صفحه را دوباره بارگذاری می کنند استفاده نکنيد.
                 </div>
             </div>
-            <button (click)="startExam()" class="StartBtn btn btn-lg btn-primary pull-left"> شروع </button>
+            <button (click)="startExam()" class="StartBtn btn btn-lg btn-primary float-end"> شروع </button>
         </div>
     } @else {
         <div>
@@ -69,14 +69,14 @@
                                 <tr *ngFor="let question of exam.questions" [style]="('background-color:' + question.bgcolor)">
                                     <td>
                                         <span>سوال {{question.num}}</span>
-                                        <input *ngIf="(exam.status === 'Active')" title="عدم انتخاب" name="q{{question.num}}option" type="radio" class="NoOptionRadio pull-left" [disabled]="disableOptions" value="0" (change)="markOptionRow(question.num, '0')" [(ngModel)]="question.val">
+                                        <input *ngIf="(exam.status === 'Active')" title="عدم انتخاب" name="q{{question.num}}option" type="radio" class="NoOptionRadio float-end" [disabled]="disableOptions" value="0" (change)="markOptionRow(question.num, '0')" [(ngModel)]="question.val">
                                     </td>
                                     <td class="OptionCell" *ngFor="let option2 of exam.options" [style]="((question.TAnswer == option2) && (!question.answered)) ? 'background-color:green' : ''">
                                         <input type="radio" [disabled]="disableOptions" class="OptionRadio" name="q{{question.num}}option" [value]="option2" [checked]="(option2 == 0)" (change)="markOptionRow(question.num, '1')" [(ngModel)]="question.val">
                                     </td>
                                 </tr>
                             </table>
-                            <button class="SubmitAnswerBtn btn btn-primary pull-left" *ngIf="(exam.status === 'Active')" [disabled]="disableSubmit" (click)="openConfirmBox()">ارسال پاسخها</button>
+                            <button class="SubmitAnswerBtn btn btn-primary float-end" *ngIf="(exam.status === 'Active')" [disabled]="disableSubmit" (click)="openConfirmBox()">ارسال پاسخها</button>
                         </div>
                         <div id="questionDiv" *ngIf="showQuestionPanel">
                             <div class="ExamTitle">{{exam.title}}</div>

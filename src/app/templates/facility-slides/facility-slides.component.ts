@@ -8,7 +8,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
   standalone: true,
   imports: [CommonModule, NgbModule],
   templateUrl: './facility-slides.component.html',
-  styles: `app-facility-slides { display: block }`
+  styleUrl: './facility-slides.component.less'
 })
 export class FacilitySlidesComponent {
   @Input() info: Array<SlideItem> = [];

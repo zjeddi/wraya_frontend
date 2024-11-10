@@ -4,8 +4,8 @@ import { ConstantService } from './constant.service';
 import { Injectable, Input, inject } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { HttpErrorResponse } from '@angular/common/http';
-import { throwError } from 'rxjs';
 import { AlertBoxComponent } from '../templates/alert-box/alert-box.component';
+import { AlertHtmComponent } from '../templates/alert-htm/alert-htm.component';
 
 @Injectable({
   providedIn: 'root'
@@ -27,6 +27,11 @@ export class UtilService {
 		modalRef.componentInstance.message = message;
 		modalRef.componentInstance.type = type;
 		modalRef.componentInstance.Confirm = confirm;
+  };
+
+  modalHtm(htm: string, _scrollable: boolean, _size: string) {
+		const modalRef = this.modalService.open(AlertHtmComponent, { scrollable: _scrollable,  size: _size });
+		modalRef.componentInstance.htm = htm;
   };
 
   alertSuccess() {

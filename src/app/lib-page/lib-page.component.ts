@@ -10,26 +10,27 @@ import { WebService } from '../services/web.service';
 import { PaginationComponent } from "../templates/pagination/pagination.component";
 import { Router, RouterLink } from '@angular/router';
 import { IconsModule } from '../templates/icons/icons.module';
+import { LibGroup } from '../models/lib-group.model';
 
 @Component({
     selector: 'app-lib-page',
     standalone: true,
     templateUrl: './lib-page.component.html',
-    styleUrl: './lib-page.component.css',
+    styleUrl: './lib-page.component.less',
     imports: [CommonModule, NoItemFoundComponent, FormsModule, PaginationComponent, IconsModule, RouterLink]
 })
 
-export class LibItemsComponent implements AfterViewInit, OnChanges {
+export class LibPageComponent implements AfterViewInit, OnChanges {
   @Input() type!: string;
   @Input() cat!: string;
   @Input() search!: string;
   @Input() page!: string;
   library: LibResponse = new LibResponse();
-  subject: string = "All";
+  subject: string = "Title";
   text: string = "";
   paging: PaginationData = new PaginationData();
   itemsreceived: boolean = false;
-  groups: Array<any> = [];
+  groups: Array<LibGroup> = [];
   typecode: number = 0;
 
   constructor(private router: Router, 
@@ -38,14 +39,15 @@ export class LibItemsComponent implements AfterViewInit, OnChanges {
     private utilService: UtilService) { }
 
   searchLibrary() {
-    this.router.navigate(["Lib/" + this.type + "/" + this.subject + "/" + this.text + "/0"]);
+    this.router.navigate(["/lib/" + this.type + "/" + this.subject + "/" + this.text + "/0"]);
   }
 
   async ngOnChanges() {
-    this.typecode = (this.type === "Book") ? 0 : 1;
-    this.groups = this.sessionService.data.libGroups;
+    this.typecode = (this.type === "book") ? 0 : 1;
+    this.groups = this.sessionService.data.libGroups.filter((group) => group.type === this.typecode);
   
     if (this.cat !== "no" || this.search !== "no") {
+      this.library.items = [];
       await this.webService.getLibItems(this.type, this.cat, this.search, this.page).subscribe(
         response => {
           let pdata = response.entity;
@@ -57,7 +59,7 @@ export class LibItemsComponent implements AfterViewInit, OnChanges {
 
           this.paging.count = pdata.pages;
           this.paging.current = currentPage;
-          this.paging.base = "/Lib/" + this.type + "/" + this.cat + "/" + this.search + "/";
+          this.paging.base = "/lib/" + this.type + "/" + this.cat + "/" + this.search + "/";
 
           this.itemsreceived = true;
         }
@@ -73,5 +75,10 @@ export class LibItemsComponent implements AfterViewInit, OnChanges {
     if (link) {
         window.open(link, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,width=500,height=500");
     }
-  };
+  }
+
+  link(group:string): string {
+    return "/lib/" + this.type + "/EBGroup/" + group + "/0";
+  }
+
 }

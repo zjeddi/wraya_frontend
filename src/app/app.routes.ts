@@ -21,6 +21,7 @@ import { RegApplicationPageComponent } from './reg-application-page/reg-applicat
 import { HtmPageComponent } from './htm-page/htm-page.component';
 import { JobApplicationPageComponent } from './job-application-page/job-application-page.component';
 import { StaffPageComponent } from './staff-page/staff-page.component';
+import { LibPageComponent } from './lib-page/lib-page.component';
 
 export const routes: Routes = [
     {
@@ -90,6 +91,9 @@ export const routes: Routes = [
     }, {
         path: "staff/:type",
         component: StaffPageComponent
+    }, {
+        path: "lib/:type/:cat/:search/:page",
+        component: LibPageComponent
     }
 ];
 

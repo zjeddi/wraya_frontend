@@ -13,7 +13,7 @@
                     <td *ngIf="screenmode !== 'xs'">{{i + 1}}</td>
                     <td>{{exam.title}}</td>
                     <td>
-                        <button (click)="loadExam(exam)" [class]="(screenmode === 'xs') ? 'pull-left btn btn-primary' : 'btn btn-primary'" style="min-width:100px">{{linkTitle(exam)}}</button>
+                        <button (click)="loadExam(exam)" [class]="(screenmode === 'xs') ? 'float-end btn btn-primary' : 'btn btn-primary'" style="min-width:100px">{{linkTitle(exam)}}</button>
                     </td>
                 </tr>
             </tbody>

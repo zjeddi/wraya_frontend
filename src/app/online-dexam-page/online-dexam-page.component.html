@@ -24,7 +24,7 @@
                     در مدت پاسخگويی هرگز از کليد <span dir="ltr" lang="en">F5</span> يا refresh که صفحه را دوباره بارگذاری می کنند استفاده نکنيد.
                 </div>
             </div>
-            <button (click)="startExam()" class="StartBtn btn btn-lg btn-primary pull-left"> شروع </button>
+            <button (click)="startExam()" class="StartBtn btn btn-lg btn-primary float-end"> شروع </button>
         </div>
     } @else {
         <div>
@@ -133,7 +133,7 @@
                                             <img [src]="img8AfterCompression" id="uploadedimage8" />
                                         </div>
                                     </div>
-                                    <button class="SubmitAnswerBtn btn btn-primary btn-lg pull-left" *ngIf="(exam.status === 'Active')" [disabled]="disableSubmit" (click)="openConfirmBox()">ارسال تصوير پاسخها</button>
+                                    <button class="SubmitAnswerBtn btn btn-primary btn-lg float-end" *ngIf="(exam.status === 'Active')" [disabled]="disableSubmit" (click)="openConfirmBox()">ارسال تصوير پاسخها</button>
                                 </div>
                             </div>
                         </div>

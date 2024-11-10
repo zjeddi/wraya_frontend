@@ -1,61 +1,63 @@
-<div class="card panel-default">
+<div class="card">
     <div class="SearchPanel card-header">
         <form #libForm="ngForm" (submit)="searchLibrary()" class="form-inline">
-            <div class="input-group">
-                <span class="input-group-btn">
-                    <select class="form-control" name="subject" [(ngModel)]="subject" style="width: 100px">
-                        <option value='All'>همه موارد</option>
-                        <option value='Title'>عنوان</option>
-                        <option value='Keyword'>کلمات کليدی</option>
-                        <option value='Author'>{{(type === 'Book' ? 'نويسنده' : 'پديد آورنده')}}</option>
-                        <option *ngIf="(type === 'Book')" value='Translator'>مترجم</option>
-                        <option *ngIf="(type === 'Book')" value='Publisher'>انتشارات</option>
-                    </select>
-                </span>
-                <input safe-persian class="form-control" placeholder="عبارت جستجو" type="text" required name="text" [(ngModel)]="text" style="width:150px" />
-                <span class="input-group-btn">
-                    <button type="submit" class="btn btn-default">جستجو</button>
-                </span>
+            <div class="row">
+                <select class="form-control form-select" name="subject" [(ngModel)]="subject">
+                    <option value='Title'>عنوان</option>
+                    <option value='Keyword'>کلمات کليدی</option>
+                    <option value='Author'>{{(type === 'book' ? 'نويسنده' : 'پديد آورنده')}}</option>
+                    <option *ngIf="(type === 'book')" value='Translator'>مترجم</option>
+                    <option *ngIf="(type === 'book')" value='Publisher'>انتشارات</option>
+                    <option value='All'>همه موارد</option>
+                </select>
+                <input class="form-control" placeholder="عبارت جستجو" type="text" required name="text" [(ngModel)]="text" />
+                <button type="submit" class="btn btn-info">جستجو</button>
             </div>
         </form>
     </div>
     <div class="card-body">
-        <div class="CategoryPanel pull-right">
+        <div class="CategoryPanel float-start">
             @for (group of groups; track $index) {
-                <h5 *ngIf="(group.type == typecode)">
-                    <bi name="book-half"></bi>
-                    <a [routerLink]="['Lib/{{library.type}}/EBGroup/{{group.etitle}}/0']">{{group.ftitle}}</a>
+                <h5>
+                    <bi *ngIf="type === 'book'" name="book-half"></bi>
+                    <bi *ngIf="type === 'cd'" name="disc-fill"></bi>
+                    <a [routerLink]="link(group.etitle)">{{group.ftitle}}</a>
                 </h5>
             }
         </div>
-        @if (library.items.length > 0) {
-            <div class="pull-left LibItemsPanel">
-                <div *ngFor="let book of library.items" [class]="type" (click)="download(book.pdf)">
-                    <div class="code">
-                        <span>{{book.code}}</span>
+        <div class="LibItemsPanel float-end container">
+            @if (library.items.length > 0) {
+                @for (book of library.items; track $index) {
+                    <div class="card bg-light">
+                        <div class="card-header">
+                            <label class="float-start">کد : {{book.code}}</label>
+                            <label class="float-end" *ngIf="(book.diooni && type === 'book')">رده بندی: {{book.diooni}}</label>
+                        </div>
+                        <div class="card-body">
+                          <h5 class="card-title">
+                            @if (book.pdf) {
+                                <a class="BookPdf" [href]="book.pdf" *ngIf="book.pdf" target="_blank">{{book.title}}</a>
+                            } @else {
+                                <span>{{book.title}}</span>
+                            }
+                          </h5>
+                          <p class="card-text">
+                            {{book.author}}
+                          </p>
+                          <p class="card-text">
+                            <label *ngIf="book.translator">مترجم:</label><span>{{book.translator}}</span>
+                        </div>
+                        <div *ngIf="(type === 'book')" class="card-footer">
+                            <label class="float-start" *ngIf="book.publisher">انتشارات: {{book.publisher}}</label>
+                            &nbsp;
+                            <label class="float-end" *ngIf="(book.publishYear > 0)">{{book.publishYear}}</label>
+                        </div>
                     </div>
-                    <div class="author">
-                        {{book.author}}
-                    </div>
-                    <div>
-                        <a class="BookPdf" [href]="book.pdf" *ngIf="book.pdf" target="_blank">{{book.title}}</a>
-                        <span *ngIf="!book.pdf">{{book.title}}</span>
-                    </div>
-                    <div *ngIf="(book.translator && type === 'Book')" class="translator">
-                        <label>مترجم:</label><span>{{book.translator}}</span>
-                    </div>
-                    <div *ngIf="(book.publisher && type === 'Book')" class="publisher">
-                        <label>انتشارات:</label><span>{{book.publisher}}</span>
-                        <span *ngIf="(book.publishYear > 0 && type === 'Book')" class="publishyear">{{book.publishYear}}</span>
-                    </div>
-                    <div *ngIf="(book.diooni && type === 'Book')" class="diooni">
-                        <label>رده یندی:</label><span>{{book.diooni}}</span>
-                    </div>
-                </div>
-            </div>
-        } @else if (itemsreceived) {
-            <app-no-item-found></app-no-item-found>
-        }
+                }
+            } @else if (itemsreceived) {
+                <app-no-item-found></app-no-item-found>
+            }
+        </div>
     </div>
     <div class="card-footer" *ngIf="(paging.count > 1)">
         <app-pagination [info]="paging"></app-pagination>

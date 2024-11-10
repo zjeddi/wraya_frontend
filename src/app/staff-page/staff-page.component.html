@@ -1,12 +1,12 @@
 <div class="StaffList">
     @for (member of members; track $index) {
-        <div class="card" [ngbTooltip]="member.comment">
+        <div class="card">
             <div class="img_div">
                 <img [src]="member.image" [alt]="member.title" />
             </div>
             <div class="card-body">
                 <h4 class="card-title text-center">{{member.name}} {{member.family}}</h4>
-                <p class="card-text" [innerHTML]="member.comment"></p>
+                <a *ngIf="member.comment" (click)="memberComments(member)" class="card-link">اطلاعات بيشتر</a>
             </div>
         </div>
     }

@@ -1,10 +1,8 @@
-import { Config } from './../models/common/config.model';
-import { ComplexType } from './../models/enums/ComplexType';
+import { BootstrapData } from './../models/bootstrap/bootstrap-data.model';
 import { DeviceType } from './../models/enums/DeviceType';
 import { UtilService } from './util.service';
 import { CacheService } from './cache.service';
 import { Injectable } from '@angular/core';
-import { BootstrapData } from '../models/bootstrap/bootstrap-data.model';
 import { ItemServiceService } from './item-service.service';
 import { ExternalItemServiceService } from './external-item-service.service';
 import { TinfoServiceService } from './tinfo-service.service';
@@ -26,8 +24,10 @@ export class SessionService {
     const tinfo: any = JSON.parse(bootstrapData.tinfo);
     this.setConfig(bootstrapData);
     this.setExternalData(tinfo);
+    this.data.islides = this.setSlides(bootstrapData, "islides");
+    this.data.dimages = this.setSlides(bootstrapData, "dimages");
     this.utilService.copySelectedElements(bootstrapData, this.data, 
-      ["sideitems", "dimages", "islides", "hslides", "theme", "title", "ftitle", "mapLinks"]);
+      ["sideitems", "theme", "title", "ftitle", "mapLinks"]);
     this.data.menus = bootstrapData.menus;
     this.data.advs = this.tinfoServiceService.getAdvs(tinfo, this.data.config.tprefix);
     this.data.counter = this.tinfoServiceService.getCounter(tinfo);
@@ -121,7 +121,7 @@ export class SessionService {
             this.data.dailynotes.push(tmpdnote);
         }
     }
-}
+  }
   
   setConfig(bootstrapData: BootstrapData) {
     this.utilService.copyElements(bootstrapData, this.data.config);
@@ -136,4 +136,16 @@ export class SessionService {
     else if (tp.indexOf("H") === 0) this.data.config.semesters = [{ title: "پايه دهم", code: "10" }, { title: "پايه يازدهم", code: "11" }, { title: "پايه دوازدهم", code: "12" }];
     this.data.config.courses = bootstrapData.egroups.split(';').filter(function (v) { return v !== '' });
   }
+
+  setSlides(bootstrapData: BootstrapData, type: string): any {
+    if (type == "islides") {
+      return JSON.parse(bootstrapData.islides.toString());
+    } else if (type == "dimages") {
+      return JSON.parse(bootstrapData.dimages.toString());
+    } else if (type == "hslides") {
+      return JSON.parse(bootstrapData.hslides.toString());
+    }
+    return [];
+  }
+
 }

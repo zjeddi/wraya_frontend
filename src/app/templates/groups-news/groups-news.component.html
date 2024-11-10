@@ -2,7 +2,7 @@
     <div uib-accordion-group class="panel-default GroupNewsBox" ng-repeat="(key, value) in info" *ngIf="(value.web > 0 && value.items.length > 0)">
         <uib-accordion-heading>
             {{value.title}}
-            <i class="pull-left glyphicon glyphicon-chevron-down"></i>
+            <i class="float-end glyphicon glyphicon-chevron-down"></i>
         </uib-accordion-heading>
         <div *ngIf="(value.web > 0 && value.items.length > 0)">
             <ul>

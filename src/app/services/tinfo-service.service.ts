@@ -12,6 +12,7 @@ import { AdvItem } from '../models/adv-item.model';
 import { LibGroup } from '../models/lib-group.model';
 import { Counter } from '../models/counter.model';
 import { GroupItem } from '../models/group-item.model';
+import { SlideItem } from '../models/bootstrap/slide-item.model';
 
 @Injectable({
   providedIn: 'root'
