@@ -12,7 +12,7 @@ import { IconsModule } from './../icons/icons.module';
     selector: 'app-menu-bar',
     standalone: true,
     templateUrl: './menu-bar.component.html',
-    styles: `bi {display: inline-block; width: 18px; height: 18px}`,
+    styleUrl: './menu-bar.component.less',
     imports: [ CommonModule, NgbCollapseModule, IconsModule ]
 })
 export class MenuBarComponent {

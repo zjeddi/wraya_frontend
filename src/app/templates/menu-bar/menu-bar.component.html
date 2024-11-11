@@ -1,8 +1,8 @@
-@if (screenmode === 'xs' || screenmode === 's' || screenmode === 'md' || screenmode === 'lg') {
-    <div>
+@if (screenmode === 'xs' || screenmode === 's' || screenmode === 'md' || screenmode === 'lg' || screenmode === 'xlg') {
+    <div class="MenuContainer">
         <ng-template #content let-offcanvas>
             <div class="offcanvas-header">
-                <bi style="height: 36px; width: 36px; color:white; cursor: pointer;" name="x-lg" (click)="offcanvas.dismiss('Cross click')"></bi>
+                <bi name="x-lg" (click)="offcanvas.dismiss('Cross click')"></bi>
             </div>
             <div class="offcanvas-body">
                 <div class="MobileMenuTD">
@@ -10,7 +10,6 @@
                         @for (menu of menus; track $index) {
                             <li *ngIf="menu.display" [hidden]="(!authService.authenticated && !menu.ispublic)">
                                 <a disabled="true" (click)="mobileMenuClick(menu, null, null)">
-                                    <!--<span *ngIf="(menu.icon !== '')" [class]="menu.icon"></span>-->
                                     {{menu.title}}
                                     <bi name="caret-down-fill" *ngIf="menu.hasSubmenus"></bi>
                                 </a>
@@ -37,8 +36,8 @@
                 </div>
             </div>
         </ng-template>
-        <button style="font-size: 1.1em; font-weight: bold" class="btn btn-link" (click)="openOffcanvasMenu(content)">
-            <bi name="list" style="width:40px; height: 40px"></bi>
+        <button class="btn btn-link" (click)="openOffcanvasMenu(content)">
+            <bi name="list"></bi>
             <span>&nbsp;انتخاب</span>
         </button>
     </div>    
