@@ -26,17 +26,16 @@ export class MessagesPageComponent implements OnInit, AfterViewInit {
 
   async deleteMessage(msgId: number, row: number) {
     if (this.utilService.confirm()) {
-      await this.webService.deleteMessage(msgId).subscribe(
-        response => {
+      let response = await this.webService.deleteMessage(msgId);
+      if (response) {
           this.messages[row].hidden = true;
-        }
-      );
+      }
     }
   }
 
   async ngOnInit() {
-    await this.webService.getMessages().subscribe(
-      response => {
+    let response = await this.webService.getMessages();
+    if (response) {
         let pdata = response.entity;
 
         for (let i = 0; i < pdata.length; i++) {
@@ -51,8 +50,7 @@ export class MessagesPageComponent implements OnInit, AfterViewInit {
           this.messages.push(msg);
         }
         this.control.itemsreceived = true;
-      }
-    );
+    }
   }
 
   ngAfterViewInit() {

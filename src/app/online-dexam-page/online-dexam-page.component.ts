@@ -73,86 +73,86 @@ export class OnlineDexamPageComponent implements OnChanges {
 
   async startExam() {
     this.introduction = false;
-    await this.webService.getExam(this.id).subscribe(
-      response => {
-            var pdata = response.entity;
+    let response = await this.webService.getExam(this.id);
+    if (response) {
+      var pdata = response.entity;
 
-            this.exam.examId = pdata.examId;
-            this.exam.status = pdata.status;
-            this.exam.type = pdata.type;
+      this.exam.examId = pdata.examId;
+      this.exam.status = pdata.status;
+      this.exam.type = pdata.type;
 
-            if (this.exam.status === "Invalid") {
-              this.showQuestionPanel = false;
-              this.showOptionsPanel = false;
+      if (this.exam.status === "Invalid") {
+        this.showQuestionPanel = false;
+        this.showOptionsPanel = false;
+        if (this.exam.type === "DExam") {
+            this.msg = "چنين آزمونی وجود ندارد";
+        } else if (this.exam.type === "Homework") {
+            this.msg = "چنين تکليفی وجود ندارد";
+        }
+        return;
+      }
+      else if (this.exam.status === "Inactive") {
+        this.showQuestionPanel = false;
+        this.showOptionsPanel = false;
+        if (this.exam.type === "DExam") {
+          this.msg = "آزمون فعال نيست";
+        } else if (this.exam.type === "Homework") {
+          this.msg = "گزينه ارسال تکليف فعال نيست";
+        }
+        return;
+      }
+      else {
+        this.exam.title = pdata.title;
+        this.showQuestionPanel = true;
+        this.showQuestionsPanel = true;
+
+        if (pdata.answerFile) {
+            this.exam.answerFile = decodeURIComponent(pdata.answerFile);
+            this.exam.answerFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.answerFile);
+        }
+
+        this.exam.questionFileType = pdata.questionFileType;
+        this.exam.questionFile = decodeURIComponent(pdata.questionFile);
+        if (this.exam.questionFileType === "pdf") {
+          var pdfLink = "../../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile;
+          this.exam.questionFile = this.utilService.getFilePath("../Scripts/ViewerJS_v2/viewer.html?file=" + pdfLink);
+        } else {
+          this.exam.questionFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile);
+        }
+        this.qfileUrl = this.utilService.getSafeUrl(this.exam.questionFile);
+
+        this.showOptionsPanel = true;
+
+        if (this.exam.status === "AlreadySubmitted") {
+          this.showQuestionPanel = false;
+          this.exam.sanswers = pdata.sanswers;
+            this.exam.grade = pdata.grade;
+              if (pdata.submitDate) {
+                this.exam.submitDate = pdata.submitDate;
+              }
+              if (pdata.answerTime) {
+                this.answerTime = this.dateService.adornTime(pdata.answerTime);
+              }
+              this.disableOptionsPanel();
+              this.exam.feedback = pdata.feedback;
+          }
+          else if (this.exam.answerFile) {
+            this.showQuestionPanel = false;
+            this.disableOptionsPanel();
+          }
+          else {
+              this.exam.comment = this.securityService.decode_b64(pdata.comment);
+              this.exam.time = pdata.ttime;
+              this.exam.timeToAnswer = this.exam.time;
+              this.exam.start = pdata.start;
+              this.exam.clientTime = Date.now();
+
               if (this.exam.type === "DExam") {
-                  this.msg = "چنين آزمونی وجود ندارد";
-              } else if (this.exam.type === "Homework") {
-                  this.msg = "چنين تکليفی وجود ندارد";
+                  this.startCounter();
               }
-              return;
-            }
-            else if (this.exam.status === "Inactive") {
-              this.showQuestionPanel = false;
-              this.showOptionsPanel = false;
-              if (this.exam.type === "DExam") {
-                this.msg = "آزمون فعال نيست";
-              } else if (this.exam.type === "Homework") {
-                this.msg = "گزينه ارسال تکليف فعال نيست";
-              }
-              return;
-            }
-            else {
-              this.exam.title = pdata.title;
-              this.showQuestionPanel = true;
-              this.showQuestionsPanel = true;
-
-              if (pdata.answerFile) {
-                  this.exam.answerFile = decodeURIComponent(pdata.answerFile);
-                  this.exam.answerFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.answerFile);
-              }
-
-              this.exam.questionFileType = pdata.questionFileType;
-              this.exam.questionFile = decodeURIComponent(pdata.questionFile);
-              if (this.exam.questionFileType === "pdf") {
-                var pdfLink = "../../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile;
-                this.exam.questionFile = this.utilService.getFilePath("../Scripts/ViewerJS_v2/viewer.html?file=" + pdfLink);
-              } else {
-                this.exam.questionFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile);
-              }
-              this.qfileUrl = this.utilService.getSafeUrl(this.exam.questionFile);
-
-              this.showOptionsPanel = true;
-
-              if (this.exam.status === "AlreadySubmitted") {
-                this.showQuestionPanel = false;
-                this.exam.sanswers = pdata.sanswers;
-                  this.exam.grade = pdata.grade;
-                    if (pdata.submitDate) {
-                      this.exam.submitDate = pdata.submitDate;
-                    }
-                    if (pdata.answerTime) {
-                      this.answerTime = this.dateService.adornTime(pdata.answerTime);
-                    }
-                    this.disableOptionsPanel();
-                    this.exam.feedback = pdata.feedback;
-                }
-                else if (this.exam.answerFile) {
-                  this.showQuestionPanel = false;
-                  this.disableOptionsPanel();
-                }
-                else {
-                    this.exam.comment = this.securityService.decode_b64(pdata.comment);
-                    this.exam.time = pdata.ttime;
-                    this.exam.timeToAnswer = this.exam.time;
-                    this.exam.start = pdata.start;
-                    this.exam.clientTime = Date.now();
-
-                    if (this.exam.type === "DExam") {
-                        this.startCounter();
-                    }
-                }
-            }
-        });
+          }
+        }
+      }
   }  
 
   closeConfirmBox() {
@@ -182,8 +182,8 @@ export class OnlineDexamPageComponent implements OnChanges {
     this.warningType = "waiting";
     
 
-    await this.webService.postDExamAnswers(this.exam, this.constantService.urls.resourceUri).subscribe(
-        response => {
+    let response = await this.webService.postDExamAnswers(this.exam, this.constantService.urls.resourceUri);
+    if (response.entity) {
             var pdata = response.entity;
 
             if (pdata.error) {
@@ -195,8 +195,9 @@ export class OnlineDexamPageComponent implements OnChanges {
                 this.warning = "پاسخهای شما با موفقيت ارسال شدند";
                 this.warningType = "success";
             }
-        }
-    );
+    } else {
+      this.utilService.modalAlert(response.message, "danger", false);
+    }
   }
 
   openConfirmBox() {

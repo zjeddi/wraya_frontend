@@ -27,18 +27,18 @@ export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
     ) {  }
 
   async ngOnChanges() {
-    await this.webService.getExams(this.type).subscribe(
-      response => {
-        const pdata = response.entity;
+    let response = await this.webService.getExams(this.type);
+    if (response) {
+      const pdata = response.entity;
 
-        this.exams = [];
-        for (let i = 0; i < pdata.length; i++) {
-            const exam = pdata[i];
-            this.exams.push(exam);
-        }
+      this.exams = [];
+      for (let i = 0; i < pdata.length; i++) {
+          const exam = pdata[i];
+          this.exams.push(exam);
+      }
 
-        this.examsreceived = true;
-    });
+      this.examsreceived = true;
+    }
   }
 
   loadExam(exam: ExamItem) {

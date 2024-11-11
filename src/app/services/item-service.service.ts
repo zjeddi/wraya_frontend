@@ -21,7 +21,8 @@ export class ItemServiceService {
 
     let itype = sitem.type;
     if (itype === "VOTE") {
-        sitem.visible = (sessionService.data.vote.title !== "");
+        sitem.vote = sessionService.data.vote;
+        sitem.visible = (sitem.vote.title !== "");
     }
     else if (itype === "GROUPS") {
         sitem.groups = [];

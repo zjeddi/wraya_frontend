@@ -52,8 +52,8 @@ export class AppComponent {
   async ngOnInit() {  
     this.devicdService.setDimensions();
 
-    await this.webService.getBootStrapData().subscribe(
-      response => {
+    let response = await this.webService.getBootStrapData();
+    if (response) {
         this.bootstrapData = response.entity;
         this.sessionService.loadData(this.bootstrapData, this.devicdService.deviceType);
         this.updateHeader(this.bootstrapData);
@@ -61,7 +61,7 @@ export class AppComponent {
         this.loadIcon(this.bootstrapData.contact.icon);
 
         this.setRowItemsData();
-      });
+    }
   }
 
   ngAfterViewInit() {

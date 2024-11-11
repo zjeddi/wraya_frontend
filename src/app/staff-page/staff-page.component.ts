@@ -25,8 +25,8 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
 
   async ngOnChanges() {
     this.members = [];
-    await this.webService.getStaffList(this.type).subscribe(
-      response => {
+    let response = await this.webService.getStaffList(this.type);
+    if (response) {
         const pdata = response.entity;
         for (let i = 0; i < pdata.length; i++) {
             const item = pdata[i];
@@ -44,7 +44,7 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
             member.comment = item.comment;
             this.members.push(member);
         };
-      });
+    }
   }
 
   ngAfterViewInit() {

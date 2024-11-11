@@ -1,3 +1,4 @@
+import { ConstantService } from './constant.service';
 import { DeviceService } from './device.service';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { AuthService } from './auth.service';
@@ -5,7 +6,7 @@ import { Inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.dev';
 import { HttpGetData } from '../models/common/http-get-data.model';
 import { HttpResponseData } from '../models/common/http-response-data.model';
-import { catchError, retry, timeout } from 'rxjs';
+import { lastValueFrom, retry, timeout } from 'rxjs';
 import { UtilService } from './util.service';
 import { JobApplication } from '../models/application/job-application.model';
 import { ExamInfo } from '../models/exam/exam-info.model';
@@ -15,13 +16,26 @@ import { DOCUMENT } from '@angular/common';
   providedIn: 'root'
 })
 export class WebService {
-  timout: number = 20000;
+  timout: number = 30000;
 
   constructor(@Inject(DOCUMENT) private document: Document, 
     private httpClient: HttpClient, 
     private authService: AuthService,
-    private utilService: UtilService,
+    private constantService: ConstantService,
     private deviceService: DeviceService) { }
+
+  private processError(error: any) {
+    if (error.message) {
+      let err = error.message.toString().toLowerCase();
+      if (err.includes("timeout")) {
+        return {"entity": null, "message": this.constantService.messages.error};
+      } else {
+        return error;
+      }
+    } else {
+      return {"entity": null, "message": this.constantService.messages.error};
+    }
+  }
 
   private httpData(func: string, param1: string, val1: string, param2: string, val2: string, param3: string, val3: string): HttpGetData {
     const url = environment.apiPathRoot + "Api.aspx";
@@ -52,15 +66,20 @@ export class WebService {
     return ret;
   }
   
-  getData(httpData: HttpGetData, retryTimes: number = 0) {
-    return this.httpClient.get<HttpResponseData>(httpData.url, httpData.params)
-    .pipe(timeout(this.timout))
-    .pipe(
-      retry(retryTimes)
-    );
+  async getData(httpData: HttpGetData, retryTimes: number = 0) {
+    try {
+      return await lastValueFrom(
+        this.httpClient.get<HttpResponseData>(httpData.url, httpData.params)
+        .pipe(timeout(this.timout))
+        .pipe(retry(retryTimes))
+      )
+    }
+    catch(error: any) {
+      return this.processError(error);
+    }
   }
   
-  postData(func: string, param1: string, val1: string, param2: string, val2: string, 
+  async postData(func: string, param1: string, val1: string, param2: string, val2: string, 
     formData: FormData, retryTimes: number = 0) {
 
     const url = environment.apiPathRoot + "Api.aspx";
@@ -82,104 +101,109 @@ export class WebService {
     const devOptions = {params: devParams};
     const prodOptions = {params: prodParams, headers: headers};
   
-    return this.httpClient.post<any>(url, formData, environment.production ? prodOptions : devOptions)
-    .pipe(timeout(this.timout))
-    .pipe(
-      retry(retryTimes)
-    );
+    try {
+      return await lastValueFrom(
+        this.httpClient.post<any>(url, formData, environment.production ? prodOptions : devOptions)
+        .pipe(timeout(this.timout))
+        .pipe(retry(retryTimes))
+      )
+    }
+    catch(error: any) {
+      return this.processError(error);
+    }
   }
   
-  getBootStrapData() {
+  async getBootStrapData() {
     let httpData = this.httpData("Bootstrap", "", "", "", "", "", "");
     return this.getData(httpData);
   }
 
-  getContent(id: string) {
+  async getContent(id: string) {
     let httpData = this.httpData("Content", "id", id, "", "", "", "");
     return this.getData(httpData);
   }
 
-  getContents(type: string, page: number) {
+  async getContents(type: string, page: number) {
     let httpData = this.httpData("Contents", "Group", type, "Page", page.toString(), "", "");
     return this.getData(httpData);
   }
 
-  getStaffList(type: string) {
+  async getStaffList(type: string) {
     let httpData = this.httpData("Staff", "Stype", type, "", "", "", "");
     return this.getData(httpData);
   }
 
-  getAlbumData(loadCat: number, category: string) {
+  async getAlbumData(loadCat: number, category: string) {
     let httpData = this.httpData("Album", "Cat", category, "loadCat", loadCat.toString(), "", "");
     return this.getData(httpData);
   }
 
-  getExams(type: string) {
+  async getExams(type: string) {
     let httpData = this.httpData("Exams", "EType", type, "", "", "", "");
     return this.getData(httpData);
   }
 
-  getMessages() {
+  async getMessages() {
     let httpData = this.httpData("SMessages", "startId", "0", "", "", "", "");
     return this.getData(httpData);
   }
 
-  getIntroduce(target: string) {
-    let httpData = this.httpData("Introduce", "Target", target, "", "", "", "");
-    return this.getData(httpData);
-  }
-
-  deleteMessage(msgId: number) {
+  async deleteMessage(msgId: number) {
     let httpData = this.httpData("DeleteMsg", "messageId", msgId.toString(), "", "", "", "");
     return this.getData(httpData);
   }
 
-  getNoExercises() {
+  async getIntroduce(target: string) {
+    let httpData = this.httpData("Introduce", "Target", target, "", "", "", "");
+    return this.getData(httpData);
+  }
+
+  async getNoExercises() {
     let httpData = this.httpData("SNoExercise", "", "", "", "", "", "");
     return this.getData(httpData);
   }
 
-  getKarbargs() {
+  async getKarbargs() {
     let httpData = this.httpData("SKarbarg", "", "", "", "", "", "");
     return this.getData(httpData);
   }
 
-  getReports(type: string) {
+  async getReports(type: string) {
     let httpData = this.httpData("S" + type, "", "", "", "", "", "");
     return this.getData(httpData);
   }
 
-  getDisiplineReports(type: string) {
+  async getDisiplineReports(type: string) {
     let httpData = this.httpData("ListDiscipline", "CType", type, "", "", "", "");
     return this.getData(httpData);
   }
 
-  getCalendar() {
+  async getCalendar() {
     let httpData = this.httpData("SExeCalender", "", "", "", "", "", "");
     return this.getData(httpData);
   }
 
-  getExam(id: string) {
+  async getExam(id: string) {
     let httpData = this.httpData("TestExam", "EID", id, "", "", "", "");
     return this.getData(httpData);
   }
 
-  getLibItems(type: string, cat: string, search: string, page: any) {
+  async getLibItems(type: string, cat: string, search: string, page: any) {
     let httpData = this.httpData(type, "Cat", cat, "Search", search, "Page", page);
     return this.getData(httpData);
   }
 
-  sendVote(id: string, answer: string, uname: string) {
+  async sendVote(id: string, answer: string, uname: string) {
     let httpData = this.httpData("Vote", "id", id, "answer", answer, "UName", uname);
     return this.getData(httpData);
   }
 
-  getVoteResult(id: string) {
+  async getVoteResult(id: string) {
     let httpData = this.httpData("VoteResult", "id", id, "", "", "", "");
     return this.getData(httpData);
   }
 
-  postComment(op: string, name: string, email: string, mobile: string, message: string) {
+  async postComment(op: string, name: string, email: string, mobile: string, message: string) {
     let formData = new FormData();
     formData.append("name", name);
     formData.append("email", email);
@@ -191,7 +215,7 @@ export class WebService {
     return this.postData(op, "", "", "", "", formData);
   }
 
-  postExamAnswers(exam: ExamInfo) {
+  async postExamAnswers(exam: ExamInfo) {
     let formData = new FormData();
     formData.append("examId", exam.examId);
     formData.append("startTime", exam.start);
@@ -209,7 +233,7 @@ export class WebService {
     return this.postData("SubmitExamAnswersV2", "", "", "", "", formData);
   }
 
-  postDExamAnswers(exam: ExamInfo, resourceUri: string) {
+  async postDExamAnswers(exam: ExamInfo, resourceUri: string) {
     let formData = new FormData();
     formData.append("examId", exam.examId);
     formData.append("startTime", exam.start);

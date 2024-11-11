@@ -48,8 +48,8 @@ export class LibPageComponent implements AfterViewInit, OnChanges {
   
     if (this.cat !== "no" || this.search !== "no") {
       this.library.items = [];
-      await this.webService.getLibItems(this.type, this.cat, this.search, this.page).subscribe(
-        response => {
+      let response = await this.webService.getLibItems(this.type, this.cat, this.search, this.page);
+      if (response) {
           let pdata = response.entity;
           let currentPage = parseInt(this.page);
           for (let i = 0; i < pdata.items.length; i++) {
@@ -62,8 +62,7 @@ export class LibPageComponent implements AfterViewInit, OnChanges {
           this.paging.base = "/lib/" + this.type + "/" + this.cat + "/" + this.search + "/";
 
           this.itemsreceived = true;
-        }
-      );
+      }
     }
   }
 

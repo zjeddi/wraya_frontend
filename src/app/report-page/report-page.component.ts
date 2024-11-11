@@ -44,22 +44,21 @@ export class ReportPageComponent implements OnChanges, AfterViewInit {
     else if (this.type === "PD") this.control.msg = "ليست گزارشهای توصيفی دوره ای";
     this.control.msgtype = "text-info";
 
-    await this.webService.getReports(this.type).subscribe(
-      response => {
-        let pdata = response.entity;
+    let response = await this.webService.getReports(this.type);
+    if (response) {
+      let pdata = response.entity;
 
-        for (let i = 0; i < pdata.length; i++) {
-          var year = pdata[i];
-          for (let j = 0; j < year.reports.length; j++)
-          {
-              year.reports[j].file = this.utilService.getFilePath("Api.aspx?Function=GetReportFile&wt=" + this.wt + "&screen=" + this.screenmode + "&RID=" + this.type + "___" + year.reports[j].file + "___" + year.reports[j].all);
-          }
-          this.reports.push(year);
+      for (let i = 0; i < pdata.length; i++) {
+        var year = pdata[i];
+        for (let j = 0; j < year.reports.length; j++)
+        {
+            year.reports[j].file = this.utilService.getFilePath("Api.aspx?Function=GetReportFile&wt=" + this.wt + "&screen=" + this.screenmode + "&RID=" + this.type + "___" + year.reports[j].file + "___" + year.reports[j].all);
+        }
+        this.reports.push(year);
       }
 
-        this.control.itemsreceived = true;
-      }
-    );
+      this.control.itemsreceived = true;
+    }
   }
 
   ngAfterViewInit() {

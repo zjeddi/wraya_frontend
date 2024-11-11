@@ -25,13 +25,12 @@ export class NoexercisePageComponent implements OnInit, AfterViewInit {
     this.control.msg = "گزارش عدم انجام تکليف درسی";
     this.control.msgtype = "text-primary";
   
-    await this.webService.getNoExercises().subscribe(
-      response => {
-        let pdata = response.entity;
-        this.noexercise = pdata;
-        this.control.itemsreceived = true;
-      }
-    );
+    let response = await this.webService.getNoExercises();
+    if (response) {
+      let pdata = response.entity;
+      this.noexercise = pdata;
+      this.control.itemsreceived = true;
+    }
   }
 
   ngAfterViewInit()	{

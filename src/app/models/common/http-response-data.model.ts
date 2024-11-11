@@ -5,4 +5,5 @@ export class HttpResponseData {
     auth: string = "";
     user: string = "";
     time: string = "";
+    error: string = "";
 }

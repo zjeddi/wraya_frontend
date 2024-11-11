@@ -29,6 +29,7 @@ export class SessionService {
     this.utilService.copySelectedElements(bootstrapData, this.data, 
       ["sideitems", "theme", "title", "ftitle", "mapLinks"]);
     this.data.menus = bootstrapData.menus;
+    this.data.vote = this.tinfoServiceService.getVote(tinfo);
     this.data.advs = this.tinfoServiceService.getAdvs(tinfo, this.data.config.tprefix);
     this.data.counter = this.tinfoServiceService.getCounter(tinfo);
     this.data.bdates = this.tinfoServiceService.getBirthdates(tinfo);

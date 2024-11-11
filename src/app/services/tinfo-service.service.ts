@@ -1,3 +1,4 @@
+import { tileLayer } from 'leaflet';
 import { UtilService } from './util.service';
 import { Injectable } from '@angular/core';
 import { SecurityService } from './security.service';
@@ -13,6 +14,7 @@ import { LibGroup } from '../models/lib-group.model';
 import { Counter } from '../models/counter.model';
 import { GroupItem } from '../models/group-item.model';
 import { SlideItem } from '../models/bootstrap/slide-item.model';
+import { VoteItem } from '../models/vote-item.model';
 
 @Injectable({
   providedIn: 'root'
@@ -183,5 +185,27 @@ export class TinfoServiceService {
       }
     }
     return ret;
+  }
+
+  getVote(tinfo: any): VoteItem {
+    let vote = new VoteItem();
+    if (tinfo.pagedata.votes.length > 0) {
+      const v = tinfo.pagedata.votes[0];
+      vote.id = v.id;
+      vote.title = v.title;
+      vote.maxAnswers = v.maxAnswers;
+      vote.showResult = v.showResult;
+      vote.answers = v.answers.slice();
+      for (let i = v.answers.length - 1; i >= 0 ; i--) {
+          let answer = v.answers[i].trim();
+          if (answer) {
+            vote.answers[i] = answer;
+          } else {
+            vote.answers.splice(i, 1);
+          }
+      }
+    }
+
+    return vote;
   }
 }

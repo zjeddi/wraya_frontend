@@ -25,8 +25,8 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
     private utilService: UtilService) { }
 
   async ngOnChanges() {
-    await this.webService.getContent(this.id).subscribe(
-      response => {
+    let response = await this.webService.getContent(this.id);
+    if (response) {
         let jsonData = response.entity;
         var crate = 0;
         var raters = jsonData.raters;
@@ -105,7 +105,7 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
                 }
             }
         }
-      });
+      }
   }
   
   getSetting(val: number) {

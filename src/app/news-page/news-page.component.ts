@@ -26,30 +26,30 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
     private utilService: UtilService) { }
 
   async ngOnChanges() {
-    await this.webService.getContents(this.type, this.page).subscribe(
-      response => {
-        let pdata = response.entity;
-        this.contents = [];
+    let response = await this.webService.getContents(this.type, this.page);
+    if (response) {
+      let pdata = response.entity;
+      this.contents = [];
 
-        for (let i = 0; i < pdata.items.length; i++) {
-            let item = pdata.items[i];
-            item.link = "/content/" + item.id;
-            item.detaildate = this.dateService.detailDate(item.date);
-            item.hasattachment = false;
-            item.thumbnail = this.utilService.getThumbnail(item.thumbnail, true);
-            let icon = this.utilService.getAttachmentIcon(item.hasfile);
-            if (icon) {
-              item.hasattachment = true;
-              item.attachmenticon = icon;
-            }
+      for (let i = 0; i < pdata.items.length; i++) {
+          let item = pdata.items[i];
+          item.link = "/content/" + item.id;
+          item.detaildate = this.dateService.detailDate(item.date);
+          item.hasattachment = false;
+          item.thumbnail = this.utilService.getThumbnail(item.thumbnail, true);
+          let icon = this.utilService.getAttachmentIcon(item.hasfile);
+          if (icon) {
+            item.hasattachment = true;
+            item.attachmenticon = icon;
+          }
 
-            this.contents.push(item);
-        };
+          this.contents.push(item);
+      };
 
-        this.paging.count = pdata.pages;
-        this.paging.current = this.page;
-        this.paging.base = "/news/" + this.type + "/";
-      });
+      this.paging.count = pdata.pages;
+      this.paging.current = this.page;
+      this.paging.base = "/news/" + this.type + "/";
+    }
   }
 
   ngAfterViewInit() {

@@ -30,14 +30,16 @@ export class ContactPageComponent implements OnChanges {
         public authService: AuthService,
         private webService: WebService) { }
 
-    submitComment(form: NgForm) {
+    async submitComment(form: NgForm) {
         if (form.valid) {
-            this.webService.postComment(this.type, this.uname, this.uemail, this.umobile, this.umessage).subscribe(
-                response => {
-                    this.utilService.modalAlert("پيام شما با موفقيت ارسال شد", "success", false);
-                    this.umessage = "";
-                }
-            );
+            let response = await this.webService.postComment(this.type, this.uname, this.uemail, this.umobile, this.umessage);
+            if (response.entity) {
+                this.utilService.modalAlert("پيام شما با موفقيت ارسال شد", "success", false);
+                this.umessage = "";
+            }
+            else {
+                this.utilService.modalAlert(response.message, "danger", false);
+            }
         }
     }    
 

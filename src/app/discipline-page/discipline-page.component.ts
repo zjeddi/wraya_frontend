@@ -37,13 +37,11 @@ export class DisciplinePageComponent implements OnChanges, AfterViewInit {
     else if (this.type === "6") this.control.msg = "موارد انضباطی خاص";
     this.control.msgtype = "text-primary";
 
-    await this.webService.getDisiplineReports(this.type).subscribe(
-      response => {
-        this.disipline = response.entity;
-
-        this.control.itemsreceived = true;
-      }
-    );
+    let response = await this.webService.getDisiplineReports(this.type);
+    if (response) {
+      this.disipline = response.entity;
+      this.control.itemsreceived = true;
+    }
   }
 
   ngAfterViewInit()	{

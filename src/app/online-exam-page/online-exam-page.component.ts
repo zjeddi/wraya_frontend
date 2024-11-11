@@ -62,99 +62,98 @@ export class OnlineExamPageComponent implements OnChanges {
     this.warning = "لطفا منتظر بمانيد.";
     this.warningType = "waiting";
 
-    await this.webService.postExamAnswers(this.exam).subscribe(
-      response => {
-        try
-        {
-          const pdata = response.entity;
-          if (pdata.error) {
-              this.confirmBox = false;
-              this.warningBox = true;
-              this.warningType = "danger";
-              this.warning = pdata.error;
-          } else {
-              this.confirmBox = false;
-              this.warningBox = true;
-              this.getTExamSummary(pdata);
-              this.warningType = "success";
-              this.warning = "پاسخهای شما با موفقيت ارسال شدند";
-          }
-        }
-        catch{
-          this.utilService.alertError();
+    let response = await this.webService.postExamAnswers(this.exam);
+    if (response.entirt) {
+      try
+      {
+        const pdata = response.entity;
+        if (pdata.error) {
+            this.confirmBox = false;
+            this.warningBox = true;
+            this.warningType = "danger";
+            this.warning = pdata.error;
+        } else {
+            this.confirmBox = false;
+            this.warningBox = true;
+            this.getTExamSummary(pdata);
+            this.warningType = "success";
+            this.warning = "پاسخهای شما با موفقيت ارسال شدند";
         }
       }
-    );
+      catch {
+        this.utilService.alertError();
+      }
+    }
   }
 
   async startExam() {
     this.introduction = false;
-    await this.webService.getExam(this.id).subscribe(
-      response => {
-        var pdata = response.entity;
+    let response = await this.webService.getExam(this.id);
+    if (response) {
+      var pdata = response.entity;
 
-        this.exam.status = pdata.status;
-        if (this.exam.status === "Invalid") {
-          this.showQuestionPanel = false;
-          this.showOptionsPanel = false;
-          this.msg = "چنين آزمونی وجود ندارد";
+      this.exam.status = pdata.status;
+      if (this.exam.status === "Invalid") {
+        this.showQuestionPanel = false;
+        this.showOptionsPanel = false;
+        this.msg = "چنين آزمونی وجود ندارد";
+      }
+      else if (this.exam.status === "Inactive") {
+        this.showQuestionPanel = false;
+        this.showOptionsPanel = false;
+        this.msg = "آزمون فعال نيست";
+      }
+      else {
+        this.showQuestionPanel = true;
+        this.showOptionsPanel = true;
+
+        this.exam.title = pdata.title;
+        this.exam.type = pdata.type;
+        if (this.exam.type !== "multiVote" && pdata.answerFile) {
+            const answerFile = decodeURIComponent(pdata.answerFile);
+            this.exam.answerFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + answerFile);
         }
-        else if (this.exam.status === "Inactive") {
-          this.showQuestionPanel = false;
-          this.showOptionsPanel = false;
-          this.msg = "آزمون فعال نيست";
+        this.exam.questionFile = decodeURIComponent(pdata.questionFile);
+
+        this.exam.questionFileType = pdata.questionFileType;
+        if (this.exam.questionFileType === "pdf") {
+          var pdfLink = "../../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile;
+          this.exam.questionFile = this.utilService.getFilePath("../Scripts/ViewerJS_v2/viewer.html?file=" + pdfLink);
+        } else {
+          this.exam.questionFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile);
+        }
+
+        this.qfileUrl = this.utilService.getSafeUrl(this.exam.questionFile);
+        const questions = parseInt(pdata.questions);
+        const options = parseInt(pdata.options);
+        for (let i = 1; i <= questions; i++) {
+          this.exam.questions.push({ num: i, bgcolor: "white", val: "0", tag: "T" + i.toString(), TAnswer: -1 });
+        }
+        for (let ii = 1; ii <= options; ii++) {
+          this.exam.options.push(ii);
+        }
+
+        if (this.exam.status === "AlreadySubmitted") {
+            this.getTExamSummary(pdata);
+            this.disableOptionsPanel();
+            let alist = pdata.sanswers.split('');
+            for (let iii = 0; iii < alist.length; iii++) {
+              this.exam.questions[iii].val = parseInt(alist[iii]);
+            }
+        }
+        else if (this.exam.answerFile !== '') {
+          this.disableOptionsPanel();
         }
         else {
-          this.showQuestionPanel = true;
-          this.showOptionsPanel = true;
-
-          this.exam.title = pdata.title;
-          this.exam.type = pdata.type;
-          if (this.exam.type !== "multiVote" && pdata.answerFile) {
-              const answerFile = decodeURIComponent(pdata.answerFile);
-              this.exam.answerFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + answerFile);
-          }
-          this.exam.questionFile = decodeURIComponent(pdata.questionFile);
-
-          this.exam.questionFileType = pdata.questionFileType;
-          if (this.exam.questionFileType === "pdf") {
-            var pdfLink = "../../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile;
-            this.exam.questionFile = this.utilService.getFilePath("../Scripts/ViewerJS_v2/viewer.html?file=" + pdfLink);
-          } else {
-            this.exam.questionFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile);
-          }
-
-          this.qfileUrl = this.utilService.getSafeUrl(this.exam.questionFile);
-          const questions = parseInt(pdata.questions);
-          const options = parseInt(pdata.options);
-          for (let i = 1; i <= questions; i++) {
-            this.exam.questions.push({ num: i, bgcolor: "white", val: "0", tag: "T" + i.toString(), TAnswer: -1 });
-          }
-          for (let ii = 1; ii <= options; ii++) {
-            this.exam.options.push(ii);
-          }
-
-          if (this.exam.status === "AlreadySubmitted") {
-              this.getTExamSummary(pdata);
-              this.disableOptionsPanel();
-              let alist = pdata.sanswers.split('');
-              for (let iii = 0; iii < alist.length; iii++) {
-                this.exam.questions[iii].val = parseInt(alist[iii]);
-              }
-          }
-          else if (this.exam.answerFile !== '') {
-            this.disableOptionsPanel();
-          }
-          else {
-            this.exam.comment = this.securityService.decode_b64(pdata.comment);
-            this.exam.time = parseInt(pdata.ttime);
-            this.exam.start = pdata.start;
-            this.exam.clientTime = Date.now();
-            this.startCounter();
-          }
+          this.exam.comment = this.securityService.decode_b64(pdata.comment);
+          this.exam.time = parseInt(pdata.ttime);
+          this.exam.start = pdata.start;
+          this.exam.clientTime = Date.now();
+          this.startCounter();
         }
-      });
-    }
+      }
+    };
+  }
 
   markOptionRow(row: number, mark: string) {
     this.exam.questions[row - 1].bgcolor = (mark === '0') ? "white" : "#eeeeee";

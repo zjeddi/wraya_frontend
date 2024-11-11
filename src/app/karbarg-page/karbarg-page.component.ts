@@ -36,8 +36,8 @@ export class KarbargPageComponent {
     this.control.msg = "گزارش روزانه";
     this.control.msgtype = "text-info";
 
-    await this.webService.getKarbargs().subscribe(
-      response => {
+    let response = await this.webService.getKarbargs();
+    if (response) {
         let pdata = response.entity;
 
         for (let i = 0; i < pdata.length; i++) {
@@ -46,8 +46,7 @@ export class KarbargPageComponent {
         }
 
         this.control.itemsreceived = true;
-      }
-    );
+    }
   }
 
   ngAfterViewInit()	{

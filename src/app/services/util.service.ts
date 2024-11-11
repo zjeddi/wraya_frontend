@@ -25,47 +25,47 @@ export class UtilService {
       //return throwError(() => this.alertError());
   }
   
-  modalAlert(message: string, type: string, confirm: boolean) {
-		const modalRef = this.modalService.open(AlertBoxComponent);
+  async modalAlert(message: string, type: string, confirm: boolean) {
+		const modalRef = await this.modalService.open(AlertBoxComponent);
 		modalRef.componentInstance.message = message;
 		modalRef.componentInstance.type = type;
 		modalRef.componentInstance.Confirm = confirm;
   };
 
-  modalHtm(title: string, htm: string, _scrollable: boolean, _size: string) {
-		const modalRef = this.modalService.open(AlertHtmComponent, { scrollable: _scrollable,  size: _size });
+  async modalHtm(title: string, htm: string, _scrollable: boolean, _size: string) {
+		const modalRef = await this.modalService.open(AlertHtmComponent, { scrollable: _scrollable,  size: _size });
 		modalRef.componentInstance.title = title;
 		modalRef.componentInstance.htm = htm;
   };
 
-  modalUrl(title: string, url: string, _size: string) {
-		const modalRef = this.modalService.open(AlertUrlComponent, { size: _size });
+  async modalUrl(title: string, url: string, _size: string) {
+		const modalRef = await this.modalService.open(AlertUrlComponent, { size: _size });
     modalRef.componentInstance.title = title;
     modalRef.componentInstance.url = this.getSafeUrl(url);
   };
 
-  alertSuccess() {
-    this.modalAlert(this.constantService.messages.success, "success", false);
+  async alertSuccess() {
+    await this.modalAlert(this.constantService.messages.success, "success", false);
   };
 
-  alertSuccessMessage() {
-    this.modalAlert(this.constantService.messages.successMsg, "success", false);
+  async alertSuccessMessage() {
+    await this.modalAlert(this.constantService.messages.successMsg, "success", false);
   };
 
-  alertSuccessDelete() {
-    this.modalAlert(this.constantService.messages.successDelete, "success", false);
+  async alertSuccessDelete() {
+    await this.modalAlert(this.constantService.messages.successDelete, "success", false);
   };
 
-  alertError() {
-    this.modalAlert(this.constantService.messages.error, "danger", false);
+  async alertError() {
+    await this.modalAlert(this.constantService.messages.error, "danger", false);
   };
 
-  alertIncompleteForm() {
-    this.modalAlert(this.constantService.messages.incompleteForm, "danger", false);
+  async alertIncompleteForm() {
+    await this.modalAlert(this.constantService.messages.incompleteForm, "danger", false);
   };
 
-  alertCaptchaError() {
-    this.modalAlert(this.constantService.messages.captchaError, "danger", false);
+  async alertCaptchaError() {
+    await this.modalAlert(this.constantService.messages.captchaError, "danger", false);
   };
 
   confirm() {
