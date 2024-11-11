@@ -120,7 +120,9 @@ export class ConstantService {
       unmatchPassword: "گذرواژه جديد و تکرار آن يکسان نيستند",
       wrongCaptcha: "متن کد تصويری را اشتباه وارد کرده ايد",
       wrongLogin: "کد يا گذرواژه اشتباه",
-      captchaError: "مقدار عبارت رياضی اشتباه است"
+      captchaError: "مقدار عبارت رياضی اشتباه است",
+      loginFirstToVote: "برای شرکت در نظرسنجی ابتدا وارد سايت شويد" ,
+      noOptionSelected: "ابتدا گزينه ای را انتخاب نماييد"
   };
   
   public images = {

@@ -6,6 +6,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AlertBoxComponent } from '../templates/alert-box/alert-box.component';
 import { AlertHtmComponent } from '../templates/alert-htm/alert-htm.component';
+import { AlertUrlComponent } from '../templates/alert-url/alert-url.component';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +16,8 @@ import { AlertHtmComponent } from '../templates/alert-htm/alert-htm.component';
 export class UtilService {
 	private modalService = inject(NgbModal);
   
-  constructor(private constantService: ConstantService,
+  constructor(private sanitizer: DomSanitizer,
+    private constantService: ConstantService,
     private securityService: SecurityService) { }
 
   public handleError(error: HttpErrorResponse) {
@@ -29,9 +32,16 @@ export class UtilService {
 		modalRef.componentInstance.Confirm = confirm;
   };
 
-  modalHtm(htm: string, _scrollable: boolean, _size: string) {
+  modalHtm(title: string, htm: string, _scrollable: boolean, _size: string) {
 		const modalRef = this.modalService.open(AlertHtmComponent, { scrollable: _scrollable,  size: _size });
+		modalRef.componentInstance.title = title;
 		modalRef.componentInstance.htm = htm;
+  };
+
+  modalUrl(title: string, url: string, _size: string) {
+		const modalRef = this.modalService.open(AlertUrlComponent, { size: _size });
+    modalRef.componentInstance.title = title;
+    modalRef.componentInstance.url = this.getSafeUrl(url);
   };
 
   alertSuccess() {
@@ -99,6 +109,10 @@ export class UtilService {
 
   getFilePath(fpath: string) {
     return environment.apiPathRoot + fpath;
+  }
+
+  getSafeUrl(url: string): SafeUrl {
+    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
   }
 
   getAttachmentIcon(fname: string) {

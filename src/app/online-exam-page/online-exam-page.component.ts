@@ -9,7 +9,7 @@ import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { ExamInfo } from '../models/exam/exam-info.model';
-import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { SafeUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-online-exam-page',
@@ -44,8 +44,7 @@ export class OnlineExamPageComponent implements OnChanges {
   answerTime: string = "";
   questionFileFrameHeight: string = "";
 
-  constructor(private sanitizer: DomSanitizer,
-    private dateService: DateService,
+  constructor(private dateService: DateService,
     private deviceService: DeviceService,
     private constantService: ConstantService, 
     private utilService: UtilService,
@@ -125,7 +124,7 @@ export class OnlineExamPageComponent implements OnChanges {
             this.exam.questionFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile);
           }
 
-          this.qfileUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.exam.questionFile);
+          this.qfileUrl = this.utilService.getSafeUrl(this.exam.questionFile);
           const questions = parseInt(pdata.questions);
           const options = parseInt(pdata.options);
           for (let i = 1; i <= questions; i++) {

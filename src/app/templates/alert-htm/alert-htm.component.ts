@@ -11,4 +11,5 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 export class AlertHtmComponent {
   activeModal = inject(NgbActiveModal);
   @Input() htm!: string;
+  @Input() title!: string;
 }

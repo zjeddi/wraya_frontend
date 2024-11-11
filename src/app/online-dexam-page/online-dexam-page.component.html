@@ -1,11 +1,3 @@
-<ng-template #answerModal let-modal>
-    <div class="modal-header">
-        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
-    </div>
-    <div class="modal-body" style="min-height: 400px">
-        <iframe frameborder="0" [src]="answerFilelink" style="width:100%; min-height:380px"></iframe>
-    </div>
-</ng-template>    
 <div class="OnlineExam">
     @if (introduction) {
         <div class="container OnlineExamInfo">
@@ -63,9 +55,9 @@
                                     <label> مدت پاسخ : {{answerTime}}</label>
                                 </div>
                                 <div class="card-body" *ngIf="exam.sanswers ||  exam.answerFile">
-                                    <button *ngIf="exam.sanswers && exam.feedback === 2" class="ShowAnswersBtn btn btn-info" (click)="showUserAnswers(answerModal)">پاسخهای شما</button>
+                                    <button *ngIf="exam.sanswers && exam.feedback === 2" class="ShowAnswersBtn btn btn-info" (click)="showAnswers('user')">پاسخهای شما</button>
                                     <button *ngIf="exam.sanswers" class="ShowQuestionsBtn btn btn-primary" (click)="showQuestions()">سوالها</button>
-                                    <button *ngIf="exam.answerFile" class="ShowTrueAnswersBtn btn btn-success" (click)="showExamAnswers(answerModal)">پاسخنامه</button>
+                                    <button *ngIf="exam.answerFile" class="ShowTrueAnswersBtn btn btn-success" (click)="showAnswers('exam')">پاسخنامه</button>
                                 </div>
                             </div>
                             <div *ngIf="(exam.status === 'Active' && !disableSubmit)" class="card card-default">

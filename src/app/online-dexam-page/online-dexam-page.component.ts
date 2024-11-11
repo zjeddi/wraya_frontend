@@ -2,16 +2,15 @@ import { SecurityService } from './../services/security.service';
 import { ExamInfo } from './../models/exam/exam-info.model';
 import { ConstantService } from './../services/constant.service';
 import { UtilService } from './../services/util.service';
-import { Component, inject, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DateService } from '../services/date.service';
 import { WebService } from '../services/web.service';
-import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { FormsModule, NgForm } from '@angular/forms';
 import { DeviceService } from '../services/device.service';
 import { SessionService } from '../services/session.service';
 import { NgxImageCompressService } from 'ngx-image-compress';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { SafeUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-online-dexam-page',
@@ -23,11 +22,10 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 export class OnlineDexamPageComponent implements OnChanges {
 
-  modalService = inject(NgbModal);
-  qfileUrl!: SafeUrl;
-
   @Input() intro!: string;
   @Input() id!: string;
+  exam:ExamInfo = new ExamInfo();
+  qfileUrl!: SafeUrl;
 
   warningBox: boolean = false;
   confirmBox: boolean = false;
@@ -36,7 +34,6 @@ export class OnlineDexamPageComponent implements OnChanges {
   disableOptions: boolean = false;
   disableSubmit: boolean = false;
   showQuestionPanel: boolean = false;
-  exam:ExamInfo = new ExamInfo();
   showOptionsPanel: boolean = false;
   msg: string = "";
   timerobj: any;
@@ -63,10 +60,8 @@ export class OnlineDexamPageComponent implements OnChanges {
   img7AfterCompression: string = "";
   img8BeforeCompression: string = "";
   img8AfterCompression: string = "";
-  answerFilelink!: SafeUrl;
 
   constructor(private imageCompress: NgxImageCompressService,
-    private sanitizer: DomSanitizer,
     private dateService: DateService,
     private securityService: SecurityService,
     private deviceService: DeviceService,
@@ -124,7 +119,7 @@ export class OnlineDexamPageComponent implements OnChanges {
               } else {
                 this.exam.questionFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile);
               }
-              this.qfileUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.exam.questionFile);
+              this.qfileUrl = this.utilService.getSafeUrl(this.exam.questionFile);
 
               this.showOptionsPanel = true;
 
@@ -221,21 +216,22 @@ export class OnlineDexamPageComponent implements OnChanges {
     this.confirmBox = true;
 };
 
-showUserAnswers(answerModal: any) {
-  const link = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/Exam/" + this.exam.examId + "/" + this.exam.sanswers + "?ct=" + Date.now());
-  this.answerFilelink = this.sanitizer.bypassSecurityTrustResourceUrl(link);
-  this.modalService.open(answerModal, { size: 'lg' });
+showAnswers(type: string) {
+  let ltitle = "";
+  let link = "";
+  if (type === 'user') {
+    ltitle = "پاسخهای شما";
+    link = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/Exam/" + this.exam.examId + "/" + this.exam.sanswers + "?ct=" + Date.now())
+  } else if (type === 'exam') {
+    ltitle = "پاسخهای آزمون";
+    link = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/Exam/" + this.exam.answerFile + "?ct=" + Date.now());
+  }
+  this.utilService.modalUrl(ltitle, link, "lg");
 };
 
 showQuestions() {
   this.showQuestionPanel = true;
   this.showQuestionsPanel = true;
-};
-
-showExamAnswers(answerModal: any) {
-  const link = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/Exam/" + this.exam.answerFile + "?ct=" + Date.now());
-  this.answerFilelink = this.sanitizer.bypassSecurityTrustResourceUrl(link);
-  this.modalService.open(answerModal, { size: 'lg' });
 };
 
 deleteAnswerImage(index: string) {

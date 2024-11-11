@@ -169,6 +169,16 @@ export class WebService {
     return this.getData(httpData);
   }
 
+  sendVote(id: string, answer: string, uname: string) {
+    let httpData = this.httpData("Vote", "id", id, "answer", answer, "UName", uname);
+    return this.getData(httpData);
+  }
+
+  getVoteResult(id: string) {
+    let httpData = this.httpData("VoteResult", "id", id, "", "", "", "");
+    return this.getData(httpData);
+  }
+
   postComment(op: string, name: string, email: string, mobile: string, message: string) {
     let formData = new FormData();
     formData.append("name", name);

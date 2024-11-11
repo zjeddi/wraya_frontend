@@ -54,7 +54,7 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
   memberComments(member: StaffItem) {
     const comment = member.comment.trim();
     if (comment) {
-      this.utilService.modalHtm(member.comment, true, "md");
+      this.utilService.modalHtm("", member.comment, true, "md");
     }
   }
 }

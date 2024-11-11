@@ -1,5 +1,8 @@
-<div class="modal-header">
-    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('Cross click')"></button>
+<div class="modal-header bg-info">
+    @if (title) {
+        <span>{{title}}</span>
+    }
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('close')"></button>
 </div>
 <div class="modal-body">
     <div style="margin:10px" [innerHTML]="htm">

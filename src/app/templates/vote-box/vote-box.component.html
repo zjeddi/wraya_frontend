@@ -1,10 +1,12 @@
-<div>
-    <div style="margin: 5px; font-weight: bold">{{vote.title}}</div>
-    <form name="info.voteForm">
-        <div style="margin: 2px 5px;" *ngFor="let answer of vote.answers; index as i">
-            <label style="font-weight:normal"><input name="SVote" id="voteOption{{i + 1}}" type="{{(vote.maxAnswers == 1) ? 'radio' : 'checkbox'}}" /> {{answer}}</label>
+<div class="VoteTitle">{{vote.title}}</div>
+<form #voteForm="ngForm">
+    @for (answer of vote.answers; track $index) {
+        <div style="margin: 2px 5px;">
+            <label style="font-weight:normal">
+                <input name="SVote" id="voteOption{{$index + 1}}" type="{{(vote.maxAnswers == 1) ? 'radio' : 'checkbox'}}" /> {{answer}}
+            </label>
         </div>
-        <button style="margin:5px" class="btn btn-default btn-sm float-start" [disabled]="vote.submited" type="submit" (click)="sendVote()">ارسال نظر</button>
-        <button style="margin:5px" class="btn btn-default btn-sm float-end" type="button" *ngIf="vote.showResult" (click)="showVoteResult()">نتيجه</button>
-    </form>
-</div>
+    }
+    <button class="btn btn-default btn-sm float-start" [disabled]="vote.submited" type="submit" (click)="sendVote()">ارسال نظر</button>
+    <button class="btn btn-default btn-sm float-end" type="button" *ngIf="vote.showResult" (click)="showVoteResult()">نتيجه</button>
+</form>
