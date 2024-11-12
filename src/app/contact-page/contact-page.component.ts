@@ -40,6 +40,8 @@ export class ContactPageComponent implements OnChanges {
             else {
                 this.utilService.modalAlert(response.message, "danger", false);
             }
+        } else {
+            this.utilService.alertIncompleteForm();
         }
     }    
 

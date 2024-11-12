@@ -1,102 +1,138 @@
-<div>
-    <div style="text-align: center">
+<div class="JAppForm">
+    <div class="MsgDiv">
         <h3 [class]="control.msgtype" [innerHTML]="control.msg"></h3>
     </div>
     <div *ngIf="!control.submitted">
         <form #jappfrm="ngForm" (submit)="submit(jappfrm)">
-            <div class="card" [hidden]="!control.config.showuserinfo">
-                <div class="card-header">مشخصات</div>
+            <div class="card InfoDiv" [hidden]="!control.config.showuserinfo">
+                <div class="card-header bg-primary text-light">مشخصات</div>
                 <div class="card-body">
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <button style="width:150px" class="form-control" (click)="compressFile()">تصوير پرسنلی</button>
+                        <button  type="button" class="btn btn-info" (click)="compressFile()">تصوير پرسنلی</button>
                         <img [src]="imgResultAfterCompression" *ngIf="imgResultAfterCompression" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
                         <label><app-star-tag></app-star-tag>نام</label>
-                        <input app-safe-persian class="form-control" type="text" name="uname" [(ngModel)]="japp.name" [style.width] = "control.inputboxwidth" maxlength="25" required />
+                        <input type="text" app-safe-persian class="form-control" name="uname" [(ngModel)]="japp.name" maxlength="25" required />
                         <label><app-star-tag></app-star-tag>نام خانوادگي</label>
-                        <input app-safe-persian class="form-control" type="text" name="family" [(ngModel)]="japp.family" [style.width] = "control.inputboxwidth" maxlength="25" required />
+                        <input type="text" app-safe-persian class="form-control" name="family" [(ngModel)]="japp.family" maxlength="25" required />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
                         <label><app-star-tag></app-star-tag>کد ملی</label>
-                        <input class="form-control eobj" restrict-input="national-code" name="ncode" [(ngModel)]="japp.ncode" [style.width] = "control.inputboxwidth" ng-required="true" />
+                        <input type="text" class="form-control eobj" minlength="10" maxlength="10" restrict-input="national-code" name="ncode" [(ngModel)]="japp.ncode" required />
                         <label><app-star-tag></app-star-tag>محل صدور شناسنامه</label>
-                        <input class="form-control" type="text" name="issue" [(ngModel)]="japp.sissue" [style.width]="control.inputboxwidth" maxlength="25" required />
+                        <input type="text" class="form-control" name="issue" [(ngModel)]="japp.sissue" maxlength="25" required />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
                         <label><app-star-tag></app-star-tag>تاريخ تولد</label>
-                        <input class="form-control eobj" restrict-input="persian-date" name="bdate" [(ngModel)]="japp.bdate" [style.width] = "control.inputboxwidth" ng-required="true" />
+                        <input type="text" class="form-control eobj" restrict-input="persian-date" name="bdate" [(ngModel)]="japp.bdate" required />
                         <label>دين و مذهب</label>
-                        <app-religion-select name="religion" [(ngModel)]="japp.religion" [style.width]="control.inputboxwidth" required></app-religion-select>
+                        <select class="form-control form-select" name="religion" [(ngModel)]="japp.religion" required>
+                            <option>اسلام-تشيع</option>
+                            <option>اسلام-تسنن</option>
+                            <option>مسيحی</option>
+                            <option>کليمی</option>
+                            <option>زرتشتی</option>
+                            <option>ساير</option>
+                        </select>
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
                         <label><app-star-tag></app-star-tag>تلفن</label>
-                        <input class="form-control" restrict-input="^[0-9,-]*$" class="form-control eobj" type="text" name="phone" [(ngModel)]="japp.phone" [style.width] = "control.inputboxwidth" maxlength="25" required />
+                        <input type="text" class="form-control eobj" restrict-input="^[0-9,-]*$" class="form-control eobj" type="text" name="phone" [(ngModel)]="japp.phone" maxlength="25" required />
                         <label><app-star-tag></app-star-tag>تلفن همراه</label>
-                        <input class="form-control eobj" restrict-input="mobile-num" name="mobile" [(ngModel)]="japp.mobile" [style.width] = "control.inputboxwidth" ng-required="true" />
+                        <input type="text" minlength="11" maxlength="11" class="form-control eobj" restrict-input="mobile-num" name="mobile" [(ngModel)]="japp.mobile" required />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
                         <label><app-star-tag></app-star-tag>آدرس</label>
-                        <input class="form-control" type="text" name="address" [(ngModel)]="japp.address" maxlength="100" size="29" [style.width] = "control.inputboxwidth" required />
+                        <input type="text" class="form-control" name="address" [(ngModel)]="japp.address" maxlength="100" size="29" required />
                         <label>آدرس ايميل</label>
-                        <input class="form-control eobj" restrict-input="email-field" type="email" name="email" [(ngModel)]="japp.email" [style.width] = "control.inputboxwidth" />
+                        <input type="text" class="form-control eobj" restrict-input="email-field" name="email" [(ngModel)]="japp.email" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
                         <label>معرف</label>
-                        <input class="form-control" type="text" name="introducer" [(ngModel)]="japp.introducer" maxlength="70" [style.width] = "control.inputboxwidth" />
+                        <input type="text" class="form-control" name="introducer" [(ngModel)]="japp.introducer" maxlength="70" />
                         <label>ديگر توضيحات</label>
-                        <textarea class="form-control" name="comments" [(ngModel)]="japp.comments" maxlength="200" cols="30" rows="3" [style.width]="control.inputboxwidth"></textarea>
+                        <textarea class="form-control" name="comments" [(ngModel)]="japp.comments" maxlength="200" cols="30" rows="3"></textarea>
                     </div>
                 </div>
             </div>
             <div class="card" [hidden]="!control.config.showfamilyinfo">
-                <div class="card-header">خانواده</div>
-                <div class="card-body">
+                <div class="card-header bg-primary text-light">خانواده</div>
+                <div class="card-body FamilyDiv">
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label style="width:130px"><app-star-tag></app-star-tag>نام پدر</label>
-                        <input app-safe-persian class="form-control" type="text" name="fname" [(ngModel)]="japp.fname" style="width: 110px" maxlength="25" required />
-                        <label style="width:90px">تحصيلات پدر</label>
-                        <app-education-select name="fedu" [(ngModel)]="japp.fedu" style="width: 110px"></app-education-select>
-                        <label style="width:60px">شغل پدر</label>
-                        <input class="form-control" type="text" name="fjob" [(ngModel)]="japp.fjob" style="width: 110px" maxlength="25" />
+                        <label><app-star-tag></app-star-tag>نام پدر</label>
+                        <input app-safe-persian class="form-control" type="text" name="fname" [(ngModel)]="japp.fname" maxlength="25" required />
+                        <label>تحصيلات پدر</label>
+                        <select class="form-control form-select" name="fedu" [(ngModel)]="japp.fedu">
+                            <option></option>
+                            <option>پنجم ابتدايی</option>
+                            <option>سيکل</option>
+                            <option>ديپلم</option>
+                            <option>فوق ديپلم</option>
+                            <option>ليسانس</option>
+                            <option>فوق ليسانس</option>
+                            <option>دکترا</option>
+                            <option>فوق دکترا</option>
+                        </select>
+                        <label>شغل پدر</label>
+                        <input class="form-control" type="text" name="fjob" [(ngModel)]="japp.fjob" maxlength="25" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label style="width:130px"><app-star-tag></app-star-tag>نام و نام خانوادگی مادر</label>
-                        <input app-safe-persian class="form-control" type="text" name="mname" [(ngModel)]="japp.mname" style="width: 110px" maxlength="50" required />
-                        <label style="width:90px">تحصيلات مادر</label>
-                        <app-education-select name="medu" [(ngModel)]="japp.medu" style="width: 110px"></app-education-select>
-                        <label style="width:60px">شغل مادر</label>
-                        <input app-safe-persian class="form-control" type="text" name="mjob" [(ngModel)]="japp.mjob" style="width: 110px" maxlength="25" />
+                        <label><app-star-tag></app-star-tag>نام و فاميلی مادر</label>
+                        <input app-safe-persian class="form-control" type="text" name="mname" [(ngModel)]="japp.mname" maxlength="50" required />
+                        <label>تحصيلات مادر</label>
+                        <select class="form-control form-select" name="medu" [(ngModel)]="japp.medu">
+                            <option></option>
+                            <option>پنجم ابتدايی</option>
+                            <option>سيکل</option>
+                            <option>ديپلم</option>
+                            <option>فوق ديپلم</option>
+                            <option>ليسانس</option>
+                            <option>فوق ليسانس</option>
+                            <option>دکترا</option>
+                            <option>فوق دکترا</option>
+                        </select>
+                        <label>شغل مادر</label>
+                        <input app-safe-persian class="form-control" type="text" name="mjob" [(ngModel)]="japp.mjob" maxlength="25" />
                     </div>
                     <div class="form-group">
-                        <label style="width:140px">متاهل</label><input type="checkbox" name="mariage" [(ngModel)]="japp.mariage">
+                        <label>متاهل</label><input type="checkbox" name="mariage" [(ngModel)]="japp.mariage" />
                     </div>
-                    <div>{{japp.mariage}}</div>
-                    <div class="form-group d-flex flex-row align-items-center flex-wrap" [style.display]="(japp.mariage ? '':'none')">
-                        <label style="width:130px">نام و نام خانوادگی همسر</label>
-                        <input app-safe-persian class="form-control" type="text" name="spname" [(ngModel)]="japp.spname" style="width: 110px" maxlength="50" />
-                        <label style="width:90px">تحصيلات همسر</label>
-                        <app-education-select name="spedu" [(ngModel)]="japp.spedu" style="width: 110px"></app-education-select>
-                        <label style="width:60px">شغل همسر</label>
-                        <input app-safe-persian class="form-control" type="text" name="spjob" [(ngModel)]="japp.spjob" style="width: 110px" maxlength="25" />
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="japp.mariage">
+                        <label>نام و فاميلی همسر</label>
+                        <input app-safe-persian class="form-control" type="text" name="spname" [(ngModel)]="japp.spname" maxlength="50" />
+                        <label>تحصيلات همسر</label>
+                        <select class="form-control form-select" name="spedu" [(ngModel)]="japp.spedu">
+                            <option></option>
+                            <option>پنجم ابتدايی</option>
+                            <option>سيکل</option>
+                            <option>ديپلم</option>
+                            <option>فوق ديپلم</option>
+                            <option>ليسانس</option>
+                            <option>فوق ليسانس</option>
+                            <option>دکترا</option>
+                            <option>فوق دکترا</option>
+                        </select>
+                        <label>شغل همسر</label>
+                        <input app-safe-persian class="form-control" type="text" name="spjob" [(ngModel)]="japp.spjob" maxlength="25" />
                     </div>
                 </div>
             </div>
             <div class="card" [hidden]="!control.config.showexperienceinfo">
-                <div class="card-header">زمينه همکاری و سابقه کار</div>
-                <div class="card-body">
+                <div class="card-header bg-primary text-light">زمينه همکاری و سابقه کار</div>
+                <div class="card-body JobDiv">
                     <div class="form-group">
-                        <label><app-star-tag></app-star-tag>مايل به همکاری در زمينه </label><br />
-                        <label> آموزشی <input type="checkbox" name="eduinterest" [(ngModel)]="japp.eduinterest" /> </label>
-                        <label> اجرايی <input type="checkbox" name="executiveinterest" [(ngModel)]="japp.executiveinterest" /> </label>
-                        <label> دفتری <input type="checkbox" name="officialinterest" [(ngModel)]="japp.officialinterest" /> </label>
-                        <label> مشاوره <input type="checkbox" name="cosultinterest" [(ngModel)]="japp.cosultinterest" /> </label>
-                        <label> انتشارات <input type="checkbox" name="publishinterest" [(ngModel)]="japp.publishinterest" /> </label>
-                        <label> پژوهش <input type="checkbox" name="researchinterest" [(ngModel)]="japp.researchinterest" /> </label>
+                        <label style="width: 100%"><app-star-tag></app-star-tag>مايل به همکاری در زمينه </label><br />
+                        <label style="width: 60px">آموزش <input type="checkbox" name="eduinterest" [(ngModel)]="japp.eduinterest" /></label>
+                        <label style="width: 60px">اجرايی <input type="checkbox" name="executiveinterest" [(ngModel)]="japp.executiveinterest" /></label>
+                        <label style="width: 60px">دفتری <input type="checkbox" name="officialinterest" [(ngModel)]="japp.officialinterest" /></label>
+                        <label style="width: 60px">مشاوره <input type="checkbox" name="cosultinterest" [(ngModel)]="japp.cosultinterest" /></label>
+                        <label style="width: 73px">انتشارات <input type="checkbox" name="publishinterest" [(ngModel)]="japp.publishinterest" /></label>
+                        <label style="width: 65px">پژوهش <input type="checkbox" name="researchinterest" [(ngModel)]="japp.researchinterest" /></label>
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label>ميزان همکاری</label>
-                        <select class="form-control input-sm" name="dwork" [(ngModel)]="japp.dwork" style="width: 60px">
+                        <label style="width:90px">ميزان همکاری</label>
+                        <select class="form-control input-sm form-select" name="dwork" [(ngModel)]="japp.dwork" style="width: 60px">
                             <option>1</option>
                             <option>2</option>
                             <option>3</option>
@@ -104,8 +140,8 @@
                             <option>5</option>
                             <option>6</option>
                         </select>
-                        <label>روز در هفته، هر روز</label>
-                        <select class="form-control input-sm" name="hwork" [(ngModel)]="japp.hwork" style="width: 60px">
+                        <label style="width:140px">روز در هفته، هر روز</label>
+                        <select class="form-control input-sm form-select" name="hwork" [(ngModel)]="japp.hwork" style="width: 60px">
                             <option>1</option>
                             <option>2</option>
                             <option>3</option>
@@ -115,29 +151,29 @@
                             <option>7</option>
                             <option>8</option>
                         </select>
-                        ساعت
+                        &nbsp;ساعت
                     </div>
                     <div class="form-group">
-                        <label>در صورت تمايل به تدريس، در کدام درسها و برای کدام پايه ها مهارت داريد؟</label>
-                        <textarea app-safe-persian class="form-control" name="lessoninterest" [(ngModel)]="japp.lessoninterest" cols="50" [style.width]="control.inputboxwidth" maxlength="200" rows="3"></textarea>
+                        <label style="width:100%">در صورت تمايل به تدريس، کدام درسها و پايه ها را مهارت داريد؟</label>
+                        <textarea app-safe-persian class="form-control" name="lessoninterest" [(ngModel)]="japp.lessoninterest" cols="50" maxlength="200" rows="3"></textarea>
                     </div>
                     <div class="form-group">
-                        <label>حقوق درخواستی (ريال)</label>
-                        <input class="form-control eobj" [restrict-input]="'numberOnly'" name="askedsalary" [(ngModel)]="japp.askedsalary" maxlength="8" [style.width]="control.inputboxwidth" />
+                        <label style="width:140px">حقوق درخواستی (ريال)</label>
+                        <input type="text" class="form-control eobj" [restrict-input]="'numberOnly'" name="askedsalary" [(ngModel)]="japp.askedsalary" maxlength="8" />
                     </div>
                     <div class="form-group">
-                        <label>مشغول به کار<input name="employed" [(ngModel)]="japp.employed" type="checkbox"></label>
-                        <label>استخدام آموزش و پرورش<input name="eduemployee" [(ngModel)]="japp.eduemployee" type="checkbox" /></label>
+                        <label style="width: 120px">مشغول به کار<input type="checkbox" name="employed" [(ngModel)]="japp.employed"></label>
+                        <label style="width: 180px">استخدام آموزش و پرورش<input type="checkbox" name="eduemployee" [(ngModel)]="japp.eduemployee" /></label>
                     </div>
                     <div class="form-group">
-                        <label><app-star-tag></app-star-tag>شرح سوابق و فعاليتها (نوع فعاليت، محل خدمت، مدت زمان فعاليت، علت ترک کار)</label>
-                        <textarea app-safe-persian class="form-control" name="previouswork" [(ngModel)]="japp.previouswork" cols="60" [style.width]="control.inputboxwidth" maxlength="1000" rows="5" required></textarea>
+                        <label style="width:100%"><app-star-tag></app-star-tag>شرح سوابق (نوع و محل خدمت، مدت زمان فعاليت، علت ترک کار)</label>
+                        <textarea app-safe-persian class="form-control" name="previouswork" [(ngModel)]="japp.previouswork" cols="60" maxlength="1000" rows="5" required></textarea>
                     </div>
                 </div>
             </div>
             <div class="card" [hidden]="!control.config.showeduinfo">
-                <div class="card-header">تحصيلات</div>
-                <div class="card-body">
+                <div class="card-header bg-primary text-light">تحصيلات</div>
+                <div class="card-body EduDiv">
                     <table class="table table-hover table-condensed">
                         <thead>
                             <tr>
@@ -152,76 +188,76 @@
                             <tr>
                                 <td>ديپلم</td>
                                 <td>
-                                    <input class="form-control" type="text" name="diploma" [(ngModel)]="japp.diploma" maxlength="25" style="width: 90px; padding: 3px" />
+                                    <input class="form-control" type="text" name="diploma" [(ngModel)]="japp.diploma" maxlength="25" />
                                 </td>
                                 <td>
-                                    <input app-safe-persian class="form-control" type="text" name="diplomaplace" [(ngModel)]="japp.diplomaplace" maxlength="50" style="width: 90px; padding: 3px" />
+                                    <input app-safe-persian class="form-control" type="text" name="diplomaplace" [(ngModel)]="japp.diplomaplace" maxlength="50" />
                                 </td>
                                 <td>
-                                    <input class="form-control eobj" [restrict-input]="'numberOnly'" name="diplomayear" [(ngModel)]="japp.diplomayear" maxlength="4" style="width: 55px; padding: 3px" />
+                                    <input type="text" class="form-control eobj" [restrict-input]="'numberOnly'" name="diplomayear" [(ngModel)]="japp.diplomayear" maxlength="4" />
                                 </td>
                                 <td>
-                                    <input class="form-control eobj" restrict-input="^[0-9.]*$" type="text" name="diplomaavg" [(ngModel)]="japp.diplomaavg" maxlength="5" style="width: 50px; padding: 3px" />
+                                    <input class="form-control eobj" restrict-input="^[0-9.]*$" type="text" name="diplomaavg" [(ngModel)]="japp.diplomaavg" maxlength="5" />
                                 </td>
                             </tr>
                             <tr>
                                 <td>کاردانی</td>
                                 <td>
-                                    <input class="form-control" type="text" name="ad" [(ngModel)]="japp.ad" maxlength="25" style="width: 90px; padding: 3px" />
+                                    <input class="form-control" type="text" name="ad" [(ngModel)]="japp.ad" maxlength="25" />
                                 </td>
                                 <td>
-                                    <input app-safe-persian class="form-control" type="text" name="adplace" [(ngModel)]="japp.adplace" maxlength="50" style="width: 90px; padding: 3px" />
+                                    <input app-safe-persian class="form-control" type="text" name="adplace" [(ngModel)]="japp.adplace" maxlength="50" />
                                 </td>
                                 <td>
-                                    <input class="form-control eobj" [restrict-input]="'numberOnly'" name="adyear" [(ngModel)]="japp.adyear" maxlength="4" style="width: 55px; padding: 3px" />
+                                    <input type="text" class="form-control eobj" [restrict-input]="'numberOnly'" name="adyear" [(ngModel)]="japp.adyear" maxlength="4" />
                                 </td>
                                 <td>
-                                    <input class="form-control eobj" restrict-input="^[0-9.]*$" type="text" name="adavg" [(ngModel)]="japp.adavg" maxlength="5" style="width: 50px; padding: 3px" />
+                                    <input class="form-control eobj" restrict-input="^[0-9.]*$" type="text" name="adavg" [(ngModel)]="japp.adavg" maxlength="5" />
                                 </td>
                             </tr>
                             <tr>
                                 <td>کارشناسی</td>
                                 <td>
-                                    <input class="form-control" type="text" name="bs" [(ngModel)]="japp.bs" maxlength="25" style="width: 90px; padding: 3px" />
+                                    <input class="form-control" type="text" name="bs" [(ngModel)]="japp.bs" maxlength="25" />
                                 </td>
                                 <td>
-                                    <input app-safe-persian class="form-control" type="text" name="bsplace" [(ngModel)]="japp.bsplace" maxlength="50" style="width: 90px; padding: 3px" />
+                                    <input app-safe-persian class="form-control" type="text" name="bsplace" [(ngModel)]="japp.bsplace" maxlength="50" />
                                 </td>
                                 <td>
-                                    <input class="form-control eobj" [restrict-input]="'numberOnly'" name="bsyear" [(ngModel)]="japp.bsyear" maxlength="4" style="width: 55px; padding: 3px" />
+                                    <input type="text" class="form-control eobj" [restrict-input]="'numberOnly'" name="bsyear" [(ngModel)]="japp.bsyear" maxlength="4" />
                                 </td>
                                 <td>
-                                    <input class="form-control eobj" restrict-input="^[0-9.]*$" type="text" name="bsavg" [(ngModel)]="japp.bsavg" maxlength="5" style="width: 50px; padding: 3px" />
+                                    <input class="form-control eobj" restrict-input="^[0-9.]*$" type="text" name="bsavg" [(ngModel)]="japp.bsavg" maxlength="5" />
                                 </td>
                             </tr>
                             <tr>
                                 <td>کارشناسی ارشد</td>
                                 <td>
-                                    <input class="form-control" type="text" name="ms" [(ngModel)]="japp.ms" maxlength="25" style="width: 90px; padding: 3px" />
+                                    <input class="form-control" type="text" name="ms" [(ngModel)]="japp.ms" maxlength="25" />
                                 </td>
                                 <td>
-                                    <input app-safe-persian class="form-control" type="text" name="msplace" [(ngModel)]="japp.msplace" maxlength="50" style="width: 90px; padding: 3px" />
+                                    <input app-safe-persian class="form-control" type="text" name="msplace" [(ngModel)]="japp.msplace" maxlength="50" />
                                 </td>
                                 <td>
-                                    <input class="form-control eobj" [restrict-input]="'numberOnly'" name="msyear" [(ngModel)]="japp.msyear" maxlength="4" style="width: 55px; padding: 3px" />
+                                    <input type="text" class="form-control eobj" [restrict-input]="'numberOnly'" name="msyear" [(ngModel)]="japp.msyear" maxlength="4" />
                                 </td>
                                 <td>
-                                    <input class="form-control eobj" restrict-input="^[0-9.]*$" type="text" name="msavg" [(ngModel)]="japp.msavg" maxlength="5" style="width: 50px; padding: 3px" />
+                                    <input class="form-control eobj" restrict-input="^[0-9.]*$" type="text" name="msavg" [(ngModel)]="japp.msavg" maxlength="5" />
                                 </td>
                             </tr>
                             <tr>
                                 <td>دکترا</td>
                                 <td>
-                                    <input class="form-control" type="text" name="phd" [(ngModel)]="japp.phd" maxlength="25" style="width: 90px; padding: 3px" />
+                                    <input class="form-control" type="text" name="phd" [(ngModel)]="japp.phd" maxlength="25" />
                                 </td>
                                 <td>
-                                    <input app-safe-persian class="form-control" type="text" name="phdplace" [(ngModel)]="japp.phdplace" maxlength="50" style="width: 90px; padding: 3px" />
+                                    <input app-safe-persian class="form-control" type="text" name="phdplace" [(ngModel)]="japp.phdplace" maxlength="50" />
                                 </td>
                                 <td>
-                                    <input class="form-control eobj" [restrict-input]="'numberOnly'" name="phdyear" [(ngModel)]="japp.phdyear" maxlength="4" style="width: 55px; padding:3px" />
+                                    <input type="text" class="form-control eobj" [restrict-input]="'numberOnly'" name="phdyear" [(ngModel)]="japp.phdyear" maxlength="4" />
                                 </td>
                                 <td>
-                                    <input class="form-control eobj" restrict-input="^[0-9.]*$" type="text" name="phdavg" [(ngModel)]="japp.phdavg" maxlength="5" style="width: 50px; padding: 3px" />
+                                    <input class="form-control eobj" restrict-input="^[0-9.]*$" type="text" name="phdavg" [(ngModel)]="japp.phdavg" maxlength="5" />
                                 </td>
                             </tr>
                         </tbody>
@@ -229,11 +265,11 @@
                 </div>
             </div>
             <div class="card" [hidden]="!control.config.showlanginfo">
-                <div class="card-header">زبانهای خارجی</div>
-                <div class="card-body">
+                <div class="card-header bg-primary text-light">زبانهای خارجی</div>
+                <div class="card-body LangDiv">
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label [style.width]="control.inputboxwidth">محاوره انگليسی</label>
-                        <select class="form-control" [style.width]="control.inputboxwidth" name="engs" [(ngModel)]="japp.engs">
+                        <label>محاوره انگليسی</label>
+                        <select class="form-control form-select" name="engs" [(ngModel)]="japp.engs">
                             <option value="0">ضعيف</option>
                             <option value="1">متوسط</option>
                             <option value="2">خوب</option>
@@ -241,8 +277,8 @@
                         </select>
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label [style.width]="control.inputboxwidth">درک مفاهيم عمومی</label>
-                        <select class="form-control" [style.width]="control.inputboxwidth" name="engr" [(ngModel)]="japp.engr">
+                        <label>درک مفاهيم عمومی</label>
+                        <select class="form-control form-select" name="engr" [(ngModel)]="japp.engr">
                             <option value="0">ضعيف</option>
                             <option value="1">متوسط</option>
                             <option value="2">خوب</option>
@@ -250,8 +286,8 @@
                         </select>
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label [style.width]="control.inputboxwidth">نوشتن</label>
-                        <select class="form-control" [style.width]="control.inputboxwidth" name="engw" [(ngModel)]="japp.engw">
+                        <label>نوشتن</label>
+                        <select class="form-control form-select" name="engw" [(ngModel)]="japp.engw">
                             <option value="0">ضعيف</option>
                             <option value="1">متوسط</option>
                             <option value="2">خوب</option>
@@ -259,8 +295,8 @@
                         </select>
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label [style.width]="control.inputboxwidth">درک مفاهيم رشته تخصصی</label>
-                        <select class="form-control" [style.width]="control.inputboxwidth" name="engr" [(ngModel)]="japp.engpr">
+                        <label>درک مفاهيم تخصصی</label>
+                        <select class="form-control form-select" name="engr" [(ngModel)]="japp.engpr">
                             <option value="0">ضعيف</option>
                             <option value="1">متوسط</option>
                             <option value="2">خوب</option>
@@ -268,21 +304,21 @@
                         </select>
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label [style.width]="control.inputboxwidth">مدرک يا دوره های زبان انگليسی</label>
-                        <textarea app-safe-persian class="form-control" name="engdegree" [(ngModel)]="japp.engdegree" cols="27" [style.width]="control.inputboxwidth" maxlength="100" rows="4"></textarea>
+                        <label>مدرک يا دوره های زبان انگليسی</label>
+                        <textarea app-safe-persian class="form-control" name="engdegree" [(ngModel)]="japp.engdegree" cols="20" maxlength="100" rows="3"></textarea>
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label [style.width]="control.inputboxwidth">آشنايی با ديگر زبانها؟</label>
-                        <textarea app-safe-persian class="form-control" name="otherlangs" [(ngModel)]="japp.otherlangs" cols="27" [style.width]="control.inputboxwidth" maxlength="200" rows="4"></textarea>
+                        <label>آشنايی با ديگر زبانها؟</label>
+                        <textarea app-safe-persian class="form-control" name="otherlangs" [(ngModel)]="japp.otherlangs" cols="20" maxlength="200" rows="3"></textarea>
                     </div>
                 </div>
             </div>
             <div class="card" [hidden]="!control.config.showcomputerinfo">
-                <div class="card-header">مهارتهای رايانه</div>
-                <div class="card-body">
+                <div class="card-header bg-primary text-light">مهارتهای رايانه</div>
+                <div class="card-body ItDiv">
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label [style.width]="control.inputboxwidth">سيستم عامل windows</label>
-                        <select class="form-control" [style.width]="control.inputboxwidth" name="windowsos" [(ngModel)]="japp.windowsos">
+                        <label>سيستم عامل windows</label>
+                        <select class="form-control form-select" name="windowsos" [(ngModel)]="japp.windowsos">
                             <option value="0">ضعيف</option>
                             <option value="1">متوسط</option>
                             <option value="2">خوب</option>
@@ -290,8 +326,8 @@
                         </select>
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label [style.width]="control.inputboxwidth">سيستم عامل Linux</label>
-                        <select class="form-control" [style.width]="control.inputboxwidth" name="linuxos" [(ngModel)]="japp.linuxos">
+                        <label>سيستم عامل Linux</label>
+                        <select class="form-control form-select" name="linuxos" [(ngModel)]="japp.linuxos">
                             <option value="0">ضعيف</option>
                             <option value="1">متوسط</option>
                             <option value="2">خوب</option>
@@ -299,8 +335,8 @@
                         </select>
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label [style.width]="control.inputboxwidth">نرم افزارهای اداری<br />(Word, Powerpoint, Excell)</label>
-                        <select class="form-control" [style.width]="control.inputboxwidth" name="msoffice" [(ngModel)]="japp.msoffice">
+                        <label>نرم افزارهای اداری<br />(Word,Excell,...)</label>
+                        <select class="form-control form-select" name="msoffice" [(ngModel)]="japp.msoffice">
                             <option value="0">ضعيف</option>
                             <option value="1">متوسط</option>
                             <option value="2">خوب</option>
@@ -308,8 +344,8 @@
                         </select>
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label [style.width]="control.inputboxwidth">اينترنت</label>
-                        <select class="form-control" [style.width]="control.inputboxwidth" name="internet" [(ngModel)]="japp.internet">
+                        <label>اينترنت</label>
+                        <select class="form-control form-select" name="internet" [(ngModel)]="japp.internet">
                             <option value="0">ضعيف</option>
                             <option value="1">متوسط</option>
                             <option value="2">خوب</option>
@@ -319,35 +355,35 @@
                 </div>
             </div>
             <div class="card" [hidden]="!control.config.showotherinfo">
-                <div class="card-header">فعاليتهای جانبی</div>
-                <div class="card-body">
+                <div class="card-header bg-primary text-light">فعاليتهای جانبی</div>
+                <div class="card-body ExtraDiv">
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label [style.width]="control.inputboxwidth">مشاوره</label>
-                        <input app-safe-persian class="form-control" type="text" name="consultactivity" [(ngModel)]="japp.consultactivity" maxlength="100" [style.width]="control.inputboxwidth" />
+                        <label>مشاوره</label>
+                        <input app-safe-persian class="form-control" type="text" name="consultactivity" [(ngModel)]="japp.consultactivity" maxlength="100" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label [style.width]="control.inputboxwidth">پژوهش</label>
-                        <input app-safe-persian class="form-control" type="text" name="researchactivity" [(ngModel)]="japp.researchactivity" maxlength="100" [style.width]="control.inputboxwidth" />
+                        <label>پژوهش</label>
+                        <input app-safe-persian class="form-control" type="text" name="researchactivity" [(ngModel)]="japp.researchactivity" maxlength="100" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label [style.width]="control.inputboxwidth">تاليف</label>
-                        <input app-safe-persian class="form-control" type="text" name="compilationactivity" [(ngModel)]="japp.compilationactivity" maxlength="100" [style.width]="control.inputboxwidth" />
+                        <label>تاليف</label>
+                        <input app-safe-persian class="form-control" type="text" name="compilationactivity" [(ngModel)]="japp.compilationactivity" maxlength="100" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label [style.width]="control.inputboxwidth">ترجمه</label>
-                        <input app-safe-persian class="form-control" type="text" name="translateactivity" [(ngModel)]="japp.translateactivity" maxlength="100" [style.width]="control.inputboxwidth" />
+                        <label>ترجمه</label>
+                        <input app-safe-persian class="form-control" type="text" name="translateactivity" [(ngModel)]="japp.translateactivity" maxlength="100" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label [style.width]="control.inputboxwidth">ورزشی</label>
-                        <input app-safe-persian class="form-control" type="text" name="sportactivity" [(ngModel)]="japp.sportactivity" maxlength="100" [style.width]="control.inputboxwidth" />
+                        <label>ورزشی</label>
+                        <input app-safe-persian class="form-control" type="text" name="sportactivity" [(ngModel)]="japp.sportactivity" maxlength="100" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label [style.width]="control.inputboxwidth">هنری</label>
-                        <input app-safe-persian class="form-control" type="text" name="artactivity" [(ngModel)]="japp.artactivity" maxlength="100" [style.width]="control.inputboxwidth" />
+                        <label>هنری</label>
+                        <input app-safe-persian class="form-control" type="text" name="artactivity" [(ngModel)]="japp.artactivity" maxlength="100" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                        <label [style.width]="control.inputboxwidth">ديگر فعاليتها</label>
-                        <input app-safe-persian class="form-control" type="text" name="otheractivity" [(ngModel)]="japp.otheractivity" maxlength="100" [style.width]="control.inputboxwidth" />
+                        <label>ديگر فعاليتها</label>
+                        <input app-safe-persian class="form-control" type="text" name="otheractivity" [(ngModel)]="japp.otheractivity" maxlength="100" />
                     </div>
                 </div>
             </div>

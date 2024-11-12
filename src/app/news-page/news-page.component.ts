@@ -16,10 +16,10 @@ import { RouterOutlet, RouterLink } from '@angular/router';
     imports: [CommonModule, NoItemFoundComponent, PaginationComponent, RouterOutlet, RouterLink]
 })
 export class NewsPageComponent implements OnChanges, AfterViewInit {
-  contents: Array<any> = [];
   @Input() type!: string;
   @Input() page: number = 0;
   paging: PaginationData = new PaginationData();
+  contents: Array<any> = [];
 
   constructor(private webService: WebService, 
     private dateService: DateService,
@@ -44,7 +44,7 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
           }
 
           this.contents.push(item);
-      };
+      }
 
       this.paging.count = pdata.pages;
       this.paging.current = this.page;

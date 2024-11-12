@@ -3,7 +3,6 @@ import { SafePersianDirective } from './../directives/safe-persian.directive';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PageControl } from '../models/common/page-control.model';
-import { ReligionSelectComponent } from "../templates/religion-select/religion-select.component";
 import { ButtonPanelComponent } from "../templates/button-panel/button-panel.component";
 import { RestrictInputDirective } from './../directives/restrict-input.directive';
 import { StarTagComponent } from "../templates/star-tag/star-tag.component";
@@ -14,14 +13,13 @@ import { DeviceService } from '../services/device.service';
 import { SessionService } from '../services/session.service';
 import { ConstantService } from '../services/constant.service';
 import { NgxImageCompressService } from 'ngx-image-compress';
-import { EducationSelectComponent } from "../templates/education-select/education-select.component";
 
 @Component({
     selector: 'app-job-application-page',
     standalone: true,
     templateUrl: './job-application-page.component.html',
-    styles: `label { width:110px; margin-right: 10px }`,
-    imports: [SafePersianDirective, FormsModule, CommonModule, ReligionSelectComponent, ButtonPanelComponent, StarTagComponent, RestrictInputDirective, EducationSelectComponent]
+    styleUrl: './job-application-page.component.less',
+    imports: [SafePersianDirective, FormsModule, CommonModule, ButtonPanelComponent, StarTagComponent, RestrictInputDirective]
 })
 export class JobApplicationPageComponent implements OnInit {
   control: PageControl = new PageControl();
@@ -29,6 +27,7 @@ export class JobApplicationPageComponent implements OnInit {
   imgResult: string = "";
   imgResultAfterCompression: string = "";
   imgResultBeforeCompression: string = "";
+  setting: number = 0;
   japp: JobApplication = new JobApplication();
 
   constructor(private imageCompress: NgxImageCompressService,
@@ -49,24 +48,59 @@ export class JobApplicationPageComponent implements OnInit {
             .compressFile(image, orientation, iqlty, iqlty, maxw, maxh)
             .then(compressedImage => {
                 this.imgResultAfterCompression = compressedImage;
-                console.log("Size in bytes after compression is now:", this.imageCompress.byteCount(compressedImage));
             });
     });
   }
 
-  submit(form: NgForm) {
+  async submit(form: NgForm) {
     if (form.valid) {
-      this.japp.image = this.imgResultAfterCompression;
-    }
-    else {
+      if ((this.setting & 8) === 8) {
+        this.utilService.modalAlert("لطفا شماره تلفن همراهتان را وارد کنيد تا کد رهگيری به شما پيامک شود.", "warning", false);
+      } else {
+        if (this.control.config.showexperienceinfo) {
+          let interest = this.japp.eduinterest || this.japp.executiveinterest || this.japp.officialinterest || this.japp.cosultinterest || this.japp.publishinterest || this.japp.researchinterest;
+          if (!interest) {
+            this.utilService.modalAlert("لطفا زمينه ای که تمايل به همکاری داريد را مشخص کنيد.", "warning", false);
+            return;
+          }
+        }
+
+        if (this.control.config.showeduinfo) {
+          if (!this.japp.diploma && !this.japp.ad && !this.japp.bs && !this.japp.ms && this.japp.phd) {
+            this.utilService.modalAlert("لطفا ميزان تحصيلات خود را وارد نماييد.", "warning", false);
+              return;
+          }
+        }
+
+        this.japp.image = this.imgResultAfterCompression;
+        if (this.japp.image.length > 23) {
+          this.japp.image = this.japp.image.substring(23);
+        }
+
+        this.control.enabled = false;
+        this.control.submitting = true;
+        let response = await this.webService.postJobApplication(this.japp, this.setting);
+        if (response.entity) {
+          let pdata = response.entity;
+          this.control.msg = pdata.Message;
+          this.control.enabled = true;
+          this.control.submitting = false;
+          this.control.submitted = true;
+          this.control.msgtype = (pdata.Status == 1) ? "text-success" : "text-danger";
+        } else {
+            this.utilService.modalAlert(response.message, "danger", false);
+        }
+      }
+    } else {
+      this.utilService.alertIncompleteForm();
     }
   }
 
   ngOnInit() {
     this.screenMode = this.deviceService.screenMode;
     this.utilService.setPageVisibleColumns(false, false, true, false, false);
+    this.setting = this.sessionService.data.jappdata.setting;
     this.control.config = JSON.parse(this.sessionService.data.jappdata.items);
-    this.control.inputboxwidth= (this.screenMode === "xs") ? "100%" : "250px";
     this.control.op = "submit";
   }
 }

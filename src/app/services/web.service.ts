@@ -321,6 +321,13 @@ export class WebService {
     return this.postData("SubmitDExamAnswers", "", "", "", "", formData);
   }
 
-  postJobApplication(japp: JobApplication) {
+  postJobApplication(japp: JobApplication, setting: number) {
+    let formData = new FormData();
+    const entries = Object.entries(japp);
+    entries.forEach(([key, value]) => {
+      formData.append(key, value);
+    });
+      
+    return this.postData("JobApplication", "JAppSetting", setting.toString(), "", "", formData);
   }
 }
