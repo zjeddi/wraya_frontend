@@ -45,11 +45,11 @@ export class LibPageComponent implements AfterViewInit, OnChanges {
   async ngOnChanges() {
     this.typecode = (this.type === "book") ? 0 : 1;
     this.groups = this.sessionService.data.libGroups.filter((group) => group.type === this.typecode);
-  
+    this.library.items = [];
+ 
     if (this.cat !== "no" || this.search !== "no") {
-      this.library.items = [];
       let response = await this.webService.getLibItems(this.type, this.cat, this.search, this.page);
-      if (response) {
+      if (response.entity) {
           let pdata = response.entity;
           let currentPage = parseInt(this.page);
           for (let i = 0; i < pdata.items.length; i++) {
@@ -62,6 +62,8 @@ export class LibPageComponent implements AfterViewInit, OnChanges {
           this.paging.base = "/lib/" + this.type + "/" + this.cat + "/" + this.search + "/";
 
           this.itemsreceived = true;
+      } else {
+        this.utilService.modalAlert(response.message, "danger", false);
       }
     }
   }

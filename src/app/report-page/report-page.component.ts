@@ -45,7 +45,7 @@ export class ReportPageComponent implements OnChanges, AfterViewInit {
     this.control.msgtype = "text-info";
 
     let response = await this.webService.getReports(this.type);
-    if (response) {
+    if (response.entity) {
       let pdata = response.entity;
 
       for (let i = 0; i < pdata.length; i++) {
@@ -58,6 +58,8 @@ export class ReportPageComponent implements OnChanges, AfterViewInit {
       }
 
       this.control.itemsreceived = true;
+    } else {
+      this.utilService.modalAlert(response.message, "danger", false);
     }
   }
 

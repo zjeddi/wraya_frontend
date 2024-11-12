@@ -63,7 +63,7 @@ export class OnlineExamPageComponent implements OnChanges {
     this.warningType = "waiting";
 
     let response = await this.webService.postExamAnswers(this.exam);
-    if (response.entirt) {
+    if (response.entity) {
       try
       {
         const pdata = response.entity;
@@ -77,31 +77,33 @@ export class OnlineExamPageComponent implements OnChanges {
             this.warningBox = true;
             this.getTExamSummary(pdata);
             this.warningType = "success";
-            this.warning = "پاسخهای شما با موفقيت ارسال شدند";
+            this.warning = this.constantService.messages.answerSubmitted;
         }
       }
       catch {
         this.utilService.alertError();
       }
+    } else {
+      this.utilService.modalAlert(response.message, "danger", false);
     }
   }
 
   async startExam() {
     this.introduction = false;
     let response = await this.webService.getExam(this.id);
-    if (response) {
-      var pdata = response.entity;
+    if (response.entity) {
+      let pdata = response.entity;
 
       this.exam.status = pdata.status;
       if (this.exam.status === "Invalid") {
         this.showQuestionPanel = false;
         this.showOptionsPanel = false;
-        this.msg = "چنين آزمونی وجود ندارد";
+        this.msg = this.constantService.messages.invalidExam;
       }
       else if (this.exam.status === "Inactive") {
         this.showQuestionPanel = false;
         this.showOptionsPanel = false;
-        this.msg = "آزمون فعال نيست";
+        this.msg = this.constantService.messages.inactiveExam;
       }
       else {
         this.showQuestionPanel = true;
@@ -117,7 +119,7 @@ export class OnlineExamPageComponent implements OnChanges {
 
         this.exam.questionFileType = pdata.questionFileType;
         if (this.exam.questionFileType === "pdf") {
-          var pdfLink = "../../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile;
+          let pdfLink = "../../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile;
           this.exam.questionFile = this.utilService.getFilePath("../Scripts/ViewerJS_v2/viewer.html?file=" + pdfLink);
         } else {
           this.exam.questionFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile);
@@ -141,7 +143,7 @@ export class OnlineExamPageComponent implements OnChanges {
               this.exam.questions[iii].val = parseInt(alist[iii]);
             }
         }
-        else if (this.exam.answerFile !== '') {
+        else if (this.exam.answerFile) {
           this.disableOptionsPanel();
         }
         else {
@@ -152,7 +154,9 @@ export class OnlineExamPageComponent implements OnChanges {
           this.startCounter();
         }
       }
-    };
+    } else {
+      this.utilService.modalAlert(response.message, "danger", false);
+    }
   }
 
   markOptionRow(row: number, mark: string) {
@@ -187,7 +191,7 @@ export class OnlineExamPageComponent implements OnChanges {
         }
     }
     if (pdata.fitems) {
-        var fitems = pdata.fitems.split(',');
+        let fitems = pdata.fitems.split(',');
         for (let ii = 0; ii < fitems.length; ii++) {
             let optionii = parseInt(fitems[ii]) - 1;
             this.exam.questions[optionii].bgcolor = this.constantService.colors.errorBgColor;
@@ -260,7 +264,7 @@ export class OnlineExamPageComponent implements OnChanges {
                 this.confirmBox = false;
                 this.warningBox = true;
                 this.warningType = "warning";
-                this.warning = "وقت شما به اتمام رسيده است. لطفا پاسخها را ارسال کنيد";
+                this.warning = this.constantService.messages.answerTimePassed;
             }
         } catch (e) {
             this.timerobj = setTimeout(() => {this.startCounter(); }, 1000);

@@ -19,6 +19,6 @@
             </tbody>
         </table>
     } @else if (examsreceived) {
-        <app-no-item-found subject="{{type==='Homework' ? 'تکليف' : 'آزمون'}}"></app-no-item-found>
+        <app-no-item-found [subject]="etype"></app-no-item-found>
     }
 </div>

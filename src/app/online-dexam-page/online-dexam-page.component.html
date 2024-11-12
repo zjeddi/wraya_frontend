@@ -57,7 +57,7 @@
                                 <div class="card-body" *ngIf="exam.sanswers ||  exam.answerFile">
                                     <button *ngIf="exam.sanswers && exam.feedback === 2" class="ShowAnswersBtn btn btn-info" (click)="showAnswers('user')">پاسخهای شما</button>
                                     <button *ngIf="exam.sanswers" class="ShowQuestionsBtn btn btn-primary" (click)="showQuestions()">سوالها</button>
-                                    <button *ngIf="exam.answerFile" class="ShowTrueAnswersBtn btn btn-success" (click)="showAnswers('exam')">پاسخنامه</button>
+                                    <a *ngIf="exam.answerFile" class="ShowTrueAnswersBtn btn btn-success" role="button" [href]="exam.answerFile" target="_blank">پاسخنـامه</a>
                                 </div>
                             </div>
                             <div *ngIf="(exam.status === 'Active' && !disableSubmit)" class="card card-default">

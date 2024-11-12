@@ -61,7 +61,7 @@ export class ConstantService {
       69: { id: "ZERESHK_POLO", title: "زرشک پلو با مرغ", cat: 4 },
       70: { id: "ALBALOO_POLO", title: "آلبالو پلو", cat: 4 },
       71: { id: "TAHCHIN", title: "ته چين مرغ", cat: 4 },
-      72: { id: "ESLAMBOLI", title: "اسلامبولی", cat: 4 },
+      72: { id: "ESTANBOLI", title: "استانبولی", cat: 4 },
       80: { id: "KOOKO_SABZI", title: "کوکو سبزی", cat: 5 },
       81: { id: "KOOKO_SIBZAMINI", title: "کوکو سيب زمينی", cat: 5 },
       82: { id: "KASHK_BADEMJAN", title: "کشک بادمجان", cat: 5 },
@@ -122,7 +122,12 @@ export class ConstantService {
       wrongLogin: "کد يا گذرواژه اشتباه",
       captchaError: "مقدار عبارت رياضی اشتباه است",
       loginFirstToVote: "برای شرکت در نظرسنجی ابتدا وارد سايت شويد" ,
-      noOptionSelected: "ابتدا گزينه ای را انتخاب نماييد"
+      noOptionSelected: "ابتدا گزينه ای را انتخاب نماييد",
+      timeout: "زمان پاسخدهی به پايان رسيد. لطفا بعدا دوباره سعی نماييد",
+      inactiveExam: "آزمون فعال نيست",
+      invalidExam: "چنين آزمونی وجود ندارد",
+      answerTimePassed: "زمان شما به اتمام رسيده است. لطفا پاسخها را ارسال کنيد",
+      answerSubmitted: "پاسخهای شما با موفقيت ارسال شدند"
   };
   
   public images = {

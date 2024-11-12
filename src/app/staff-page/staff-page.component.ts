@@ -26,7 +26,7 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
   async ngOnChanges() {
     this.members = [];
     let response = await this.webService.getStaffList(this.type);
-    if (response) {
+    if (response.entity) {
         const pdata = response.entity;
         for (let i = 0; i < pdata.length; i++) {
             const item = pdata[i];
@@ -44,6 +44,8 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
             member.comment = item.comment;
             this.members.push(member);
         };
+    } else {
+      this.utilService.modalAlert(response.message, "danger", false);
     }
   }
 
@@ -54,7 +56,8 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
   memberComments(member: StaffItem) {
     const comment = member.comment.trim();
     if (comment) {
-      this.utilService.modalHtm("", member.comment, true, "md");
+      const ptitle = member.name + " " + member.family;
+      this.utilService.modalHtm(ptitle, member.comment, true, "md");
     }
   }
 }

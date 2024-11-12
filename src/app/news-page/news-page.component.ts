@@ -27,7 +27,7 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
 
   async ngOnChanges() {
     let response = await this.webService.getContents(this.type, this.page);
-    if (response) {
+    if (response.entity) {
       let pdata = response.entity;
       this.contents = [];
 
@@ -49,6 +49,8 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
       this.paging.count = pdata.pages;
       this.paging.current = this.page;
       this.paging.base = "/news/" + this.type + "/";
+    } else {
+      this.utilService.modalAlert(response.message, "danger", false);
     }
   }
 

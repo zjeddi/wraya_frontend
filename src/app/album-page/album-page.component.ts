@@ -66,7 +66,7 @@ export class AlbumPageComponent implements OnChanges {
       if (this.album.years.length === 0) {
           this.album.loadCat = (this.year === 'x') ? this.album.loadCat : 0;
           let response = await this.webService.getAlbumData(this.album.loadCat, this.year === 'x' ? '0' : this.year);
-          if (response) {
+          if (response.entity) {
             let pdata = response.entity;
 
             var yeartitle = this.sessionService.data.config.school ? "سال تحصيلی " : "سال ";
@@ -99,6 +99,8 @@ export class AlbumPageComponent implements OnChanges {
                 this.figures.push(figure);
               }
             }
+          } else {
+            this.utilService.modalAlert(response.message, "danger", false);
           }
       }
     }

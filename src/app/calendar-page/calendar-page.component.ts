@@ -37,7 +37,7 @@ export class CalendarPageComponent implements OnInit, AfterViewInit {
     this.screenmode = this.deviceService.screenMode;
 
     let response = await this.webService.getCalendar();
-    if (response) {
+    if (response.entity) {
         this.calendar.months = [];
         const clndr = response.entity;
         this.monthName = this.dateService.numToMonth(parseInt(clndr.today.substring(5, 7)));
@@ -57,6 +57,8 @@ export class CalendarPageComponent implements OnInit, AfterViewInit {
             this.calendar.months.push(mitem);
         }
         this.control.itemsreceived = true;
+    } else {
+      this.utilService.modalAlert(response.message, "danger", false);
     }
   }
 

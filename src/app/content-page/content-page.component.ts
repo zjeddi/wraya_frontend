@@ -26,7 +26,7 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
 
   async ngOnChanges() {
     let response = await this.webService.getContent(this.id);
-    if (response) {
+    if (response.entity) {
         let jsonData = response.entity;
         var crate = 0;
         var raters = jsonData.raters;
@@ -105,6 +105,8 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
                 }
             }
         }
+      } else {
+        this.utilService.modalAlert(response.message, "danger", false);
       }
   }
   

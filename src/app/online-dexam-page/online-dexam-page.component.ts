@@ -11,6 +11,7 @@ import { DeviceService } from '../services/device.service';
 import { SessionService } from '../services/session.service';
 import { NgxImageCompressService } from 'ngx-image-compress';
 import { SafeUrl } from '@angular/platform-browser';
+import { DeviceType } from '../models/enums/DeviceType';
 
 @Component({
   selector: 'app-online-dexam-page',
@@ -74,8 +75,8 @@ export class OnlineDexamPageComponent implements OnChanges {
   async startExam() {
     this.introduction = false;
     let response = await this.webService.getExam(this.id);
-    if (response) {
-      var pdata = response.entity;
+    if (response.entity) {
+      let pdata = response.entity;
 
       this.exam.examId = pdata.examId;
       this.exam.status = pdata.status;
@@ -85,7 +86,7 @@ export class OnlineDexamPageComponent implements OnChanges {
         this.showQuestionPanel = false;
         this.showOptionsPanel = false;
         if (this.exam.type === "DExam") {
-            this.msg = "چنين آزمونی وجود ندارد";
+            this.msg = this.constantService.messages.invalidExam;
         } else if (this.exam.type === "Homework") {
             this.msg = "چنين تکليفی وجود ندارد";
         }
@@ -95,7 +96,7 @@ export class OnlineDexamPageComponent implements OnChanges {
         this.showQuestionPanel = false;
         this.showOptionsPanel = false;
         if (this.exam.type === "DExam") {
-          this.msg = "آزمون فعال نيست";
+          this.msg = this.constantService.messages.inactiveExam;
         } else if (this.exam.type === "Homework") {
           this.msg = "گزينه ارسال تکليف فعال نيست";
         }
@@ -114,7 +115,7 @@ export class OnlineDexamPageComponent implements OnChanges {
         this.exam.questionFileType = pdata.questionFileType;
         this.exam.questionFile = decodeURIComponent(pdata.questionFile);
         if (this.exam.questionFileType === "pdf") {
-          var pdfLink = "../../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile;
+          let pdfLink = "../../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile;
           this.exam.questionFile = this.utilService.getFilePath("../Scripts/ViewerJS_v2/viewer.html?file=" + pdfLink);
         } else {
           this.exam.questionFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile);
@@ -152,6 +153,8 @@ export class OnlineDexamPageComponent implements OnChanges {
               }
           }
         }
+      } else {
+        this.utilService.modalAlert(response.message, "danger", false);
       }
   }  
 
@@ -184,7 +187,7 @@ export class OnlineDexamPageComponent implements OnChanges {
 
     let response = await this.webService.postDExamAnswers(this.exam, this.constantService.urls.resourceUri);
     if (response.entity) {
-            var pdata = response.entity;
+            let pdata = response.entity;
 
             if (pdata.error) {
                 this.confirmBox = false;
@@ -192,7 +195,7 @@ export class OnlineDexamPageComponent implements OnChanges {
                 this.warningType = "danger";
                 this.warning = pdata.error;
             } else {
-                this.warning = "پاسخهای شما با موفقيت ارسال شدند";
+                this.warning = this.constantService.messages.answerSubmitted;
                 this.warningType = "success";
             }
     } else {
@@ -223,11 +226,12 @@ showAnswers(type: string) {
   if (type === 'user') {
     ltitle = "پاسخهای شما";
     link = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/Exam/" + this.exam.examId + "/" + this.exam.sanswers + "?ct=" + Date.now())
-  } else if (type === 'exam') {
-    ltitle = "پاسخهای آزمون";
-    link = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/Exam/" + this.exam.answerFile + "?ct=" + Date.now());
   }
-  this.utilService.modalUrl(ltitle, link, "lg");
+  if (this.screenMode === 'xs' || this.screenMode === 's') {
+    window.open(link);
+  } else {
+    this.utilService.modalUrl(ltitle, link, "lg");
+  }
 };
 
 showQuestions() {
@@ -297,7 +301,7 @@ startCounter() {
               this.confirmBox = false;
               this.warningBox = true;
               this.warningType = "warning";
-              this.warning = "وقت شما به اتمام رسيده است. لطفا پاسخها را ارسال کنيد";
+              this.warning = this.constantService.messages.answerTimePassed;
           }
         } catch (e) {
           this.timerobj = setTimeout(() => {this.startCounter(); }, 1000);

@@ -19,6 +19,7 @@ export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
   exams: Array<ExamItem> = [];
   screenmode: string = "";
   examsreceived: boolean = false;
+  etype: string = "آزمون";
 
   constructor(private router: Router, 
     private deviceService: DeviceService,
@@ -27,8 +28,14 @@ export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
     ) {  }
 
   async ngOnChanges() {
+    if (this.type === "multiVote") {
+      this.etype = "نظرسنج";
+    } else if (this.type === "Homework") {
+        this.etype = "تکليف";
+    }
+
     let response = await this.webService.getExams(this.type);
-    if (response) {
+    if (response.entity) {
       const pdata = response.entity;
 
       this.exams = [];
@@ -38,6 +45,8 @@ export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
       }
 
       this.examsreceived = true;
+    } else {
+      this.utilService.modalAlert(response.message, "danger", false);
     }
   }
 

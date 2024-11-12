@@ -24,13 +24,17 @@ export class WebService {
     private constantService: ConstantService,
     private deviceService: DeviceService) { }
 
-  private processError(error: any) {
-    if (error.message) {
-      let err = error.message.toString().toLowerCase();
-      if (err.includes("timeout")) {
-        return {"entity": null, "message": this.constantService.messages.error};
+  private processError(err: any) {
+    if (err.error) {
+      if (err.error.message) {
+        let errm = err.error.message.toString().toLowerCase();
+        if (errm.includes("timeout")) {
+          return {"entity": null, "message": this.constantService.messages.timeout};
+        } else {
+          return err.error;
+        }
       } else {
-        return error;
+        return {"entity": null, "message": this.constantService.messages.error};
       }
     } else {
       return {"entity": null, "message": this.constantService.messages.error};

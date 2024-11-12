@@ -38,9 +38,11 @@ export class DisciplinePageComponent implements OnChanges, AfterViewInit {
     this.control.msgtype = "text-primary";
 
     let response = await this.webService.getDisiplineReports(this.type);
-    if (response) {
+    if (response.entity) {
       this.disipline = response.entity;
       this.control.itemsreceived = true;
+    } else {
+      this.utilService.modalAlert(response.message, "danger", false);
     }
   }
 
