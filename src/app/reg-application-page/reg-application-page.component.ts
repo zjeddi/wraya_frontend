@@ -62,10 +62,6 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
       });
   }
 
-  print() {
-    throw new Error('Method not implemented.');
-  }
-
   async submit(form: NgForm) {
     if (form.valid) {
       if (((this.setting & 16) === 16) || ((this.setting & 32) === 32)) {

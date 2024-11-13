@@ -1,0 +1,50 @@
+<div class="modal-header bg-{{msgType}}" [hidden]="entered">
+    <h5 *ngIf="message" class="text-light">{{message}}</h5>
+</div>
+<div class="modal-body">
+    <div [hidden]="entered" style="min-height:100px">
+        <form #ensueForm="ngForm" (submit)="submitEnsue(ensueForm)" class="form-inline">
+            <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                <label>کد رهگيری</label><br />
+                <input type="text" restrict-input="^[A-Z0-9]*$" style="width: 150px; margin-right: 10px" class="form-control eobj" required name="code" [(ngModel)]="code" autocomplete="off" />
+            </div>
+            <br />
+            <button class="btn btn-primary" type="submit" style="margin-top: 20px; display:block" (disabled)="errortries > 4">  ارسال  </button>
+        </form>
+    </div>
+    <div *ngIf="entered" class="card">
+        <div class="card-header" *ngIf="showPrint">
+            <button class="btn btn-primary float-end" *ngIf="showPrint" (click)="printCart()">چاپ کارت آزمون</button>
+        </div>
+        <div class="card-body">
+            <table class="table">
+                <tr style="vertical-align:top;">
+                    <td style="width: 100px">
+                        <img style="width:80px" [src]="image" alt="پيگيری با کد رهگيری" />
+                    </td>
+                    <td>
+                        <p>{{date}}</p>
+                        <p>{{name}} {{family}}</p>
+                        <p>{{reg}}</p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="card-body" *ngIf="(messages.length > 0)">
+            <table class="table table-hover table-condensed">
+                <thead>
+                    <tr>
+                        <td>#</td>
+                        <td>تاريخ</td>
+                        <td>متن پيام</td>
+                    </tr>
+                </thead>
+                <tr *ngFor="let msg of messages; index as i">
+                    <td>{{(i + 1)}}</td>
+                    <td><span dir='ltr'>{{msg.date}}</span></td>
+                    <td [innerHTML]="msg.content"></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>

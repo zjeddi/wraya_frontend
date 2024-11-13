@@ -207,6 +207,11 @@ export class WebService {
     return this.getData(httpData);
   }
 
+  getEnsue(code: string, type: string) {
+    let httpData = this.httpData("Ensue", "id", code, "Type", type, "", "");
+    return this.getData(httpData);
+  }
+
   async postComment(op: string, name: string, email: string, mobile: string, message: string) {
     let formData = new FormData();
     formData.append("name", name);

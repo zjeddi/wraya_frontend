@@ -1,9 +1,11 @@
 import { UtilService } from './../services/util.service';
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DeviceService } from '../services/device.service';
 import { SessionService } from '../services/session.service';
 import { Router } from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { EnsueBoxComponent } from '../templates/ensue-box/ensue-box.component';
 
 @Component({
   selector: 'app-reg-page',
@@ -15,9 +17,10 @@ import { Router } from '@angular/router';
 export class RegPageComponent implements OnInit, AfterViewInit {
   link: string = "";
   print: boolean = false;
-  ensueType: any;
+  ensueType: boolean = false;
   context: string = "";
   screenMode: string = "";
+	private modalService = inject(NgbModal);
 
   constructor(private router: Router, 
     private deviceService: DeviceService,
@@ -26,7 +29,11 @@ export class RegPageComponent implements OnInit, AfterViewInit {
   ) { }
 
   regEnsue() {
-    throw new Error('Method not implemented.');
+		const modalRef = this.modalService.open(EnsueBoxComponent);
+		modalRef.componentInstance.type = "0";
+		modalRef.componentInstance.showPrint = this.print;
+		modalRef.componentInstance.schoolName = this.sessionService.data.title;
+		modalRef.componentInstance.schoolAddress = this.sessionService.data.contactInfo.address;
   }
 
   regFormPage() {
