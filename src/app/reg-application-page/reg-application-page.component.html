@@ -1,166 +1,181 @@
 <app-title-text [info]="control"></app-title-text>
-<div *ngIf="!control.submitted">
-    <form name="regForm" (submit)="submit()">
+@if (!control.submitted) {
+    <form #regForm="ngForm" (submit)="submit(regForm)">
         <div class="card" *ngIf="control.config.showuserinfo">
-            <div class="card-header">مشخصات</div>
-            <div class="card-body" id="userifodiv">
-                <div class="form-group form-inline" *ngIf="control.op === 'edit'">
-                    <label style="width:180px">کد رهگيری</label>
-                    <label>{{reg.ensue}}</label>
-                </div>
-                <div class="form-group form-inline" *ngIf="control.op === 'edit'">
-                    <label style="width:180px">تاريخ پيش ثبت نام</label>
-                    <label>{{reg.regdate}}</label>
-                </div>
-                <div class="form-group form-inline" *ngIf="control.config.showname > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showname > 1"></app-star-tag>نام</label>
-                    <input safe-persian class="form-control" type="text" ng-model="reg.name" [style.width]="control.inputboxwidth" maxlength="25" ng-required="control.config.showname > 1" ng-disabled="control.op === 'edit'" />
-                </div>
-                <div class="form-group form-inline" *ngIf="control.config.showfamily > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showfamily > 1"></app-star-tag>نام خانوادگي</label>
-                    <input safe-persian class="form-control" type="text" ng-model="reg.family" [style.width]="control.inputboxwidth" maxlength="25" ng-required="control.config.showfamily > 1" ng-disabled="control.op === 'edit'" />
-                </div>
-                <div class="form-group form-inline" *ngIf="control.config.shownationality > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.shownationality > 1"></app-star-tag>مليت</label>
-                    <app-nationality-select ng-model="reg.nationality" [style.width]="control.inputboxwidth" required></app-nationality-select>
-                </div>
-                <div class="form-group form-inline" *ngIf="control.config.showncode > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showncode > 1"></app-star-tag>شماره کد ملی</label>
-                    <app-national-code *ngIf="reg.nationality === 'IR'" ng-model="reg.ncode" [style.width]="control.inputboxwidth" ng-required="control.config.showncode > 1"></app-national-code>
-                    <app-foreign-national-code *ngIf="reg.nationality !== 'IR'" ng-model="reg.ncode" [style.width]="control.inputboxwidth" ng-required="control.config.showncode > 1"></app-foreign-national-code>
-                </div>
-                <div class="form-group form-inline" *ngIf="control.config.showscode > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showscode > 1"></app-star-tag>کد دانش آموزی</label>
-                    <input *ngModel="reg.scode" maxlength="10" [style.width]="control.inputboxwidth" ng-required="control.config.showscode > 1" />
-                </div>
-                <div class="form-group form-inline" *ngIf="control.config.showsnom > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showsnom > 1"></app-star-tag>شماره شناسنامه</label>
-                    <app-national-code ng-model="reg.snom" [style.width]="control.inputboxwidth" ng-required="control.config.showsnom > 1"></app-national-code>
-                </div>
-                <div class="form-group form-inline" *ngIf="control.config.showsissue > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showsissue > 1"></app-star-tag>محل صدور شناسنامه</label>
-                    <input safe-persian class="form-control" type="text" ng-model="reg.sissue" [style.width]="control.inputboxwidth" maxlength="25" ng-required="control.config.showsissue > 1" />
-                </div>
-                <div class="form-group form-inline" *ngIf="control.config.showsserial > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showsserial > 1"></app-star-tag>شماره سريال شناسنامه</label>
-                    <input class="form-control" type="text" ng-model="reg.sserial" [style.width]="control.inputboxwidth" maxlength="20" ng-required="control.config.showsserial > 1" />
-                </div>
-                <div class="form-group form-inline" *ngIf="control.config.showbdate > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showbdate > 1"></app-star-tag>تاريخ تولد</label>
-                    <app-persian-date [style.width]="control.inputboxwidth" ng-model="reg.bdate" ng-required="control.config.showbdate > 1"></app-persian-date>
-                </div>
-                <div class="form-group form-inline" *ngIf="control.config.showgender > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showgender > 1"></app-star-tag>جنسيت</label>
-                    <app-gender-select [style.width]="control.inputboxwidth" *ngModel="reg.gender" ng-required="control.config.showgender > 1"></app-gender-select>
-                </div>
-                <div class="form-group form-inline" *ngIf="((control.config.showsemester > 0) && ((reg.originalcourses.length > 1) || (reg.originalsemesters.length > 1)))">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showsemester > 1"></app-star-tag>داوطلب ثبت نام در</label>
-                    <select name="groupSelect" class="form-control" [style.width]="control.inputboxhalfwidth" ng-model="reg.course" *ngIf="(reg.originalcourses.length > 1)" required>
-                        <option *ngFor="let course of reg.courses">{{course}}</option>
-                    </select>
-                    <select name="semesterSelect" class="form-control" [style.width]="(reg.originalcourses.length > 1) ? control.inputboxhalfwidth : control.inputboxwidth" ng-model="reg.semester" *ngIf="(reg.originalsemesters.length > 1)" required>
-                        <option *ngFor="let semester of reg.semesters" [value]="semester.code">{{semester.title}}</option>
-                    </select>
-                </div>
-                <div class="form-group form-inline" *ngIf="control.config.showintroducer > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showintroducer > 1"></app-star-tag>نحوه آشنايی با مدرسه</label>
-                    <input type="text" class="form-control" list="ashnayeeOptions" ng-model="reg.ashnaayee" [style.width]="control.inputboxwidth" maxlength="100" ng-required="control.config.showintroducer > 1"><app-ashnayee-options></app-ashnayee-options>
-                </div>
-                <div class="form-group form-inline" *ngIf="control.config.showreligion > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showreligion > 1"></app-star-tag>دين و مذهب</label>
-                    <app-religion-select *ngModel="reg.religion" [style.width]="control.inputboxwidth" required></app-religion-select>
-                </div>
-                <div class="form-group form-inline" *ngIf="control.config.showmobile > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showmobile > 1"></app-star-tag>شماره همراه</label>
-                    <app-mobile-number *ngModel="reg.mobile" [style.width]="control.inputboxwidth" ng-required="control.config.showmobile > 1"></app-mobile-number>
-                </div>
-                <div class="form-group form-inline" *ngIf="control.config.showpic > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showpic > 1"></app-star-tag>تصوير پرسنلی</label>
-                    <button class="form-control" (click)="compressFile()">انتخاب تصوير</button>
+            <div class="card-header bg-primary text-light">مشخصات</div>
+            <div class="card-body InfoDiv" id="userifodiv">
+                @if (op === 'edit') {
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                        <label>کد رهگيری</label>
+                        <label>{{reg.ensue}}</label>
+                    </div>
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                        <label>تاريخ پيش ثبت نام</label>
+                        <label>{{reg.regdate}}</label>
+                    </div>
+                }
+                <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                    <button  type="button" class="btn btn-info" (click)="compressFile()">تصوير پرسنلی</button>
                     <img [src]="imgResultAfterCompression" *ngIf="imgResultAfterCompression" />
                 </div>
-                <div class="form-group form-inline" *ngIf="control.config.showinterviewdate > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showinterviewdate > 1"></app-star-tag>تاريخ پيشنهادی مصاحبه</label>
-                    <app-persian-date *ngModel="reg.interviewdate" [style.width] ="control.inputboxwidth" ng-required="control.config.showinterviewdate > 1"></app-persian-date>
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showname > 0">
+                    <label><app-star-tag *ngIf="control.config.showname > 1"></app-star-tag>نام</label>
+                    <input type="text" safe-persian class="form-control" name="name" [(ngModel)]="reg.name" maxlength="25" [required]="control.config.showname > 1" [disabled]="op === 'edit'" />
+                </div>
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfamily > 0">
+                    <label><app-star-tag *ngIf="control.config.showfamily > 1"></app-star-tag>نام خانوادگي</label>
+                    <input type="text" safe-persian class="form-control" name="family" [(ngModel)]="reg.family" maxlength="25" [required]="control.config.showfamily > 1" [disabled]="op === 'edit'" />
+                </div>
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showncode > 0">
+                    <label><app-star-tag *ngIf="control.config.showncode > 1"></app-star-tag>شماره کد ملی</label>
+                    <input type="text" class="form-control eobj" minlength="10" maxlength="10" pattern="\d{10}" name="ncode" [(ngModel)]="reg.ncode" [required]="control.config.showncode > 1" />
+                </div>
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showscode > 0">
+                    <label><app-star-tag *ngIf="control.config.showscode > 1"></app-star-tag>کد دانش آموزی</label>
+                    <input type="text" name="scode" [(ngModel)]="reg.scode" maxlength="10" [required]="control.config.showscode > 1" />
+                </div>
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showsissue > 0">
+                    <label><app-star-tag *ngIf="control.config.showsissue > 1"></app-star-tag>محل صدور شناسنامه</label>
+                    <input type="text" safe-persian class="form-control" name="sissue" [(ngModel)]="reg.sissue" maxlength="25" [required]="control.config.showsissue > 1" />
+                </div>
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showsserial > 0">
+                    <label><app-star-tag *ngIf="control.config.showsserial > 1"></app-star-tag>شماره سريال شناسنامه</label>
+                    <input type="text" class="form-control" name="sserial" [(ngModel)]="reg.sserial" maxlength="20" [required]="control.config.showsserial > 1" />
+                </div>
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showbdate > 0">
+                    <label><app-star-tag *ngIf="control.config.showbdate > 1"></app-star-tag>تاريخ تولد</label>
+                    <input type="text" class="form-control eobj" restrict-input="persian-date" name="bdate" [(ngModel)]="reg.bdate" [required]="control.config.showbdate > 1" />
+                </div>
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showgender > 0">
+                    <label><app-star-tag *ngIf="control.config.showgender > 1"></app-star-tag>جنسيت</label>
+                    <select class="form-control form-select" name="gender" [(ngModel)]="reg.gender" [required]="control.config.showgender > 1">
+                        <option></option>
+                        <option>آقا</option>
+                        <option>خانم</option>
+                    </select>
+                </div>
+                @if ((control.config.showsemester > 0) && ((originalcourses.length > 1) || (originalsemesters.length > 1))) {
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                        <label><app-star-tag *ngIf="control.config.showsemester > 1"></app-star-tag>داوطلب ثبت نام در</label>
+                        <select name="groupSelect" class="form-control form-select" name="course" [(ngModel)]="reg.course" *ngIf="(originalcourses.length > 1)" required>
+                            <option *ngFor="let course of courses">{{course}}</option>
+                        </select>
+                        <select name="semesterSelect" class="form-control form-select" name="semester" [(ngModel)]="reg.semester" *ngIf="(originalsemesters.length > 1)" required>
+                            <option *ngFor="let semester of semesters" [value]="semester.code">{{semester.title}}</option>
+                        </select>
+                    </div>
+                }
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showintroducer > 0">
+                    <label><app-star-tag *ngIf="control.config.showintroducer > 1"></app-star-tag>نحوه آشنايی با مدرسه</label>
+                    <input type="text" class="form-control" list="ashnayeeOptions" name="ashnaayee" [(ngModel)]="reg.ashnaayee" maxlength="100" [required]="control.config.showintroducer > 1"><app-ashnayee-options></app-ashnayee-options>
+                </div>
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showreligion > 0">
+                    <label>دين و مذهب</label>
+                    <select class="form-control form-select" name="religion" [(ngModel)]="reg.religion">
+                        <option>اسلام-تشيع</option>
+                        <option>اسلام-تسنن</option>
+                        <option>مسيحی</option>
+                        <option>کليمی</option>
+                        <option>زرتشتی</option>
+                        <option>ساير</option>
+                    </select>
+                </div>
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmobile > 0">
+                    <label><app-star-tag *ngIf="control.config.showmobile > 1"></app-star-tag>شماره همراه</label>
+                    <input type="text" minlength="11" maxlength="11" class="form-control eobj" restrict-input="mobile-num" name="mobile" [(ngModel)]="reg.mobile" [required]="control.config.showmobile > 1" />
+                </div>
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showinterviewdate > 0">
+                    <label><app-star-tag *ngIf="control.config.showinterviewdate > 1"></app-star-tag>تاريخ پيشنهادی مصاحبه</label>
+                    <input type="text" class="form-control eobj" restrict-input="persian-date" name="interviewdate" [(ngModel)]="reg.interviewdate" [required]="control.config.showinterviewdate > 1" />
                 </div>
             </div>
         </div>
         <div id="eduifodiv">
             <div class="card" *ngIf="control.config.showschoolinfo">
-                <div class="card-header">{{control.config.schooltitle}}</div>
-                <div class="card-body">
-                    <div class="form-group form-inline" *ngIf="control.config.showschooltype > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="control.config.showschooltype > 1"></app-star-tag>نوع</label>
-                        <select class="form-control" ng-model="reg.schooltype" [style.width]="control.inputboxwidth" ng-required="control.config.showschooltype > 1">
+                <div class="card-header bg-primary text-light">{{control.config.schooltitle}}</div>
+                <div class="card-body SchoolDiv">
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showschooltype > 0">
+                        <label><app-star-tag *ngIf="control.config.showschooltype > 1"></app-star-tag>نوع</label>
+                        <select class="form-control form-select" name="schoolType" [(ngModel)]="reg.schooltype" [required]="control.config.showschooltype > 1">
                             <option value="">---</option>
                             <option *ngFor="let schooltype of control.config.schooltypes" value="{{schooltype.code}}">{{schooltype.title}}</option>
                         </select>
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showschoolname > 0 && (control.config.showschooltype == '0' || reg.schooltype == '0' || reg.schooltype == '1')">
-                        <label style="width:180px"><app-star-tag *ngIf="control.config.showschoolname > 1"></app-star-tag>نام مجموعه</label>
-                        <input class="form-control" type="text" ng-model="reg.schoolname" [style.width]="control.inputboxwidth" maxlength="50" ng-required="control.config.showschoolname > 1" />
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showschoolname > 0 && (control.config.showschooltype == '0' || reg.schooltype == '0' || reg.schooltype == '1')">
+                        <label><app-star-tag *ngIf="control.config.showschoolname > 1"></app-star-tag>نام مجموعه</label>
+                        <input type="text" class="form-control" name="schoolname" [(ngModel)]="reg.schoolname" maxlength="50" [required]="control.config.showschoolname > 1" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showschooladdress > 0 && (control.config.showschooltype == '0' || reg.schooltype == '0' || reg.schooltype == '1')">
-                        <label style="width:180px"><app-star-tag *ngIf="control.config.showschooladdress > 1"></app-star-tag>آدرس مجموعه</label>
-                        <input class="form-control" type="text" ng-model="reg.schooladdress" [style.width]="control.inputboxwidth" maxlength="100" ng-required="control.config.showschooladdress > 1" />
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showschooladdress > 0 && (control.config.showschooltype == '0' || reg.schooltype == '0' || reg.schooltype == '1')">
+                        <label><app-star-tag *ngIf="control.config.showschooladdress > 1"></app-star-tag>آدرس مجموعه</label>
+                        <input type="text" class="form-control" name="schooladdress" [(ngModel)]="reg.schooladdress" maxlength="100" [required]="control.config.showschooladdress > 1" />
                     </div>
                 </div>
             </div>
             <div class="card" *ngIf="control.config.showgradeinfo">
-                <div class="card-header">نمره ها</div>
-                <div class="card-body">
-                    <div class="form-group form-inline" *ngFor="let lesson of control.config.lessons">
-                        @if (lesson.show > 0) {
-                            <label style="width:180px"><app-star-tag *ngIf="lesson.show > 1"></app-star-tag>{{lesson.title}}</label>
-                            <input class="form-control" type="text" ng-model="reg.grades[$index]" [style.width]="control.inputboxwidth" maxlength="20" ng-required="lesson.show > 1" />
-                        }
-                    </div>
+                <div class="card-header bg-primary text-light">نمره ها</div>
+                <div class="card-body GradeDiv">
+                    @for (lesson of control.config.lessons; track $index) {
+                        <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="lesson.show > 0">
+                            <label><app-star-tag *ngIf="lesson.show > 1"></app-star-tag>{{lesson.title}}</label>
+                            <input type="text" class="form-control" name="grade{{$index}}" [(ngModel)]="reg.grades[$index]" maxlength="20" [required]="lesson.show > 1" />
+                        </div>
+                    }
                 </div>
             </div>
-            <div class="panel panel-default" *ngIf="control.config.showolympiad > 0">
-                <div class="panel panel-body form-group form-inline">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showolympiad > 1"></app-star-tag>توانایی و استعداد خاص</label>
-                    <input class="form-control" type="text" ng-model="reg.olympiad" [style.width]="control.inputboxwidth" maxlength="100" ng-required="control.config.showolympiad > 1" />
+            <div class="card" *ngIf="control.config.showolympiad > 0">
+                <div class="card-body GradeDiv form-group d-flex flex-row align-items-center flex-wrap">
+                    <label><app-star-tag *ngIf="control.config.showolympiad > 1"></app-star-tag>توانایی و استعداد خاص</label>
+                    <input class="form-control" type="text" name="olympiad" [(ngModel)]="reg.olympiad" maxlength="100" [required]="control.config.showolympiad > 1" />
                 </div>
             </div>
-            <div class="panel panel-default" *ngIf="control.config.showmedals > 0">
-                <div class="panel panel-body form-group form-inline">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showmedals > 1"></app-star-tag>مقامها و مدالهای کسب شده</label>
-                    <textarea safe-persian class="form-control" ng-model="reg.medals" [style.width]="control.inputboxwidth" rows="3" maxlength="200" ng-required="control.config.showmedals > 1"></textarea>
+            <div class="card" *ngIf="control.config.showmedals > 0">
+                <div class="card-body GradeDiv form-group d-flex flex-row align-items-center flex-wrap">
+                    <label><app-star-tag *ngIf="control.config.showmedals > 1"></app-star-tag>مقامها و مدالهای کسب شده</label>
+                    <textarea safe-persian class="form-control" name="medals" [(ngModel)]="reg.medals" rows="3" maxlength="200" [required]="control.config.showmedals > 1"></textarea>
                 </div>
             </div>
         </div>
         <div id="parentifodiv">
             <div class="card" *ngIf="control.config.showfinfo">
-                <div class="card-header">مشخصات پدر</div>
-                <div class="card-body">
-                    <div class="form-group form-inline" *ngIf="control.config.showfname > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="control.config.showfname > 1"></app-star-tag>نام</label>
-                        <input safe-persian class="form-control" type="text" ng-model="reg.fname" [style.width]="control.inputboxwidth" maxlength="25" ng-required="control.config.showfname > 1" />
+                <div class="card-header bg-primary text-light">مشخصات پدر</div>
+                <div class="card-body FatherDiv">
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfname > 0">
+                        <label><app-star-tag *ngIf="control.config.showfname > 1"></app-star-tag>نام</label>
+                        <input type="text" safe-persian class="form-control" name="fname" [(ngModel)]="reg.fname" maxlength="25" [required]="control.config.showfname > 1" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showfdied > 0">
-                        <label style="width:180px">مرحوم شده اند؟</label>
-                        <input type="checkbox" ng-model="reg.fdied" />
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfdied > 0">
+                        <label for="fdied">مرحوم شده اند؟</label>
+                        <input type="checkbox" name="fdied" [(ngModel)]="reg.fdied" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showfbdate > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="control.config.showfbdate > 1"></app-star-tag>تاريخ تولد</label>
-                        <app-persian-date [style.width]="control.inputboxwidth" *ngModel="reg.fbdate" ng-required="control.config.showfbdate > 1"></app-persian-date>
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfbdate > 0">
+                        <label><app-star-tag *ngIf="control.config.showfbdate > 1"></app-star-tag>تاريخ تولد</label>
+                        <input type="text" class="form-control eobj" restrict-input="persian-date" name="fbdate" [(ngModel)]="reg.fbdate" [required]="control.config.showfbdate > 1" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showfncode > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="control.config.showfncode > 1"></app-star-tag>شماره کد ملی</label>
-                        <app-national-code ng-model="reg.fncode" [style.width]="control.inputboxwidth" ng-required="control.config.showfncode > 1" ></app-national-code>
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfncode > 0">
+                        <label><app-star-tag *ngIf="control.config.showfncode > 1"></app-star-tag>شماره کد ملی</label>
+                        <input type="text" class="form-control eobj" minlength="10" maxlength="10" pattern="\d{10}" name="fncode" [(ngModel)]="reg.fncode" [required]="control.config.showfncode > 1" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showfedu > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="control.config.showfedu > 1"></app-star-tag>سطح تحصيلات</label>
-                        <app-education-select ng-model="reg.fedu" [style.width]="control.inputboxwidth"></app-education-select>
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfedu > 0">
+                        <label><app-star-tag *ngIf="control.config.showfedu > 1"></app-star-tag>سطح تحصيلات</label>
+                        <select class="form-control form-select" name="fedu" [(ngModel)]="reg.fedu">
+                            <option></option>
+                            <option>پنجم ابتدايی</option>
+                            <option>سيکل</option>
+                            <option>ديپلم</option>
+                            <option>فوق ديپلم</option>
+                            <option>ليسانس</option>
+                            <option>فوق ليسانس</option>
+                            <option>دکترا</option>
+                            <option>فوق دکترا</option>
+                        </select>
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showfmajor > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="control.config.showfmajor > 1"></app-star-tag>رشته تحصيلی</label>
-                        <input class="form-control" type="text" *ngModel="reg.fmajor" maxlength="50" [style.width]="control.inputboxwidth" ng-required="control.config.showfmajor > 1" />
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfmajor > 0">
+                        <label><app-star-tag *ngIf="control.config.showfmajor > 1"></app-star-tag>رشته تحصيلی</label>
+                        <input type="text" class="form-control" name="fmajor" [(ngModel)]="reg.fmajor" maxlength="50" [required]="control.config.showfmajor > 1" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showfpcommunity > 0">
-                        <label style="width:180px">سابقه عضويت در انجمن اوليا</label>
-                        <select class="form-control" ng-model="reg.fpcommunityyears" [style.width]="control.inputboxwidth">
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfpcommunity > 0">
+                        <label>سابقه عضويت در انجمن اوليا</label>
+                        <select class="form-control form-select" name="fpcommunityyears" [(ngModel)]="reg.fpcommunityyears">
                             <option value="0">سابقه نداشته است</option>
                             <option value="1">يک سال</option>
                             <option value="2">دو سال</option>
@@ -174,58 +189,68 @@
                             <option value="10">ده سال</option>
                         </select>
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showfpcommunity > 0">
-                        <label style="width:180px">داوطلب عضويت در انجمن اوليا</label>
-                        <input type="checkbox" *ngModel="reg.fpcommunitycandidate" ng-disabled="reg.fdied" />
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfpcommunity > 0">
+                        <label for="fpcommunitycandidate">داوطلب عضويت در انجمن اوليا</label>
+                        <input type="checkbox" name="fpcommunitycandidate" [(ngModel)]="reg.fpcommunitycandidate" [disabled]="reg.fdied" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showfjob > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="(control.config.showfjob > 1) && !reg.fdied"></app-star-tag>شغل (به طور دقیق)</label>
-                        <input class="form-control" type="text" ng-model="reg.fjob" [style.width]="control.inputboxwidth" maxlength="25" ng-required="(control.config.showfjob > 1) && !reg.fdied" ng-disabled="reg.fdied" />
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfjob > 0">
+                        <label><app-star-tag *ngIf="(control.config.showfjob > 1) && !reg.fdied"></app-star-tag>شغل (به طور دقیق)</label>
+                        <input  type="text"class="form-control" name="fjob" [(ngModel)]="reg.fjob" maxlength="25" [required]="(control.config.showfjob > 1) && !reg.fdied" [disabled]="reg.fdied" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showfphone > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="(control.config.showfphone > 1) && !reg.fdied"></app-star-tag>تلفن محل کار</label>
-                        <input class="form-control" type="text" ng-model="reg.fphone" [style.width]="control.inputboxwidth" maxlength="25" ng-required="(control.config.showfphone > 1) && !reg.fdied" ng-disabled="reg.fdied" />
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfphone > 0">
+                        <label><app-star-tag *ngIf="(control.config.showfphone > 1) && !reg.fdied"></app-star-tag>تلفن محل کار</label>
+                        <input type="text" class="form-control" name="fphone" [(ngModel)]="reg.fphone" maxlength="25" [required]="(control.config.showfphone > 1) && !reg.fdied" [disabled]="reg.fdied" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showfmobile > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="(control.config.showfmobile > 1) && !reg.fdied"></app-star-tag>شماره همراه</label>
-                        <app-mobile-number *ngModel="reg.fmobile" [style.width]="control.inputboxwidth" ng-required="(control.config.showfmobile > 1) && !reg.fdied" ng-disabled="reg.fdied"></app-mobile-number>
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfmobile > 0">
+                        <label><app-star-tag *ngIf="(control.config.showfmobile > 1) && !reg.fdied"></app-star-tag>شماره همراه</label>
+                        <input type="text" minlength="11" maxlength="11" class="form-control eobj" restrict-input="mobile-num" name="fmobile" [(ngModel)]="reg.fmobile" [required]="(control.config.showfmobile > 1) && !reg.fdied" [disabled]="reg.fdied" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showfemail > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="(control.config.showfemail > 1) && !reg.fdied"></app-star-tag>آدرس رايانامه</label>
-                        <app-email-field ng-model="reg.femail" [style.width]="control.inputboxwidth" ng-required="(control.config.showfemail > 1) && !reg.fdied" ng-disabled="reg.fdied"></app-email-field>
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfemail > 0">
+                        <label><app-star-tag *ngIf="(control.config.showfemail > 1) && !reg.fdied"></app-star-tag>آدرس رايانامه</label>
+                        <input type="text" restrict-input="email-field" class="form-control eobj" maxlength="60" name="femail" [(ngModel)]="reg.femail" [required]="(control.config.showfemail > 1) && !reg.fdied" [disabled]="reg.fdied" />
                     </div>
                 </div>
             </div>
             <div class="card" *ngIf="control.config.showminfo">
-                <div class="card-header">مشخصات مادر</div>
-                <div class="card-body">
-                    <div class="form-group form-inline" *ngIf="control.config.showmname > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="control.config.showmname > 1"></app-star-tag>نام و نام خانوادگی</label>
-                        <input safe-persian class="form-control" type="text" ng-model="reg.mname" [style.width]="control.inputboxwidth" maxlength="25" ng-required="control.config.showmname > 1" />
+                <div class="card-header bg-primary text-light">مشخصات مادر</div>
+                <div class="card-body MotherDiv">
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmname > 0">
+                        <label><app-star-tag *ngIf="control.config.showmname > 1"></app-star-tag>نام و نام خانوادگی</label>
+                        <input type="text" safe-persian class="form-control" name="mname" [(ngModel)]="reg.mname" maxlength="25" [required]="control.config.showmname > 1" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showmdied > 0">
-                        <label style="width:180px">مرحوم شده اند؟</label>
-                        <input type="checkbox" ng-model="reg.mdied" />
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmdied > 0">
+                        <label for="mdied">مرحوم شده اند؟</label>
+                        <input type="checkbox" name="mdied" [(ngModel)]="reg.mdied" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showmbdate > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="control.config.showmbdate > 1"></app-star-tag>تاريخ تولد</label>
-                        <app-persian-date [style.width]="control.inputboxwidth" ng-model="reg.mbdate" ng-required="control.config.showmbdate > 1"></app-persian-date>
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmbdate > 0">
+                        <label><app-star-tag *ngIf="control.config.showmbdate > 1"></app-star-tag>تاريخ تولد</label>
+                        <input type="text" class="form-control eobj" restrict-input="persian-date" name="mbdate" [(ngModel)]="reg.mbdate" [required]="control.config.showmbdate > 1" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showmncode > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="control.config.showmncode > 1"></app-star-tag>شماره کد ملی</label>
-                        <app-national-code *ngModel="reg.mncode" [style.width]="control.inputboxwidth" ng-required="control.config.showmncode > 1" ></app-national-code>
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmncode > 0">
+                        <label><app-star-tag *ngIf="control.config.showmncode > 1"></app-star-tag>شماره کد ملی</label>
+                        <input type="text" class="form-control eobj" minlength="10" maxlength="10" pattern="\d{10}" name="mncode" [(ngModel)]="reg.mncode" [required]="control.config.showmncode > 1" >
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showmedu > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="control.config.showmedu > 1"></app-star-tag>تحصيلات</label>
-                        <app-education-select *ngModel="reg.medu" [style.width]="control.inputboxwidth"></app-education-select>
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmedu > 0">
+                        <label><app-star-tag *ngIf="control.config.showmedu > 1"></app-star-tag>تحصيلات</label>
+                        <select class="form-control form-select" name="medu" [(ngModel)]="reg.medu">
+                            <option></option>
+                            <option>پنجم ابتدايی</option>
+                            <option>سيکل</option>
+                            <option>ديپلم</option>
+                            <option>فوق ديپلم</option>
+                            <option>ليسانس</option>
+                            <option>فوق ليسانس</option>
+                            <option>دکترا</option>
+                            <option>فوق دکترا</option>
+                        </select>
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showmmajor > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="control.config.showmmajor > 1"></app-star-tag>رشته تحصيلی</label>
-                        <input class="form-control" type="text" ng-model="reg.mmajor" maxlength="50" [style.width]="control.inputboxwidth" ng-required="control.config.showmmajor > 1" />
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmmajor > 0">
+                        <label><app-star-tag *ngIf="control.config.showmmajor > 1"></app-star-tag>رشته تحصيلی</label>
+                        <input class="form-control" type="text" name="mmajor" [(ngModel)]="reg.mmajor" maxlength="50" [required]="control.config.showmmajor > 1" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showmpcommunity > 0">
-                        <label style="width:180px">سابقه عضويت در انجمن اوليا</label>
-                        <select class="form-control" *ngModel="reg.mpcommunityyears" [style.width]="control.inputboxwidth">
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmpcommunity > 0">
+                        <label>سابقه عضويت در انجمن اوليا</label>
+                        <select class="form-control form-select" name="mpcommunityyears" [(ngModel)]="reg.mpcommunityyears">
                             <option value="0">سابقه نداشته است</option>
                             <option value="1">يک سال</option>
                             <option value="2">دو سال</option>
@@ -239,39 +264,40 @@
                             <option value="10">ده سال</option>
                         </select>
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showmpcommunity > 0">
-                        <label style="width:180px">داوطلب عضويت در انجمن اوليا</label>
-                        <input type="checkbox" ng-model="reg.mpcommunitycandidate" ng-disabled="reg.mdied" />
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmpcommunity > 0">
+                        <label for="mpcommunitycandidate">داوطلب عضويت در انجمن اوليا</label>
+                        <input type="checkbox" name="mpcommunitycandidate" [(ngModel)]="reg.mpcommunitycandidate" [disabled]="reg.mdied" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showmjob > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="(control.config.showmjob > 1) && !reg.mdied"></app-star-tag>شغل (به طور دقیق)</label>
-                        <input class="form-control" type="text" ng-model="reg.mjob" [style.width]="control.inputboxwidth" maxlength="25" ng-required="(control.config.showmjob > 1) && !reg.mdied" ng-disabled="reg.mdied" />
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmjob > 0">
+                        <label><app-star-tag *ngIf="(control.config.showmjob > 1) && !reg.mdied"></app-star-tag>شغل (به طور دقیق)</label>
+                        <input type="text" class="form-control" name="mjob" [(ngModel)]="reg.mjob" maxlength="25" [required]="(control.config.showmjob > 1) && !reg.mdied" [disabled]="reg.mdied" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showmphone > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="(control.config.showmphone > 1) && !reg.mdied"></app-star-tag>تلفن محل کار</label>
-                        <input class="form-control" type="text" ng-model="reg.mphone" [style.width]="control.inputboxwidth" maxlength="25" ng-required="(control.config.showmphone > 1) && !reg.mdied" ng-disabled="reg.mdied" />
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmphone > 0">
+                        <label><app-star-tag *ngIf="(control.config.showmphone > 1) && !reg.mdied"></app-star-tag>تلفن محل کار</label>
+                        <input type="text" class="form-control" name="mphone" [(ngModel)]="reg.mphone" maxlength="25" [required]="(control.config.showmphone > 1) && !reg.mdied" [disabled]="reg.mdied" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showmmobile > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="(control.config.showmmobile > 1) && !reg.mdied"></app-star-tag>شماره همراه</label>
-                        <app-mobile-number ng-model="reg.mmobile" [style.width]="control.inputboxwidth" ng-required="(control.config.showmmobile > 1) && !reg.mdied" ng-disabled="reg.mdied"></app-mobile-number>
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmmobile > 0">
+                        <label><app-star-tag *ngIf="(control.config.showmmobile > 1) && !reg.mdied"></app-star-tag>شماره همراه</label>
+                        <input type="text" minlength="11" maxlength="11" class="form-control eobj" restrict-input="mobile-num" name="mmobile" [(ngModel)]="reg.mmobile" [required]="(control.config.showmmobile > 1) && !reg.mdied" [disabled]="reg.mdied" />
                     </div>
-                    <div class="form-group form-inline" *ngIf="control.config.showmemail > 0">
-                        <label style="width:180px"><app-star-tag *ngIf="(control.config.showmemail > 1) && !reg.mdied"></app-star-tag>آدرس رايانامه</label>
-                        <app-email-field ng-model="reg.memail" [style.width]="control.inputboxwidth" ng-required="(control.config.showmemail > 1) && !reg.mdied" ng-disabled="reg.mdied"></app-email-field>
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmemail > 0">
+                        <label><app-star-tag *ngIf="(control.config.showmemail > 1) && !reg.mdied"></app-star-tag>آدرس رايانامه</label>
+                        <input type="text" restrict-input="email-field" class="form-control eobj" maxlength="60" name="memail" [(ngModel)]="reg.memail" [required]="(control.config.showmemail > 1) && !reg.mdied" [disabled]="reg.mdied">
                     </div>
                 </div>
             </div>
         </div>
         <div class="card" *ngIf="control.config.showhomeinfo">
-            <div class="card-header">خانواده</div>
-            <div class="card-body" id="familyifodiv">
-                <div class="form-group form-inline" *ngIf="control.config.showuniversityhistory > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showuniversityhistory > 1"></app-star-tag>دانشگاه و رشته تحصيلی فرزند دانشگاهی</label>
-                    <input safe-persian class="form-control" type="text" *ngModel="reg.familyuniversity" [style.width]="control.inputboxwidth" maxlength="50" ng-required="control.config.showuniversityhistory > 1" />
+            <div class="card-header bg-primary text-light">خانواده</div>
+            <div class="card-body FamilyDiv" id="familyifodiv">
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showuniversityhistory > 0">
+                    <label><app-star-tag *ngIf="control.config.showuniversityhistory > 1"></app-star-tag>دانشگاه و رشته تحصيلی فرزند دانشگاهی</label>
+                    <input type="text" safe-persian class="form-control" name="familyuniversity" [(ngModel)]="reg.familyuniversity" maxlength="50" [required]="control.config.showuniversityhistory > 1" />
                 </div>
-                <div class="form-group form-inline" *ngIf="control.config.showfamilyhome > 0">
-                    <label style="width: 180px"><app-star-tag *ngIf="control.config.showfamilyhome > 1"></app-star-tag>وضعيت مسکن خانواده</label>
-                    <select class="form-control" ng-model="reg.homestatus" [style.width]="control.inputboxwidth">
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfamilyhome > 0">
+                    <label><app-star-tag *ngIf="control.config.showfamilyhome > 1"></app-star-tag>وضعيت مسکن خانواده</label>
+                    <select class="form-control form-select" name="homestatus" [(ngModel)]="reg.homestatus">
+                        <option></option>
                         <option value="اجاره">اجاره</option>
                         <option value="شخصي">شخصي</option>
                         <option value="رهني">رهني</option>
@@ -279,9 +305,10 @@
                         <option value="هيچکدام">هيچکدام</option>
                     </select>
                 </div>
-                <div class="form-group form-inline" *ngIf="control.config.showfamilystatus > 0">
-                    <label style="width: 180px"><app-star-tag *ngIf="control.config.showfamilystatus > 1"></app-star-tag>وضعيت خانواده</label>
-                    <select class="form-control" *ngModel="reg.familystatus" [style.width]="control.inputboxwidth">
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfamilystatus > 0">
+                    <label><app-star-tag *ngIf="control.config.showfamilystatus > 1"></app-star-tag>وضعيت خانواده</label>
+                    <select class="form-control form-select" name="familystatus" [(ngModel)]="reg.familystatus">
+                        <option></option>
                         <option value="شهدا">شهدا</option>
                         <option value="جانباز">جانباز</option>
                         <option value="جاويدالاثر">جاويدالاثر</option>
@@ -290,13 +317,13 @@
                         <option value="هيچکدام">هيچکدام</option>
                     </select>
                 </div>
-                <div class="form-group form-inline" *ngIf="control.config.showlivingwith > 0">
-                    <label style="width: 180px"><app-star-tag *ngIf="control.config.showlivingwith > 1"></app-star-tag>دانش آموز با چه کسی زندگی ميکند؟</label>
-                    <input safe-persian class="form-control" type="text" list="livingwithOptions" ng-model="reg.livingwith" [style.width]="control.inputboxwidth" maxlength="50" ng-required="control.config.showlivingwith > 1" /><app-living-with-options></app-living-with-options>
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showlivingwith > 0">
+                    <label><app-star-tag *ngIf="control.config.showlivingwith > 1"></app-star-tag>دانش آموز با چه کسی زندگی ميکند؟</label>
+                    <input type="text" safe-persian class="form-control" list="livingwithOptions" name="livingwith" [(ngModel)]="reg.livingwith" maxlength="50" [required]="control.config.showlivingwith > 1" /><app-living-with-options></app-living-with-options>
                 </div>
-                <div class="form-group form-inline" *ngIf="control.config.showbirthseq > 0">
-                    <label style="width: 180px"><app-star-tag *ngIf="control.config.showbirthseq > 1"></app-star-tag>فرزند چندم خانواده می باشد؟</label>
-                    <select class="form-control" ng-model="reg.birthseq" [style.width]="control.inputboxwidth">
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showbirthseq > 0">
+                    <label><app-star-tag *ngIf="control.config.showbirthseq > 1"></app-star-tag>فرزند چندم خانواده می باشد؟</label>
+                    <select class="form-control form-select" name="birthseq" [(ngModel)]="reg.birthseq">
                         <option value="1">فرزند اول</option>
                         <option value="2">فرزند دوم</option>
                         <option value="3">فرزند سوم</option>
@@ -309,66 +336,62 @@
                         <option value="10">فرزند دهم</option>
                     </select>
                 </div>
-                <div class="form-group form-inline" *ngIf="control.config.showaddress > 0">
-                    <label style="width: 180px"><app-star-tag *ngIf="control.config.showaddress > 1"></app-star-tag>آدرس منزل</label>
-                    <input safe-persian class="form-control" type="text" ng-model="reg.address" [style.width]="control.inputboxwidth" maxlength="100" ng-required="control.config.showaddress > 1" />
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showaddress > 0">
+                    <label><app-star-tag *ngIf="control.config.showaddress > 1"></app-star-tag>آدرس منزل</label>
+                    <input type="text" safe-persian class="form-control" name="address" [(ngModel)]="reg.address" maxlength="100" [required]="control.config.showaddress > 1" />
                 </div>
-                <div class="form-group form-inline" *ngIf="control.config.showzip > 0">
-                    <label style="width: 180px"><app-star-tag *ngIf="control.config.showzip > 1"></app-star-tag>کد پستی</label>
-                    <input class="form-control" type="text" ng-model="reg.zip" [style.width]="control.inputboxwidth" maxlength="15" ng-required="control.config.showzip > 1" />
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showzip > 0">
+                    <label><app-star-tag *ngIf="control.config.showzip > 1"></app-star-tag>کد پستی</label>
+                    <input type="text" class="form-control" name="zip" [(ngModel)]="reg.zip" maxlength="15" [required]="control.config.showzip > 1" />
                 </div>
-                <div class="form-group form-inline" *ngIf="control.config.showphone > 0">
-                    <label style="width: 180px"><app-star-tag *ngIf="control.config.showphone > 1"></app-star-tag>شماره تلفن</label>
-                    <input class="form-control" type="text" ng-model="reg.phone" [style.width]="control.inputboxwidth" maxlength="25" ng-required="control.config.showphone > 1" />
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showphone > 0">
+                    <label><app-star-tag *ngIf="control.config.showphone > 1"></app-star-tag>شماره تلفن</label>
+                    <input type="text" class="form-control" name="phone" [(ngModel)]="reg.phone" maxlength="25" [required]="control.config.showphone > 1" />
                 </div>
             </div>
         </div>
         <div class="card" *ngIf="control.config.showotherinfo">
-            <div class="card-header">ديگر تنظيمات</div>
-            <div class="card-body" id="otherifodiv">
-                <div class="form-group form-inline" *ngIf="control.config.showlefthanded > 0">
-                    <label style="width:180px">چپ دست</label>
-                    <input type="checkbox" ng-model="reg.lefthanded" />
+            <div class="card-header bg-primary text-light">ديگر تنظيمات</div>
+            <div class="card-body OtherInfoDiv" id="otherifodiv">
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showlefthanded > 0">
+                    <label for="lefthanded">چپ دست</label>
+                    <input type="checkbox" name="lefthanded" [(ngModel)]="reg.lefthanded" />
                 </div>
-                <div class="form-group form-inline" *ngIf="control.config.showphysicalcondition > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showphysicalcondition > 1"></app-star-tag>وضعيت جسمی و فيزيکی</label>
-                    <input class="form-control" type="text" ng-model="reg.physicalcondition" [style.width]="control.inputboxwidth" maxlength="50" ng-required="control.config.showphysicalcondition > 1" />
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showphysicalcondition > 0">
+                    <label><app-star-tag *ngIf="control.config.showphysicalcondition > 1"></app-star-tag>وضعيت جسمی و فيزيکی</label>
+                    <input type="text" class="form-control" name="physicalcondition" [(ngModel)]="reg.physicalcondition" maxlength="50" [required]="control.config.showphysicalcondition > 1" />
                 </div>
-                <div class="form-group form-inline" *ngIf="control.config.showillness > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showillness > 1"></app-star-tag>بیماری یا حساسيت خاص</label>
-                    <input class="form-control" type="text" ng-model="reg.illness" [style.width]="control.inputboxwidth" maxlength="50" ng-required="control.config.showillness > 1" />
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showillness > 0">
+                    <label><app-star-tag *ngIf="control.config.showillness > 1"></app-star-tag>بیماری یا حساسيت خاص</label>
+                    <input type="text" class="form-control" name="illness" [(ngModel)]="reg.illness" maxlength="50" [required]="control.config.showillness > 1" />
                 </div>
-                <div class="form-group form-inline" *ngIf="control.config.showdisorder > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showdisorder > 1"></app-star-tag>اختلالات حرکتی و کلامی</label>
-                    <input class="form-control" type="text" ng-model="reg.disorder" [style.width]="control.inputboxwidth" maxlength="50" ng-required="control.config.showdisorder > 1" />
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showdisorder > 0">
+                    <label><app-star-tag *ngIf="control.config.showdisorder > 1"></app-star-tag>اختلالات حرکتی و کلامی</label>
+                    <input type="text" class="form-control" name="disorder" [(ngModel)]="reg.disorder" maxlength="50" [required]="control.config.showdisorder > 1" />
                 </div>
-                <div class="form-group form-inline" *ngIf="control.config.showmedicine > 0">
-                    <label style="width:180px"><app-star-tag *ngIf="control.config.showmedicine > 1"></app-star-tag>مصرف داروی خاص</label>
-                    <input class="form-control" type="text" ng-model="reg.medicine" [style.width]="control.inputboxwidth" maxlength="50" ng-required="control.config.showmedicine > 1" />
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmedicine > 0">
+                    <label><app-star-tag *ngIf="control.config.showmedicine > 1"></app-star-tag>مصرف داروی خاص</label>
+                    <input type="text" class="form-control" name="medicine" [(ngModel)]="reg.medicine" maxlength="50" [required]="control.config.showmedicine > 1" />
                 </div>
-                <div class="form-group form-inline" *ngIf="control.config.showschoolbuysbooks > 0">
-                    <label style="width:180px">خريد کتابها توسط مدرسه</label>
-                    <input type="checkbox" ng-model="reg.schoolbuysbooks" />
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showschoolbuysbooks > 0">
+                    <label for="schoolbuysbooks">خريد کتابها توسط مدرسه</label>
+                    <input type="checkbox" name="schoolbuysbooks" [(ngModel)]="reg.schoolbuysbooks" />
                 </div>
-                <div class="form-group form-inline" *ngIf="control.config.showcomment > 0">
-                    <label style="width: 180px"><app-star-tag *ngIf="control.config.showcomment > 1"></app-star-tag>توضيحات</label>
-                    <textarea class="form-control" ng-model="reg.comment" [style.width]="control.inputboxwidth" rows="3" maxlength="200" ng-required="control.config.showcomment > 1"></textarea>
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showcomment > 0">
+                    <label><app-star-tag *ngIf="control.config.showcomment > 1"></app-star-tag>توضيحات</label>
+                    <textarea class="form-control" name="comment" [(ngModel)]="reg.comment" rows="3" maxlength="200" [required]="control.config.showcomment > 1"></textarea>
                 </div>
-                <div class="form-group form-inline" *ngIf="control.config.showdocumentfile > 0">
-                    <label style="width: 180px"><app-star-tag *ngIf="control.config.showdocumentfile > 1"></app-star-tag>{{control.config.documenttitle}}</label>
-                    <input *ngIf="reg.document == ''" class="form-control" type="file" file-upload limit="1000" [style.width]="control.inputboxwidth" valid="jpg,png,zip" accept="image/jpeg,image/png,application/zip" ng-required="control.config.showdocumentfile > 1" />
-                    <a *ngIf="reg.document" [href]="reg.document" target="_blank">دريافت فايل ضميمه</a>
-                </div>
-                <div class="form-group form-inline" *ngIf="control.config.showsignature > 0">
-                    <label style="width: 180px; vertical-align: top"><app-star-tag *ngIf="control.config.showsignature > 1"></app-star-tag>امضا</label>
-                    <canvas id="signcanvas" style="border-radius: 5px; border: 1px solid #ccc" name="signature" ng-model="reg.sign" signature="reg.sign" width="240px" height="80px"></canvas><span class="glyphicon glyphicon-remove-sign" style="cursor: pointer; margin-right: 10px; vertical-align: top" ng-click="clearSignature('signcanvas')"></span>
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showsignature > 0">
+                    <label style="vertical-align: top"><app-star-tag *ngIf="control.config.showsignature > 1"></app-star-tag>امضا</label>
+                    <canvas id="canvas" style="border-radius: 5px; border: 1px solid #ccc" width="250" height="100"></canvas>
+                    <bi name="x-lg" (click)="clear()"></bi>
                 </div>
             </div>
         </div>
-        <div class="panel-body" [hidden]="control.submitting">
-            <input type="checkbox" id="confirmCheck" ng-model="control.enabled" />&nbsp;
-            <label class="text-info" for="confirmCheck">تاييد می شود که تمامی اطلاعات وارد شده صحيح است</label>
+        <div class="card-body ConfirmDiv" [hidden]="control.submitting">
+            <input type="checkbox" id="confirmCheck" name="confirmCheck" [(ngModel)]="control.enabled" />&nbsp;
+            <label style="width:inherit" class="text-primary" for="confirmCheck">تاييد می شود که تمامی اطلاعات وارد شده صحيح است</label>
         </div>
         <app-button-panel [info]="control"></app-button-panel>
     </form>
-</div>
+}

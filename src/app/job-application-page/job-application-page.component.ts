@@ -1,6 +1,6 @@
 import { JobApplication } from './../models/application/job-application.model';
 import { SafePersianDirective } from './../directives/safe-persian.directive';
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PageControl } from '../models/common/page-control.model';
 import { ButtonPanelComponent } from "../templates/button-panel/button-panel.component";
@@ -13,15 +13,17 @@ import { DeviceService } from '../services/device.service';
 import { SessionService } from '../services/session.service';
 import { ConstantService } from '../services/constant.service';
 import { NgxImageCompressService } from 'ngx-image-compress';
+import { TitleTextComponent } from "../templates/title-text/title-text.component";
 
 @Component({
     selector: 'app-job-application-page',
     standalone: true,
     templateUrl: './job-application-page.component.html',
     styleUrl: './job-application-page.component.less',
-    imports: [SafePersianDirective, FormsModule, CommonModule, ButtonPanelComponent, StarTagComponent, RestrictInputDirective]
+    imports: [SafePersianDirective, FormsModule, CommonModule, ButtonPanelComponent, StarTagComponent, RestrictInputDirective, TitleTextComponent]
 })
 export class JobApplicationPageComponent implements OnInit {
+  @Input() op!: string;
   control: PageControl = new PageControl();
   screenMode!: string;
   imgResult: string = "";
@@ -102,5 +104,8 @@ export class JobApplicationPageComponent implements OnInit {
     this.setting = this.sessionService.data.jappdata.setting;
     this.control.config = JSON.parse(this.sessionService.data.jappdata.items);
     this.control.op = "submit";
+    this.control.enabled = false;
+    this.control.msg = "وارد کردن مقادير ستاره دار اجباری است";
+    this.control.msgtype = "text-primary";
   }
 }

@@ -2,7 +2,7 @@
     <div ngbAccordion [closeOthers]="true">
         @for (month of calendar.months; track $index) {
             <div ngbAccordionItem [collapsed]="!isActive(month)">
-                <h2 ngbAccordionHeader>
+                <h2 ngbAccordionHeader class="bg-primary">
                     <button ngbAccordionButton>{{month.mname}}</button>
                 </h2>
                 <div ngbAccordionCollapse>

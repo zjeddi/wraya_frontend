@@ -1,48 +1,56 @@
+import { WebService } from './../services/web.service';
+import { RegisterApplication } from './../models/application/register-application.model';
+import { UtilService } from './../services/util.service';
+import { DeviceService } from './../services/device.service';
+import { SessionService } from './../services/session.service';
 import { ConstantService } from './../services/constant.service';
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
 import { PageControl } from '../models/common/page-control.model';
 import { CommonModule } from '@angular/common';
 import { StarTagComponent } from "../templates/star-tag/star-tag.component";
 import { ButtonPanelComponent } from "../templates/button-panel/button-panel.component";
 import { TitleTextComponent } from "../templates/title-text/title-text.component";
-import { NationalitySelectComponent } from "../templates/nationality-select/nationality-select.component";
-import { GenderSelectComponent } from "../templates/gender-select/gender-select.component";
-import { ReligionSelectComponent } from "../templates/religion-select/religion-select.component";
 import { RestrictInputDirective } from './../directives/restrict-input.directive';
 import { NgxImageCompressService } from 'ngx-image-compress';
-import { MobileNumberComponent } from "../templates/mobile-number/mobile-number.component";
-import { NationalCodeComponent } from "../templates/national-code/national-code.component";
-import { EducationSelectComponent } from "../templates/education-select/education-select.component";
-import { EmailFieldComponent } from "../templates/email-field/email-field.component";
-import { PersianDateComponent } from "../templates/persian-date/persian-date.component";
-import { ForeignNationalCodeComponent } from "../templates/foreign-national-code/foreign-national-code.component";
-import { ReactiveFormsModule } from '@angular/forms';
 import { LivingWithOptionsComponent } from "../templates/living-with-options/living-with-options.component";
 import { AshnayeeOptionsComponent } from "../templates/ashnayee-options/ashnayee-options.component";
+import { FormsModule, NgForm } from '@angular/forms';
+import { IconsModule } from '../templates/icons/icons.module';
+import SignaturePad from "signature_pad";
 
 @Component({
     selector: 'app-reg-application-page',
     standalone: true,
     templateUrl: './reg-application-page.component.html',
-    styles: ``,
+    styleUrl: './reg-application-page.component.less',
     providers: [NgxImageCompressService ],
-    imports: [CommonModule, ReactiveFormsModule, StarTagComponent, ButtonPanelComponent, TitleTextComponent, NationalitySelectComponent, GenderSelectComponent, ReligionSelectComponent, MobileNumberComponent, NationalCodeComponent, EducationSelectComponent, EmailFieldComponent, PersianDateComponent, ForeignNationalCodeComponent, LivingWithOptionsComponent, AshnayeeOptionsComponent]
+    imports: [FormsModule, IconsModule, CommonModule, StarTagComponent, ButtonPanelComponent, TitleTextComponent, LivingWithOptionsComponent, AshnayeeOptionsComponent]
 })
-export class RegApplicationPageComponent {
+export class RegApplicationPageComponent implements OnInit, AfterViewInit {
+  @Input() op!: string;
   control: PageControl = new PageControl();
-  reg: any;
-  imgResult: string = "";
+  screenMode: string = "";
+  setting: number = 0;
+  originalcourses: Array<string> = [];
+  courses: Array<string> = [];
+  originalsemesters: Array<any> = [];
+  semesters: Array<any> = [];
+  reg: RegisterApplication = new RegisterApplication();
   imgResultAfterCompression: string = "";
   imgResultBeforeCompression: string = '';
+  sig!: SignaturePad;
 
   constructor(private imageCompress: NgxImageCompressService,
-    private constantService: ConstantService
+    private constantService: ConstantService,
+    private deviceService: DeviceService,
+    private utilService: UtilService,
+    private sessionService: SessionService,
+    private webService: WebService
   ) {}
 
   compressFile() {
       this.imageCompress.uploadFile().then(({image, orientation}) => {
           this.imgResultBeforeCompression = image;
-          console.log("Size in bytes of the uploaded image was:", this.imageCompress.byteCount(image));
           const iqlty = this.constantService.images.personely.quality;
           const maxw = this.constantService.images.personely.maxwidth;
           const maxh = this.constantService.images.personely.maxheight;
@@ -50,7 +58,6 @@ export class RegApplicationPageComponent {
               .compressFile(image, orientation, iqlty, iqlty, maxw, maxh)
               .then(compressedImage => {
                   this.imgResultAfterCompression = compressedImage;
-                  console.log("Size in bytes after compression is now:", this.imageCompress.byteCount(compressedImage));
               });
       });
   }
@@ -59,7 +66,96 @@ export class RegApplicationPageComponent {
     throw new Error('Method not implemented.');
   }
 
-  submit() {
-    throw new Error('Method not implemented.');
+  async submit(form: NgForm) {
+    if (form.valid) {
+      if (((this.setting & 16) === 16) || ((this.setting & 32) === 32)) {
+        this.utilService.modalAlert("لطفا شماره همراه پدر يا مادر را وارد کنيد تا کد رهگيری به شما پيامک شود.", "warning", false);
+      } else {
+        this.reg.signature = this.sig.toDataURL();
+        this.reg.image = this.imgResultAfterCompression;
+        if (this.reg.image.length > 23) {
+          this.reg.image = this.reg.image.substring(23);
+        }
+
+        this.control.enabled = false;
+        this.control.submitting = true;
+        let response = await this.webService.postRegisterApplication(this.reg, this.setting, this.op);
+        if (response.entity) {
+          let pdata = response.entity;
+          this.control.msg = pdata.Message;
+          this.control.enabled = true;
+          this.control.submitting = false;
+          this.control.submitted = true;
+          this.control.msgtype = (pdata.Status == 1) ? "text-success" : "text-danger";
+        } else {
+            this.utilService.modalAlert(response.message, "danger", false);
+        }
+      }
+    } else {
+      this.utilService.alertIncompleteForm();
+    }
+  }
+
+  ngOnInit() {
+    this.screenMode = this.deviceService.screenMode;
+    this.setting = this.sessionService.data.sregdata.setting;
+    this.control.config = JSON.parse(this.sessionService.data.sregdata.items);
+    this.control.op = "submit";
+    this.control.enabled = false;
+    this.control.msg = "وارد کردن مقادير ستاره دار اجباری است";
+    this.control.msgtype = "text-primary";
+    this.originalcourses = this.sessionService.data.config.courses.slice();
+    this.courses = this.sessionService.data.config.courses.slice();
+    this.originalsemesters = this.sessionService.data.config.semesters;
+    this.semesters = this.sessionService.data.config.semesters;
+
+    if (this.control.config.excludedcourses) {
+      let courses = [];
+      let excourses = this.control.config.excludedcourses.split(",");
+      for (let i = 0; i < this.courses.length; i++) {
+          let crse = this.courses[i];
+          if (!excourses.includes(crse)) {
+              courses.push(crse);
+          }
+      }
+      this.courses = courses;
+      this.reg.course = courses[0];
+    };
+
+    if (this.control.config.includedsemesters) {
+      let semesters = [];
+      let insemesters = this.control.config.includedsemesters.split(",");
+      for (let i = 0; i < insemesters.length; i++) {
+          let insmstr = { code: insemesters[i], title: "پايه " + this.utilService.numToCount(insemesters[i]) };
+          semesters.push(insmstr);
+      }
+      for (let j = 0; j < this.semesters.length; j++) {
+          semesters.push(this.semesters[j]);
+      }
+      this.semesters = semesters;
+      this.reg.semester = semesters[0].code;
+    }
+
+    if (this.control.config.excludedsemesters) {
+      let semesters = [];
+      let exsemesters = this.control.config.excludedsemesters.split(",");
+      for (let i = 0; i < this.semesters.length; i++) {
+          let smstr = this.semesters[i];
+          if (!exsemesters.includes(smstr.code)) {
+              semesters.push(smstr);
+          }
+      }
+      this.semesters = semesters;
+      this.reg.semester = semesters[0].code;
+    }
+  }
+
+  clear() {
+    this.sig.clear();
+  }
+
+  ngAfterViewInit() {
+    this.utilService.setPageVisibleColumns(false, false, true, false, false);
+    this.sig = new SignaturePad(<HTMLCanvasElement>document.getElementById("canvas"));
   }
 }

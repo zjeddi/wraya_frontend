@@ -44,13 +44,13 @@ export const routes: Routes = [
         path: "reg",
         component: RegPageComponent 
     }, {
-        path: "reg/add",
+        path: "reg/:op",
         component: RegApplicationPageComponent 
     }, {
         path: "japp",
         component: JappPageComponent 
     }, {
-        path: "japp/add",
+        path: "japp/:op",
         component: JobApplicationPageComponent 
     }, {
         path: "introduce/:target",

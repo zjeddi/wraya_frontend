@@ -35,7 +35,7 @@ export class RegPageComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     this.screenMode = this.deviceService.screenMode;
-    this.link = this.sessionService.data.sregdata.link ? "/register/add" : "";
+    this.link = this.sessionService.data.sregdata.link ? "/reg/add" : "";
     this.ensueType = this.sessionService.data.sregdata.ensue;
     this.print = this.sessionService.data.sregdata.print;
     this.context = this.sessionService.data.sregdata.context;

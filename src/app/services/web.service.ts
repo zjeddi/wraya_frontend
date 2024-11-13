@@ -7,10 +7,10 @@ import { environment } from '../../environments/environment.dev';
 import { HttpGetData } from '../models/common/http-get-data.model';
 import { HttpResponseData } from '../models/common/http-response-data.model';
 import { lastValueFrom, retry, timeout } from 'rxjs';
-import { UtilService } from './util.service';
 import { JobApplication } from '../models/application/job-application.model';
 import { ExamInfo } from '../models/exam/exam-info.model';
 import { DOCUMENT } from '@angular/common';
+import { RegisterApplication } from '../models/application/register-application.model';
 
 @Injectable({
   providedIn: 'root'
@@ -329,5 +329,19 @@ export class WebService {
     });
       
     return this.postData("JobApplication", "JAppSetting", setting.toString(), "", "", formData);
+  }
+
+  postRegisterApplication(reg: RegisterApplication, setting: number, op: string) {
+    let formData = new FormData();
+    const entries = Object.entries(reg);
+    entries.forEach(([key, value]) => {
+      formData.append(key, value);
+    });
+      
+    for (let i = 0; i < reg.grades.length; i++) {
+      formData.append("lesson" + i, reg.grades[i]);
+    }
+
+    return this.postData("Register", "setting", setting.toString(), "op", op, formData);
   }
 }

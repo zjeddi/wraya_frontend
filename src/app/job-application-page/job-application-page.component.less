@@ -1,12 +1,10 @@
-label { width:110px; margin-right: 10px }
+label { 
+    width:110px; 
+    margin-right: 10px }
 
 input, select, textarea, button, img {
     margin-bottom: 10px;
 } 
-
-.MsgDiv {
-    text-align: center;
-}
 
 .InfoDiv {
     label {
@@ -97,5 +95,14 @@ input, select, textarea, button, img {
 
     input[type=text], textarea {
         width: 250px;
+    }
+}
+
+.ConfirmDiv {
+    margin-top: 20px;
+    font-size: larger;
+
+    @media only screen and (max-width:500px) {
+        font-size: inherit;
     }
 }
