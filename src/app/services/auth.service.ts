@@ -40,7 +40,7 @@ export class AuthService {
     if (response) {
         let userobj: any = response;
         
-        if (userobj && userobj.info.id > 0) {
+        if (userobj && userobj.info && userobj.info.id > 0) {
           this.authenticated = true;
           this.user.type = "S";
           this.user.uname = ucode.trim();

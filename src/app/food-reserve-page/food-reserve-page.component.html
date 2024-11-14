@@ -1,55 +1,54 @@
 <div class="FoodReserve">
-    <div style="padding: 20px 0">
-        <div ngbAccordion [closeOthers]="true">
-            <div ngbAccordionItem>
-                <h2 ngbAccordionHeader>
-                    اعتبار
-                </h2>
-                <div ngbAccordionCollapse>
-                    <div ngbAccordionBody style="font-size: larger; text-align: center; padding: 30px" class="media text-danger">
-                        اعتبار: {{credit | number}} ريال
-                        <br />
-                        <button [hidden]=!activeMealPayment (onclick)="paymentLink('meal')" style="width:200px; margin: 30px 0" class="btn btn-success">افزايش اعتبار</button>
-                    </div>
-                </div>
-            </div>
-            <div ngbAccordionItem ngIf="(purchasedFood.length > 0)">
-                <h2 ngbAccordionHeader>
-                    غذاهای خريداری شده
-                    <i class="float-end glyphicon glyphicon-chevron-down"></i>
-                </h2>
-                <div ngbAccordionCollapse>
-                    <div ngbAccordionBody>
-                        <table class="table table-condensed">
-                            <tr>
-                                <td class="hidden-xs">#</td>
-                                <td>تاريخ</td>
-                                <td>غذا</td>
-                                <td>مبلغ</td>
-                            </tr>
-                            <tr *ngFor="let food of purchasedFood; index as i">
-                                <td>{{(i + 1)}}</td>
-                                <td>{{food.date}}</td>
-                                <td>{{food.title}}</td>
-                                <td>{{food.price | number}} ريال</td>
-                            </tr>
-                        </table>
-                    </div>
+    <div ngbAccordion [closeOthers]="true">
+        <div ngbAccordionItem>
+            <h2 ngbAccordionHeader>
+                اعتبار
+            </h2>
+            <div ngbAccordionCollapse>
+                <div ngbAccordionBody class="media text-danger">
+                    اعتبار: {{credit | number}} ريال
+                    <br />
+                    <button [hidden]=!activeMealPayment (click)="paymentLink('meal')" class="btn btn-success PaymentLink">افزايش اعتبار</button>
                 </div>
             </div>
         </div>
+        <div ngbAccordionItem ngIf="(purchasedFood.length > 0)">
+            <h2 ngbAccordionHeader>
+                غذاهای خريداری شده
+            </h2>
+            <div ngbAccordionCollapse>
+                <div ngbAccordionBody>
+                    <table class="table table-condensed">
+                        <tr>
+                            <td class="hidden-xs">#</td>
+                            <td>تاريخ</td>
+                            <td>غذا</td>
+                            <td>مبلغ</td>
+                        </tr>
+                        <tr *ngFor="let food of purchasedFood; index as i">
+                            <td>{{(i + 1)}}</td>
+                            <td>{{food.date}}</td>
+                            <td>{{food.title}}</td>
+                            <td>{{food.price | number}} ريال</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <form #foodReserveForm="ngForm">
         <table class="table table-hover">
             <tr *ngFor="let day of thisweek" [style]="day.style">
                 <td>{{day.detailedFormat}}</td>
                 <td>
-                    <div style="display: inline-block; padding: 4px 2px; margin: 4px; width: 100px; text-align: center;" *ngFor="let food of day.foods">
+                    <div class="FoodItemWrapper" *ngFor="let food of day.foods">
                         <span class="FoodItem">
                             <span class="{{ food.id }}"></span>
                         </span>
-                        <p style="text-align:center">
-                            <label for="{{day.date1}}_{{food.code}}">{{ food.title }}<br /><span style="font-size: smaller">{{ food.price | number}} ريال</span></label>
+                        <p>
+                            <label for="{{day.date1}}_{{food.code}}">{{ food.title }}<br /><span>{{ food.price | number}} ريال</span></label>
                             <br />
-                            <input type="checkbox" id="{{day.date1}}_{{food.code}}" *ngModel="food.reserved" [disabled]="!day.active" (onchange)="changeReserve(0, day.date, food.code)" [name]="day.date1" />
+                            <input type="checkbox" id="{{day.date1}}_{{food.code}}" [name]="day.date1" [(ngModel)]="food.reserved" [disabled]="!day.active" (change)="changeReserve(0, day.date, food.code)" />
                         </p>
                     </div>
                 </td>
@@ -60,20 +59,20 @@
             <tr *ngFor="let day of nextweek" [style]="day.style">
                 <td>{{day.detailedFormat}}</td>
                 <td>
-                    <div style="display: inline-block; padding: 4px 2px; margin: 4px; width: 100px; text-align: center" *ngFor="let food of day.foods">
+                    <div class="FoodItemWrapper" *ngFor="let food of day.foods">
                         <span class="FoodItem">
                             <span class="{{ food.id }}"></span>
                         </span>
-                        <p style="text-align:center">
-                            <label for="{{day.date1}}_{{food.code}}">{{ food.title }}<br /><span style="font-size: smaller">{{ food.price | number}} ريال</span></label>
+                        <p>
+                            <label for="{{day.date1}}_{{food.code}}">{{ food.title }}<br /><span>{{ food.price | number}} ريال</span></label>
                             <br />
-                            <input type="checkbox" id="{{day.date1}}_{{food.code}}" *ngModel="food.reserved" [disabled]="!day.active" (onchange)="changeReserve(1, day.date, food.code)" [name]="day.date1" />
+                            <input type="checkbox" id="{{day.date1}}_{{food.code}}" [name]="day.date1" [(ngModel)]="food.reserved" [disabled]="!day.active" (change)="changeReserve(1, day.date, food.code)" />
                         </p>
                     </div>
                 </td>
             </tr>
         </table>
         <hr />
-        <button class="btn btn-primary btn-lg" (onclick)="submitChanges()" [disabled]="control.submitted" style="min-width: 200px; float:left">ارسال تغييرات</button>
-    </div>
+        <button class="btn btn-primary btn-lg float-end" (click)="submitChanges()" [disabled]="control.submitted" style="width: 200px">ارسال تغييرات</button>
+    </form>
 </div>

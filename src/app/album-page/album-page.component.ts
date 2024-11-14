@@ -6,15 +6,13 @@ import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../services/auth.service';
 import { SessionService } from '../services/session.service';
-import { GalleriaModule } from 'primeng/galleria';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { Lightbox, LightboxModule } from 'ngx-lightbox';
-
 @Component({
   selector: 'app-album-page',
   standalone: true,
-  imports: [ CommonModule, GalleriaModule, NgbModule, LightboxModule, RouterLink, RouterOutlet ],
+  imports: [ CommonModule, NgbModule, LightboxModule, RouterLink, RouterOutlet ],
   templateUrl: './album-page.component.html',
   styles: ``
 })
@@ -22,6 +20,7 @@ export class AlbumPageComponent implements OnChanges {
   @Input() year!: string;
   years: Array<any> = [];
   album: any = { years: [], children: [], loadCat: 1, galleryicon: "", cat: "" };
+  //figures: Array<{image: string, title: string, alt: string, thumbImage: string}> = [];
   figures: Array<{src: string, caption: string, thumb: string}> = [];
 
   constructor(private lightbox: Lightbox, 
@@ -85,7 +84,7 @@ export class AlbumPageComponent implements OnChanges {
             }
             else {
               for (let j = 0; j < pdata.pics.length; j++) {
-                var pic = pdata.pics[j];
+                let pic = pdata.pics[j];
                 let pcaption = pic.title;
                 const psrc = this.utilService.getFilePath(pic.img);
                 const pthumb = this.utilService.getFilePath(pic.simg);

@@ -33,17 +33,19 @@ export class LoginBarComponent {
     this.authService.logout();
   }
 
-  async login() {
-    const result = await this.authService.login(this.user.uname, this.user.pass);
-    if (result) {
-      const greeting = this.user.name + " " + this.user.family + " خوش آمديد";
-      this.utilService.modalAlert(greeting, "success", false);
-    } else {
-      this.utilService.modalAlert(this.constantService.messages.wrongLogin, "danger", false);
+  async login(form: NgForm) {
+    if (form.valid) { 
+      const result = await this.authService.login(this.user.uname, this.user.pass);
+      if (result) {
+        const greeting = this.user.name + " " + this.user.family + " خوش آمديد";
+        this.utilService.modalAlert(greeting, "success", false);
+        this.user.uname = "";
+        this.user.pass = "";
+          this.toggleFormVisible();
+      } else {
+        this.utilService.modalAlert(this.constantService.messages.wrongLogin, "danger", false);
+      }
     }
-    this.user.uname = "";
-    this.user.pass = "";
-    this.toggleFormVisible();
   }
 
   changePass() {

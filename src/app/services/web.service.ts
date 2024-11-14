@@ -1,3 +1,4 @@
+import { Message } from './../models/message.model';
 import { ConstantService } from './constant.service';
 import { DeviceService } from './device.service';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
@@ -25,17 +26,13 @@ export class WebService {
     private deviceService: DeviceService) { }
 
   private processError(err: any) {
-    if (err.error) {
-      if (err.error.message) {
-        let errm = err.error.message.toString().toLowerCase();
-        if (errm.includes("timeout")) {
-          return {"entity": null, "message": this.constantService.messages.timeout};
-        } else {
-          return err.error;
-        }
-      } else {
-        return {"entity": null, "message": this.constantService.messages.error};
+    if (err.message) {
+      let errm = err.message.toString().toLowerCase();
+      if (errm.includes("timeout")) {
+        return {"entity": null, "message": this.constantService.messages.timeout};
       }
+    } else if (err.error) {
+        return err.error;
     } else {
       return {"entity": null, "message": this.constantService.messages.error};
     }
@@ -207,8 +204,13 @@ export class WebService {
     return this.getData(httpData);
   }
 
-  getEnsue(code: string, type: string) {
+  async getEnsue(code: string, type: string) {
     let httpData = this.httpData("Ensue", "id", code, "Type", type, "", "");
+    return this.getData(httpData);
+  }
+
+  async getFoodReserve() {
+    let httpData = this.httpData("GetFoodReserve", "", "", "", "", "", "");
     return this.getData(httpData);
   }
 
@@ -355,5 +357,11 @@ export class WebService {
     formData.append("prm1", oldPass);
     formData.append("prm2", newPass);
     return this.postData("ChangePass", "", "", "", "", formData);
+  }
+
+  async postFoodReserve(rsvList: string) {
+    let formData = new FormData();
+    formData.append("reserveList", rsvList);
+    return this.postData("SubmitFoodReserve", "", "", "", "", formData);
   }
 }

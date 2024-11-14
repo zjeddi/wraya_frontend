@@ -21,7 +21,6 @@ import { VoteItem } from '../models/vote-item.model';
 })
 
 export class TinfoServiceService {
-
   constructor(private securityService: SecurityService,
     private utilService: UtilService) { }
 
@@ -41,6 +40,10 @@ export class TinfoServiceService {
     } else {
       return [];
     }
+  }
+
+  getDates(tinfo: any): any {
+    return tinfo.pagedata.dates;
   }
 
   getGroups(tinfo: any): GroupItem[] {

@@ -11,8 +11,8 @@ export class Config {
     usertitle: string = "";
     courses: Array<string> = [];
     semesters: Array<any> = [];
-    terminalInfos: any = {};
-    foodSetting: any = {};
+    finance: any = {};
+    food: any = {};
   
     public get school(): boolean {
         return (this.stype === "G" || this.stype === "H");
@@ -20,5 +20,14 @@ export class Config {
 
     public get highschool(): boolean {
         return (this.stype === "H");
+    }
+
+    constructor() {
+        this.finance = {
+            terminalInfos: {}
+        }
+        this.food = {
+            foodSetting: {}
+        }
     }
 }

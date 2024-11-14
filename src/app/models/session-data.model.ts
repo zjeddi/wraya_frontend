@@ -81,6 +81,7 @@ export class SessionData {
     albums: Array<any> = [];
     litems: Array<SideItem> = [];
     ritems: Array<SideItem> = [];
+    date: any;
     detaildate: string = "";
     menuRedirect: string = "";
     menus: Array<MenuItemData> = [];
@@ -92,4 +93,15 @@ export class SessionData {
     managernotes: string = "";
     sregdata: RegisterationData = new RegisterationData();
     jappdata: RegisterationData = new RegisterationData();
+    food: any;
+
+    constructor() {
+        this.food = {
+            loaded: false,
+            credit: 0,
+            reserve: {},
+            purchasedFood: []
+        }
+    }
 }
+

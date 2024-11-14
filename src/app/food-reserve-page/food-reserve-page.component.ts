@@ -1,35 +1,45 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { FormsModule, NgForm } from '@angular/forms';
+import { PageControl } from '../models/common/page-control.model';
+import { UtilService } from '../services/util.service';
+import { SessionService } from '../services/session.service';
+import { ConstantService } from '../services/constant.service';
+import { WebService } from '../services/web.service';
 
 @Component({
   selector: 'app-food-reserve-page',
   standalone: true,
-  imports: [ CommonModule, NgbModule ],
+  imports: [ CommonModule, NgbModule, FormsModule ],
   templateUrl: './food-reserve-page.component.html',
+  styleUrl: './food-reserve-page.component.less'
 })
-export class FoodReservePageComponent {
+export class FoodReservePageComponent implements OnInit{
 
-  control: any;
+  control: PageControl = new PageControl();
   activeMealPayment: any;
-  purchasedFood: any;
   credit: number = 0;
   thisweek: any;
   nextweek: any;
-    
+  reserve: any; 
+  schoolFoodPrices: any;
+  changeReserveDayLimit: number = 0;
+  originalReserve: any;
+  purchasedFood: Array<any> = [];
+
+  constructor(private constantService: ConstantService,
+    private utilService: UtilService,
+    private sessionService: SessionService,
+    private webService: WebService) { }
+
   paymentLink(ttype: string) {
     throw new Error('Method not implemented.');
   }
 
-  submitChanges() {
-    throw new Error('Method not implemented.');
-  }
-
   changeReserve(option: number, day: string, fcode: string) {
-    let week = this.thisweek;
-    if (option === 1) {
-        week = this.nextweek;
-    }
+    const week = (option === 1) ? this.nextweek : this.thisweek;
+
     for (let i = 0; i < week.length; i++) {
         var d = week[i];
         if (d.date === day) {
@@ -43,4 +53,138 @@ export class FoodReservePageComponent {
     }
   }
 
+  updateWeekData(week: any) {
+    let rsvdata = this.originalReserve;
+    for (let i = 0; i < week.length; i++) {
+        let day = week[i];
+        day.style = "";
+        day.date1 = day.date.replaceAll("/", "_");
+        let dayName = day.detailedFormat.split(" ")[0];
+        if (dayName === "سه") {
+            dayName = "سه شنبه";
+        }
+        if (day.holiday) {
+            day.style = "background: #dddddd;";
+            day.active = false;
+        } else {
+            let today = this.sessionService.data.date.today.latinDate;
+            let date1 = new Date(today);
+            let date2 = new Date(day.latinDate);
+            let differenceInTime = date2.getTime() - date1.getTime();
+            let differenceInDays = Math.round(differenceInTime / (1000 * 3600 * 24));
+            day.active = (differenceInDays >= this.changeReserveDayLimit);
+        }
+        day.foods = [];
+        let foods = this.sessionService.data.config.food.foodSetting.daysFoods[dayName];
+        if (foods.length > 0) {
+            for (let fi = 0; fi < foods.length; fi++) {
+                let fcode: number = foods[fi];
+                var freserved = false;
+                if (day.date in rsvdata) {
+                    let rfcode = rsvdata[day.date].split(',')[0];
+                    freserved = (rfcode == fcode);
+                }
+                day.foods.push({
+                    code: fcode,
+                    id: this.constantService.foods[fcode].id,
+                    title: this.constantService.foods[fcode].title,
+                    price: this.schoolFoodPrices[fcode],
+                    reserved: freserved
+                });
+            }
+        } else {
+            day.style += "display: none;";
+        }
+    }
+  }
+
+  async ngOnInit() {
+    this.utilService.setPageVisibleColumns(false, false, true, false, false);
+    this.control.submitted = false;
+    this.thisweek = this.sessionService.data.date.thisWeek.slice(0, 6);
+    this.nextweek = this.sessionService.data.date.date.nextWeek.slice(0, 6);
+    this.changeReserveDayLimit = parseInt(this.sessionService.data.config.food.foodSetting.changeReserveDayLimit);
+    this.activeMealPayment = this.sessionService.data.config.finance.terminalInfos.activeMealPayment;
+
+    for (let i = 0; i < this.sessionService.data.config.food.foodSetting.foods.length; i++) {
+      let sfood = this.sessionService.data.config.food.foodSetting.foods[i];
+      this.schoolFoodPrices[sfood.code] = sfood.price;
+    }
+    if (this.sessionService.data.food.loaded) {
+        this.originalReserve = this.utilService.copyDataFromSource(this.sessionService.data.food.reserve);
+        this.updateWeekData(this.thisweek);
+        this.updateWeekData(this.nextweek);
+        this.credit = this.sessionService.data.food.credit;
+        this.purchasedFood = this.sessionService.data.food.purchasedFood;
+    } else {
+        let response = await this.webService.getFoodReserve();
+        if (response.entity) {
+            let pdata = response.entity;
+            this.originalReserve = JSON.parse(pdata.reserveList);
+            this.credit = parseInt(pdata.credit);
+
+            let purchasedFood = pdata.purchasedFood.split('^');
+            if (purchasedFood.length > 0) {
+                for (let i = 1; i < purchasedFood.length; i++) {
+                    let pfitems = purchasedFood[i].split(',');
+                    let pfdate = pfitems[0].substring(0, 2) + "/" + pfitems[0].substring(2, 4);
+                    let pfcode = parseInt(pfitems[1]);
+                    let pftitle = this.constantService.foods[pfcode].title;
+                    let pfprice = this.schoolFoodPrices[pfcode];
+                    this.purchasedFood.push({ date: pfdate, title: pftitle, price: pfprice });
+                }
+            }
+            this.sessionService.data.food.purchasedFood = this.purchasedFood;
+            this.sessionService.data.food.loaded = true;
+            this.sessionService.data.food.reserve = this.utilService.copyDataFromSource(this.originalReserve);
+            this.sessionService.data.food.credit = parseInt(pdata.credit);
+            this.updateWeekData(this.thisweek);
+            this.updateWeekData(this.nextweek);
+        }
+    }
+  }
+
+  async submitChanges() {
+    let reserveList: any = {};
+
+    let week = this.thisweek;
+    for (let i1 = 0; i1 < week.length; i1++) {
+        let d = week[i1];
+        for (let j1 = 0; j1 < d.foods.length; j1++) {
+            var f = d.foods[j1];
+            if (f.reserved) {
+                reserveList[d.date] = f.code + "," + f.price;
+                break;
+            }
+        }
+    }
+    week = this.nextweek;
+    for (let i2 = 0; i2 < week.length; i2++) {
+        let d = week[i2];
+        for (let j2 = 0; j2 < d.foods.length; j2++) {
+            var f = d.foods[j2];
+            if (f.reserved) {
+                reserveList[d.date] = f.code + "," + f.price;
+                break;
+            }
+        }
+    }
+
+    if (Object.keys(reserveList).length > 0) {
+        if (JSON.stringify(reserveList) !== JSON.stringify(this.sessionService.data.food.reserve)) {
+            let rsvList = JSON.stringify(reserveList);
+            let response = await this.webService.postFoodReserve(rsvList);
+            if (response.entity) {
+                this.sessionService.data.food.reserve = this.utilService.copyDataFromSource(reserveList);
+                this.utilService.modalAlert("تغييرات با موفقيت اعمال شدند", "success", false);
+                this.control.submitted = true;
+            } else {
+
+            }
+        } else {
+            this.utilService.modalAlert("تغييرات با موفقيت اعمال شدند", "success", false);
+            this.control.submitted = true;
+        }
+    }
+  }
 }

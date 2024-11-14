@@ -231,4 +231,9 @@ export class UtilService {
     });
   }
 
+  copyDataFromSource(src: any) {
+    let dest: any;
+    Object.assign(dest, ...src);
+    return dest;
+  }
 }

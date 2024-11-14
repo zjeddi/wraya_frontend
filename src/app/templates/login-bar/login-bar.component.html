@@ -12,7 +12,7 @@
     </div>
     <div class="LoginForm" [hidden]="!formVisible">
         @if (!authService.authenticated) {
-            <form name="loginInfo.loginfrm" (submit)="login()" class="form-group">
+            <form #loginfrm="ngForm" (submit)="login(loginfrm)" class="form-group">
                 <div class="mb-3 pt5">
                     <input appAllowInput restrict-input="^[a-zA-Z0-9_]*$" class="form-control eobj" required placeholder="کد" type="text" name="uname" [(ngModel)]="user.uname" autocomplete="off" />
                     <input restrict-input="^[a-zA-Z0-9_]*$" class="form-control eobj" required placeholder="گذرواژه" type="password" name="upass" [(ngModel)]="user.pass" />
