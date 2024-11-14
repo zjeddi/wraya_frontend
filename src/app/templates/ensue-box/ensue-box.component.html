@@ -1,15 +1,16 @@
 <div class="modal-header bg-{{msgType}}" [hidden]="entered">
-    <h5 *ngIf="message" class="text-light">{{message}}</h5>
+    <h5 *ngIf="message">{{message}}</h5>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('close')"></button>
 </div>
 <div class="modal-body">
     <div [hidden]="entered" style="min-height:100px">
         <form #ensueForm="ngForm" (submit)="submitEnsue(ensueForm)" class="form-inline">
             <div class="form-group d-flex flex-row align-items-center flex-wrap">
                 <label>کد رهگيری</label><br />
-                <input type="text" restrict-input="^[A-Z0-9]*$" style="width: 150px; margin-right: 10px" class="form-control eobj" required name="code" [(ngModel)]="code" autocomplete="off" />
+                <input type="text" restrict-input="^[A-Z0-9]*$" class="form-control eobj" required name="code" [(ngModel)]="code" autocomplete="off" />
             </div>
             <br />
-            <button class="btn btn-primary" type="submit" style="margin-top: 20px; display:block" (disabled)="errortries > 4">  ارسال  </button>
+            <button class="btn btn-primary" type="submit" (disabled)="errortries > 4">  ارسال  </button>
         </form>
     </div>
     <div *ngIf="entered" class="card">
@@ -19,13 +20,12 @@
         <div class="card-body">
             <table class="table">
                 <tr style="vertical-align:top;">
-                    <td style="width: 100px">
-                        <img style="width:80px" [src]="image" alt="پيگيری با کد رهگيری" />
+                    <td style="width: 130px">
+                        <img [src]="image" alt="پيگيری با کد رهگيری" />
                     </td>
-                    <td>
+                    <td style="vertical-align: top">
                         <p>{{date}}</p>
                         <p>{{name}} {{family}}</p>
-                        <p>{{reg}}</p>
                     </td>
                 </tr>
             </table>

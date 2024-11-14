@@ -1,18 +1,19 @@
 import { WebService } from './../../services/web.service';
 import { ConstantService } from './../../services/constant.service';
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
-import { UtilService } from '../../services/util.service';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-ensue-box',
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './ensue-box.component.html',
-  styles: ``
+  styleUrl: './ensue-box.component.less'
 })
 export class EnsueBoxComponent {
+  activeModal = inject(NgbActiveModal);
   @Input() showPrint: boolean = false;
   @Input() type: string = "";
   @Input() schoolAddress: string = "";
@@ -33,7 +34,6 @@ export class EnsueBoxComponent {
   chairNum: number = 0;
 
   constructor(private ConstantService: ConstantService,
-    private utilService: UtilService,
     private webService: WebService
   ) {}
 
@@ -65,9 +65,10 @@ export class EnsueBoxComponent {
 
   async submitEnsue(form: NgForm) {
     if (form.valid) {
+      this.code = "";
       let response = await this.webService.getEnsue(this.code, this.type);
       if (response.entity) {
-        var pdata = response.data.entity;
+        var pdata = response.entity;
         this.entered = (pdata.result == 1);
         if (this.entered) {
             this.image = pdata.image;
@@ -93,7 +94,8 @@ export class EnsueBoxComponent {
           this.errortries++;
         }
       } else {
-        this.utilService.modalAlert(response.message, "danger", false);
+        this.message = response.message;
+        this.msgType = "danger";
       }
     }
   }

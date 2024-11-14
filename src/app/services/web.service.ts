@@ -11,12 +11,12 @@ import { JobApplication } from '../models/application/job-application.model';
 import { ExamInfo } from '../models/exam/exam-info.model';
 import { DOCUMENT } from '@angular/common';
 import { RegisterApplication } from '../models/application/register-application.model';
+import { User } from '../models/user.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class WebService {
-  timout: number = 30000;
 
   constructor(@Inject(DOCUMENT) private document: Document, 
     private httpClient: HttpClient, 
@@ -74,7 +74,7 @@ export class WebService {
     try {
       return await lastValueFrom(
         this.httpClient.get<HttpResponseData>(httpData.url, httpData.params)
-        .pipe(timeout(this.timout))
+        .pipe(timeout(this.constantService.timeouts.generalGet))
         .pipe(retry(retryTimes))
       )
     }
@@ -108,7 +108,7 @@ export class WebService {
     try {
       return await lastValueFrom(
         this.httpClient.post<any>(url, formData, environment.production ? prodOptions : devOptions)
-        .pipe(timeout(this.timout))
+        .pipe(timeout(this.constantService.timeouts.generalPost))
         .pipe(retry(retryTimes))
       )
     }
@@ -326,7 +326,7 @@ export class WebService {
     return this.postData("SubmitDExamAnswers", "", "", "", "", formData);
   }
 
-  postJobApplication(japp: JobApplication, setting: number) {
+  async postJobApplication(japp: JobApplication, setting: number) {
     let formData = new FormData();
     const entries = Object.entries(japp);
     entries.forEach(([key, value]) => {
@@ -336,7 +336,7 @@ export class WebService {
     return this.postData("JobApplication", "JAppSetting", setting.toString(), "", "", formData);
   }
 
-  postRegisterApplication(reg: RegisterApplication, setting: number, op: string) {
+  async postRegisterApplication(reg: RegisterApplication, setting: number, op: string) {
     let formData = new FormData();
     const entries = Object.entries(reg);
     entries.forEach(([key, value]) => {
@@ -348,5 +348,12 @@ export class WebService {
     }
 
     return this.postData("Register", "setting", setting.toString(), "op", op, formData);
+  }
+
+  async changePass(oldPass: string, newPass: string) {
+    let formData = new FormData();
+    formData.append("prm1", oldPass);
+    formData.append("prm2", newPass);
+    return this.postData("ChangePass", "", "", "", "", formData);
   }
 }

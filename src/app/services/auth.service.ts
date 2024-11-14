@@ -1,53 +1,43 @@
 import { MenuService } from './menu.service';
 import { ConstantService } from './constant.service';
 import { SecurityService } from './security.service';
-import { UtilService } from './util.service';
 import { User } from '../models/user.model';
 import { Injectable } from '@angular/core';
 import { SessionService } from './session.service';
-import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
-import { catchError, throwError } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { lastValueFrom, throwError, timeout } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 
 export class AuthService {
-
   public user: User = new User();
   public authenticated: boolean = false;
 
   constructor(private httpClient: HttpClient,
-    private utilService: UtilService, 
     private securityService: SecurityService, 
     private sessionService: SessionService,
     private constantService: ConstantService,
     private menuService: MenuService) { }
 
-  changePass(oldPass: string, newPass: string) {
-    if (this.securityService.strength(newPass) === 0) {
-    }
-    else {
-        const opass = this.securityService.encrypt(oldPass);
-        const npass = this.securityService.encrypt(newPass);
-        const fdata = { "oldPass": opass, "newPass": npass };
-        const furl =  this.getPassUrl(opass, npass);
-    }
-  }
+  async getLoginInfo(ucode: string, upass: string) {
+    try {
+      const url = this.getLoginUrl(ucode, upass);
 
-  getLoginInfo(ucode: string, upass: string) {
-    const url = this.getLoginUrl(ucode, upass);
-
-    return this.httpClient.get<string>(url)
-    .pipe(
-      catchError((error: HttpErrorResponse) => 
-        throwError(error))
-    );
+      return await lastValueFrom(
+        this.httpClient.get<string>(url)
+        .pipe(timeout(this.constantService.timeouts.authentication))
+      )
+    }
+    catch(error: any) {
+      return error;
+    }
   }
   
   async login(ucode: string, upass: string): Promise<boolean> {
-    await this.getLoginInfo(ucode, upass).subscribe(
-      response => {
+    let response = await this.getLoginInfo(ucode, upass);
+    if (response) {
         let userobj: any = response;
         
         if (userobj && userobj.info.id > 0) {
@@ -79,15 +69,10 @@ export class AuthService {
 
           this.menuService.setMenuDisablitySettings(this.user.control);
 
-          const greeting = this.user.name + " " + this.user.family + " خوش آمديد";
-          this.utilService.modalAlert(greeting, "success", false);
           return true;
-        } else {
-          this.utilService.modalAlert(this.constantService.messages.wrongLogin, "danger", false);
         }
-        return false;
-      }
-    );
+    }
+  
     return false;
   }
 
@@ -106,10 +91,5 @@ export class AuthService {
     var param = this.securityService.encrypt(tmp);
 
     return this.constantService.urls.authenticationUri + "?lprm1=" + param;
-  }
-
-  private getPassUrl(ucode: string, upass: string): string {
-
-    return "";
   }
 }

@@ -1,21 +1,20 @@
-import { ConstantService } from './../../services/constant.service';
 import { UtilService } from './../../services/util.service';
-import { SecurityService } from './../../services/security.service';
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { User } from '../../models/user.model';
 import { FormsModule, NgForm } from '@angular/forms';
 import { IconsModule } from './../icons/icons.module';
-import { BootstrapIconsModule } from 'ng-bootstrap-icons';
 import { NgbModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { ChangePasswordComponent } from './change-password/change-password.component';
+import { ConstantService } from '../../services/constant.service';
 
 @Component({
     selector: 'app-login-bar',
     standalone: true,
     templateUrl: './login-bar.component.html',
-    styles: ``,
-    imports: [CommonModule, FormsModule, IconsModule, BootstrapIconsModule, NgbModule]
+    styleUrl: './login-bar.component.less',
+    imports: [CommonModule, FormsModule, IconsModule, NgbModule]
 })
 export class LoginBarComponent {
 
@@ -24,62 +23,31 @@ export class LoginBarComponent {
   linksData: string = "";
   user: User = new User();
   errortries: number = 0;
-  passwordChanged: boolean = false;
-  oldPass: string = "";
-  newPass: string = "";
-  repeatPass: string = "";
   
   constructor(public authService: AuthService,
-    private utilService: UtilService,
     private constantService: ConstantService,
-    private securityService: SecurityService) { }
+    private utilService: UtilService
+  ) { }
 
   logout() {
     this.authService.logout();
   }
 
-  resetPassForm() {
-    this.oldPass = "";
-    this.newPass = "";
-    this.repeatPass = "";
-    this.passwordChanged = false;
-  }
-
-  async changePassword(form: NgForm) {
-    if (form.valid) {
-      if (this.oldPass != this.authService.user.pass) {
-        this.utilService.modalAlert(this.constantService.messages.wrongPassword, "danger", false);
-      } else {
-        if (this.newPass == this.repeatPass) {
-          if (this.oldPass != this.newPass) {
-            if (this.securityService.strength(this.newPass) > 0) {
-              let res = await this.authService.changePass(this.oldPass, this.newPass);
-            } else {
-              this.utilService.modalAlert(this.constantService.messages.weekPassword, "danger", false);
-            }
-          } else {
-            this.utilService.modalAlert("گذرواژه نميتواند همان گذرواژه فعلی باشد!", "danger", false);
-          }
-        } else {
-          this.utilService.modalAlert(this.constantService.messages.unmatchPassword, "danger", false);
-        }
-      }
-      this.oldPass = "";
-      this.newPass = "";
-      this.repeatPass = "";
-    }
-  }
-    
   async login() {
-    const res = await this.authService.login(this.user.uname, this.user.pass);
+    const result = await this.authService.login(this.user.uname, this.user.pass);
+    if (result) {
+      const greeting = this.user.name + " " + this.user.family + " خوش آمديد";
+      this.utilService.modalAlert(greeting, "success", false);
+    } else {
+      this.utilService.modalAlert(this.constantService.messages.wrongLogin, "danger", false);
+    }
     this.user.uname = "";
     this.user.pass = "";
     this.toggleFormVisible();
   }
 
-  changePass(passwordModal: any) {
-    this.resetPassForm();
-    this.modalService.open(passwordModal, { size: 'lg' });
+  changePass() {
+    this.modalService.open(ChangePasswordComponent, { size: 'md' });
   }
 
   greeting() {

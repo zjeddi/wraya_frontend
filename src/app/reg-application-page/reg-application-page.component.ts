@@ -78,11 +78,16 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
         let response = await this.webService.postRegisterApplication(this.reg, this.setting, this.op);
         if (response.entity) {
           let pdata = response.entity;
-          this.control.msg = pdata.Message;
           this.control.enabled = true;
           this.control.submitting = false;
           this.control.submitted = true;
-          this.control.msgtype = (pdata.Status == 1) ? "text-success" : "text-danger";
+          if (pdata.success == 1) {
+            this.control.msg = "کد رهگيری : " + pdata.regId + "<br/>" + pdata.msg;
+            this.control.msgtype = "text-success";
+          } else {
+            this.control.msg = pdata.msg;
+            this.control.msgtype = "text-danger";
+          }
         } else {
             this.utilService.modalAlert(response.message, "danger", false);
         }

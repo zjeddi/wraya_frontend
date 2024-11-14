@@ -1,0 +1,71 @@
+import { AuthService } from '../../../services/auth.service';
+import { Component, inject } from '@angular/core';
+import { NgbActiveModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { WebService } from '../../../services/web.service';
+import { UtilService } from '../../../services/util.service';
+import { ConstantService } from '../../../services/constant.service';
+import { SecurityService } from '../../../services/security.service';
+import { NgForm, FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-change-password',
+  standalone: true,
+  imports: [NgbModule, FormsModule],
+  templateUrl: './change-password.component.html',
+  styleUrl: './change-password.component.less'
+})
+export class ChangePasswordComponent {
+  passwordChanged: boolean = false;
+  oldPass: string = "";
+  newPass: string = "";
+  repeatPass: string = "";
+  activeModal = inject(NgbActiveModal);
+
+  constructor(private utilService: UtilService,
+    private authService: AuthService,
+    private webService: WebService,
+    private constantService: ConstantService,
+    private securityService: SecurityService) { }
+
+    resetPassForm(passChanged: boolean) {
+    this.oldPass = "";
+    this.newPass = "";
+    this.repeatPass = "";
+    this.passwordChanged = false;
+  }
+
+  async changePassword(form: NgForm) {
+    if (form.valid) {
+      if (this.oldPass != this.authService.user.pass) {
+        this.utilService.modalAlert(this.constantService.messages.wrongPassword, "danger", false);
+      } else {
+        if (this.newPass == this.repeatPass) {
+          if (this.oldPass != this.newPass) {
+            if (this.securityService.strength(this.newPass) > 0) {
+              if (this.securityService.strength(this.newPass) === 0) {
+                this.utilService.modalAlert(this.constantService.messages.weekPassword, "danger", false);
+              }
+              else {
+                const opass = this.securityService.encrypt(this.oldPass);
+                const npass = this.securityService.encrypt(this.newPass);
+                let response = await this.webService.changePass(this.oldPass, this.newPass);
+                if (response.entity) {
+                } else {
+                  this.utilService.modalAlert(response.message, "danger", false);
+                }
+              }
+            } else {
+              this.utilService.modalAlert(this.constantService.messages.weekPassword, "danger", false);
+            }
+          } else {
+            this.utilService.modalAlert(this.constantService.messages.oldPassword, "danger", false);
+          }
+        } else {
+          this.utilService.modalAlert(this.constantService.messages.unmatchPassword, "danger", false);
+        }
+      }
+      this.resetPassForm(this.passwordChanged);
+    }
+  }
+    
+}

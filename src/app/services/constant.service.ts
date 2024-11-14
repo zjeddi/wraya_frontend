@@ -1,3 +1,4 @@
+import { timeout } from 'rxjs';
 import { Injectable } from '@angular/core';
 
 @Injectable({
@@ -19,6 +20,12 @@ export class ConstantService {
     fpNewsLink: "/news/FPNews/0"
   };
   
+  public timeouts = {
+    generalGet: 20000,
+    generalPost: 20000,
+    authentication: 10000
+  };
+
   public urls = 
   { 
     resourceUri: this.resourceUrlBase + "/rayaSchool",
@@ -118,6 +125,7 @@ export class ConstantService {
       weekPassword: "گذرواژه ضعيفی را انتخاب کرده ايد",
       wrongPassword: "گذرواژه صحيحی را وارد نماييد",
       unmatchPassword: "گذرواژه جديد و تکرار آن يکسان نيستند",
+      oldPassword: "گذرواژه نميتواند همان گذرواژه فعلی باشد",
       wrongCaptcha: "متن کد تصويری را اشتباه وارد کرده ايد",
       wrongLogin: "کد يا گذرواژه اشتباه",
       captchaError: "مقدار عبارت رياضی اشتباه است",
