@@ -101,8 +101,9 @@ export class FoodReservePageComponent implements OnInit{
   async ngOnInit() {
     this.utilService.setPageVisibleColumns(false, false, true, false, false);
     this.control.submitted = false;
+    this.control.msg = "";
     this.thisweek = this.sessionService.data.date.thisWeek.slice(0, 6);
-    this.nextweek = this.sessionService.data.date.date.nextWeek.slice(0, 6);
+    this.nextweek = this.sessionService.data.date.nextWeek.slice(0, 6);
     this.changeReserveDayLimit = parseInt(this.sessionService.data.config.food.foodSetting.changeReserveDayLimit);
     this.activeMealPayment = this.sessionService.data.config.finance.terminalInfos.activeMealPayment;
 
@@ -111,7 +112,7 @@ export class FoodReservePageComponent implements OnInit{
       this.schoolFoodPrices[sfood.code] = sfood.price;
     }
     if (this.sessionService.data.food.loaded) {
-        this.originalReserve = this.utilService.copyDataFromSource(this.sessionService.data.food.reserve);
+        this.originalReserve = this.utilService.clone(this.sessionService.data.food.reserve);
         this.updateWeekData(this.thisweek);
         this.updateWeekData(this.nextweek);
         this.credit = this.sessionService.data.food.credit;
@@ -136,7 +137,7 @@ export class FoodReservePageComponent implements OnInit{
             }
             this.sessionService.data.food.purchasedFood = this.purchasedFood;
             this.sessionService.data.food.loaded = true;
-            this.sessionService.data.food.reserve = this.utilService.copyDataFromSource(this.originalReserve);
+            this.sessionService.data.food.reserve = this.utilService.clone(this.originalReserve);
             this.sessionService.data.food.credit = parseInt(pdata.credit);
             this.updateWeekData(this.thisweek);
             this.updateWeekData(this.nextweek);
@@ -175,7 +176,7 @@ export class FoodReservePageComponent implements OnInit{
             let rsvList = JSON.stringify(reserveList);
             let response = await this.webService.postFoodReserve(rsvList);
             if (response.entity) {
-                this.sessionService.data.food.reserve = this.utilService.copyDataFromSource(reserveList);
+                this.sessionService.data.food.reserve = this.utilService.clone(reserveList);
                 this.utilService.modalAlert("تغييرات با موفقيت اعمال شدند", "success", false);
                 this.control.submitted = true;
             } else {

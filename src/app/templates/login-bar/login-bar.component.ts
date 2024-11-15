@@ -37,7 +37,7 @@ export class LoginBarComponent {
     if (form.valid) { 
       const result = await this.authService.login(this.user.uname, this.user.pass);
       if (result) {
-        const greeting = this.user.name + " " + this.user.family + " خوش آمديد";
+        const greeting = this.authService.user.name + " " + this.authService.user.family + " خوش آمديد";
         this.utilService.modalAlert(greeting, "success", false);
         this.user.uname = "";
         this.user.pass = "";

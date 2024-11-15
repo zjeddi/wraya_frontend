@@ -65,7 +65,7 @@
                     } @else if (item.type === 'VERBOSE') {
                         <app-verbose-box [verbose]="item.verbose"></app-verbose-box>
                     } @else if (item.type === 'JOKE') {
-                        <app-joke-box *n[joke]="item.joke" showicon="true"></app-joke-box>
+                        <app-joke-box [joke]="item.joke" [icon]="true"></app-joke-box>
                     } @else if (item.type === 'QUOTATION') {
                         <app-quotation-box [quotation]="item.quotation"></app-quotation-box>
                     } @else if (item.type === 'SUCCESSQUOTE') {

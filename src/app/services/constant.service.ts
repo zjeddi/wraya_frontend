@@ -41,7 +41,7 @@ export class ConstantService {
     taddaborLink: "http://tadabbor.org/?page=tadabbor",
   };
 
-  public foods =
+  public foods: { [id: number] : any } =
   {
       1: { id: "GHORME_SABZI", title: "قرمه سبزی", cat: 1 },
       2: { id: "GHEIME_BADEMJAN", title: "قيمه بادمجان", cat: 1 },

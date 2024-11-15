@@ -86,7 +86,7 @@ export const routes: Routes = [
         path: "calendar",
         component: CalendarPageComponent
     }, {
-        path: "foodReserve",
+        path: "FoodReserve/:tmp",
         component: FoodReservePageComponent
     }, {
         path: "staff/:type",

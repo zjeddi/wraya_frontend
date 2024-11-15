@@ -22,76 +22,88 @@ export class ExternalItemServiceService {
 
   getNews(itemnews: any): ExternalNewsItem[]  {
     let ret : ExternalNewsItem[] = [];
-    if (itemnews !== undefined) {
-        for (var i = 0; i < itemnews.length; i++) {
-          let item = new ExternalNewsItem();
-          item.title = this.securityService.decode_b64(itemnews[i].title);
-          item.link = this.securityService.decode_b64(itemnews[i].link);
-          ret.push(item);
-        }
+    try {
+      if (itemnews) {
+          for (var i = 0; i < itemnews.length; i++) {
+            let item = new ExternalNewsItem();
+            item.title = this.securityService.decode_b64(itemnews[i].title);
+            item.link = this.securityService.decode_b64(itemnews[i].link);
+            ret.push(item);
+          }
+      }
+    }
+    catch {
     }
     return ret;
   }
 
   getOccasions(occasion: any, gender: string, complexType: string, tprefix: string) {
     let ret: Array<Occasion> = [];
-    if (occasion != undefined) {
-      let occasions = occasion.items;
-      if (occasions !== null) {
-          for (var i = 0; i < occasions.length; i++) {
-              let occassion = occasions[i];
+    try {
+      if (occasion) {
+        let occasions = occasion.items;
+        if (occasions !== null) {
+            for (var i = 0; i < occasions.length; i++) {
+                let occassion = occasions[i];
 
-              let addOccasion = false;
-              let ogender = occassion.setting[0];
-              if (ogender === "-" || ogender === gender) {
-                  let ops = (occassion.setting[1] == "1");
-                  let os = (occassion.setting[2] == "1");
-                  let og = (occassion.setting[3] == "1");
-                  let oh = (occassion.setting[4] == "1");
-                  let oedu = (occassion.setting[5] == "1");
-                  let opersonal = (occassion.setting[6] == "1");
-                  let ounv = (occassion.setting[7] == "1");
+                let addOccasion = false;
+                let ogender = occassion.setting[0];
+                if (ogender === "-" || ogender === gender) {
+                    let ops = (occassion.setting[1] == "1");
+                    let os = (occassion.setting[2] == "1");
+                    let og = (occassion.setting[3] == "1");
+                    let oh = (occassion.setting[4] == "1");
+                    let oedu = (occassion.setting[5] == "1");
+                    let opersonal = (occassion.setting[6] == "1");
+                    let ounv = (occassion.setting[7] == "1");
 
-                  if (complexType === ComplexType.UNIVERSITY && ounv) {
-                      addOccasion = true;
-                  }
-                  else if (complexType === ComplexType.PERSONAL && opersonal) {
-                      addOccasion = true;
-                  }
-                  else if (complexType === ComplexType.INSTITUTION && oedu) {
-                      addOccasion = true;
-                  }
-                  else if ((tprefix.indexOf("PS") === 0) && ops) {
-                      addOccasion = true;
-                  }
-                  else if ((tprefix.indexOf("S") === 0) && os) {
-                      addOccasion = true;
-                  }
-                  else if ((tprefix.indexOf("G") === 0) && og) {
-                      addOccasion = true;
-                  }
-                  else if ((tprefix.indexOf("H") === 0) && oh) {
-                      addOccasion = true;
-                  }
+                    if (complexType === ComplexType.UNIVERSITY && ounv) {
+                        addOccasion = true;
+                    }
+                    else if (complexType === ComplexType.PERSONAL && opersonal) {
+                        addOccasion = true;
+                    }
+                    else if (complexType === ComplexType.INSTITUTION && oedu) {
+                        addOccasion = true;
+                    }
+                    else if ((tprefix.indexOf("PS") === 0) && ops) {
+                        addOccasion = true;
+                    }
+                    else if ((tprefix.indexOf("S") === 0) && os) {
+                        addOccasion = true;
+                    }
+                    else if ((tprefix.indexOf("G") === 0) && og) {
+                        addOccasion = true;
+                    }
+                    else if ((tprefix.indexOf("H") === 0) && oh) {
+                        addOccasion = true;
+                    }
 
-                  if (addOccasion) {
-                      ret.push(occassion);
-                  }
-              }
-          }
+                    if (addOccasion) {
+                        ret.push(occassion);
+                    }
+                }
+            }
+        }
       }
+    }
+    catch {
     }
     return ret;
   };
 
   getLigbartarData(ligbartar: any) {
     let teams = [];
-    if (ligbartar !== undefined) {
-        for (let i = 0; i < ligbartar.length; i++) {
-          let team = Object.assign({}, ligbartar[i]);
-          team.name = this.securityService.decode_b64(teams[i].name);
-          teams.push(team);
-        }
+    try {
+      if (ligbartar) {
+          for (let i = 0; i < ligbartar.length; i++) {
+            let team = Object.assign({}, ligbartar[i]);
+            team.name = this.securityService.decode_b64(teams[i].name);
+            teams.push(team);
+          }
+      }
+    }
+    catch {
     }
 
     return teams;
@@ -99,6 +111,7 @@ export class ExternalItemServiceService {
 
   getPoem(poems: any, poet: string) {
     if (poems) {
+      try {
         let n = poems.length;
         let rand = Math.floor(Math.random() * n) % n;
         let poem = poems[rand];
@@ -108,19 +121,25 @@ export class ExternalItemServiceService {
         poem.link = this.securityService.decode_b64(poem.link);
 
         return poem;
-    } else {
-      return new PoemItem();
+      }
+      catch {
+      }
     }
+    return new PoemItem();
   }
 
   getAyeh(ayeh: any) {
     let ret = new Ayeh();
-    if (ayeh) {
-        ret.arabi = this.securityService.decode_b64(ayeh.arabi);
-        ret.farsi = this.securityService.decode_b64(ayeh.farsi);
-        ret.tafsir = this.securityService.decode_b64(ayeh.tafsir);
-        ret.sooreh = ayeh.sooreh;
-        ret.ayeh = ayeh.ayeh;
+    try {
+      if (ayeh) {
+          ret.arabi = this.securityService.decode_b64(ayeh.arabi);
+          ret.farsi = this.securityService.decode_b64(ayeh.farsi);
+          ret.tafsir = this.securityService.decode_b64(ayeh.tafsir);
+          ret.sooreh = ayeh.sooreh;
+          ret.ayeh = ayeh.ayeh;
+      }
+    }
+    catch {
     }
 
     return ret;
@@ -128,10 +147,14 @@ export class ExternalItemServiceService {
 
   getHadis(hadis: any) {
     let ret = new HadisItem();
-    if (hadis !== undefined) {
-        ret.ravi = this.securityService.decode_b64(hadis.ravi);
-        ret.hadis = this.securityService.decode_b64(hadis.hadis);
-        ret.manba = this.securityService.decode_b64(hadis.manba);
+    try {
+      if (hadis) {
+          ret.ravi = this.securityService.decode_b64(hadis.ravi);
+          ret.hadis = this.securityService.decode_b64(hadis.hadis);
+          ret.manba = this.securityService.decode_b64(hadis.manba);
+      }
+    }
+    catch {
     }
 
     return ret;
@@ -139,53 +162,75 @@ export class ExternalItemServiceService {
 
   getQuotation(quotation: any) {
     let ret = new QuotationItem();
-    if (quotation !== undefined) {
-      ret.ravi = this.securityService.decode_b64(quotation.ravi);
-      ret.sokhan = this.securityService.decode_b64(quotation.sokhan);
+    try {
+      if (quotation) {
+        ret.ravi = this.securityService.decode_b64(quotation.ravi);
+        ret.sokhan = this.securityService.decode_b64(quotation.sokhan);
+      }
+    }
+    catch {
     }
     return ret;
   }
 
   getSuccessQuotation(squotation: any) {
     let ret = new QuotationItem();
-    if (squotation !== undefined) {
-      ret.ravi = this.securityService.decode_b64(squotation.owner);
-      ret.sokhan = this.securityService.decode_b64(squotation.quote);
+    try {
+      if (squotation) {
+        ret.ravi = this.securityService.decode_b64(squotation.owner);
+        ret.sokhan = this.securityService.decode_b64(squotation.quote);
+      }
     }
+    catch {
+    }
+  
     return ret;
   }
 
   getMashahir(mashahir: any) {
     let ret = new MashahirItem();
-    if (mashahir !== undefined) {
-      ret.link = mashahir.link;
-      ret.img = mashahir.img;
-      ret.title = this.securityService.decode_b64(mashahir.title);
-      ret.abstract = this.securityService.decode_b64(mashahir.abstract);
+    try {
+      if (mashahir) {
+        ret.link = mashahir.link;
+        ret.img = mashahir.img;
+        ret.title = this.securityService.decode_b64(mashahir.title);
+        ret.abstract = this.securityService.decode_b64(mashahir.abstract);
+      }
     }
+    catch {
+    }
+  
     return ret;
   }
 
   getWeather(weather: any): Weather {
     let ret = new Weather();
-    if (weather !== undefined) {
-      ret.icon = weather.weather[0].icon;
-      ret.humidity = weather.main.humidity;
-      ret.maxTemp = weather.main.temp_max;
-      ret.minTemp = weather.main.temp_min;
+    try {
+      if (weather) {
+        ret.icon = weather.weather[0].icon;
+        ret.humidity = weather.main.humidity;
+        ret.maxTemp = weather.main.temp_max;
+        ret.minTemp = weather.main.temp_min;
+      }
+    }
+    catch {
     }
     return ret;
   }
 
   getPray(pray: any): PrayInfo {
     let ret = new PrayInfo();
-    if (pray !== undefined) {
-      ret.azanmaghreb = pray.azanmaghreb;
-      ret.azansobh = pray.azansobh;
-      ret.tolou = pray.tolou;
-      ret.azanzohr = pray.azanzohr;
-      ret.nimeshab = pray.nimeshab;
-      ret.ghoroob = pray.ghoroob;
+    try {
+      if (pray) {
+        ret.azanmaghreb = pray.azanmaghreb;
+        ret.azansobh = pray.azansobh;
+        ret.tolou = pray.tolou;
+        ret.azanzohr = pray.azanzohr;
+        ret.nimeshab = pray.nimeshab;
+        ret.ghoroob = pray.ghoroob;
+      }
+    }
+    catch {
     }
 
     return ret;
@@ -193,17 +238,25 @@ export class ExternalItemServiceService {
 
   getVerbose(verbose: any): VerboseItem {
     let ret = new VerboseItem();
-    if (verbose !== undefined) {
-        ret.verbose = this.securityService.decode_b64(verbose.verbose);
-        ret.meaning = this.securityService.decode_b64(verbose.meaning);
+    try {
+      if (verbose) {
+          ret.verbose = this.securityService.decode_b64(verbose.verbose);
+          ret.meaning = this.securityService.decode_b64(verbose.meaning);
+      }
+    }
+    catch {
     }
     return ret;
   }
 
   getJoke(joke: any): JokeItem {
     let ret = new JokeItem();
-    if (joke !== undefined) {
-        ret.joke = this.securityService.decode_b64(joke.joke);
+    try {
+      if (joke) {
+          ret.joke = this.securityService.decode_b64(joke.joke);
+      }
+    }
+    catch {
     }
     return ret;
   }

@@ -22,7 +22,7 @@ export class SessionService {
 
   loadData(bootstrapData: BootstrapData, deviceType: DeviceType) {
     const tinfo: any = JSON.parse(bootstrapData.tinfo);
-    this.setConfig(bootstrapData);
+    this.setConfig(bootstrapData, tinfo);
     this.setExternalData(tinfo);
     this.data.islides = this.setSlides(bootstrapData, "islides");
     this.data.dimages = this.setSlides(bootstrapData, "dimages");
@@ -125,7 +125,7 @@ export class SessionService {
     }
   }
   
-  setConfig(bootstrapData: BootstrapData) {
+  setConfig(bootstrapData: BootstrapData, tinfo: any) {
     this.utilService.copyElements(bootstrapData, this.data.config);
     this.data.config.schoolurl = bootstrapData.url;
     this.data.config.url = this.utilService.extractDomainUrl(this.data.config.schoolurl);
@@ -137,6 +137,8 @@ export class SessionService {
     else if (tp.indexOf("G") === 0) this.data.config.semesters = [{ title: "پايه هفتم", code: "7" }, { title: "پايه هشتم", code: "8" }, { title: "پايه نهم", code: "9" }];
     else if (tp.indexOf("H") === 0) this.data.config.semesters = [{ title: "پايه دهم", code: "10" }, { title: "پايه يازدهم", code: "11" }, { title: "پايه دوازدهم", code: "12" }];
     this.data.config.courses = bootstrapData.egroups.split(';').filter(function (v) { return v !== '' });
+    this.data.config.finance.terminalInfos = this.utilService.clone(tinfo.pagedata.config.terminalInfos);
+    this.data.config.food.foodSetting = JSON.parse(tinfo.pagedata.config.foodSetting);
   }
 
   setSlides(bootstrapData: BootstrapData, type: string): any {

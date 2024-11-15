@@ -11,9 +11,6 @@ import { JokeItem } from '../../models/joke-item.model';
     imports: [CommonModule, ToolIconComponent]
 })
 export class JokeBoxComponent {
-  constructor() { }
-
-  @Input() showIcon: boolean = false;
-  
+  @Input() icon: boolean = false;
   @Input() joke: JokeItem = new JokeItem();
 }

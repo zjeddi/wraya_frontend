@@ -231,9 +231,7 @@ export class UtilService {
     });
   }
 
-  copyDataFromSource(src: any) {
-    let dest: any;
-    Object.assign(dest, ...src);
-    return dest;
+  clone(src: any): any {
+    return JSON.parse(JSON.stringify(src));
   }
 }
