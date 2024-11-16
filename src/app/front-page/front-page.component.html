@@ -40,7 +40,9 @@
             <fieldset class="SuccessQuoteBox">
                 <legend>جمله موفقيت</legend>
                 <app-quotation-box [quotation]="data.successQuotation"></app-quotation-box>
-            </fieldset>    
+            </fieldset>
+        } @else if (pageorder === 'متن صفحه نخست') {
+            <app-htm-box [context]="data.htm"></app-htm-box>
         } @else if (pageorder === 'تبريک تولد' && data.bdates.length > 0) {
             <fieldset class="BdateBox">
                 <legend><app-tool-icon style="width:64px" [ticon]="baloonIcon"></app-tool-icon> تبريک تولد</legend>

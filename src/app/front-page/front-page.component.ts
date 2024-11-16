@@ -22,13 +22,14 @@ import { GroupsNewsComponent } from "../templates/groups-news/groups-news.compon
 import { OccasionItemsComponent } from "../templates/occasion-items/occasion-items.component";
 import { DeviceService } from '../services/device.service';
 import { SessionData } from '../models/session-data.model';
+import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 
 @Component({
     selector: 'app-first-page-items',
     standalone: true,
     templateUrl: './front-page.component.html',
     styles: ``,
-    imports: [CommonModule, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, MashahirBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, BirthDatesComponent, GroupsBoxComponent, LigBartarComponent, ComponentLinkComponent, FrontPageNewsComponent, ExternalNewsComponent, FacilitySlidesComponent, GroupsNewsComponent, OccasionItemsComponent]
+    imports: [CommonModule, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, MashahirBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, BirthDatesComponent, GroupsBoxComponent, LigBartarComponent, ComponentLinkComponent, FrontPageNewsComponent, ExternalNewsComponent, FacilitySlidesComponent, GroupsNewsComponent, OccasionItemsComponent, HtmBoxComponent]
 })
 
 export class FrontPageComponent implements OnInit, AfterViewInit {

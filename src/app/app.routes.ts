@@ -22,6 +22,7 @@ import { HtmPageComponent } from './htm-page/htm-page.component';
 import { JobApplicationPageComponent } from './job-application-page/job-application-page.component';
 import { StaffPageComponent } from './staff-page/staff-page.component';
 import { LibPageComponent } from './lib-page/lib-page.component';
+import { FinancePageComponent } from './finance-page/finance-page.component';
 
 export const routes: Routes = [
     {
@@ -86,7 +87,7 @@ export const routes: Routes = [
         path: "calendar",
         component: CalendarPageComponent
     }, {
-        path: "FoodReserve/:tmp",
+        path: "foodReserve/:tmp",
         component: FoodReservePageComponent
     }, {
         path: "staff/:type",
@@ -94,6 +95,9 @@ export const routes: Routes = [
     }, {
         path: "lib/:type/:cat/:search/:page",
         component: LibPageComponent
+    }, {
+        path: "payment/:tmp",
+        component: FinancePageComponent
     }
 ];
 

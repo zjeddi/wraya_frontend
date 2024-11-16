@@ -29,6 +29,7 @@ import { Weather } from "./weather.model";
 import { RegisterationData } from './bootstrap/registeration-data.model';
 
 export class SessionData {
+    htm: string = "";
     loaded: boolean = false;
     counter: Counter = new Counter();
     weather: Weather = new Weather();

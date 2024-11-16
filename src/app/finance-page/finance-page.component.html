@@ -1,0 +1,56 @@
+<div class="card text-danger TuitionPaymentDiv">
+    مقدار بدهی شهريه: {{debt.tuition | number}} ريال
+    <br />
+    <button *ngIf="debt.tuition > 0" [disabled]="!activeTuitionPayment" (click)="paymentLink('tuition', debt.tuition)" class="btn btn-success">پرداخت شهريه</button>
+</div>
+<div class="card text-danger TransportPaymentDiv">
+    مقدار بدهی سرويس: {{debt.transport | number}} ريال
+    <br />
+    <button *ngIf="debt.transport > 0" [disabled]="!activeTransportPayment" (click)="paymentLink('transport', debt.transport)" class="btn btn-primary">پرداخت حق سرويس</button>
+</div>
+<hr />
+<div ngbAccordion [closeOthers]="true">
+    <div ngbAccordionItem *ngFor="let entity of transactions | keyvalue">
+        @if (entity.value.length > 0) {
+            <h2 ngbAccordionHeader class="bg-primary">
+                {{entity.key}}
+            </h2>
+            <div ngbAccordionCollapse>
+                <div ngbAccordionBody>
+                    <ng-template>
+                        <table id="transactionsTable" class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <td style="width: 10px" class="hidden-xs">رديف</td>
+                                    <td>شماره فاکتور</td>
+                                    <td>تاريخ</td>
+                                    <td class="hidden-xs">ساعت</td>
+                                    <td>مبلغ</td>
+                                    <td class="hidden-xs">شماره کارت</td>
+                                    <td class="hidden-xs">کد پيگيری</td>
+                                    <td class="hidden-xs">شماره ارجاع</td>
+                                    <td class="hidden-xs">توضيحات</td>
+                                </tr>
+                            </thead>
+                            <tbody style="font-size:smaller">
+                                @for (finance of entity.value; track $index) {
+                                    <tr [style.background-color] = "(finance.result === 0)  ? '#f2dede' : '#dff0d8'">
+                                        <td class="hidden-xs">{{($index + 1)}}</td>
+                                        <td>{{finance.invoice}}</td>
+                                        <td>{{finance.date}}</td>
+                                        <td class="hidden-xs">{{finance.time}}</td>
+                                        <td>{{finance.amount | number}}</td>
+                                        <td class="hidden-xs">{{finance.card}}</td>
+                                        <td>{{finance.trackId}}</td>
+                                        <td class="hidden-xs">{{finance.reference}}</td>
+                                        <td class="hidden-xs">{{finance.info}}</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </ng-template>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -18,14 +18,14 @@ import { WebService } from '../services/web.service';
 export class FoodReservePageComponent implements OnInit{
 
   control: PageControl = new PageControl();
-  activeMealPayment: any;
+  activeMealPayment: boolean = false;
   credit: number = 0;
-  thisweek: any;
-  nextweek: any;
-  reserve: any; 
-  schoolFoodPrices: any;
+  thisweek: Array<any> = [];
+  nextweek: Array<any> = [];
+  reserve: any = {};
+  schoolFoodPrices: any = {};
   changeReserveDayLimit: number = 0;
-  originalReserve: any;
+  originalReserve: any = {};
   purchasedFood: Array<any> = [];
 
   constructor(private constantService: ConstantService,
@@ -109,7 +109,9 @@ export class FoodReservePageComponent implements OnInit{
 
     for (let i = 0; i < this.sessionService.data.config.food.foodSetting.foods.length; i++) {
       let sfood = this.sessionService.data.config.food.foodSetting.foods[i];
-      this.schoolFoodPrices[sfood.code] = sfood.price;
+      let key = sfood.code;
+      let val = sfood.price;
+      this.schoolFoodPrices.key = val;
     }
     if (this.sessionService.data.food.loaded) {
         this.originalReserve = this.utilService.clone(this.sessionService.data.food.reserve);

@@ -8,6 +8,7 @@ import { AlertBoxComponent } from '../templates/alert-box/alert-box.component';
 import { AlertHtmComponent } from '../templates/alert-htm/alert-htm.component';
 import { AlertUrlComponent } from '../templates/alert-url/alert-url.component';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { OnlinePaymentComponent } from '../templates/online-payment/online-payment.component';
 
 @Injectable({
   providedIn: 'root'
@@ -25,6 +26,33 @@ export class UtilService {
       //return throwError(() => this.alertError());
   }
   
+  async paymentLink(terminalInfos: any, ttype: string, tdebt: number) {
+    let minPayment = 0;
+    let bankName = terminalInfos.terminals.OTHER.bankName;
+    if (ttype === "tuition") {
+        if (terminalInfos.terminals.TUITION) {
+            bankName = terminalInfos.terminals.TUITION.bankName;
+        }
+        minPayment = terminalInfos.minTuitionPayment;
+    } else if (ttype === "transport") {
+        if (terminalInfos.terminals.TRANSPORT) {
+            bankName = terminalInfos.terminals.TRANSPORT.bankName;
+        }
+        minPayment = terminalInfos.minTransportPayment;
+    } else if (ttype === "meal") {
+        if (terminalInfos.terminals.MEAL) {
+            bankName = terminalInfos.terminals.MEAL.bankName;
+        }
+        minPayment = terminalInfos.minMealPayment;
+    }
+
+		const modalRef = await this.modalService.open(OnlinePaymentComponent, { size: "lg" });
+		modalRef.componentInstance.type = ttype;
+		modalRef.componentInstance.debt = tdebt;
+    modalRef.componentInstance.min = minPayment;
+    modalRef.componentInstance.bank = bankName;
+  }
+
   async modalAlert(message: string, type: string, confirm: boolean) {
 		const modalRef = await this.modalService.open(AlertBoxComponent);
 		modalRef.componentInstance.message = message;

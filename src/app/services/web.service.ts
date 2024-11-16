@@ -18,7 +18,6 @@ import { User } from '../models/user.model';
   providedIn: 'root'
 })
 export class WebService {
-
   constructor(@Inject(DOCUMENT) private document: Document, 
     private httpClient: HttpClient, 
     private authService: AuthService,
@@ -212,6 +211,19 @@ export class WebService {
   async getFoodReserve() {
     let httpData = this.httpData("GetFoodReserve", "", "", "", "", "", "");
     return this.getData(httpData);
+  }
+
+  getPaymentData() {
+    let httpData = this.httpData("Payment", "", "", "", "", "", "");
+    return this.getData(httpData);
+  }
+
+  async getPaymentLink(type: string, amount: number) {
+    let formData = new FormData();
+    formData.append("type", type);
+    formData.append("amount", amount.toString());
+
+    return this.postData("PaymentLink", "", "", "", "", formData);
   }
 
   async postComment(op: string, name: string, email: string, mobile: string, message: string) {

@@ -1,0 +1,50 @@
+import { Component, inject, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule, NgForm } from '@angular/forms';
+import { UtilService } from '../../services/util.service';
+import { WebService } from '../../services/web.service';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+
+@Component({
+  selector: 'app-online-payment',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './online-payment.component.html',
+  styleUrl: "./online-payment.component.less"
+})
+export class OnlinePaymentComponent {
+  activeModal = inject(NgbActiveModal);
+  @Input() type: string = "";
+  @Input() debt: number = 0;
+  @Input() bank: string = "";
+  @Input() min: number = 0;
+  amount: number = 0;
+  
+  constructor(private utilService: UtilService,
+    private webService: WebService) { }
+
+  async payOnline() {
+    if (this.amount > 0) {
+        if (this.amount >= this.min && ((this.amount <= this.debt) || this.debt == 0)) {
+          let response = await this.webService.getPaymentLink(this.type, this.amount);
+          if (response.entity) {
+                const link = response.entity.url;
+                this.activeModal.close("ok");
+                window.open(link, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,width=800,height=600");
+            }
+            else {
+              this.utilService.modalAlert("متاسفانه مشکلی رخ داد. لطفا بعدا امتحان کنيد", "danger", false);
+            }
+        } else if (this.amount < this.min) {
+          this.utilService.modalAlert("حداقل بايد " + this.min + " ريال وارد کنيد", "danger", false);
+        } else {
+          this.utilService.modalAlert("شما بيش از مبلغ بدهی را وارد کرده ايد!", "danger", false);
+        }
+    } else {
+      this.utilService.alertIncompleteForm();
+    }
+  }
+
+  amountChange() {
+  }
+}
