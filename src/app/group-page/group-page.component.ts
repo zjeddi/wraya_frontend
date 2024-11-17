@@ -20,7 +20,7 @@ import { NewsItem } from '../models/news/news-item.model';
   styles: ``
 })
 export class GroupPageComponent implements AfterViewInit {
-  @Input() gid: string = "";
+  @Input() tid: string = "";
   besmArabi: ToolIcon = this.constantService.icons.besmArabi;
   besmFarsi: ToolIcon = this.constantService.icons.besmFarsi;
   salavat: ToolIcon = this.constantService.icons.salavat;
@@ -41,9 +41,9 @@ export class GroupPageComponent implements AfterViewInit {
 
   async ngAfterViewInit() {
     this.screenMode = this.deviceService.screenMode;
-    this.sessionService.setPageVisibleColumns(false, false, false, true, false, false, true, this.gid);
+    this.sessionService.setPageVisibleColumns(false, false, false, true, false, false, true, this.tid);
 
-    let response = await this.webService.getGroupData(this.gid);
+    let response = await this.webService.getGroupData(this.tid);
     if (response.entity) {
       const pdata = response.entity;
       let theme = pdata.theme;
@@ -52,23 +52,13 @@ export class GroupPageComponent implements AfterViewInit {
       }
       this.sessionService.groupData.about = pdata.about;
       this.sessionService.groupData.htm = pdata.htm;
-  
-      let mtitles = [];
-  
+      this.sessionService.groupData.about = pdata.about;
       this.sessionService.groupData.menus = this.menuService.getMenus(pdata.menus, true);
   
-      let mid = pdata.mid;
-      let tid = pdata.tid;
-      let ptitle = pdata.ptitle.replace('#', ' ').replace('@', ' ');
-
-      let pageOrder = JSON.parse(pdata.PageStructure);
-      let newest = pdata.newest;
-      let about = pdata.about;
-      let visTitles = "";
-      for (let i = 0; i < pdata.groupItems; i++) {
-        visTitles = visTitles + pdata.GroupItems[i].itemVis;
-        mtitles.push(pdata.GroupItems[i].text());
-      }
+      this.sessionService.groupData.id = pdata.tid;
+      this.sessionService.groupData.encId = pdata.encId;
+      this.sessionService.groupData.title = pdata.ptitle.replace('#', ' ').replace('@', ' ');
+      let pageOrder = JSON.parse(pdata.pageStructure);
 
       let pageorder =pageOrder[0].items;
 
@@ -95,7 +85,7 @@ export class GroupPageComponent implements AfterViewInit {
                   let item = new NewsItem();
                   item.id = nsitem.id;
                   item.title = nsitem.title;
-                  item.abstract = nsitem.aAbstract;
+                  item.abstract = nsitem.nabstract;
                   item.password = nsitem.password;
                   item.date = nsitem.date;
                   item.img = this.utilService.getThumbnail(nsitem.img, false);

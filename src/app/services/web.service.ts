@@ -223,12 +223,12 @@ export class WebService {
   }
 
   async getGroupData(tid: string) {
-    let httpData = this.httpData("GroupBootstrap", "id", tid);
+    let httpData = this.httpData("GroupBootstrap", "tid", tid);
     return this.getData(httpData);
   }
 
   async getGroupLinks(tid: string, group: string) {
-    let httpData = this.httpData("coolLinkGroup", "id", tid);
+    let httpData = this.httpData("coolLinkGroup", "tid", tid);
     return this.getData(httpData);
   }
 

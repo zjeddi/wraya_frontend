@@ -4,6 +4,7 @@ import { Config } from "./config.model";
 
 export class GroupData {
     id: string = "";
+    encId: string = "";
     htm: string = "";
     about: string = "";
     loaded: boolean = false;
@@ -18,6 +19,7 @@ export class GroupData {
 
     clear() {
         this.id = "";
+        this.encId = "";
         this.htm = "";
         this.loaded = false;
         this.pageorder = [];
