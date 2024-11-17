@@ -1,4 +1,3 @@
-import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
 import { ConstantService } from '../services/constant.service';
 import { CommonModule } from '@angular/common';
@@ -21,7 +20,7 @@ import { FacilitySlidesComponent } from "../templates/facility-slides/facility-s
 import { GroupsNewsComponent } from "../templates/groups-news/groups-news.component";
 import { OccasionItemsComponent } from "../templates/occasion-items/occasion-items.component";
 import { DeviceService } from '../services/device.service';
-import { SessionData } from '../models/session-data.model';
+import { SessionData } from '../models/common/session-data.model';
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 
 @Component({
@@ -33,10 +32,6 @@ import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 })
 
 export class FrontPageComponent implements OnInit, AfterViewInit {
-  constructor(private deviceService: DeviceService,
-    private constantService: ConstantService,
-    private UtilService: UtilService,
-    private sessionService: SessionService) { }
 
   screenMode: string = "";
   fullPageTheme: boolean = false;
@@ -61,12 +56,16 @@ export class FrontPageComponent implements OnInit, AfterViewInit {
 
   data: SessionData = new SessionData();
 
+  constructor(private deviceService: DeviceService,
+    private constantService: ConstantService,
+    private sessionService: SessionService) { }
+
   ngOnInit() {
     this.screenMode = this.deviceService.screenMode;
     this.data = this.sessionService.data;
   }
 
   ngAfterViewInit() {
-    this.UtilService.setPageVisibleColumns(true, true, true, true, true);
+    this.sessionService.setPageVisibleColumns(true, true, true, true, true, true, true);
   }
 }

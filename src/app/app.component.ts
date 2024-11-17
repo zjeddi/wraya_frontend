@@ -3,7 +3,7 @@ import { SecurityService } from './services/security.service';
 import { SessionService } from './services/session.service';
 import { ConstantService } from './services/constant.service';
 import { BootstrapData } from './models/bootstrap/bootstrap-data.model';
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterOutlet } from '@angular/router';
 import { WebService } from './services/web.service';
@@ -13,8 +13,7 @@ import { SocialLinksComponent } from "./templates/social-links/social-links.comp
 import { RowItemsComponent } from "./templates/row-items/row-items.component";
 import { DeviceType } from './models/enums/DeviceType';
 import { MetaTag } from './models/bootstrap/meta-tag.model';
-import { SessionData } from './models/session-data.model';
-import { MenuItemData } from './models/bootstrap/menu-item-data.model';
+import { SessionData } from './models/common/session-data.model';
 import { MenuBarComponent } from "./templates/menu-bar/menu-bar.component";
 import { LoginBarComponent } from "./templates/login-bar/login-bar.component";
 import { PageHeaderComponent } from "./templates/page-header/page-header.component";
@@ -30,14 +29,13 @@ import { FormsModule } from '@angular/forms';
       SocialLinksComponent, RowItemsComponent, MenuBarComponent, 
       LoginBarComponent, PageHeaderComponent, SideItemsComponent ]
 })
-export class AppComponent {
+export class AppComponent implements OnInit, AfterViewInit {
   
   topRowItems: Array<string> = [];
   btmRowItems: Array<string> = [];
   bootstrapData: BootstrapData = new BootstrapData();
   socialLinks: SocialLinks = new SocialLinks();
   sessionData: SessionData = new SessionData();
-  menus: Array<MenuItemData> = [];
   loading = false;
 
   constructor(private router: Router, 
@@ -69,7 +67,6 @@ export class AppComponent {
   }
 
   private setRowItemsData() {
-    this.menus = this.sessionService.data.menus;
     this.sessionData = this.sessionService.data;
     this.topRowItems = this.sessionService.data.toporder;
     this.btmRowItems = this.sessionService.data.bottomorder;

@@ -33,7 +33,7 @@ export class FinancePageComponent implements OnChanges{
   }
 
   async ngOnChanges() {
-    this.utilService.setPageVisibleColumns(false, false, true, false, false);
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
     this.activeTuitionPayment = this.sessionService.data.config.finance.terminalInfos.activeTuitionPayment;
     this.activeTransportPayment = this.sessionService.data.config.finance.terminalInfos.activeTransportPayment;
     this.activeMealPayment = this.sessionService.data.config.finance.terminalInfos.activeMealPayment;

@@ -9,6 +9,7 @@ import { WebService } from '../services/web.service';
 import { AuthService } from '../services/auth.service';
 import { DeviceService } from '../services/device.service';
 import { UtilService } from '../services/util.service';
+import { SessionService } from '../services/session.service';
 
 @Component({
     selector: 'app-report-page',
@@ -27,6 +28,7 @@ export class ReportPageComponent implements OnChanges, AfterViewInit {
   constructor(private deviceService: DeviceService, 
     private authService: AuthService,
     private utilService: UtilService,
+    private sessionService: SessionService,
     private webService: WebService
   ) { }
 
@@ -64,6 +66,6 @@ export class ReportPageComponent implements OnChanges, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.utilService.setPageVisibleColumns(false, false, true, false, false);
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
   }
 }

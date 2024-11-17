@@ -7,6 +7,7 @@ import { PageControl } from '../models/common/page-control.model';
 import { DeviceService } from '../services/device.service';
 import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
+import { SessionService } from '../services/session.service';
 
 @Component({
     selector: 'app-discipline-page',
@@ -24,6 +25,7 @@ export class DisciplinePageComponent implements OnChanges, AfterViewInit {
   
   constructor(private deviceService: DeviceService, 
     private utilService: UtilService,
+    private sessionService: SessionService,
     private webService: WebService
   ) { }
 
@@ -48,6 +50,6 @@ export class DisciplinePageComponent implements OnChanges, AfterViewInit {
 
   ngAfterViewInit()	{
     this.screenmode = this.deviceService.screenMode;
-    this.utilService.setPageVisibleColumns(false, false, true, false, false);
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
   }
 }

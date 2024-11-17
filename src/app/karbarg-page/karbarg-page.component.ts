@@ -9,6 +9,7 @@ import { DeviceService } from '../services/device.service';
 import { AuthService } from '../services/auth.service';
 import { PageControl } from '../models/common/page-control.model';
 import { UtilService } from '../services/util.service';
+import { SessionService } from '../services/session.service';
 
 @Component({
     selector: 'app-karbarg-page',
@@ -27,6 +28,7 @@ export class KarbargPageComponent {
   constructor(private deviceService: DeviceService, 
     private authService: AuthService,
     private utilService: UtilService,
+    private sessionService: SessionService,
     private webService: WebService
   ) { }
 
@@ -52,6 +54,6 @@ export class KarbargPageComponent {
   }
 
   ngAfterViewInit()	{
-    this.utilService.setPageVisibleColumns(true, true, true, true, false);
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
   }
 }

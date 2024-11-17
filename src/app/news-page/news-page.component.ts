@@ -7,6 +7,7 @@ import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
 import { PaginationData } from '../models/pagination-data.model';
 import { RouterOutlet, RouterLink } from '@angular/router';
+import { SessionService } from '../services/session.service';
 
 @Component({
     selector: 'app-news-page',
@@ -23,7 +24,8 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
 
   constructor(private webService: WebService, 
     private dateService: DateService,
-    private utilService: UtilService) { }
+    private utilService: UtilService,
+    private sessionService: SessionService) { }
 
   async ngOnChanges() {
     let response = await this.webService.getContents(this.type, this.page);
@@ -55,6 +57,6 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.utilService.setPageVisibleColumns(false, false, true, false, false);
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
   }
 }

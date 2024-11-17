@@ -1,4 +1,8 @@
-import { Component } from '@angular/core';
+import { UtilService } from './../services/util.service';
+import { SecurityService } from '../services/security.service';
+import { Component, Input, OnChanges } from '@angular/core';
+import { SafeUrl } from '@angular/platform-browser';
+import { SessionService } from '../services/session.service';
 
 @Component({
   selector: 'app-frame',
@@ -7,6 +11,19 @@ import { Component } from '@angular/core';
   templateUrl: './frame-page.component.html',
   styles: ``
 })
-export class FramePageComponent {
-  frame: any;
+export class FramePageComponent implements OnChanges{
+  @Input() src: string = "";
+  @Input() height: number = 0;
+  safeUrl!: SafeUrl;
+
+  constructor (private securityService: SecurityService,
+    private utilService: UtilService,
+    private sessionService: SessionService) { }
+
+  ngOnChanges() {
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
+    let url = window.decodeURIComponent(this.src);
+    url = this.securityService.decode_b64(url);
+    this.safeUrl = this.utilService.getSafeUrl(url);
+  }
 }

@@ -119,6 +119,6 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
   };
 
   ngAfterViewInit() {
-    this.utilService.setPageVisibleColumns(false, false, true, false, false);
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
   }
 }

@@ -99,7 +99,7 @@ export class FoodReservePageComponent implements OnInit{
   }
 
   async ngOnInit() {
-    this.utilService.setPageVisibleColumns(false, false, true, false, false);
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
     this.control.submitted = false;
     this.control.msg = "";
     this.thisweek = this.sessionService.data.date.thisWeek.slice(0, 6);
@@ -143,6 +143,8 @@ export class FoodReservePageComponent implements OnInit{
             this.sessionService.data.food.credit = parseInt(pdata.credit);
             this.updateWeekData(this.thisweek);
             this.updateWeekData(this.nextweek);
+        } else {
+            this.utilService.modalAlert(response.message, "danger", false);
         }
     }
   }

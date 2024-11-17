@@ -23,6 +23,8 @@ import { JobApplicationPageComponent } from './job-application-page/job-applicat
 import { StaffPageComponent } from './staff-page/staff-page.component';
 import { LibPageComponent } from './lib-page/lib-page.component';
 import { FinancePageComponent } from './finance-page/finance-page.component';
+import { GroupPageComponent } from './group-page/group-page.component';
+import { GroupLinksPageComponent } from './group-links-page/group-links-page.component';
 
 export const routes: Routes = [
     {
@@ -98,6 +100,12 @@ export const routes: Routes = [
     }, {
         path: "payment/:tmp",
         component: FinancePageComponent
+    }, {
+        path: "group/:id",
+        component: GroupPageComponent
+    }, {
+        path: "grouplinks/:id/:fgroup/:egroup",
+        component: GroupLinksPageComponent
     }
 ];
 

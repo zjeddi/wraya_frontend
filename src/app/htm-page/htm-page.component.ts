@@ -2,6 +2,7 @@ import { Component, Input, OnChanges } from '@angular/core';
 import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
+import { SessionService } from '../services/session.service';
 
 @Component({
   selector: 'app-htm-page',
@@ -15,10 +16,11 @@ export class HtmPageComponent implements OnChanges {
   context: string = "";
 
   constructor(private webService: WebService,
-    private utilService: UtilService) {  }
+    private utilService: UtilService,
+    private sessionService: SessionService) {  }
 
   async ngOnChanges() {
-    this.utilService.setPageVisibleColumns(false, false, true, false, false);
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
     let response = await this.webService.getIntroduce(this.target);
     if (response.entity) {
         let pdata = response.entity;

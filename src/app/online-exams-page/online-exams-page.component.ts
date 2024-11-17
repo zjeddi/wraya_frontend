@@ -6,6 +6,7 @@ import { DeviceService } from '../services/device.service';
 import { Router } from '@angular/router';
 import { ExamItem } from '../models/exam/exam-item.model';
 import { UtilService } from '../services/util.service';
+import { SessionService } from '../services/session.service';
 
 @Component({
     selector: 'app-online-exam-page',
@@ -24,8 +25,8 @@ export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
   constructor(private router: Router, 
     private deviceService: DeviceService,
     private utilService: UtilService,
-    private webService: WebService
-    ) {  }
+    private sessionService: SessionService,
+    private webService: WebService) {  }
 
   async ngOnChanges() {
     if (this.type === "multiVote") {
@@ -83,7 +84,7 @@ export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
   
   ngAfterViewInit() {
     this.screenmode = this.deviceService.screenMode;
-    this.utilService.setPageVisibleColumns(false, false, true, false, false);
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
   }
 
   

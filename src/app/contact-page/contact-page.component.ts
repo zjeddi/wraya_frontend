@@ -1,3 +1,4 @@
+import { SessionService } from './../services/session.service';
 import { WebService } from './../services/web.service';
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnChanges } from '@angular/core';
@@ -28,6 +29,7 @@ export class ContactPageComponent implements OnChanges {
     constructor(private deviceService: DeviceService, 
         private utilService: UtilService,
         public authService: AuthService,
+        private sessionService: SessionService,
         private webService: WebService) { }
 
     async submitComment(form: NgForm) {
@@ -47,6 +49,6 @@ export class ContactPageComponent implements OnChanges {
 
     ngOnChanges() {
         this.screenMode = this.deviceService.screenMode;
-        this.utilService.setPageVisibleColumns(false, false, true, false, false);
+        this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
     }
 }

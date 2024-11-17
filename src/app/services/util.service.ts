@@ -110,31 +110,6 @@ export class UtilService {
     return ret;
   };
 
-  setPageVisibleColumns(first: boolean, left: boolean, center: boolean, right: boolean, last: boolean) {
-    let firstRow = document.getElementById("firstRow");
-    let leftRow = document.getElementById("leftRow");
-    let centerRow = document.getElementById("centerRow");
-    let rightRow = document.getElementById("rightRow");
-    let lastRow = document.getElementById("lastRow");
-    if (firstRow) {
-      firstRow.style.display = first ? "inline" : "none";
-    }
-    if (leftRow) {
-      leftRow.style.display = left ? "inline" : "none";
-    }
-    if (centerRow) {
-      centerRow.style.display = center ? "inline" : "none";
-    }
-    if (rightRow) {
-      rightRow.style.display = right ? "inline" : "none";
-    }
-    if (lastRow) {
-      lastRow.style.display = last ? "inline" : "none";
-    }
-
-    window.scroll(0,0);
-  }
-
   getFilePath(fpath: string) {
     return environment.apiPathRoot + fpath;
   }

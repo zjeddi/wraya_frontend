@@ -1,0 +1,44 @@
+import { Component, Input, OnChanges } from '@angular/core';
+import { TitleTextComponent } from "../templates/title-text/title-text.component";
+import { CommonModule } from '@angular/common';
+import { PageControl } from '../models/common/page-control.model';
+import { UtilService } from '../services/util.service';
+import { SessionService } from '../services/session.service';
+import { WebService } from '../services/web.service';
+
+@Component({
+  selector: 'app-group-links-page',
+  standalone: true,
+  imports: [TitleTextComponent, CommonModule],
+  templateUrl: './group-links-page.component.html',
+  styles: ``
+})
+export class GroupLinksPageComponent implements OnChanges {
+  @Input() id: string = "";
+  @Input() fgroup: string = "";
+  @Input() egroup: string = "";
+  control: PageControl = new PageControl();
+  items: Array<any> = [];
+
+  constructor(private utilService: UtilService,
+    private sessionService: SessionService,
+    private webService: WebService) { }
+
+  async ngOnChanges() {
+    this.sessionService.setPageVisibleColumns(false, false, false, true, false, false, true, this.id);
+    this.control.msgtype = "info";
+    this.control.msg = this.fgroup;
+
+    this.items = [];
+    let response = await this.webService.getGroupLinks(this.id, this.egroup);
+    if (response.entity) {
+        const pdata = response.entity;
+        for (let i = 0; i < pdata.length; i++) {
+            const clink = { link: decodeURIComponent(pdata[i].l), title: pdata[i].t, abstract: pdata[i].a };
+            this.items.push(clink);
+        }
+    } else {
+      this.utilService.modalAlert(response.message, "danger", false);
+    }
+  }
+}

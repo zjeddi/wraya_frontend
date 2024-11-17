@@ -10,6 +10,7 @@ import { DeviceService } from '../services/device.service';
 import { DateService } from '../services/date.service';
 import { CalenderResponseMonth } from '../models/calendar/calender-response-month.model';
 import { CalenderResponseDay } from '../models/calendar/calender-response-day.model';
+import { SessionService } from '../services/session.service';
 
 @Component({
   selector: 'app-calendar-page',
@@ -29,6 +30,7 @@ export class CalendarPageComponent implements OnInit, AfterViewInit {
     private authService: AuthService,
     private dateService: DateService,
     private utilService: UtilService,
+    private sessionService: SessionService,
     private webService: WebService
   ) { }
 
@@ -67,6 +69,6 @@ export class CalendarPageComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.utilService.setPageVisibleColumns(false, false, true, false, false);
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
   }
 }

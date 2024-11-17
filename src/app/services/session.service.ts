@@ -6,13 +6,15 @@ import { Injectable } from '@angular/core';
 import { ItemServiceService } from './item-service.service';
 import { ExternalItemServiceService } from './external-item-service.service';
 import { TinfoServiceService } from './tinfo-service.service';
-import { SessionData } from '../models/session-data.model';
+import { SessionData } from '../models/common/session-data.model';
+import { GroupData } from '../models/common/group-data.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class SessionService {
   data: SessionData = new SessionData();
+  groupData: GroupData = new GroupData();
 
   constructor(private cacheService: CacheService, 
     private utilService: UtilService, 
@@ -20,7 +22,46 @@ export class SessionService {
     private externalItemServiceService: ExternalItemServiceService,
     private tinfoServiceService: TinfoServiceService) { }
 
-  loadData(bootstrapData: BootstrapData, deviceType: DeviceType) {
+    setPageVisibleColumns(top: boolean, first: boolean, left: boolean, center: boolean, right: boolean, last: boolean, btm: boolean, groupId: string = "") {
+      if (groupId) {
+        this.groupData.id = groupId;
+      } else {
+        this.groupData.clear();
+      }
+
+      let topRow = document.getElementById("topRow");
+      let firstRow = document.getElementById("firstRow");
+      let leftRow = document.getElementById("leftRow");
+      let centerRow = document.getElementById("centerRow");
+      let rightRow = document.getElementById("rightRow");
+      let lastRow = document.getElementById("lastRow");
+      let btmRow = document.getElementById("btmRow");
+      if (topRow) {
+        topRow.style.display = top ? "inline" : "none";
+      }
+      if (firstRow) {
+        firstRow.style.display = first ? "inline" : "none";
+      }
+      if (leftRow) {
+        leftRow.style.display = left ? "inline" : "none";
+      }
+      if (centerRow) {
+        centerRow.style.display = center ? "inline" : "none";
+      }
+      if (rightRow) {
+        rightRow.style.display = right ? "inline" : "none";
+      }
+      if (lastRow) {
+        lastRow.style.display = last ? "inline" : "none";
+      }
+      if (btmRow) {
+        btmRow.style.display = btm ? "inline" : "none";
+      }
+  
+      window.scroll(0,0);
+    }
+  
+    loadData(bootstrapData: BootstrapData, deviceType: DeviceType) {
     const tinfo: any = JSON.parse(bootstrapData.tinfo);
     this.setConfig(bootstrapData, tinfo);
     this.setExternalData(tinfo);

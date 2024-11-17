@@ -319,7 +319,7 @@ startCounter() {
       this.questionFileFrameHeight = "900px";
     }
 
-    this.utilService.setPageVisibleColumns(false, false, true, false, false);
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
 
     if (this.intro === "0") {
       this.introduction = false;

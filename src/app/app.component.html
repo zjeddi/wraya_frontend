@@ -1,14 +1,17 @@
 @if (sessionData.loaded) {
     <div class="MapPanel">
         <div class="MapPanelContent">
-            @if (menus.length > 0) {
-                <app-menu-bar style="float: right" [info]="menus"></app-menu-bar>
+            @if (sessionService.groupData.menus.length > 0) {
+                <app-menu-bar style="float: right" [info]="sessionService.groupData.menus"></app-menu-bar>
+            }
+            @else if (sessionService.data.menus.length > 0) {
+                <app-menu-bar style="float: right" [info]="sessionService.data.menus"></app-menu-bar>
             }
             <app-login-bar class="float-left"></app-login-bar>
         </div>
     </div>
     @if (topRowItems.length > 0) {
-        <app-row-items [pageItems]="topRowItems" className="PageHeader"></app-row-items>
+        <app-row-items [pageItems]="topRowItems" className="PageHeader" id="topRow"></app-row-items>
     }
     <div class="bakTable">
         <div class="bakTable2">
@@ -19,8 +22,8 @@
                         <div class="PUp">
                         </div>
                         <div class="PBody">
-                            <div class="table1" ng-scroll-reveal="scrollOptions">
-                                <app-page-header [headerText]="sessionData.ftitle" [slides]="sessionData.hslides"></app-page-header>
+                            <div class="table1">
+                                <app-page-header [headerText]="((sessionService.groupData.id === '') ? sessionService.data.ftitle : sessionService.groupData.title)" [slides]="sessionService.data.hslides"></app-page-header>
                                 <div class="defaultMainBody">
                                     @if (sessionData.firstroworder.length > 0) {
                                         <app-row-items [pageItems]="sessionData.firstroworder" class="FirstRow" id="firstRow"></app-row-items>
@@ -83,7 +86,7 @@
         </div>
     </div>
     @if (btmRowItems.length > 0) {
-        <app-row-items [pageItems]="btmRowItems" className="PageFooter"></app-row-items>
+        <app-row-items [pageItems]="btmRowItems" className="PageFooter" id="btmRow"></app-row-items>
     }
     <div class="SocialPanel">
         @if (socialLinks.totalItems > 1) {

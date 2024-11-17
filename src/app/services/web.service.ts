@@ -213,8 +213,18 @@ export class WebService {
     return this.getData(httpData);
   }
 
-  getPaymentData() {
+  async getPaymentData() {
     let httpData = this.httpData("Payment", "", "", "", "", "", "");
+    return this.getData(httpData);
+  }
+
+  async getGroupData(id: string) {
+    let httpData = this.httpData("GroupBootstrap", "id", id, "", "", "", "");
+    return this.getData(httpData);
+  }
+
+  getGroupLinks(id: string, group: string) {
+    let httpData = this.httpData("coolLinkGroup", "id", id, "", "", "", "");
     return this.getData(httpData);
   }
 

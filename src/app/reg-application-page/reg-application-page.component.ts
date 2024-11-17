@@ -156,7 +156,7 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.utilService.setPageVisibleColumns(false, false, true, false, false);
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
     this.sig = new SignaturePad(<HTMLCanvasElement>document.getElementById("canvas"));
   }
 }

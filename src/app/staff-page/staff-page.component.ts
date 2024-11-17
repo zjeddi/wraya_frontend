@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { AuthService } from '../services/auth.service';
 import { UtilService } from '../services/util.service';
 import { StaffItem } from '../models/staff-item.model';
+import { SessionService } from '../services/session.service';
 
 @Component({
   selector: 'app-staff-page',
@@ -20,6 +21,7 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
   constructor(public authService: AuthService, 
     private webService: WebService,
     private utilService: UtilService,
+    private sessionService: SessionService,
     private constantService: ConstantService) {
   };
 
@@ -50,7 +52,7 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.utilService.setPageVisibleColumns(false, false, true, false, false);
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
   }
 
   memberComments(member: StaffItem) {

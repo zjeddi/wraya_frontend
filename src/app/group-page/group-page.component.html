@@ -1,0 +1,7 @@
+<app-tool-icon *ngIf="showbesmarabic" [ticon]="besmArabi"></app-tool-icon>
+<app-tool-icon *ngIf="besmFarsi" [ticon]="besmFarsi"></app-tool-icon>
+<app-htm-box  *ngIf="showfirstpage" [context]="htm"></app-htm-box>
+<div *ngFor="let pageorder of pageorder">
+    <app-tool-icon *ngIf="(pageorder.value === 'عبارت صلوات')" [ticon]="salavat"></app-tool-icon>
+    <app-front-page-news *ngIf="(pageorder.value === 'اخبار صفحه نخست' && news.length > 0)" [news]="news"></app-front-page-news>
+</div>

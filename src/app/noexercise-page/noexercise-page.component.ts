@@ -6,6 +6,7 @@ import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.c
 import { TitleTextComponent } from "../templates/title-text/title-text.component";
 import { ExerciseData } from '../models/report/exercise-data.model';
 import { WebService } from '../services/web.service';
+import { SessionService } from '../services/session.service';
 
 @Component({
     selector: 'app-noexercise-page',
@@ -19,6 +20,7 @@ export class NoexercisePageComponent implements OnInit, AfterViewInit {
   control: PageControl = new PageControl();
 
   constructor(private utilService: UtilService, 
+    private sessionService: SessionService,
     private webService: WebService) { }
 
   async ngOnInit() {
@@ -36,6 +38,6 @@ export class NoexercisePageComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit()	{
-    this.utilService.setPageVisibleColumns(false, false, true, false, false);
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
   }
 }
