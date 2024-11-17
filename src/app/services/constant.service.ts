@@ -16,8 +16,8 @@ export class ConstantService {
     regLink: "/reg",
     albumLink: "/album/0",
     contactLink: "/contact/contact",
-    successLink: "/news/Honour/0",
-    fpNewsLink: "/news/FPNews/0"
+    successLink: "/news/-/0/Honour/0",
+    fpNewsLink: "/news/-/0/FPNews/0"
   };
   
   public timeouts = {

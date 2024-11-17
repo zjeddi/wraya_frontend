@@ -1,7 +1,6 @@
 import { SecurityService } from './../services/security.service';
 import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterOutlet } from '@angular/router';
 import { SessionService } from '../services/session.service';
 import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
@@ -9,14 +8,15 @@ import { UtilService } from '../services/util.service';
 @Component({
   selector: 'app-content-page',
   standalone: true,
-  imports: [CommonModule, RouterOutlet],
+  imports: [CommonModule],
   templateUrl: './content-page.component.html',
   styles: ``
 })
 
 export class ContentPageComponent implements OnChanges, AfterViewInit {
   content: any = {};
-  @Input() id!: string;
+  @Input() id: string = "";
+  @Input() tid: string = "";
   TCRate: object = { CID: "", CType: "", CRate: 0, beenRated: false };
 
   constructor(private webService: WebService, 
@@ -25,7 +25,7 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
     private utilService: UtilService) { }
 
   async ngOnChanges() {
-    let response = await this.webService.getContent(this.id);
+    let response = await this.webService.getContent(this.tid, this.id);
     if (response.entity) {
         let jsonData = response.entity;
         var crate = 0;
@@ -119,6 +119,6 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
   };
 
   ngAfterViewInit() {
-    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true, this.tid);
   }
 }

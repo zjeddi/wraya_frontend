@@ -1,0 +1,9 @@
+<div class="galleryWrapper">
+    <ul class="gallery">
+        <li *ngFor="let figure of figures; index as i" style="background-color:black">
+            <div>
+                <img [src]="figure.thumb" (click)="open(i)" [alt]="figure.caption" [title]="figure.caption">
+            </div>
+        </li>
+    </ul>
+</div>

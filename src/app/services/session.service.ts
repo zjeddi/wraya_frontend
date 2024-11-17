@@ -23,10 +23,10 @@ export class SessionService {
     private tinfoServiceService: TinfoServiceService) { }
 
     setPageVisibleColumns(top: boolean, first: boolean, left: boolean, center: boolean, right: boolean, last: boolean, btm: boolean, groupId: string = "") {
-      if (groupId) {
-        this.groupData.id = groupId;
-      } else {
+      if (groupId === "-" || groupId === "") {
         this.groupData.clear();
+      } else {
+        this.groupData.id = groupId;
       }
 
       let topRow = document.getElementById("topRow");

@@ -1,4 +1,3 @@
-import { Message } from './../models/message.model';
 import { ConstantService } from './constant.service';
 import { DeviceService } from './device.service';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
@@ -12,7 +11,6 @@ import { JobApplication } from '../models/application/job-application.model';
 import { ExamInfo } from '../models/exam/exam-info.model';
 import { DOCUMENT } from '@angular/common';
 import { RegisterApplication } from '../models/application/register-application.model';
-import { User } from '../models/user.model';
 
 @Injectable({
   providedIn: 'root'
@@ -37,7 +35,11 @@ export class WebService {
     }
   }
 
-  private httpData(func: string, param1: string, val1: string, param2: string, val2: string, param3: string, val3: string): HttpGetData {
+  private httpData(func: string, param1: string = "", val1: string = "", 
+    param2: string = "", val2: string = "", 
+    param3: string = "", val3: string = "", 
+    param4: string = "", val4: string = ""): HttpGetData {
+
     const url = environment.apiPathRoot + "Api.aspx";
     const devParams: HttpParams = new HttpParams()
       .set("Function", func)
@@ -47,6 +49,7 @@ export class WebService {
       .set(param1 ? param1: "a1", val1)
       .set(param2 ? param2: "a2", val2)
       .set(param3 ? param3: "a3", val3)
+      .set(param4 ? param4: "a3", val4)
 
     const prodParams: HttpParams = new HttpParams()
       .set("Function", func)
@@ -114,77 +117,78 @@ export class WebService {
   }
   
   async getBootStrapData() {
-    let httpData = this.httpData("Bootstrap", "", "", "", "", "", "");
+    let httpData = this.httpData("Bootstrap");
     return this.getData(httpData);
   }
 
-  async getContent(id: string) {
-    let httpData = this.httpData("Content", "id", id, "", "", "", "");
+  async getContent(tid: string, id: string) {
+    let op = (tid === "-") ? "Content" : "TContent";
+    let httpData = this.httpData(op, "tid", tid, "id", id);
     return this.getData(httpData);
   }
 
   async getContents(type: string, page: number) {
-    let httpData = this.httpData("Contents", "Group", type, "Page", page.toString(), "", "");
+    let httpData = this.httpData("Contents", "Group", type, "Page", page.toString());
     return this.getData(httpData);
   }
 
   async getStaffList(type: string) {
-    let httpData = this.httpData("Staff", "Stype", type, "", "", "", "");
+    let httpData = this.httpData("Staff", "Stype", type);
     return this.getData(httpData);
   }
 
   async getAlbumData(loadCat: number, category: string) {
-    let httpData = this.httpData("Album", "Cat", category, "loadCat", loadCat.toString(), "", "");
+    let httpData = this.httpData("Album", "Cat", category, "loadCat", loadCat.toString());
     return this.getData(httpData);
   }
 
   async getExams(type: string) {
-    let httpData = this.httpData("Exams", "EType", type, "", "", "", "");
+    let httpData = this.httpData("Exams", "EType", type);
     return this.getData(httpData);
   }
 
   async getMessages() {
-    let httpData = this.httpData("SMessages", "startId", "0", "", "", "", "");
+    let httpData = this.httpData("SMessages", "startId", "0");
     return this.getData(httpData);
   }
 
   async deleteMessage(msgId: number) {
-    let httpData = this.httpData("DeleteMsg", "messageId", msgId.toString(), "", "", "", "");
+    let httpData = this.httpData("DeleteMsg", "messageId", msgId.toString());
     return this.getData(httpData);
   }
 
   async getIntroduce(target: string) {
-    let httpData = this.httpData("Introduce", "Target", target, "", "", "", "");
+    let httpData = this.httpData("Introduce", "Target", target);
     return this.getData(httpData);
   }
 
   async getNoExercises() {
-    let httpData = this.httpData("SNoExercise", "", "", "", "", "", "");
+    let httpData = this.httpData("SNoExercise");
     return this.getData(httpData);
   }
 
   async getKarbargs() {
-    let httpData = this.httpData("SKarbarg", "", "", "", "", "", "");
+    let httpData = this.httpData("SKarbarg");
     return this.getData(httpData);
   }
 
   async getReports(type: string) {
-    let httpData = this.httpData("S" + type, "", "", "", "", "", "");
+    let httpData = this.httpData("S" + type);
     return this.getData(httpData);
   }
 
   async getDisiplineReports(type: string) {
-    let httpData = this.httpData("ListDiscipline", "CType", type, "", "", "", "");
+    let httpData = this.httpData("ListDiscipline", "CType", type);
     return this.getData(httpData);
   }
 
   async getCalendar() {
-    let httpData = this.httpData("SExeCalender", "", "", "", "", "", "");
+    let httpData = this.httpData("SExeCalender");
     return this.getData(httpData);
   }
 
   async getExam(id: string) {
-    let httpData = this.httpData("TestExam", "EID", id, "", "", "", "");
+    let httpData = this.httpData("TestExam", "EID", id);
     return this.getData(httpData);
   }
 
@@ -199,32 +203,42 @@ export class WebService {
   }
 
   async getVoteResult(id: string) {
-    let httpData = this.httpData("VoteResult", "id", id, "", "", "", "");
+    let httpData = this.httpData("VoteResult", "id", id);
     return this.getData(httpData);
   }
 
   async getEnsue(code: string, type: string) {
-    let httpData = this.httpData("Ensue", "id", code, "Type", type, "", "");
+    let httpData = this.httpData("Ensue", "id", code, "Type", type);
     return this.getData(httpData);
   }
 
   async getFoodReserve() {
-    let httpData = this.httpData("GetFoodReserve", "", "", "", "", "", "");
+    let httpData = this.httpData("GetFoodReserve");
     return this.getData(httpData);
   }
 
   async getPaymentData() {
-    let httpData = this.httpData("Payment", "", "", "", "", "", "");
+    let httpData = this.httpData("Payment");
     return this.getData(httpData);
   }
 
-  async getGroupData(id: string) {
-    let httpData = this.httpData("GroupBootstrap", "id", id, "", "", "", "");
+  async getGroupData(tid: string) {
+    let httpData = this.httpData("GroupBootstrap", "id", tid);
     return this.getData(httpData);
   }
 
-  getGroupLinks(id: string, group: string) {
-    let httpData = this.httpData("coolLinkGroup", "id", id, "", "", "", "");
+  async getGroupLinks(tid: string, group: string) {
+    let httpData = this.httpData("coolLinkGroup", "id", tid);
+    return this.getData(httpData);
+  }
+
+  async getGroupContents(tid: string, tindex: number, group: string, page: number) {
+    let httpData = this.httpData("TContents", "TID", tid, "tindx", tindex.toString(), "contentGroup", group, "Page", page.toString());
+    return this.getData(httpData);
+  }
+
+  async getGroupAlbum(tid: string, egroup: string) {
+    let httpData = this.httpData("TAlbum", "TID", tid, "albumGroup", egroup);
     return this.getData(httpData);
   }
 
@@ -236,7 +250,7 @@ export class WebService {
     return this.postData("PaymentLink", "", "", "", "", formData);
   }
 
-  async postComment(op: string, name: string, email: string, mobile: string, message: string) {
+  async postComment(op: string, tid: string, name: string, email: string, mobile: string, message: string) {
     let formData = new FormData();
     formData.append("name", name);
     formData.append("email", email);
@@ -245,7 +259,7 @@ export class WebService {
     formData.append("receiver", "Manager");
     formData.append("message", message);
 
-    return this.postData(op, "", "", "", "", formData);
+    return this.postData(op, "tid", tid, "", "", formData);
   }
 
   async postExamAnswers(exam: ExamInfo) {

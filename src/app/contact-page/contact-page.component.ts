@@ -16,7 +16,8 @@ import { FormsModule, NgForm } from '@angular/forms';
 })
 
 export class ContactPageComponent implements OnChanges {
-    @Input() type!: string;
+    @Input() type: string = "";
+    @Input() tid: string = "";
     ispublic!: boolean;
     screenMode: string = "";
     showComments!: boolean;
@@ -34,7 +35,7 @@ export class ContactPageComponent implements OnChanges {
 
     async submitComment(form: NgForm) {
         if (form.valid) {
-            let response = await this.webService.postComment(this.type, this.uname, this.uemail, this.umobile, this.umessage);
+            let response = await this.webService.postComment(this.type, this.tid, this.uname, this.uemail, this.umobile, this.umessage);
             if (response.entity) {
                 this.utilService.modalAlert("پيام شما با موفقيت ارسال شد", "success", false);
                 this.umessage = "";
@@ -49,6 +50,6 @@ export class ContactPageComponent implements OnChanges {
 
     ngOnChanges() {
         this.screenMode = this.deviceService.screenMode;
-        this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
+        this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true, this.tid);
     }
 }

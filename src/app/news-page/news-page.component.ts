@@ -6,7 +6,7 @@ import { PaginationComponent } from "../templates/pagination/pagination.componen
 import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
 import { PaginationData } from '../models/pagination-data.model';
-import { RouterOutlet, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { SessionService } from '../services/session.service';
 
 @Component({
@@ -14,10 +14,12 @@ import { SessionService } from '../services/session.service';
     standalone: true,
     templateUrl: './news-page.component.html',
     styles: ``,
-    imports: [CommonModule, NoItemFoundComponent, PaginationComponent, RouterOutlet, RouterLink]
+    imports: [CommonModule, NoItemFoundComponent, PaginationComponent, RouterLink]
 })
 export class NewsPageComponent implements OnChanges, AfterViewInit {
-  @Input() type!: string;
+  @Input() type: string = "";
+  @Input() tid: string = "";
+  @Input() tindex: number = 0;
   @Input() page: number = 0;
   paging: PaginationData = new PaginationData();
   contents: Array<any> = [];
@@ -28,14 +30,15 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
     private sessionService: SessionService) { }
 
   async ngOnChanges() {
-    let response = await this.webService.getContents(this.type, this.page);
+    let response = (this.tid === "-") ? await this.webService.getContents(this.type, this.page) :
+                                        await this.webService.getGroupContents(this.tid, this.tindex, this.type, this.page);
     if (response.entity) {
       let pdata = response.entity;
       this.contents = [];
 
       for (let i = 0; i < pdata.items.length; i++) {
           let item = pdata.items[i];
-          item.link = "/content/" + item.id;
+          item.link = "/content/" + this.tid + "/" + item.id;
           item.detaildate = this.dateService.detailDate(item.date);
           item.hasattachment = false;
           item.thumbnail = this.utilService.getThumbnail(item.thumbnail, true);
@@ -50,13 +53,13 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
 
       this.paging.count = pdata.pages;
       this.paging.current = this.page;
-      this.paging.base = "/news/" + this.type + "/";
+      this.paging.base = "/news/" + this.tid + "/" + this.tindex + "/" + this.type + "/";
     } else {
       this.utilService.modalAlert(response.message, "danger", false);
     }
   }
 
   ngAfterViewInit() {
-    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true, this.tid);
   }
 }

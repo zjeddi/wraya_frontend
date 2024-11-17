@@ -38,10 +38,10 @@ export const routes: Routes = [
         path: "contact/:type",
         component: ContactPageComponent 
     }, {
-        path: "content/:id",
+        path: "content/:tid/:id",
         component: ContentPageComponent 
     }, {
-        path: "news/:type/:page",
+        path: "news/:tid/:tindex/:type/:page",
         component: NewsPageComponent 
     }, {
         path: "reg",

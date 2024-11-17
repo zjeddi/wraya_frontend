@@ -6,13 +6,13 @@ import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../services/auth.service';
 import { SessionService } from '../services/session.service';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { Lightbox, LightboxModule } from 'ngx-lightbox';
 @Component({
   selector: 'app-album-page',
   standalone: true,
-  imports: [ CommonModule, NgbModule, LightboxModule, RouterLink, RouterOutlet ],
+  imports: [ CommonModule, NgbModule, LightboxModule, RouterLink ],
   templateUrl: './album-page.component.html',
   styles: ``
 })

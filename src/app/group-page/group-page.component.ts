@@ -20,7 +20,7 @@ import { NewsItem } from '../models/news/news-item.model';
   styles: ``
 })
 export class GroupPageComponent implements AfterViewInit {
-  @Input() id: string = "";
+  @Input() gid: string = "";
   besmArabi: ToolIcon = this.constantService.icons.besmArabi;
   besmFarsi: ToolIcon = this.constantService.icons.besmFarsi;
   salavat: ToolIcon = this.constantService.icons.salavat;
@@ -41,9 +41,9 @@ export class GroupPageComponent implements AfterViewInit {
 
   async ngAfterViewInit() {
     this.screenMode = this.deviceService.screenMode;
-    this.sessionService.setPageVisibleColumns(false, false, false, true, false, false, true, this.id);
+    this.sessionService.setPageVisibleColumns(false, false, false, true, false, false, true, this.gid);
 
-    let response = await this.webService.getGroupData(this.id);
+    let response = await this.webService.getGroupData(this.gid);
     if (response.entity) {
       const pdata = response.entity;
       let theme = pdata.theme;
