@@ -30,6 +30,7 @@ export class LoginBarComponent {
   ) { }
 
   logout() {
+    this.toggleFormVisible();
     this.authService.logout();
   }
 
@@ -41,7 +42,7 @@ export class LoginBarComponent {
         this.utilService.modalAlert(greeting, "success", false);
         this.user.uname = "";
         this.user.pass = "";
-          this.toggleFormVisible();
+        this.toggleFormVisible();
       } else {
         this.utilService.modalAlert(this.constantService.messages.wrongLogin, "danger", false);
       }
@@ -49,6 +50,7 @@ export class LoginBarComponent {
   }
 
   changePass() {
+    this.toggleFormVisible();
     this.modalService.open(ChangePasswordComponent, { size: 'md' });
   }
 
@@ -59,28 +61,5 @@ export class LoginBarComponent {
   
   toggleFormVisible() {
     this.formVisible = ! this.formVisible;
-  }
-
-  ngOnInit() {
-    this.setMapLinks();
-  }
-
-  private setMapLinks() {
-    /*let mapHtml = "";
-    if (this.mapLinks.item0.link !== "") {
-      mapHtml += "<a href='" + this.mapLinks.item0.link + "'>" + this.mapLinks.item0.title + " -> </a>";
-    }
-    if (this.mapLinks.item1.link != "") {
-      mapHtml += "<a href='" + this.mapLinks.item1.link + "'>" + this.mapLinks.item1.title + " -> </a>";
-    } else if (this.mapLinks.item1.title !== "") {
-      mapHtml += this.mapLinks.item1.title;
-    }
-    if (this.mapLinks.item2.link != "") {
-      mapHtml += "<a href='" + this.mapLinks.item2.link + "'>" + this.mapLinks.item2.title + " -> </a>";
-    } else {
-      mapHtml += this.mapLinks.item2.title;
-    }
-
-    this.linksData = mapHtml;*/
   }
 }

@@ -11,6 +11,7 @@ import { SessionService } from '../services/session.service';
 import { UtilService } from '../services/util.service';
 import { CommonModule } from '@angular/common';
 import { NewsItem } from '../models/news/news-item.model';
+import { MapLinks } from '../models/bootstrap/map-links.model';
 
 @Component({
   selector: 'app-group-page',
@@ -47,17 +48,17 @@ export class GroupPageComponent implements AfterViewInit {
     if (response.entity) {
       const pdata = response.entity;
       let theme = pdata.theme;
-      if (theme < 0) {
+      if (theme < 1) {
         theme = this.sessionService.data.theme;
       }
+      this.sessionService.groupData.theme = theme;
       this.sessionService.groupData.about = pdata.about;
       this.sessionService.groupData.htm = pdata.htm;
-      this.sessionService.groupData.about = pdata.about;
-      this.sessionService.groupData.menus = this.menuService.getMenus(pdata.menus, true);
+      this.sessionService.groupData.menus = this.menuService.getMenus(pdata.menus, new MapLinks(), true);
   
-      this.sessionService.groupData.id = pdata.tid;
+      this.sessionService.groupData.id = pdata.id;
       this.sessionService.groupData.encId = pdata.encId;
-      this.sessionService.groupData.title = pdata.ptitle.replace('#', ' ').replace('@', ' ');
+      this.sessionService.groupData.ftitle = pdata.title.replace('#', ' ').replace('@', ' ');
       let pageOrder = JSON.parse(pdata.pageStructure);
 
       let pageorder =pageOrder[0].items;
@@ -69,12 +70,11 @@ export class GroupPageComponent implements AfterViewInit {
           if (pageorder[i] === "جديدترين مطالب") {
             for (let j = 0; j < pdata.newItems; j++) {
               const nitem = pdata.newItems[j];
-                let newItem = { index: nitem.index , title: "", items: <any>[] };
-                newItem.title = mtitles[nitem.index];
+                let newItem = { index: nitem.index, title: nitem.title, items: <any>[] };
                 for (let k = 0; k < nitem.items.length; k++) {
                   let kitem = nitem.items[k];
-                    let item = { id: kitem.id, title: kitem.title, date: kitem.date };
-                    newItem.items.push(kitem);
+                  let item = { id: kitem.id, title: kitem.title, date: kitem.date };
+                  newItem.items.push(item);
                 }
                 this.sessionService.groupData.newItems.push(newItem);
               };
@@ -82,15 +82,16 @@ export class GroupPageComponent implements AfterViewInit {
             else if (pageorder[i] === "اخبار صفحه نخست") {
               for (let j = 0; j < pdata.newsItems; j++) {
                 const nsitem = pdata.newsItems[j];
-                  let item = new NewsItem();
-                  item.id = nsitem.id;
-                  item.title = nsitem.title;
-                  item.abstract = nsitem.nabstract;
-                  item.password = nsitem.password;
-                  item.date = nsitem.date;
-                  item.img = this.utilService.getThumbnail(nsitem.img, false);
-                  this.sessionService.groupData.fpnews.push(item);
-              };
+                let item = new NewsItem();
+                item.tid = this.tid;
+                item.id = nsitem.id;
+                item.title = nsitem.title;
+                item.abstract = nsitem.nabstract;
+                item.password = nsitem.password;
+                item.date = nsitem.date;
+                item.img = this.utilService.getThumbnail(nsitem.img, false);
+                this.sessionService.groupData.fpnews.push(item);
+            };
           }
       }
     } else {

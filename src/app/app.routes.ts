@@ -25,6 +25,8 @@ import { LibPageComponent } from './lib-page/lib-page.component';
 import { FinancePageComponent } from './finance-page/finance-page.component';
 import { GroupPageComponent } from './group-page/group-page.component';
 import { GroupLinksPageComponent } from './group-links-page/group-links-page.component';
+import { GroupAboutPageComponent } from './group-about-page/group-about-page.component';
+import { GroupAlbumPageComponent } from './group-album-page/group-album-page.component';
 
 export const routes: Routes = [
     {
@@ -35,13 +37,13 @@ export const routes: Routes = [
         path: "firstpage",
         component: FrontPageComponent
     }, {
-        path: "contact/:type",
+        path: "contact/:type/:tid", 
         component: ContactPageComponent 
     }, {
-        path: "content/:tid/:id",
+        path: "content/:id/:tid",
         component: ContentPageComponent 
     }, {
-        path: "news/:tid/:tindex/:type/:page",
+        path: "news/:tindex/:type/:page/:tid",
         component: NewsPageComponent 
     }, {
         path: "reg",
@@ -101,11 +103,20 @@ export const routes: Routes = [
         path: "payment/:tmp",
         component: FinancePageComponent
     }, {
-        path: "group/:id",
+        path: "group/:tid",
         component: GroupPageComponent
     }, {
-        path: "grouplinks/:id/:fgroup/:egroup",
+        path: "group/about/:tid",
+        component: GroupAboutPageComponent
+    }, {
+        path: "group/news/:tindex/:title/:type/:page/:tid",
+        component: NewsPageComponent
+    }, {
+        path: "group/links/:tindex/:title/:group/:page/:tid",
         component: GroupLinksPageComponent
+    }, {
+        path: "group/album/:tindex/:title/:group/:page/:tid",
+        component: GroupAlbumPageComponent
     }
 ];
 

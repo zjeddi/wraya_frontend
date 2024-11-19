@@ -11,12 +11,13 @@ import { Component, Input } from '@angular/core';
 })
 export class PageHeaderComponent {
   @Input() headerText: string = "";
+  @Input() group: boolean = false;
   headerTextLogo: string = "";
   @Input() slides: Array<string> = [];
 
   constructor(private headerService: HeaderService) {}
 
   ngAfterViewInit() {
-    this.headerTextLogo = this.headerService.getHeaderLogo(this.headerText);
+    this.headerTextLogo = this.headerService.getHeaderLogo(this.headerText, this.group);
   }
 }

@@ -30,15 +30,16 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
     private sessionService: SessionService) { }
 
   async ngOnChanges() {
-    let response = (this.tid === "-") ? await this.webService.getContents(this.type, this.page) :
-                                        await this.webService.getGroupContents(this.tid, this.tindex, this.type, this.page);
+    let response = (this.tid) ? await this.webService.getGroupContents(this.tid, this.tindex, this.type, this.page) : 
+                                await this.webService.getContents(this.type, this.page);
+  
     if (response.entity) {
       let pdata = response.entity;
       this.contents = [];
 
       for (let i = 0; i < pdata.items.length; i++) {
           let item = pdata.items[i];
-          item.link = "/content/" + this.tid + "/" + item.id;
+          item.link = "/content/" + item.id + "/" + this.tid;
           item.detaildate = this.dateService.detailDate(item.date);
           item.hasattachment = false;
           item.thumbnail = this.utilService.getThumbnail(item.thumbnail, true);
@@ -53,7 +54,8 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
 
       this.paging.count = pdata.pages;
       this.paging.current = this.page;
-      this.paging.base = "/news/" + this.tid + "/" + this.tindex + "/" + this.type + "/";
+      this.paging.base = "/news/" + this.tindex + "/" + this.type + "/";
+      this.paging.appendix = "/" + this.tid;
     } else {
       this.utilService.modalAlert(response.message, "danger", false);
     }

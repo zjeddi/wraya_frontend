@@ -18,16 +18,15 @@ import { MenuBarComponent } from "./templates/menu-bar/menu-bar.component";
 import { LoginBarComponent } from "./templates/login-bar/login-bar.component";
 import { PageHeaderComponent } from "./templates/page-header/page-header.component";
 import { SideItemsComponent } from "./templates/side-items/side-items.component";
-import { FormsModule } from '@angular/forms'; 
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-root',
     standalone: true,
     templateUrl: './app.component.html',
     styles: ``,
-    imports: [ CommonModule, FormsModule, RouterOutlet, 
-      SocialLinksComponent, RowItemsComponent, MenuBarComponent, 
-      LoginBarComponent, PageHeaderComponent, SideItemsComponent ]
+    imports: [CommonModule, FormsModule, RouterOutlet, SocialLinksComponent, RowItemsComponent, MenuBarComponent,
+    LoginBarComponent, PageHeaderComponent, SideItemsComponent]
 })
 export class AppComponent implements OnInit, AfterViewInit {
   

@@ -16,8 +16,8 @@ export class ConstantService {
     regLink: "/reg",
     albumLink: "/album/0",
     contactLink: "/contact/contact",
-    successLink: "/news/-/0/Honour/0",
-    fpNewsLink: "/news/-/0/FPNews/0"
+    successLink: "/news/0/Honour/0/",
+    fpNewsLink: "/news/0/FPNews/0/"
   };
   
   public timeouts = {
@@ -131,7 +131,7 @@ export class ConstantService {
       captchaError: "مقدار عبارت رياضی اشتباه است",
       loginFirstToVote: "برای شرکت در نظرسنجی ابتدا وارد سايت شويد" ,
       noOptionSelected: "ابتدا گزينه ای را انتخاب نماييد",
-      timeout: "زمان پاسخدهی به پايان رسيد. لطفا بعدا دوباره سعی نماييد",
+      timeout: "زمان پاسخدهی به پايان رسيد. لطفا بعدا دوباره سعی کنيد",
       inactiveExam: "آزمون فعال نيست",
       invalidExam: "چنين آزمونی وجود ندارد",
       answerTimePassed: "زمان شما به اتمام رسيده است. لطفا پاسخها را ارسال کنيد",

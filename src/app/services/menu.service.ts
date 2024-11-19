@@ -6,6 +6,7 @@ import { SubmenuItemData } from '../models/bootstrap/submenu-item-data.model';
 import { SubSubmenuItemData } from '../models/bootstrap/sub-submenu-item-data.model';
 import { SessionService } from './session.service';
 import { Router } from '@angular/router';
+import { MapLinks } from '../models/bootstrap/map-links.model';
 
 @Injectable({
   providedIn: 'root'
@@ -48,15 +49,35 @@ export class MenuService {
             }
         }
     }
-    if (mlink.startsWith("https")) {
-        window.open(mlink);
+    if (mlink === "../") {
+      window.location.href = "mlink";
+    } else if (mlink.startsWith("https") || mlink.startsWith("http")) {
+      window.location.href = "mlink";
     } else {
       this.router.navigate([mlink]);
     }
   }
 
-  getMenus(info: Array<MenuItemData>, showOnlyOneSubmenus: boolean) {
+  getMenus(info: Array<MenuItemData>, mapLinks: MapLinks, showOnlyOneSubmenus: boolean): Array<MenuItemData> {
     let menus: Array<MenuItemData> = [];
+
+    if (mapLinks.item0.link || mapLinks.item1.link || mapLinks.item2.link) {
+      if (mapLinks.item0.link) {
+        let menu: MenuItemData = {
+          id: "vmenu" + menus.length, title: mapLinks.item0.title, setting: 7, link: mapLinks.item0.link, icon: '', function: 'complex', display: true, ispublic: true, disabled: false, showmenu: false, submenus: [], items: [], hasSubmenus: false };
+          menus.push(menu);
+      }
+      if (mapLinks.item1.link) {
+        let menu: MenuItemData = {
+          id: "vmenu" + menus.length, title: mapLinks.item1.title, setting: 7, link: mapLinks.item1.link, icon: '', function: 'complex', display: true, ispublic: true, disabled: false, showmenu: false, submenus: [], items: [], hasSubmenus: false };
+          menus.push(menu);
+      }
+      if (mapLinks.item2.link) {
+        let menu: MenuItemData = {
+          id: "vmenu" + menus.length, title: mapLinks.item2.title, setting: 7, link: mapLinks.item2.link, icon: '', function: 'complex', display: true, ispublic: true, disabled: false, showmenu: false, submenus: [], items: [], hasSubmenus: false };
+          menus.push(menu);
+      }
+    }
     for (let i = 0; i < info.length; i++) {
       let imenu = info[i];
       let menu: MenuItemData = {

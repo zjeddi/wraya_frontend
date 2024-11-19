@@ -1,4 +1,5 @@
 export class NewsItem {
+    tid: string = "-";
     id: string = "";
     title: string = "";
     date: string = "";
@@ -8,10 +9,6 @@ export class NewsItem {
     password: string = "";
 
     public get link(): string {
-        return "/content/" + this.id;
-    }
-
-    public get tlink(): string {
-        return "/tcontent/" + this.id;
+        return "/content/" + this.tid + "/" + this.id;
     }
 }

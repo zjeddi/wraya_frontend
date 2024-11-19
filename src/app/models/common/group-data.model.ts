@@ -15,7 +15,6 @@ export class GroupData {
     menus: Array<MenuItemData> = [];
     theme: number = 0;
     ftitle: string = "";
-    title: string = "";
 
     clear() {
         this.id = "";
@@ -28,6 +27,5 @@ export class GroupData {
         this.menus = [];
         this.theme = 0;
         this.ftitle = "";
-        this.title = "";
     }
 }

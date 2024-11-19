@@ -9,9 +9,9 @@ export class HeaderService {
 
   constructor(private constantService: ConstantService, private sessionService: SessionService) { }
 
-  getHeaderLogo(ptitle: string) {
+  getHeaderLogo(ptitle: string, group: boolean) {
     let imgSrc = this.constantService.urls.textToLogoUri + "?Lang=F";
-    const theme = this.sessionService.data.theme;
+    const theme = group ? this.sessionService.groupData.theme : this.sessionService.data.theme;
 
     if (ptitle.indexOf("@") > 0) {
         let txt1 = ptitle.split('@')[0];

@@ -1,3 +1,4 @@
+import { MapLink } from './../models/bootstrap/map-link.model';
 import { BootstrapData } from './../models/bootstrap/bootstrap-data.model';
 import { DeviceType } from './../models/enums/DeviceType';
 import { UtilService } from './util.service';
@@ -8,6 +9,7 @@ import { ExternalItemServiceService } from './external-item-service.service';
 import { TinfoServiceService } from './tinfo-service.service';
 import { SessionData } from '../models/common/session-data.model';
 import { GroupData } from '../models/common/group-data.model';
+import { MapLinks } from '../models/bootstrap/map-links.model';
 
 @Injectable({
   providedIn: 'root'
@@ -15,6 +17,7 @@ import { GroupData } from '../models/common/group-data.model';
 export class SessionService {
   data: SessionData = new SessionData();
   groupData: GroupData = new GroupData();
+  mapLinks: MapLinks = new MapLinks();
 
   constructor(private cacheService: CacheService, 
     private utilService: UtilService, 
@@ -23,12 +26,6 @@ export class SessionService {
     private tinfoServiceService: TinfoServiceService) { }
 
     setPageVisibleColumns(top: boolean, first: boolean, left: boolean, center: boolean, right: boolean, last: boolean, btm: boolean, groupId: string = "") {
-      if (groupId === "-" || groupId === "") {
-        this.groupData.clear();
-      } else {
-        this.groupData.id = groupId;
-      }
-
       let topRow = document.getElementById("topRow");
       let firstRow = document.getElementById("firstRow");
       let leftRow = document.getElementById("leftRow");
@@ -58,6 +55,14 @@ export class SessionService {
         btmRow.style.display = btm ? "inline" : "none";
       }
   
+      if (groupId) {
+        this.groupData.id = groupId;
+        this.mapLinks.item2.link = "/firstpage";
+      } else {
+        this.groupData.clear();
+        this.mapLinks.item2.link = "";
+      }
+
       window.scroll(0,0);
     }
   
@@ -88,6 +93,7 @@ export class SessionService {
     this.utilService.copyElements(bootstrapData.jappdata, this.data.jappdata);
     this.data.sregdata.context = this.tinfoServiceService.getPageData(tinfo, "reg");
     this.data.jappdata.context = this.tinfoServiceService.getPageData(tinfo, "japp");
+    this.setMapLinks(bootstrapData.maplinks);
     this.setItems(tinfo, bootstrapData, deviceType);
 
     /**this.cacheService.setBoostrapData(this.datjappdataa);**/
@@ -193,4 +199,12 @@ export class SessionService {
     return [];
   }
 
+  setMapLinks(maplinks: MapLinks) {
+    this.mapLinks.item0.title = maplinks.item0.title;
+    this.mapLinks.item0.link = maplinks.item0.link;
+    this.mapLinks.item1.title = maplinks.item1.title;
+    this.mapLinks.item1.link = maplinks.item1.link;
+    this.mapLinks.item2.title = maplinks.item2.title;
+    this.mapLinks.item2.link = maplinks.item2.link;
+  }
 }

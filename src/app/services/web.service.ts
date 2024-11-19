@@ -122,7 +122,7 @@ export class WebService {
   }
 
   async getContent(tid: string, id: string) {
-    let op = (tid === "-") ? "Content" : "TContent";
+    let op = tid ? "TContent" : "Content";
     let httpData = this.httpData(op, "tid", tid, "id", id);
     return this.getData(httpData);
   }
@@ -223,12 +223,12 @@ export class WebService {
   }
 
   async getGroupData(tid: string) {
-    let httpData = this.httpData("GroupBootstrap", "tid", tid);
+    let httpData = this.httpData("GroupBootstrap", "TID", tid);
     return this.getData(httpData);
   }
 
   async getGroupLinks(tid: string, group: string) {
-    let httpData = this.httpData("coolLinkGroup", "tid", tid);
+    let httpData = this.httpData("coolLinkGroup", "TID", tid);
     return this.getData(httpData);
   }
 
@@ -259,7 +259,7 @@ export class WebService {
     formData.append("receiver", "Manager");
     formData.append("message", message);
 
-    return this.postData(op, "tid", tid, "", "", formData);
+    return this.postData(op, "TID", tid, "", "", formData);
   }
 
   async postExamAnswers(exam: ExamInfo) {

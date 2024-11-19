@@ -11,14 +11,14 @@ import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
   styles: ``
 })
 export class GroupAboutPageComponent {
-  @Input() gid: string = "";
+  @Input() tid: string = "";
   context: string = "";
 
   constructor(private utilService: UtilService,
     private sessionService: SessionService) {  }
 
   async ngOnChanges() {
-    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true, this.gid);
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true, this.tid);
     this.context = this.sessionService.groupData.about;
   }
 }
