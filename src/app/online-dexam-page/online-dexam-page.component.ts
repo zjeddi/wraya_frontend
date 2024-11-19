@@ -11,14 +11,13 @@ import { DeviceService } from '../services/device.service';
 import { SessionService } from '../services/session.service';
 import { NgxImageCompressService } from 'ngx-image-compress';
 import { SafeUrl } from '@angular/platform-browser';
-import { DeviceType } from '../models/enums/DeviceType';
 
 @Component({
   selector: 'app-online-dexam-page',
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './online-dexam-page.component.html',
-  styleUrl: './online-dexam-page.component.css'
+  styleUrl: './online-dexam-page.component.less'
 })
 
 export class OnlineDexamPageComponent implements OnChanges {

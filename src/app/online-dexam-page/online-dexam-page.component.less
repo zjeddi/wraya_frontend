@@ -1,30 +1,30 @@
 .OnlineExamInfo {
     width: 90%;
     margin: 10px auto;
-}
 
-.OnlineExamInfo .card {
-    background-color: transparent;
-    margin: 17px;
-    font-weight: bold;
-}
+    .card {
+        background-color: transparent;
+        margin: 17px;
+        font-weight: bold;
+    }
 
-.OnlineExamInfo .StartBtn {
-    width: 100px;
-    margin: 10px 17px;
+    .StartBtn {
+        width: 100px;
+        margin: 10px 17px;
+    }
 }
 
 .WarningPanel {
     margin: 50px auto;
     text-align: center;
-}
 
-.WarningPanel .Loading {
-    margin: 20px auto;
+    .Loading {
+        margin: 20px auto;
+    }
 }
 
 .WarningText {
-    font-size: larger;
+    font-size:larger;
 }
 
 .WarningBtn {
@@ -58,14 +58,38 @@
     text-align: center;
 }
 
-#answerDiv {
-    font-size: smaller;
-    background-color: white;
-    border: 1px silver solid;
-    border-radius: 5px;
-    padding-right: 3px;
-    min-width: 150px;
-    float: right;
+.AnswerImageLabel {
+    width: 150px;
+}
+
+.AnswerImageContaier {
+    display: block;
+    padding: 10px;
+
+    .DelIcon {
+        margin: 10px;
+        cursor: pointer;
+    }
+
+    img {
+        border-radius: 5px;
+        max-width: 600px;
+        max-height: 800px;
+    }
+}
+
+.AnswerBtn {
+    margin: 10px 0 10px 10px;
+    width: 150px;
+}
+
+.DeleteAnswerBtn {
+    width: 100px;
+}
+
+.SubmitAnswerBtn {
+    margin: 10px 0 10px 10px;
+    width: 260px;
 }
 
 .GradeLabel {
@@ -73,42 +97,11 @@
     margin-right: 10px;
 }
 
-.AnswerTable {
-    width: 100%;
-}
-
-.AnswerTable thead tr {
-    height: 40px;
-    border-bottom: 1px solid silver;
-}
-
-.OptionHeaderCell {
-    width: 15px;
-    border-right: 1px solid silver;
-}
-
-.OptionHeaderCell div {
-    transform: rotate(270deg);
-}
-
-.NoOptionRadio {
-    width: 12px;
-    height: 12px;
-    margin-left: 5px;
-}
-
-.OptionCell {
-    border-right: 1px solid silver;
-    text-align: center;
-}
-
-.OptionRadio {
-    width: 18px;
-    height: 18px;
-}
-
-.SubmitAnswerBtn {
-    margin: 5px;
+.ShowAnswersBtn {
+    cursor: pointer;
+    width: 150px;
+    font-weight: bold;
+    margin: 10px;
 }
 
 .ShowQuestionsBtn {
@@ -150,7 +143,6 @@
 
 .RemainingTime {
     pointer-events: none;
-    display: inline-block;;
 }
 
 .QuestionContainer {
@@ -165,10 +157,10 @@
     max-height: 1500px;
     width: 100%;
     overflow: auto;
-}
 
-.JpgQuestionContainer img {
-    width: 100%;
+    img {
+        width: 100%;
+    }    
 }
 
 .PdfQuestionContainer iframe {
@@ -177,28 +169,7 @@
 }
 
 @media only screen and (max-width : 768px) {
-    .OnlineExamInfo  {
+    .OnlineExamInfo {
         width: 100%;
-    }
-
-    #Wrapper {
-        display: -webkit-flex;
-        -webkit-flex-direction: column;
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-    }
-
-    #answerDiv {
-        width: 100%;
-        max-width: 100%;
-        display: block;
-        order: 1;
-    }
-
-    #questionDiv {
-        width: 100%;
-        display: block;
-        order: 2;
     }
 }
