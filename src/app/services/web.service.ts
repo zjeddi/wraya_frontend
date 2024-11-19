@@ -122,7 +122,8 @@ export class WebService {
   }
 
   async getContent(tid: string, id: string) {
-    let op = tid ? "TContent" : "Content";
+    tid = (tid === "-") ? "" : tid;
+    let op = (tid) ? "TContent" : "Content";
     let httpData = this.httpData(op, "tid", tid, "id", id);
     return this.getData(httpData);
   }
@@ -251,6 +252,7 @@ export class WebService {
   }
 
   async postComment(op: string, tid: string, name: string, email: string, mobile: string, message: string) {
+    tid = (tid === "-") ? "" : tid;
     let formData = new FormData();
     formData.append("name", name);
     formData.append("email", email);

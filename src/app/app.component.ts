@@ -1,3 +1,4 @@
+import { UtilService } from './services/util.service';
 import { SocialLinks } from './models/social-links.model';
 import { SecurityService } from './services/security.service';
 import { SessionService } from './services/session.service';
@@ -37,7 +38,8 @@ export class AppComponent implements OnInit, AfterViewInit {
   sessionData: SessionData = new SessionData();
   loading = false;
 
-  constructor(private router: Router, 
+  constructor(private router: Router,
+    private utilService: UtilService,
     private seoService: SeoService, 
     private devicdService: DeviceService,
     private securityService: SecurityService,

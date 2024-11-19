@@ -7,8 +7,9 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { AlertBoxComponent } from '../templates/alert-box/alert-box.component';
 import { AlertHtmComponent } from '../templates/alert-htm/alert-htm.component';
 import { AlertUrlComponent } from '../templates/alert-url/alert-url.component';
-import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { DomSanitizer, SafeHtml, SafeUrl } from '@angular/platform-browser';
 import { OnlinePaymentComponent } from '../templates/online-payment/online-payment.component';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
@@ -17,7 +18,8 @@ import { OnlinePaymentComponent } from '../templates/online-payment/online-payme
 export class UtilService {
 	private modalService = inject(NgbModal);
   
-  constructor(private sanitizer: DomSanitizer,
+  constructor(private router: Router,
+    private sanitizer: DomSanitizer,
     private constantService: ConstantService,
     private securityService: SecurityService) { }
 
@@ -26,6 +28,24 @@ export class UtilService {
       //return throwError(() => this.alertError());
   }
   
+  addFormF(formId: string) {
+    const formSrc = this.securityService.encode_b64(this.constantService.urls.webformUrl + "?op=add&formID=" + formId.toUpperCase());
+    const src = "/frame/" + formSrc + "/6000";
+    this.router.navigate([src]);
+  }
+
+  editFormF(formId: string) {
+    const formSrc = this.securityService.encode_b64(this.constantService.urls.webformUrl + "?op=edit&formID=" + formId.toUpperCase());
+    const src = "/frame/" + formSrc + "/6000";
+    this.router.navigate([src]);
+  }
+
+  showFormF(formId: string) {
+    const formSrc = this.securityService.encode_b64(this.constantService.urls.webformUrl + "?op=show&formID=" + formId.toUpperCase());
+    const src = "/frame/" + formSrc + "/6000";
+    this.router.navigate([src]);
+  }
+
   async paymentLink(terminalInfos: any, ttype: string, tdebt: number) {
     let minPayment = 0;
     let bankName = terminalInfos.terminals.OTHER.bankName;
@@ -112,6 +132,10 @@ export class UtilService {
 
   getFilePath(fpath: string) {
     return environment.apiPathRoot + fpath;
+  }
+
+  getSafeHtm(htm: string): SafeHtml {
+    return this.sanitizer.bypassSecurityTrustHtml(htm);
   }
 
   getSafeUrl(url: string): SafeUrl {

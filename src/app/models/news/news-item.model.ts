@@ -9,6 +9,6 @@ export class NewsItem {
     password: string = "";
 
     public get link(): string {
-        return "/content/" + this.tid + "/" + this.id;
+        return "/content/" + this.id + "/" + this.tid;
     }
 }

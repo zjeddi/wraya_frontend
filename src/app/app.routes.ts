@@ -27,6 +27,7 @@ import { GroupPageComponent } from './group-page/group-page.component';
 import { GroupLinksPageComponent } from './group-links-page/group-links-page.component';
 import { GroupAboutPageComponent } from './group-about-page/group-about-page.component';
 import { GroupAlbumPageComponent } from './group-album-page/group-album-page.component';
+import { FramePageComponent } from './frame-page/frame-page.component';
 
 export const routes: Routes = [
     {
@@ -117,6 +118,9 @@ export const routes: Routes = [
     }, {
         path: "group/album/:tindex/:title/:group/:page/:tid",
         component: GroupAlbumPageComponent
+    }, {
+        path: "frame/:src/:height",
+        component: FramePageComponent
     }
 ];
 
