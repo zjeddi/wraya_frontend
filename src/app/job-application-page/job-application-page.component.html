@@ -35,7 +35,7 @@
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <label><app-star-tag></app-star-tag>تلفن</label>
-                    <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="-" maxLength="25" class="form-control eobj" type="text" name="phone" [(ngModel)]="japp.phone" required />
+                    <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="-," maxLength="25" class="form-control eobj" type="text" name="phone" [(ngModel)]="japp.phone" required />
                     <label><app-star-tag></app-star-tag>تلفن همراه</label>
                     <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="11" name="mobile" [(ngModel)]="japp.mobile" required />
                 </div>
@@ -43,7 +43,7 @@
                     <label><app-star-tag></app-star-tag>آدرس</label>
                     <input type="text" class="form-control" name="address" [(ngModel)]="japp.address" maxlength="100" size="29" required />
                     <label>آدرس ايميل</label>
-                    <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" [allowLetter]="true" allowSpecialCharacter="_@" maxLength="60" name="email" [(ngModel)]="japp.email" />
+                    <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" [allowLetter]="true" allowSpecialCharacter="_@." maxLength="60" name="email" [(ngModel)]="japp.email" />
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <label>معرف</label>
