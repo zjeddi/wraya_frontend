@@ -13,7 +13,7 @@ import { NG_VALUE_ACCESSOR, ControlValueAccessor } from "@angular/forms";
   ]
 })
 export class RestrictInputDirective implements ControlValueAccessor {
-  @Input() enableValidation = false;
+  @Input() enableValidation = true;
 
   constructor(public elementRef: ElementRef, private renderer2: Renderer2) {}
 
@@ -32,13 +32,11 @@ export class RestrictInputDirective implements ControlValueAccessor {
   patterns = {
     numberOnly: "^[0-9]+$",
     letterOnly: "[A-z]*",
-    persianDate: "d{4}/\\d{2}/\\d{2}",
-    mobileNum: "09\\d{9}",
-    nationalCode: "\\d{10}",
-    passwordField: "(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z]).{6,10}",
     emailField: "^[\w\.-]+@[a-zA-Z\d\.-]+\.[a-zA-Z]{2,}$",
     smallLetter: "[a-z]*",
-    capitalLetter: "[A-Z]*"
+    capitalLetter: "[A-Z]*",
+    latinOnly:"^[A-z0-9]",
+    codeOnly:"^[A-z0-9_]"
   };
 
   _preValue: any = "";
@@ -71,8 +69,10 @@ export class RestrictInputDirective implements ControlValueAccessor {
 
     if (this.enableValidation) {
       if (this.validateValue(value)) {
+        console.log("OK");
         this._preValue = value;
       } else {
+        console.log("NO");
         value = this._preValue;
       }
     }

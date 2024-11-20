@@ -122,8 +122,4 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
   ngAfterViewInit() {
     this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true, this.tid);
   }
-
-  public addFormF(formId: string) {
-    this.utilService.addFormF(formId);
-  }
 }

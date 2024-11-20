@@ -30,7 +30,7 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
     private sessionService: SessionService) { }
 
   async ngOnChanges() {
-    let response = (this.tid) ? await this.webService.getGroupContents(this.tid, this.tindex, this.type, this.page) : 
+    let response = (this.tid.length > 1) ? await this.webService.getGroupContents(this.tid, this.tindex, this.type, this.page) : 
                                 await this.webService.getContents(this.type, this.page);
   
     if (response.entity) {

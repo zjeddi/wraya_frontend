@@ -4,11 +4,12 @@ import { Component, inject, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { AllowInputDirective } from '../../directives/allow-input.directive';
 
 @Component({
   selector: 'app-ensue-box',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, AllowInputDirective],
   templateUrl: './ensue-box.component.html',
   styleUrl: './ensue-box.component.less'
 })

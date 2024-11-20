@@ -14,8 +14,8 @@
         @if (!authService.authenticated) {
             <form #loginfrm="ngForm" (submit)="login(loginfrm)" class="form-group">
                 <div class="mb-3 pt5">
-                    <input appAllowInput restrict-input="^[a-zA-Z0-9_]*$" class="form-control eobj" required placeholder="کد" type="text" name="uname" [(ngModel)]="user.uname" autocomplete="off" />
-                    <input restrict-input="^[a-zA-Z0-9_]*$" class="form-control eobj" required placeholder="گذرواژه" type="password" name="upass" [(ngModel)]="user.pass" />
+                    <input appAllowInput [allowNumber]="true" [allowLetter]="true" allowSpecialCharacter="_" maxLength="10" class="form-control eobj" required placeholder="کد" type="text" name="uname" [(ngModel)]="user.uname" autocomplete="off" />
+                    <input appAllowInput [allowNumber]="true" [allowLetter]="true" allowSpecialCharacter="_" maxLength="10" class="form-control eobj" required placeholder="گذرواژه" type="password" name="upass" [(ngModel)]="user.pass" />
                     <div class="d-grid gap-2">
                         <button type="submit" class="btn btn-light" [disabled]="(errortries > 5)"> ورود </button>
                     </div>

@@ -6,7 +6,7 @@ import {
   Input
 } from "@angular/core";
 
-@Directive({ selector: "[appAllowInput]" })
+@Directive({ selector: "[appAllowInput]", standalone: true })
 export class AllowInputDirective {
   regexpStr = "";
   constructor(private el: ElementRef, private renderer: Renderer2) { }
@@ -24,6 +24,7 @@ export class AllowInputDirective {
   @Input() allowCapitalLetter!: boolean;
   @Input() allowSpecialCharacter!: string;
   @Input() toUpperCase!: boolean;
+  @Input() validPersian!: boolean;
 
   @Input() itemMaxLength!: number;
   @Input() separator!: string;
@@ -62,6 +63,8 @@ export class AllowInputDirective {
     let target = e.target as HTMLInputElement;
     if (this.toUpperCase) {
       target.value = target.value.toUpperCase();
+    } else if (this.validPersian) {
+      target.value = target.value.replace(/ک/g, 'ك').replace(/ی/g, 'ي');
     }
   }
 }

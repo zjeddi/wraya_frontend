@@ -20,11 +20,11 @@
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showname > 0">
                     <label><app-star-tag *ngIf="control.config.showname > 1"></app-star-tag>نام</label>
-                    <input type="text" safe-persian class="form-control" name="name" [(ngModel)]="reg.name" maxlength="25" [required]="control.config.showname > 1" [disabled]="op === 'edit'" />
+                    <input type="text" appAllowInput [validPersian]="true" maxLength="25" class="form-control" name="name" [(ngModel)]="reg.name" [required]="control.config.showname > 1" [disabled]="op === 'edit'" />
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfamily > 0">
                     <label><app-star-tag *ngIf="control.config.showfamily > 1"></app-star-tag>نام خانوادگي</label>
-                    <input type="text" safe-persian class="form-control" name="family" [(ngModel)]="reg.family" maxlength="25" [required]="control.config.showfamily > 1" [disabled]="op === 'edit'" />
+                    <input type="text" appAllowInput [validPersian]="true" maxLength="25" class="form-control" name="family" [(ngModel)]="reg.family" [required]="control.config.showfamily > 1" [disabled]="op === 'edit'" />
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showncode > 0">
                     <label><app-star-tag *ngIf="control.config.showncode > 1"></app-star-tag>شماره کد ملی</label>
@@ -36,7 +36,7 @@
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showsissue > 0">
                     <label><app-star-tag *ngIf="control.config.showsissue > 1"></app-star-tag>محل صدور شناسنامه</label>
-                    <input type="text" safe-persian class="form-control" name="sissue" [(ngModel)]="reg.sissue" maxlength="25" [required]="control.config.showsissue > 1" />
+                    <input type="text" appAllowInput [validPersian]="true" maxLength="25" class="form-control" name="sissue" [(ngModel)]="reg.sissue" [required]="control.config.showsissue > 1" />
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showsserial > 0">
                     <label><app-star-tag *ngIf="control.config.showsserial > 1"></app-star-tag>شماره سريال شناسنامه</label>
@@ -44,7 +44,7 @@
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showbdate > 0">
                     <label><app-star-tag *ngIf="control.config.showbdate > 1"></app-star-tag>تاريخ تولد</label>
-                    <input type="text" class="form-control eobj" restrict-input="persian-date" name="bdate" [(ngModel)]="reg.bdate" [required]="control.config.showbdate > 1" />
+                    <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="/" maxLength="10" name="bdate" [(ngModel)]="reg.bdate" [required]="control.config.showbdate > 1" />
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showgender > 0">
                     <label><app-star-tag *ngIf="control.config.showgender > 1"></app-star-tag>جنسيت</label>
@@ -82,11 +82,11 @@
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmobile > 0">
                     <label><app-star-tag *ngIf="control.config.showmobile > 1"></app-star-tag>شماره همراه</label>
-                    <input type="text" minlength="11" maxlength="11" class="form-control eobj" restrict-input="mobile-num" name="mobile" [(ngModel)]="reg.mobile" [required]="control.config.showmobile > 1" />
+                    <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="11" name="mobile" [(ngModel)]="reg.mobile" [required]="control.config.showmobile > 1" />
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showinterviewdate > 0">
                     <label><app-star-tag *ngIf="control.config.showinterviewdate > 1"></app-star-tag>تاريخ پيشنهادی مصاحبه</label>
-                    <input type="text" class="form-control eobj" restrict-input="persian-date" name="interviewdate" [(ngModel)]="reg.interviewdate" [required]="control.config.showinterviewdate > 1" />
+                    <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="/" maxLength="10" name="interviewdate" [(ngModel)]="reg.interviewdate" [required]="control.config.showinterviewdate > 1" />
                 </div>
             </div>
         </div>
@@ -131,7 +131,7 @@
             <div class="card" *ngIf="control.config.showmedals > 0">
                 <div class="card-body GradeDiv form-group d-flex flex-row align-items-center flex-wrap">
                     <label><app-star-tag *ngIf="control.config.showmedals > 1"></app-star-tag>مقامها و مدالهای کسب شده</label>
-                    <textarea safe-persian class="form-control" name="medals" [(ngModel)]="reg.medals" rows="3" maxlength="200" [required]="control.config.showmedals > 1"></textarea>
+                    <textarea appAllowInput [validPersian]="true" maxLength="200" class="form-control" name="medals" [(ngModel)]="reg.medals" rows="3" [required]="control.config.showmedals > 1"></textarea>
                 </div>
             </div>
         </div>
@@ -141,7 +141,7 @@
                 <div class="card-body FatherDiv">
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfname > 0">
                         <label><app-star-tag *ngIf="control.config.showfname > 1"></app-star-tag>نام</label>
-                        <input type="text" safe-persian class="form-control" name="fname" [(ngModel)]="reg.fname" maxlength="25" [required]="control.config.showfname > 1" />
+                        <input type="text" appAllowInput [validPersian]="true" maxLength="25" class="form-control" name="fname" [(ngModel)]="reg.fname" [required]="control.config.showfname > 1" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfdied > 0">
                         <label for="fdied">مرحوم شده اند؟</label>
@@ -149,7 +149,7 @@
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfbdate > 0">
                         <label><app-star-tag *ngIf="control.config.showfbdate > 1"></app-star-tag>تاريخ تولد</label>
-                        <input type="text" class="form-control eobj" restrict-input="persian-date" name="fbdate" [(ngModel)]="reg.fbdate" [required]="control.config.showfbdate > 1" />
+                        <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="/" maxLength="10" name="fbdate" [(ngModel)]="reg.fbdate" [required]="control.config.showfbdate > 1" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfncode > 0">
                         <label><app-star-tag *ngIf="control.config.showfncode > 1"></app-star-tag>شماره کد ملی</label>
@@ -203,11 +203,11 @@
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfmobile > 0">
                         <label><app-star-tag *ngIf="(control.config.showfmobile > 1) && !reg.fdied"></app-star-tag>شماره همراه</label>
-                        <input type="text" minlength="11" maxlength="11" class="form-control eobj" restrict-input="mobile-num" name="fmobile" [(ngModel)]="reg.fmobile" [required]="(control.config.showfmobile > 1) && !reg.fdied" [disabled]="reg.fdied" />
+                        <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="11" name="fmobile" [(ngModel)]="reg.fmobile" [required]="(control.config.showfmobile > 1) && !reg.fdied" [disabled]="reg.fdied" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfemail > 0">
                         <label><app-star-tag *ngIf="(control.config.showfemail > 1) && !reg.fdied"></app-star-tag>آدرس رايانامه</label>
-                        <input type="text" restrict-input="email-field" class="form-control eobj" maxlength="60" name="femail" [(ngModel)]="reg.femail" [required]="(control.config.showfemail > 1) && !reg.fdied" [disabled]="reg.fdied" />
+                        <input type="text" appAllowInput [allowNumber]="true" [allowLetter]="true" allowSpecialCharacter="@_" maxLength="60" class="form-control eobj" name="femail" [(ngModel)]="reg.femail" [required]="(control.config.showfemail > 1) && !reg.fdied" [disabled]="reg.fdied" />
                     </div>
                 </div>
             </div>
@@ -216,7 +216,7 @@
                 <div class="card-body MotherDiv">
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmname > 0">
                         <label><app-star-tag *ngIf="control.config.showmname > 1"></app-star-tag>نام و نام خانوادگی</label>
-                        <input type="text" safe-persian class="form-control" name="mname" [(ngModel)]="reg.mname" maxlength="25" [required]="control.config.showmname > 1" />
+                        <input type="text" appAllowInput [validPersian]="true" maxLength="25" class="form-control" name="mname" [(ngModel)]="reg.mname" [required]="control.config.showmname > 1" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmdied > 0">
                         <label for="mdied">مرحوم شده اند؟</label>
@@ -224,7 +224,7 @@
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmbdate > 0">
                         <label><app-star-tag *ngIf="control.config.showmbdate > 1"></app-star-tag>تاريخ تولد</label>
-                        <input type="text" class="form-control eobj" restrict-input="persian-date" name="mbdate" [(ngModel)]="reg.mbdate" [required]="control.config.showmbdate > 1" />
+                        <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="/" maxLength="10" name="mbdate" [(ngModel)]="reg.mbdate" [required]="control.config.showmbdate > 1" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmncode > 0">
                         <label><app-star-tag *ngIf="control.config.showmncode > 1"></app-star-tag>شماره کد ملی</label>
@@ -278,11 +278,11 @@
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmmobile > 0">
                         <label><app-star-tag *ngIf="(control.config.showmmobile > 1) && !reg.mdied"></app-star-tag>شماره همراه</label>
-                        <input type="text" minlength="11" maxlength="11" class="form-control eobj" restrict-input="mobile-num" name="mmobile" [(ngModel)]="reg.mmobile" [required]="(control.config.showmmobile > 1) && !reg.mdied" [disabled]="reg.mdied" />
+                        <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="11" name="mmobile" [(ngModel)]="reg.mmobile" [required]="(control.config.showmmobile > 1) && !reg.mdied" [disabled]="reg.mdied" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmemail > 0">
                         <label><app-star-tag *ngIf="(control.config.showmemail > 1) && !reg.mdied"></app-star-tag>آدرس رايانامه</label>
-                        <input type="text" restrict-input="email-field" class="form-control eobj" maxlength="60" name="memail" [(ngModel)]="reg.memail" [required]="(control.config.showmemail > 1) && !reg.mdied" [disabled]="reg.mdied">
+                        <input type="text" appAllowInput [allowNumber]="true" [allowLetter]="true" allowSpecialCharacter="@_" maxLength="60" class="form-control eobj" name="memail" [(ngModel)]="reg.memail" [required]="(control.config.showmemail > 1) && !reg.mdied" [disabled]="reg.mdied">
                     </div>
                 </div>
             </div>
@@ -292,7 +292,7 @@
             <div class="card-body FamilyDiv" id="familyifodiv">
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showuniversityhistory > 0">
                     <label><app-star-tag *ngIf="control.config.showuniversityhistory > 1"></app-star-tag>دانشگاه و رشته تحصيلی فرزند دانشگاهی</label>
-                    <input type="text" safe-persian class="form-control" name="familyuniversity" [(ngModel)]="reg.familyuniversity" maxlength="50" [required]="control.config.showuniversityhistory > 1" />
+                    <input type="text" appAllowInput [validPersian]="true" maxLength="50" class="form-control" name="familyuniversity" [(ngModel)]="reg.familyuniversity" [required]="control.config.showuniversityhistory > 1" />
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfamilyhome > 0">
                     <label><app-star-tag *ngIf="control.config.showfamilyhome > 1"></app-star-tag>وضعيت مسکن خانواده</label>
@@ -319,7 +319,7 @@
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showlivingwith > 0">
                     <label><app-star-tag *ngIf="control.config.showlivingwith > 1"></app-star-tag>دانش آموز با چه کسی زندگی ميکند؟</label>
-                    <input type="text" safe-persian class="form-control" list="livingwithOptions" name="livingwith" [(ngModel)]="reg.livingwith" maxlength="50" [required]="control.config.showlivingwith > 1" /><app-living-with-options></app-living-with-options>
+                    <input type="text" appAllowInput [validPersian]="true" maxLength="50" class="form-control" list="livingwithOptions" name="livingwith" [(ngModel)]="reg.livingwith" [required]="control.config.showlivingwith > 1" /><app-living-with-options></app-living-with-options>
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showbirthseq > 0">
                     <label><app-star-tag *ngIf="control.config.showbirthseq > 1"></app-star-tag>فرزند چندم خانواده می باشد؟</label>
@@ -338,7 +338,7 @@
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showaddress > 0">
                     <label><app-star-tag *ngIf="control.config.showaddress > 1"></app-star-tag>آدرس منزل</label>
-                    <input type="text" safe-persian class="form-control" name="address" [(ngModel)]="reg.address" maxlength="100" [required]="control.config.showaddress > 1" />
+                    <input type="text" appAllowInput [validPersian]="true" maxLength="100" class="form-control" name="address" [(ngModel)]="reg.address" [required]="control.config.showaddress > 1" />
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showzip > 0">
                     <label><app-star-tag *ngIf="control.config.showzip > 1"></app-star-tag>کد پستی</label>

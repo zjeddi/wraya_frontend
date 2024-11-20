@@ -10,13 +10,13 @@ import { CommonModule } from '@angular/common';
 import { StarTagComponent } from "../templates/star-tag/star-tag.component";
 import { ButtonPanelComponent } from "../templates/button-panel/button-panel.component";
 import { TitleTextComponent } from "../templates/title-text/title-text.component";
-import { RestrictInputDirective } from './../directives/restrict-input.directive';
 import { NgxImageCompressService } from 'ngx-image-compress';
 import { LivingWithOptionsComponent } from "../templates/living-with-options/living-with-options.component";
 import { AshnayeeOptionsComponent } from "../templates/ashnayee-options/ashnayee-options.component";
 import { FormsModule, NgForm } from '@angular/forms';
 import { IconsModule } from '../templates/icons/icons.module';
 import SignaturePad from "signature_pad";
+import { AllowInputDirective } from '../directives/allow-input.directive';
 
 @Component({
     selector: 'app-reg-application-page',
@@ -24,7 +24,7 @@ import SignaturePad from "signature_pad";
     templateUrl: './reg-application-page.component.html',
     styleUrl: './reg-application-page.component.less',
     providers: [NgxImageCompressService ],
-    imports: [FormsModule, IconsModule, CommonModule, StarTagComponent, ButtonPanelComponent, TitleTextComponent, LivingWithOptionsComponent, AshnayeeOptionsComponent]
+    imports: [FormsModule, IconsModule, CommonModule, StarTagComponent, ButtonPanelComponent, TitleTextComponent, LivingWithOptionsComponent, AshnayeeOptionsComponent, AllowInputDirective]
 })
 export class RegApplicationPageComponent implements OnInit, AfterViewInit {
   @Input() op!: string;

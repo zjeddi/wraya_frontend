@@ -1,4 +1,3 @@
-import { MapLink } from './../models/bootstrap/map-link.model';
 import { BootstrapData } from './../models/bootstrap/bootstrap-data.model';
 import { DeviceType } from './../models/enums/DeviceType';
 import { UtilService } from './util.service';
@@ -55,6 +54,7 @@ export class SessionService {
         btmRow.style.display = btm ? "inline" : "none";
       }
   
+      groupId = (groupId === "-") ? "" : groupId;
       if (groupId) {
         this.groupData.id = groupId;
         this.mapLinks.item2.link = "/firstpage";

@@ -1,7 +1,7 @@
 import { SecurityService } from './security.service';
 import { environment } from '../../environments/environment.dev';
 import { ConstantService } from './constant.service';
-import { Injectable, Input, inject } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AlertBoxComponent } from '../templates/alert-box/alert-box.component';
@@ -11,6 +11,12 @@ import { DomSanitizer, SafeHtml, SafeUrl } from '@angular/platform-browser';
 import { OnlinePaymentComponent } from '../templates/online-payment/online-payment.component';
 import { Router } from '@angular/router';
 
+declare global {
+  interface Window {
+    UtilService: typeof UtilService;
+  }
+}
+    
 @Injectable({
   providedIn: 'root'
 })
@@ -29,6 +35,7 @@ export class UtilService {
   }
   
   addFormF(formId: string) {
+    console.log(formId);
     const formSrc = this.securityService.encode_b64(this.constantService.urls.webformUrl + "?op=add&formID=" + formId.toUpperCase());
     const src = "/frame/" + formSrc + "/6000";
     this.router.navigate([src]);
@@ -262,3 +269,5 @@ export class UtilService {
     return JSON.parse(JSON.stringify(src));
   }
 }
+
+window.UtilService = UtilService;

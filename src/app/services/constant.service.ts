@@ -16,8 +16,8 @@ export class ConstantService {
     regLink: "/reg",
     albumLink: "/album/0",
     contactLink: "/contact/contact",
-    successLink: "/news/0/Honour/0/",
-    fpNewsLink: "/news/0/FPNews/0/"
+    successLink: "/news/0/Honour/0/-",
+    fpNewsLink: "/news/0/FPNews/0/-"
   };
   
   public timeouts = {
@@ -31,7 +31,7 @@ export class ConstantService {
     resourceUri: this.resourceUrlBase + "/rayaSchool",
     iconUri: this.resourceUrlBase + "/rayaSchool/Icon_v1/",
     newsLogoUri: this.resourceUrlBase + "/rayaSchool/Icon_v1/newsLogo/",
-    themeUri: this.resourceUrlBase + "/rayaSchool/themes_v1_343/",
+    themeUri: this.resourceUrlBase + "/rayaSchool/themes_v1_349/",
     textToLogoUri: this.resourceUrlBase + "/services/TextToLogo.aspx",
     authenticationUri: this.webthinkerUri + "/wbutility/AuthenticateUser.aspx",
     webformUrl: this.webthinkerUri +"/wbutility/showForm.aspx",

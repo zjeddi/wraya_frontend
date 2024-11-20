@@ -1,10 +1,8 @@
 import { JobApplication } from './../models/application/job-application.model';
-import { SafePersianDirective } from './../directives/safe-persian.directive';
 import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PageControl } from '../models/common/page-control.model';
 import { ButtonPanelComponent } from "../templates/button-panel/button-panel.component";
-import { RestrictInputDirective } from './../directives/restrict-input.directive';
 import { StarTagComponent } from "../templates/star-tag/star-tag.component";
 import { FormsModule, NgForm } from '@angular/forms';
 import { WebService } from '../services/web.service';
@@ -14,13 +12,14 @@ import { SessionService } from '../services/session.service';
 import { ConstantService } from '../services/constant.service';
 import { NgxImageCompressService } from 'ngx-image-compress';
 import { TitleTextComponent } from "../templates/title-text/title-text.component";
+import { AllowInputDirective } from '../directives/allow-input.directive';
 
 @Component({
     selector: 'app-job-application-page',
     standalone: true,
     templateUrl: './job-application-page.component.html',
     styleUrl: './job-application-page.component.less',
-    imports: [SafePersianDirective, FormsModule, CommonModule, ButtonPanelComponent, StarTagComponent, RestrictInputDirective, TitleTextComponent]
+    imports: [ FormsModule, CommonModule, ButtonPanelComponent, StarTagComponent, TitleTextComponent, AllowInputDirective]
 })
 export class JobApplicationPageComponent implements OnInit {
   @Input() op!: string;

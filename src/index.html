@@ -9,6 +9,14 @@
   <meta http-equiv="Content-Language" content="fa">
   <meta name="author" content="https://www.webthinker.net" />
   <meta name="robots" content="all" />
+  <script>
+    function addFormF(formId) {
+      alert(formId);
+      let utilService = new window.utilService;
+      alert(utilService);
+      utilService.addFormF(formId);
+    }
+  </script>
 </head>
 <body class="pageBody">
   <app-root></app-root>

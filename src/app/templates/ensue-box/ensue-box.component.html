@@ -7,7 +7,7 @@
         <form #ensueForm="ngForm" (submit)="submitEnsue(ensueForm)" class="form-inline">
             <div class="form-group d-flex flex-row align-items-center flex-wrap">
                 <label>کد رهگيری</label><br />
-                <input type="text" restrict-input="^[A-Z0-9]*$" class="form-control eobj" required name="code" [(ngModel)]="code" autocomplete="off" />
+                <input type="text" appAllowInput [allowNumber]="true" [allowLetter]="true" maxlength="20"  class="form-control eobj" required name="code" [(ngModel)]="code" autocomplete="off" />
             </div>
             <br />
             <button class="btn btn-primary" type="submit" (disabled)="errortries > 4">  ارسال  </button>

@@ -8,13 +8,14 @@ import { IconsModule } from './../icons/icons.module';
 import { NgbModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ChangePasswordComponent } from './change-password/change-password.component';
 import { ConstantService } from '../../services/constant.service';
+import { AllowInputDirective } from '../../directives/allow-input.directive';
 
 @Component({
     selector: 'app-login-bar',
     standalone: true,
     templateUrl: './login-bar.component.html',
     styleUrl: './login-bar.component.less',
-    imports: [CommonModule, FormsModule, IconsModule, NgbModule]
+    imports: [CommonModule, FormsModule, IconsModule, NgbModule, AllowInputDirective]
 })
 export class LoginBarComponent {
 

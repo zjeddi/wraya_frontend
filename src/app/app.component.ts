@@ -26,8 +26,7 @@ import { FormsModule } from '@angular/forms';
     standalone: true,
     templateUrl: './app.component.html',
     styles: ``,
-    imports: [CommonModule, FormsModule, RouterOutlet, SocialLinksComponent, RowItemsComponent, MenuBarComponent,
-    LoginBarComponent, PageHeaderComponent, SideItemsComponent]
+    imports: [CommonModule, FormsModule, RouterOutlet, SocialLinksComponent, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent]
 })
 export class AppComponent implements OnInit, AfterViewInit {
   
