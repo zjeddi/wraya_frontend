@@ -17,6 +17,7 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { IconsModule } from '../templates/icons/icons.module';
 import SignaturePad from "signature_pad";
 import { AllowInputDirective } from '../directives/allow-input.directive';
+import { SafePersianDirective } from '../directives/safe-persian.directive';
 
 @Component({
     selector: 'app-reg-application-page',
@@ -24,7 +25,7 @@ import { AllowInputDirective } from '../directives/allow-input.directive';
     templateUrl: './reg-application-page.component.html',
     styleUrl: './reg-application-page.component.less',
     providers: [NgxImageCompressService ],
-    imports: [FormsModule, IconsModule, CommonModule, StarTagComponent, ButtonPanelComponent, TitleTextComponent, LivingWithOptionsComponent, AshnayeeOptionsComponent, AllowInputDirective]
+    imports: [FormsModule, IconsModule, CommonModule, StarTagComponent, ButtonPanelComponent, TitleTextComponent, LivingWithOptionsComponent, AshnayeeOptionsComponent, AllowInputDirective, SafePersianDirective]
 })
 export class RegApplicationPageComponent implements OnInit, AfterViewInit {
   @Input() op!: string;

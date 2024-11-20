@@ -16,7 +16,6 @@ export class AllowInputDirective {
     this.renderer.setAttribute(textbox, 'maxlength', this.maxLength);
 }
 
-
   @Input() maxLength!: string;
   @Input() allowNumber!: boolean;
   @Input() allowLetter!: boolean;
@@ -24,7 +23,6 @@ export class AllowInputDirective {
   @Input() allowCapitalLetter!: boolean;
   @Input() allowSpecialCharacter!: string;
   @Input() toUpperCase!: boolean;
-  @Input() validPersian!: boolean;
 
   @Input() itemMaxLength!: number;
   @Input() separator!: string;
@@ -63,8 +61,6 @@ export class AllowInputDirective {
     let target = e.target as HTMLInputElement;
     if (this.toUpperCase) {
       target.value = target.value.toUpperCase();
-    } else if (this.validPersian) {
-      target.value = target.value.replace(/ک/g, 'ك').replace(/ی/g, 'ي');
     }
   }
 }

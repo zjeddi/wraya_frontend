@@ -10,9 +10,9 @@
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <label><app-star-tag></app-star-tag>نام</label>
-                    <input type="text" appAllowInput [validPersian]="true" maxLength="25" class="form-control" name="uname" [(ngModel)]="japp.name" required />
+                    <input type="text" appSafePersian maxlength="25" class="form-control" name="uname" [(ngModel)]="japp.name" required />
                     <label><app-star-tag></app-star-tag>نام خانوادگي</label>
-                    <input type="text" appAllowInput [validPersian]="true" maxLength="25" class="form-control" name="family" [(ngModel)]="japp.family" required />
+                    <input type="text" appSafePersian maxlength="25" class="form-control" name="family" [(ngModel)]="japp.family" required />
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <label><app-star-tag></app-star-tag>کد ملی</label>
@@ -58,7 +58,7 @@
             <div class="card-body FamilyDiv">
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <label><app-star-tag></app-star-tag>نام پدر</label>
-                    <input appAllowInput [validPersian]="true" maxLength="25" class="form-control" type="text" name="fname" [(ngModel)]="japp.fname" required />
+                    <input appSafePersian maxlength="25" class="form-control" type="text" name="fname" [(ngModel)]="japp.fname" required />
                     <label>تحصيلات پدر</label>
                     <select class="form-control form-select" name="fedu" [(ngModel)]="japp.fedu">
                         <option></option>
@@ -76,7 +76,7 @@
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <label><app-star-tag></app-star-tag>نام و فاميلی مادر</label>
-                    <input appAllowInput [validPersian]="true" maxLength="50" class="form-control" type="text" name="mname" [(ngModel)]="japp.mname" required />
+                    <input appSafePersian maxlength="50" class="form-control" type="text" name="mname" [(ngModel)]="japp.mname" required />
                     <label>تحصيلات مادر</label>
                     <select class="form-control form-select" name="medu" [(ngModel)]="japp.medu">
                         <option></option>
@@ -90,14 +90,14 @@
                         <option>فوق دکترا</option>
                     </select>
                     <label>شغل مادر</label>
-                    <input appAllowInput [validPersian]="true" maxLength="25" class="form-control" type="text" name="mjob" [(ngModel)]="japp.mjob" />
+                    <input appSafePersian maxlength="25" class="form-control" type="text" name="mjob" [(ngModel)]="japp.mjob" />
                 </div>
                 <div class="form-group">
                     <label>متاهل</label><input type="checkbox" name="mariage" [(ngModel)]="japp.mariage" />
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="japp.mariage">
                     <label>نام و فاميلی همسر</label>
-                    <input appAllowInput [validPersian]="true" maxLength="25" class="form-control" type="text" name="spname" [(ngModel)]="japp.spname" />
+                    <input appSafePersian maxlength="25" class="form-control" type="text" name="spname" [(ngModel)]="japp.spname" />
                     <label>تحصيلات همسر</label>
                     <select class="form-control form-select" name="spedu" [(ngModel)]="japp.spedu">
                         <option></option>
@@ -111,7 +111,7 @@
                         <option>فوق دکترا</option>
                     </select>
                     <label>شغل همسر</label>
-                    <input appAllowInput [validPersian]="true" maxLength="25" class="form-control" type="text" name="spjob" [(ngModel)]="japp.spjob" />
+                    <input appSafePersian maxlength="25" class="form-control" type="text" name="spjob" [(ngModel)]="japp.spjob" />
                 </div>
             </div>
         </div>
@@ -152,7 +152,7 @@
                 </div>
                 <div class="form-group">
                     <label style="width:100%">در صورت تمايل به تدريس، کدام درسها و پايه ها را مهارت داريد؟</label>
-                    <textarea appAllowInput [validPersian]="true" maxLength="200" class="form-control" name="lessoninterest" [(ngModel)]="japp.lessoninterest" cols="50" rows="3"></textarea>
+                    <textarea appSafePersian maxLength="500" class="form-control" name="lessoninterest" [(ngModel)]="japp.lessoninterest" cols="50" rows="3"></textarea>
                 </div>
                 <div class="form-group">
                     <label style="width:140px">حقوق درخواستی (ريال)</label>
@@ -164,7 +164,7 @@
                 </div>
                 <div class="form-group">
                     <label style="width:100%"><app-star-tag></app-star-tag>شرح سوابق (نوع و محل خدمت، مدت زمان فعاليت، علت ترک کار)</label>
-                    <textarea class="form-control" appAllowInput [validPersian]="true" maxLength="500" name="previouswork" [(ngModel)]="japp.previouswork" cols="60" rows="5" required></textarea>
+                    <textarea class="form-control" appSafePersian maxlength="500" name="previouswork" [(ngModel)]="japp.previouswork" cols="60" rows="5" required></textarea>
                 </div>
             </div>
         </div>
@@ -188,7 +188,7 @@
                                 <input class="form-control" type="text" name="diploma" [(ngModel)]="japp.diploma" maxlength="25" />
                             </td>
                             <td>
-                                <input appAllowInput [validPersian]="true" maxLength="50" class="form-control" type="text" name="diplomaplace" [(ngModel)]="japp.diplomaplace" />
+                                <input appSafePersian maxlength="50" class="form-control" type="text" name="diplomaplace" [(ngModel)]="japp.diplomaplace" />
                             </td>
                             <td>
                                 <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="diplomayear" [(ngModel)]="japp.diplomayear" />
@@ -203,7 +203,7 @@
                                 <input class="form-control" type="text" name="ad" [(ngModel)]="japp.ad" maxlength="25" />
                             </td>
                             <td>
-                                <input appAllowInput [validPersian]="true" maxLength="50" class="form-control" type="text" name="adplace" [(ngModel)]="japp.adplace" />
+                                <input appSafePersian maxlength="50" class="form-control" type="text" name="adplace" [(ngModel)]="japp.adplace" />
                             </td>
                             <td>
                                 <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="adyear" [(ngModel)]="japp.adyear" />
@@ -218,7 +218,7 @@
                                 <input class="form-control" type="text" name="bs" [(ngModel)]="japp.bs" maxlength="25" />
                             </td>
                             <td>
-                                <input appAllowInput [validPersian]="true" maxLength="50" class="form-control" type="text" name="bsplace" [(ngModel)]="japp.bsplace" />
+                                <input appSafePersian maxlength="50" class="form-control" type="text" name="bsplace" [(ngModel)]="japp.bsplace" />
                             </td>
                             <td>
                                 <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="bsyear" [(ngModel)]="japp.bsyear" />
@@ -233,7 +233,7 @@
                                 <input class="form-control" type="text" name="ms" [(ngModel)]="japp.ms" maxlength="25" />
                             </td>
                             <td>
-                                <input appAllowInput [validPersian]="true" maxLength="50" class="form-control" type="text" name="msplace" [(ngModel)]="japp.msplace" />
+                                <input appSafePersian maxlength="50" class="form-control" type="text" name="msplace" [(ngModel)]="japp.msplace" />
                             </td>
                             <td>
                                 <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="msyear" [(ngModel)]="japp.msyear" />
@@ -248,7 +248,7 @@
                                 <input class="form-control" type="text" name="phd" [(ngModel)]="japp.phd" maxlength="25" />
                             </td>
                             <td>
-                                <input appAllowInput [validPersian]="true" maxLength="50" class="form-control" type="text" name="phdplace" [(ngModel)]="japp.phdplace" />
+                                <input appSafePersian maxlength="50" class="form-control" type="text" name="phdplace" [(ngModel)]="japp.phdplace" />
                             </td>
                             <td>
                                 <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="phdyear" [(ngModel)]="japp.phdyear" />
@@ -302,11 +302,11 @@
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <label>مدرک يا دوره های زبان انگليسی</label>
-                    <textarea appAllowInput [validPersian]="true" maxLength="100" class="form-control" name="engdegree" [(ngModel)]="japp.engdegree" cols="20" rows="3"></textarea>
+                    <textarea appSafePersian maxlength="100" class="form-control" name="engdegree" [(ngModel)]="japp.engdegree" cols="20" rows="3"></textarea>
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <label>آشنايی با ديگر زبانها؟</label>
-                    <textarea appAllowInput [validPersian]="true" maxLength="200" class="form-control" name="otherlangs" [(ngModel)]="japp.otherlangs" cols="20" rows="3"></textarea>
+                    <textarea appSafePersian maxlength="200" class="form-control" name="otherlangs" [(ngModel)]="japp.otherlangs" cols="20" rows="3"></textarea>
                 </div>
             </div>
         </div>
@@ -364,23 +364,23 @@
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <label>تاليف</label>
-                    <input appAllowInput [validPersian]="true" maxLength="100" class="form-control" type="text" name="compilationactivity" [(ngModel)]="japp.compilationactivity" />
+                    <input appSafePersian maxlength="100" class="form-control" type="text" name="compilationactivity" [(ngModel)]="japp.compilationactivity" />
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <label>ترجمه</label>
-                    <input appAllowInput [validPersian]="true" maxLength="100" class="form-control" type="text" name="translateactivity" [(ngModel)]="japp.translateactivity" />
+                    <input appSafePersian maxlength="100" class="form-control" type="text" name="translateactivity" [(ngModel)]="japp.translateactivity" />
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <label>ورزشی</label>
-                    <input appAllowInput [validPersian]="true" maxLength="100" class="form-control" type="text" name="sportactivity" [(ngModel)]="japp.sportactivity" />
+                    <input appSafePersian maxlength="100" class="form-control" type="text" name="sportactivity" [(ngModel)]="japp.sportactivity" />
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <label>هنری</label>
-                    <input appAllowInput [validPersian]="true" maxLength="100" class="form-control" type="text" name="artactivity" [(ngModel)]="japp.artactivity" />
+                    <input appSafePersian maxlength="100" class="form-control" type="text" name="artactivity" [(ngModel)]="japp.artactivity" />
                 </div>
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <label>ديگر فعاليتها</label>
-                    <input appAllowInput [validPersian]="true" maxLength="100" class="form-control" type="text" name="otheractivity" [(ngModel)]="japp.otheractivity" />
+                    <input appSafePersian maxlength="100" class="form-control" type="text" name="otheractivity" [(ngModel)]="japp.otheractivity" />
                 </div>
             </div>
         </div>
