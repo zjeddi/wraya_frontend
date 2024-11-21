@@ -37,6 +37,7 @@ export class ReportPageComponent implements OnChanges, AfterViewInit {
     this.screenmode = this.deviceService.screenMode;
     this.reports = [];
 
+    this.control.itemsreceived = false;
     if (this.type === "R") this.control.msg = "ليست گزارشهای سالانه";
     else if (this.type === "M") this.control.msg = "ليست گزارشهای ماهانه";
     else if (this.type === "MT") this.control.msg = "ليست گزارشهای تجمعی ماهانه";
@@ -47,6 +48,7 @@ export class ReportPageComponent implements OnChanges, AfterViewInit {
     this.control.msgtype = "text-info";
 
     let response = await this.webService.getReports(this.type);
+    this.control.itemsreceived = true;
     if (response.entity) {
       let pdata = response.entity;
 
@@ -59,7 +61,6 @@ export class ReportPageComponent implements OnChanges, AfterViewInit {
         this.reports.push(year);
       }
 
-      this.control.itemsreceived = true;
     } else {
       this.utilService.modalAlert(response.message, "danger", false);
     }

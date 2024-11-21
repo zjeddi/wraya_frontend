@@ -1,4 +1,3 @@
-import { UtilService } from './services/util.service';
 import { SocialLinks } from './models/social-links.model';
 import { SecurityService } from './services/security.service';
 import { SessionService } from './services/session.service';
@@ -20,12 +19,13 @@ import { LoginBarComponent } from "./templates/login-bar/login-bar.component";
 import { PageHeaderComponent } from "./templates/page-header/page-header.component";
 import { SideItemsComponent } from "./templates/side-items/side-items.component";
 import { FormsModule } from '@angular/forms';
+import { SpinnerService } from './services/spinner.service';
 
 @Component({
     selector: 'app-root',
     standalone: true,
     templateUrl: './app.component.html',
-    styles: ``,
+    styleUrl: './app.component.less',
     imports: [CommonModule, FormsModule, RouterOutlet, SocialLinksComponent, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent]
 })
 export class AppComponent implements OnInit, AfterViewInit {
@@ -38,7 +38,7 @@ export class AppComponent implements OnInit, AfterViewInit {
   loading = false;
 
   constructor(private router: Router,
-    private utilService: UtilService,
+    public spinnerService: SpinnerService,
     private seoService: SeoService, 
     private devicdService: DeviceService,
     private securityService: SecurityService,

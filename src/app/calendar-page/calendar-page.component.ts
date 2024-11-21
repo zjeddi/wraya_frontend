@@ -39,6 +39,7 @@ export class CalendarPageComponent implements OnInit, AfterViewInit {
     this.screenmode = this.deviceService.screenMode;
 
     let response = await this.webService.getCalendar();
+    this.control.itemsreceived = true;
     if (response.entity) {
         this.calendar.months = [];
         const clndr = response.entity;
@@ -58,7 +59,6 @@ export class CalendarPageComponent implements OnInit, AfterViewInit {
             }
             this.calendar.months.push(mitem);
         }
-        this.control.itemsreceived = true;
     } else {
       this.utilService.modalAlert(response.message, "danger", false);
     }

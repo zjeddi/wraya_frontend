@@ -21,6 +21,7 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
   @Input() tid: string = "";
   @Input() tindex: number = 0;
   @Input() page: number = 0;
+  itemsreceived: boolean = false;
   paging: PaginationData = new PaginationData();
   contents: Array<any> = [];
 
@@ -30,9 +31,12 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
     private sessionService: SessionService) { }
 
   async ngOnChanges() {
+    this.contents = [];
+    this.itemsreceived = false;
     let response = (this.tid.length > 1) ? await this.webService.getGroupContents(this.tid, this.tindex, this.type, this.page) : 
                                 await this.webService.getContents(this.type, this.page);
   
+    this.itemsreceived = true;
     if (response.entity) {
       let pdata = response.entity;
       this.contents = [];

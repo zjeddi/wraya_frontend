@@ -16,6 +16,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 export class ContentPageComponent implements OnChanges, AfterViewInit {
   content: any = {};
+  itemsreceived: boolean = false;
   @Input() id: string = "";
   @Input() tid: string = "";
   TCRate: object = { CID: "", CType: "", CRate: 0, beenRated: false };
@@ -26,7 +27,9 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
     private utilService: UtilService) { }
 
   async ngOnChanges() {
+    this.itemsreceived = false;
     let response = await this.webService.getContent(this.tid, this.id);
+    this.itemsreceived = true;
     if (response.entity) {
         let jsonData = response.entity;
         var crate = 0;

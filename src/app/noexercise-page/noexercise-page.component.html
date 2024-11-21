@@ -1,4 +1,4 @@
-<div class="UserExercises">
+<div class="UserExercises" *ngIf="control.itemsreceived">
     @if (noexercise.length > 0) {
         <app-title-text [info]="control"></app-title-text>
         <table class="table">

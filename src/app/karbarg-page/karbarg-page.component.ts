@@ -33,12 +33,15 @@ export class KarbargPageComponent {
   ) { }
 
   async onNgInit() {
+    this.report = [];
+    this.control.itemsreceived = false;
     this.wt = this.authService.user.token;
     this.screenmode = this.deviceService.screenMode;
     this.control.msg = "گزارش روزانه";
     this.control.msgtype = "text-info";
 
     let response = await this.webService.getKarbargs();
+    this.control.itemsreceived = true;
     if (response.entity) {
         let pdata = response.entity;
 
@@ -47,7 +50,6 @@ export class KarbargPageComponent {
           this.report.push(month);
         }
 
-        this.control.itemsreceived = true;
     } else {
       this.utilService.modalAlert(response.message, "danger", false);
     }

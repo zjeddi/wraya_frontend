@@ -50,7 +50,12 @@
                                             <!-- -->
                                         </div>
                                         <div id="CTD" runat="server" class="centerTDBody">
-                                            <router-outlet></router-outlet>
+                                            <router-outlet>
+                                                <div *ngIf="spinnerService.visibility | async" class="Spinner">
+                                                    <div class="SpinnerLoading">
+                                                    </div>
+                                                </div>
+                                            </router-outlet>
                                         </div>
                                         <div class="centerTDBtm">
                                             <!-- -->

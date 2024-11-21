@@ -36,7 +36,11 @@ export class MessagesPageComponent implements OnInit, AfterViewInit {
   }
 
   async ngOnInit() {
+    this.control.itemsreceived = false;
+    this.control.msg = "";
+    this.messages = [];
     let response = await this.webService.getMessages();
+    this.control.itemsreceived = true;
     if (response.entity) {
         let pdata = response.entity;
 
@@ -51,7 +55,6 @@ export class MessagesPageComponent implements OnInit, AfterViewInit {
           msg.visited = (msg.operation === 1);
           this.messages.push(msg);
         }
-        this.control.itemsreceived = true;
     } else {
       this.utilService.modalAlert(response.message, "danger", false);
     }

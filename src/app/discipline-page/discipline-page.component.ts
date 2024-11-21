@@ -30,6 +30,8 @@ export class DisciplinePageComponent implements OnChanges, AfterViewInit {
   ) { }
 
   async ngOnChanges() {
+    this.disipline = [];
+    this.control.itemsreceived = false;
     if (this.type === "0") this.control.msg = "ليست غيبت ها";
     else if (this.type === "1") this.control.msg = "ليست تاخير ها";
     else if (this.type === "2") this.control.msg = "موارد بی نظمی در کلاس";
@@ -40,9 +42,9 @@ export class DisciplinePageComponent implements OnChanges, AfterViewInit {
     this.control.msgtype = "text-primary";
 
     let response = await this.webService.getDisiplineReports(this.type);
+    this.control.itemsreceived = true;
     if (response.entity) {
       this.disipline = response.entity;
-      this.control.itemsreceived = true;
     } else {
       this.utilService.modalAlert(response.message, "danger", false);
     }

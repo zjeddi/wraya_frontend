@@ -1,4 +1,4 @@
-<div>
+<div *ngIf="control.itemsreceived">
     <app-title-text [info]="control"></app-title-text>
     @if (report.length > 0) {
         <ul ngbNav #nav="ngbNav" (activeId)="1" class="nav-tabs">

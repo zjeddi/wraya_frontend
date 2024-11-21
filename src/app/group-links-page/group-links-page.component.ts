@@ -25,12 +25,14 @@ export class GroupLinksPageComponent implements OnChanges {
     private webService: WebService) { }
 
   async ngOnChanges() {
+    this.control.itemsreceived = false;
     this.sessionService.setPageVisibleColumns(false, false, false, true, false, false, true, this.tid);
     this.control.msgtype = "info";
     this.control.msg = this.fgroup;
 
     this.items = [];
     let response = await this.webService.getGroupLinks(this.tid, this.egroup);
+    this.control.itemsreceived = true;
     if (response.entity) {
         const pdata = response.entity;
         for (let i = 0; i < pdata.length; i++) {

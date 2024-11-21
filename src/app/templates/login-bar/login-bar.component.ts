@@ -40,11 +40,12 @@ export class LoginBarComponent {
       const result = await this.authService.login(this.user.uname, this.user.pass);
       if (result) {
         const greeting = this.authService.user.name + " " + this.authService.user.family + " خوش آمديد";
+        this.toggleFormVisible();
         this.utilService.modalAlert(greeting, "success", false);
         this.user.uname = "";
         this.user.pass = "";
-        this.toggleFormVisible();
       } else {
+        this.toggleFormVisible();
         this.utilService.modalAlert(this.constantService.messages.wrongLogin, "danger", false);
       }
     }

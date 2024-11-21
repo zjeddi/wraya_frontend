@@ -11,12 +11,6 @@ import { DomSanitizer, SafeHtml, SafeUrl } from '@angular/platform-browser';
 import { OnlinePaymentComponent } from '../templates/online-payment/online-payment.component';
 import { Router } from '@angular/router';
 
-declare global {
-  interface Window {
-    UtilService: typeof UtilService;
-  }
-}
-    
 @Injectable({
   providedIn: 'root'
 })
@@ -27,7 +21,14 @@ export class UtilService {
   constructor(private router: Router,
     private sanitizer: DomSanitizer,
     private constantService: ConstantService,
-    private securityService: SecurityService) { }
+    private securityService: SecurityService) { 
+      const exportFunctions = {
+        addFormF: this.addFormF.bind(this),
+        editFormF: this.editFormF.bind(this),
+        showFormF: this.showFormF.bind(this)
+      };
+      //window["ngLib"]["utilService"] = exportFunctions;
+    }
 
   public handleError(error: HttpErrorResponse) {
     return;
@@ -269,5 +270,3 @@ export class UtilService {
     return JSON.parse(JSON.stringify(src));
   }
 }
-
-window.UtilService = UtilService;
