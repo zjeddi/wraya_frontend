@@ -5,13 +5,14 @@ import { SessionService } from '../services/session.service';
 import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { IconsModule } from '../templates/icons/icons.module';
 
 @Component({
   selector: 'app-content-page',
   standalone: true,
-  imports: [CommonModule, NgbModule],
+  imports: [CommonModule, NgbModule, IconsModule],
   templateUrl: './content-page.component.html',
-  styles: ``
+  styleUrl: './content-page.component.less'
 })
 
 export class ContentPageComponent implements OnChanges, AfterViewInit {

@@ -76,9 +76,9 @@ export class VoteBoxComponent {
         if (i < this.vote.answers.length) {
           let option = this.vote.answers[i];
           if (option) {
-            const val = parseInt(pdata[i]);
+            const val = pdata[i] + "%";
             htm += "<tr style='vertical-align:top'><td style='width:50%'>" + option + "<small></td>";
-            htm += "<td><div class='progress'><div class='progress-bar bg-warning' role='progressbar' style='width: " + val + "%' aria-valuenow='" + val + "' aria-valuemin='0' aria-valuemax='100'>" + val + "%</div></td></tr>";
+            htm += "<td><div class='progress'><div class='progress-bar bg-warning' style='width:" + val + "'>" + val + "</div></td></tr>";
           }
         }
       };

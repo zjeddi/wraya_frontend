@@ -91,7 +91,7 @@ export class UtilService {
   async modalHtm(title: string, htm: string, _scrollable: boolean, _size: string) {
 		const modalRef = await this.modalService.open(AlertHtmComponent, { scrollable: _scrollable,  size: _size });
 		modalRef.componentInstance.title = title;
-		modalRef.componentInstance.htm = htm;
+		modalRef.componentInstance.htm = this.getSafeHtm(htm);
   };
 
   async modalUrl(title: string, url: string, _size: string) {

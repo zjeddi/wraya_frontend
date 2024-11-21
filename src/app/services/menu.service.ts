@@ -1,3 +1,4 @@
+import { DisableRightClickDirective } from './../directives/disable-right-click.directive';
 import { Injectable } from '@angular/core';
 import { DeviceService } from './device.service';
 import { MenuItemData } from '../models/bootstrap/menu-item-data.model';
@@ -111,10 +112,6 @@ export class MenuService {
     for (let i = 0; i < menus.length; i++) {
       let menu = menus[i];
 
-      if (menu.link === "#") {
-          menu.link = "";
-      }
-
       for (let j = 0; j < menu.submenus.length; j++) {
           let subm = menu.submenus[j];
 
@@ -178,15 +175,18 @@ export class MenuService {
   }
 
   private setMenuDisplaySettings(item: any) {
-    item.ispublic = ((item.setting & 1) === 1);
-    if (this.deviceService.screenMode === ScreenMode.EXTRA_SMALL) {
-        item.display = ((item.setting & 2) === 2);
-    }
-    else if (this.deviceService.screenMode === ScreenMode.SMALL) {
-        item.display = ((item.setting & 4) === 4);
-    }
-    else {
-        item.display = true;
+    item.display = false;
+    if (item.title) {
+      item.ispublic = ((item.setting & 1) === 1);
+      if (this.deviceService.screenMode === ScreenMode.EXTRA_SMALL) {
+          item.display = ((item.setting & 2) === 2);
+      }
+      else if (this.deviceService.screenMode === ScreenMode.SMALL) {
+          item.display = ((item.setting & 4) === 4);
+      }
+      else {
+          item.display = true;
+      }
     }
   }
 }
