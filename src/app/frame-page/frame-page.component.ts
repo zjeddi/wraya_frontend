@@ -1,3 +1,4 @@
+import { ConstantService } from './../services/constant.service';
 import { UtilService } from './../services/util.service';
 import { SecurityService } from '../services/security.service';
 import { Component, Input, OnChanges } from '@angular/core';
@@ -13,17 +14,23 @@ import { SessionService } from '../services/session.service';
 })
 export class FramePageComponent implements OnChanges{
   @Input() src: string = "";
+  @Input() type: string = "";
+  @Input() op: string = "";
+  @Input() id: string = "";
   @Input() height: number = 0;
   safeUrl!: SafeUrl;
 
   constructor (private securityService: SecurityService,
+    private constantService: ConstantService,
     private utilService: UtilService,
     private sessionService: SessionService) { }
 
   ngOnChanges() {
     this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
-    let url = window.decodeURIComponent(this.src);
-    url = this.securityService.decode_b64(url);
+    let url = "";
+    if (this.type === "form") {
+      url = this.constantService.urls.webformUrl + "?op=" + this.op + "&formID=" + this.id;
+    }
     this.safeUrl = this.utilService.getSafeUrl(url);
   }
 }

@@ -119,7 +119,7 @@ export const routes: Routes = [
         path: "group/album/:tindex/:title/:group/:page/:tid",
         component: GroupAlbumPageComponent
     }, {
-        path: "frame/:src/:height",
+        path: "frame/:type/:op/:id/:height",
         component: FramePageComponent
     }
 ];

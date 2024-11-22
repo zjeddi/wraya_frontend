@@ -7,7 +7,6 @@ export const HttpLoadStatusInterceptor: HttpInterceptorFn = (req, next) => {
   let spinnerService = inject(SpinnerService);
   spinnerService.show();
   return next(req).pipe(tap((event: HttpEvent<any>) => {
-    console.log(event);
         if (event instanceof HttpResponse) {
             spinnerService.hide();
         }

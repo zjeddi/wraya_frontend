@@ -11,6 +11,10 @@ import { DomSanitizer, SafeHtml, SafeUrl } from '@angular/platform-browser';
 import { OnlinePaymentComponent } from '../templates/online-payment/online-payment.component';
 import { Router } from '@angular/router';
 
+declare global {
+  interface Window { UtilService: UtilService; }
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -27,7 +31,10 @@ export class UtilService {
         editFormF: this.editFormF.bind(this),
         showFormF: this.showFormF.bind(this)
       };
-      //window["ngLib"]["utilService"] = exportFunctions;
+
+      window.UtilService = this;
+      //let ngLibName: any = "ngLib";
+      //window[ngLibName]["UtilService"] = exportFunctions;
     }
 
   public handleError(error: HttpErrorResponse) {
@@ -36,9 +43,7 @@ export class UtilService {
   }
   
   addFormF(formId: string) {
-    console.log(formId);
-    const formSrc = this.securityService.encode_b64(this.constantService.urls.webformUrl + "?op=add&formID=" + formId.toUpperCase());
-    const src = "/frame/" + formSrc + "/6000";
+    const src = "/frame/form/add/" + formId + "/6000";
     this.router.navigate([src]);
   }
 
