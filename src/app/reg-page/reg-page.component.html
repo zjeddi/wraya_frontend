@@ -4,5 +4,5 @@
         <button *ngIf="ensueType" class="btn btn-lg btn-primary" (click)="regEnsue()"> پيگيری با کد رهگيری </button>
     </div>
     <div *ngIf="ensueType" class="groupsRowSeperator"></div>
-    <div [innerHTML]="context"></div>
+    <app-htm-box [context]="context"></app-htm-box>
 </div>

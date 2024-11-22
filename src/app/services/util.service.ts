@@ -7,7 +7,6 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { AlertBoxComponent } from '../templates/alert-box/alert-box.component';
 import { AlertHtmComponent } from '../templates/alert-htm/alert-htm.component';
 import { AlertUrlComponent } from '../templates/alert-url/alert-url.component';
-import { DomSanitizer, SafeHtml, SafeUrl } from '@angular/platform-browser';
 import { OnlinePaymentComponent } from '../templates/online-payment/online-payment.component';
 import { Router } from '@angular/router';
 
@@ -23,7 +22,6 @@ export class UtilService {
 	private modalService = inject(NgbModal);
   
   constructor(private router: Router,
-    private sanitizer: DomSanitizer,
     private constantService: ConstantService,
     private securityService: SecurityService) { 
       const exportFunctions = {
@@ -96,13 +94,13 @@ export class UtilService {
   async modalHtm(title: string, htm: string, _scrollable: boolean, _size: string) {
 		const modalRef = await this.modalService.open(AlertHtmComponent, { scrollable: _scrollable,  size: _size });
 		modalRef.componentInstance.title = title;
-		modalRef.componentInstance.htm = this.getSafeHtm(htm);
+		modalRef.componentInstance.htm = this.securityService.getSafeHtm(htm);
   };
 
   async modalUrl(title: string, url: string, _size: string) {
 		const modalRef = await this.modalService.open(AlertUrlComponent, { size: _size });
     modalRef.componentInstance.title = title;
-    modalRef.componentInstance.url = this.getSafeUrl(url);
+    modalRef.componentInstance.url = this.securityService.getSafeUrl(url);
   };
 
   async alertSuccess() {
@@ -145,14 +143,6 @@ export class UtilService {
 
   getFilePath(fpath: string) {
     return environment.apiPathRoot + fpath;
-  }
-
-  getSafeHtm(htm: string): SafeHtml {
-    return this.sanitizer.bypassSecurityTrustHtml(htm);
-  }
-
-  getSafeUrl(url: string): SafeUrl {
-    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
   }
 
   getAttachmentIcon(fname: string) {

@@ -1,5 +1,4 @@
 import { ConstantService } from './../services/constant.service';
-import { UtilService } from './../services/util.service';
 import { SecurityService } from '../services/security.service';
 import { Component, Input, OnChanges } from '@angular/core';
 import { SafeUrl } from '@angular/platform-browser';
@@ -22,7 +21,6 @@ export class FramePageComponent implements OnChanges{
 
   constructor (private securityService: SecurityService,
     private constantService: ConstantService,
-    private utilService: UtilService,
     private sessionService: SessionService) { }
 
   ngOnChanges() {
@@ -31,6 +29,6 @@ export class FramePageComponent implements OnChanges{
     if (this.type === "form") {
       url = this.constantService.urls.webformUrl + "?op=" + this.op + "&formID=" + this.id;
     }
-    this.safeUrl = this.utilService.getSafeUrl(url);
+    this.safeUrl = this.securityService.getSafeUrl(url);
   }
 }

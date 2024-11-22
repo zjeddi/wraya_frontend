@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { DomSanitizer, SafeHtml, SafeUrl } from '@angular/platform-browser';
 
 @Injectable({
   providedIn: 'root'
@@ -8,7 +9,15 @@ export class SecurityService {
 
   private _keyStr: string = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
 
-  constructor() { }
+  constructor(private sanitizer: DomSanitizer) { }
+
+  getSafeHtm(htm: string): SafeHtml {
+    return this.sanitizer.bypassSecurityTrustHtml(htm);
+  }
+
+  getSafeUrl(url: string): SafeUrl {
+    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
+  }
 
   strength(passwd: string) {
     let intScore : number = 0;

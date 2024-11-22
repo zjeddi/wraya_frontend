@@ -3,14 +3,14 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { DeviceService } from '../services/device.service';
 import { SessionService } from '../services/session.service';
-import { UtilService } from '../services/util.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EnsueBoxComponent } from '../templates/ensue-box/ensue-box.component';
+import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 
 @Component({
   selector: 'app-japp-page',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, HtmBoxComponent],
   templateUrl: './japp-page.component.html',
   styles: ``
 })
@@ -25,7 +25,6 @@ export class JappPageComponent implements OnInit, AfterViewInit {
 
   constructor(private router: Router, 
     private deviceService: DeviceService,
-    private utilService: UtilService,
     private sessionService: SessionService
   ) { }
 

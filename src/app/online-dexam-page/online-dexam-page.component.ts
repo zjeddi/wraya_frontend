@@ -119,7 +119,7 @@ export class OnlineDexamPageComponent implements OnChanges {
         } else {
           this.exam.questionFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile);
         }
-        this.qfileUrl = this.utilService.getSafeUrl(this.exam.questionFile);
+        this.qfileUrl = this.securityService.getSafeUrl(this.exam.questionFile);
 
         this.showOptionsPanel = true;
 

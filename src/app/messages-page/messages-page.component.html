@@ -7,7 +7,7 @@
                     <label> تاريخ : {{msg.edate}}</label>
                 </div>
                 <div class="card-body">
-                    <div [class]="msg.class" [innerHTML]="msg.content"></div>
+                    <app-htm-box [class]="msg.class" [context]="msg.content"></app-htm-box>
                     <br/>
                     <button type="button" class="btn btn-warning btn-sm" style="float: left" *ngIf="msg.deletable" (click)="deleteMessage(msg.id, i)">حذف پيام</button>
                 </div>

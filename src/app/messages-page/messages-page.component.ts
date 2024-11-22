@@ -6,13 +6,14 @@ import { CommonModule } from '@angular/common';
 import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 import { UtilService } from '../services/util.service';
 import { PageControl } from '../models/common/page-control.model';
+import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 
 @Component({
     selector: 'app-messages-page',
     standalone: true,
     templateUrl: './messages-page.component.html',
     styles: `bi { width: 30px; height: 30px; display: inline-block }`,
-    imports: [CommonModule, NoItemFoundComponent]
+    imports: [CommonModule, NoItemFoundComponent, HtmBoxComponent]
 })
 export class MessagesPageComponent implements OnInit, AfterViewInit {
 

@@ -12,7 +12,7 @@
     </div>
     <div *ngIf="content.context || content.file || content.hasImage">
         <div class="groupsRowSeperator"></div>
-        <div id="contextData" [innerHTML]="content.context"></div>
+        <app-htm-box [context]="content.context"></app-htm-box>
         <div *ngIf="(content.file)" class="AttachmentBox">
             <hr />
             <a target="_blank" [href]="content.file">

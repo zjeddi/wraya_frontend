@@ -1,3 +1,5 @@
+import { SafeHtml } from "@angular/platform-browser";
+
 export class Message {
     id: number = 0;
     class: string = "";

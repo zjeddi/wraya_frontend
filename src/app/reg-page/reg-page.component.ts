@@ -1,4 +1,3 @@
-import { UtilService } from './../services/util.service';
 import { AfterViewInit, Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DeviceService } from '../services/device.service';
@@ -6,11 +5,12 @@ import { SessionService } from '../services/session.service';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EnsueBoxComponent } from '../templates/ensue-box/ensue-box.component';
+import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 
 @Component({
   selector: 'app-reg-page',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, HtmBoxComponent],
   templateUrl: './reg-page.component.html',
   styles: ``
 })
@@ -24,7 +24,6 @@ export class RegPageComponent implements OnInit, AfterViewInit {
 
   constructor(private router: Router, 
     private deviceService: DeviceService,
-    private UtilService: UtilService,
     private sessionService: SessionService
   ) { }
 

@@ -6,11 +6,12 @@ import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { IconsModule } from '../templates/icons/icons.module';
+import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 
 @Component({
   selector: 'app-content-page',
   standalone: true,
-  imports: [CommonModule, NgbModule, IconsModule],
+  imports: [CommonModule, NgbModule, IconsModule, HtmBoxComponent],
   templateUrl: './content-page.component.html',
   styleUrl: './content-page.component.less'
 })
@@ -72,7 +73,7 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
         this.content.author = this.utilService.getXmlNodeValue(newsData, "author");
         this.content.date = this.utilService.getXmlNodeValue(newsData, "date");
         this.content.title = this.utilService.getXmlNodeValue(newsData, "title");
-        this.content.context = this.utilService.getSafeHtm(this.utilService.getXmlNodeValue(newsData, "ccontext"));
+        this.content.context = this.utilService.getXmlNodeValue(newsData, "ccontext");
         this.content.file = decodeURIComponent(cfile!);
         this.content.attachmentIcon = this.utilService.getAttachmentIcon(this.content.file);
         if (this.content.file) {

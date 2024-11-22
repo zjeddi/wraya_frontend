@@ -125,7 +125,7 @@ export class OnlineExamPageComponent implements OnChanges {
           this.exam.questionFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile);
         }
 
-        this.qfileUrl = this.utilService.getSafeUrl(this.exam.questionFile);
+        this.qfileUrl = this.securityService.getSafeUrl(this.exam.questionFile);
         const questions = parseInt(pdata.questions);
         const options = parseInt(pdata.options);
         for (let i = 1; i <= questions; i++) {
