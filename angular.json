@@ -32,7 +32,6 @@
             ],
             "styles": [
               "node_modules/bootstrap/dist/css/bootstrap.rtl.min.css",
-              "node_modules/ngx-lightbox/lightbox.css",
               "node_modules/leaflet/dist/leaflet.css",
               "src/styles.less"
             ],

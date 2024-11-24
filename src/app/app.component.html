@@ -13,17 +13,17 @@
     @if (topRowItems.length > 0) {
         <app-row-items [pageItems]="topRowItems" className="PageHeader" id="topRow"></app-row-items>
     }
-    <div class="BakTable">
-        <div class="BakTable2">
-            <div class="BakTable3">
-                <div class="BakTable4">
+    <div class="bakTable">
+        <div class="bakTable2">
+            <div class="bakTable3">
+                <div class="bakTable4">
                     <div class="MapPanelSeperator"></div>
-                    <div class="Table0">
+                    <div class="table0">
                         <div class="PUp">
                         </div>
                         <div class="PBody">
                             <div class="table1">
-                                @if (sessionService.groupData.id) {
+                                @if (sessionService.groupData.id.length > 1) {
                                     <app-page-header [headerText]="sessionService.groupData.ftitle" [group]="true"></app-page-header>
                                 } @else {
                                     <app-page-header [headerText]="sessionService.data.ftitle" [group]="false" [slides]="sessionService.data.hslides"></app-page-header>

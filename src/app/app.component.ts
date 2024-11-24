@@ -1,3 +1,4 @@
+import { UtilService } from './services/util.service';
 import { SocialLinks } from './models/social-links.model';
 import { SecurityService } from './services/security.service';
 import { SessionService } from './services/session.service';
@@ -20,6 +21,8 @@ import { PageHeaderComponent } from "./templates/page-header/page-header.compone
 import { SideItemsComponent } from "./templates/side-items/side-items.component";
 import { FormsModule } from '@angular/forms';
 import { SpinnerService } from './services/spinner.service';
+import { AuthService } from './services/auth.service';
+import { CacheService } from './services/cache.service';
 
 @Component({
     selector: 'app-root',
@@ -40,10 +43,13 @@ export class AppComponent implements OnInit, AfterViewInit {
   constructor(private router: Router,
     public spinnerService: SpinnerService,
     private seoService: SeoService, 
+    private authService: AuthService, 
+    private cacheService: CacheService, 
     private devicdService: DeviceService,
     private securityService: SecurityService,
     private webService: WebService,
     private constantService: ConstantService,
+    private utilService: UtilService,
     public sessionService: SessionService) {
     }
 
@@ -60,6 +66,8 @@ export class AppComponent implements OnInit, AfterViewInit {
 
         this.setRowItemsData();
     }
+
+    this.loadCacheData();
   }
 
   ngAfterViewInit() {
@@ -115,6 +123,16 @@ export class AppComponent implements OnInit, AfterViewInit {
       ico.href = "../T/" + this.bootstrapData.tprefix + "/icon.ico";
 
       head.appendChild(ico);
+    }
+  }
+
+  private loadCacheData() {
+    let user = this.cacheService.getAuthData();
+    if (user && user.uname) {
+      this.authService.user = this.utilService.clone(user);
+      this.authService.authenticated = true;
+    } else if (this.authService.authenticated) {
+      this.authService.logout();
     }
   }
 }

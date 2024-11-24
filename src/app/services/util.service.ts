@@ -24,15 +24,7 @@ export class UtilService {
   constructor(private router: Router,
     private constantService: ConstantService,
     private securityService: SecurityService) { 
-      const exportFunctions = {
-        addFormF: this.addFormF.bind(this),
-        editFormF: this.editFormF.bind(this),
-        showFormF: this.showFormF.bind(this)
-      };
-
       window.UtilService = this;
-      //let ngLibName: any = "ngLib";
-      //window[ngLibName]["UtilService"] = exportFunctions;
     }
 
   public handleError(error: HttpErrorResponse) {
@@ -94,7 +86,7 @@ export class UtilService {
   async modalHtm(title: string, htm: string, _scrollable: boolean, _size: string) {
 		const modalRef = await this.modalService.open(AlertHtmComponent, { scrollable: _scrollable,  size: _size });
 		modalRef.componentInstance.title = title;
-		modalRef.componentInstance.htm = this.securityService.getSafeHtm(htm);
+		modalRef.componentInstance.htm = htm;
   };
 
   async modalUrl(title: string, url: string, _size: string) {

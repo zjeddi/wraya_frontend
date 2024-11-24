@@ -8,11 +8,13 @@ import { AuthService } from '../services/auth.service';
 import { SessionService } from '../services/session.service';
 import { RouterLink } from '@angular/router';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { Lightbox, LightboxModule } from 'ngx-lightbox';
+import { GalleryModule, ImageItem } from 'ng-gallery';
+import { LightboxModule } from 'ng-gallery/lightbox';
+
 @Component({
   selector: 'app-album-page',
   standalone: true,
-  imports: [ CommonModule, NgbModule, LightboxModule, RouterLink ],
+  imports: [ CommonModule, NgbModule, RouterLink, GalleryModule, LightboxModule ],
   templateUrl: './album-page.component.html',
   styles: ``
 })
@@ -20,25 +22,18 @@ export class AlbumPageComponent implements OnChanges {
   @Input() year!: string;
   years: Array<any> = [];
   album: any = { years: [], children: [], loadCat: 1, galleryicon: "", cat: "" };
-  //figures: Array<{image: string, title: string, alt: string, thumbImage: string}> = [];
-  figures: Array<{src: string, caption: string, thumb: string}> = [];
+  figures: Array<any> = [];
 
-  constructor(private lightbox: Lightbox, 
-    public authService: AuthService,
+  constructor(public authService: AuthService,
     private sessionService: SessionService,
     private constantService: ConstantService,
     private cacheService: CacheService,
     private webService: WebService,
-    private utilService: UtilService
-    ) {  }
+    private utilService: UtilService) { }
 
   async ngOnChanges() {
     this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
     await this.loadAlbum();
-  }
-
-  open(index: number) {
-    this.lightbox.open(this.figures, index, {showDownloadButton:true});
   }
 
   async loadAlbum() {
@@ -85,16 +80,16 @@ export class AlbumPageComponent implements OnChanges {
             else {
               for (let j = 0; j < pdata.pics.length; j++) {
                 let pic = pdata.pics[j];
-                let pcaption = pic.title;
-                const psrc = this.utilService.getFilePath(pic.img);
-                const pthumb = this.utilService.getFilePath(pic.simg);
+                let pcaption: string = pic.title;
+                const psrc: string = this.utilService.getFilePath(pic.img);
+                const pthumb: string = this.utilService.getFilePath(pic.simg);
                 if (!pcaption) {
                   pcaption = pic.comment;
                 }
                 else if (pic.comment) {
                   pcaption = pcaption + " : " + pic.comment;
                 }
-                const figure = { "src": psrc, "caption": pcaption, "thumb": pthumb };
+                const figure = new ImageItem({ src: psrc, thumb: pthumb });
                 this.figures.push(figure);
               }
             }

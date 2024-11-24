@@ -3,12 +3,14 @@ import { CommonModule } from '@angular/common';
 import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
-import { Lightbox, LightboxModule } from 'ngx-lightbox';
+import { GalleryModule, ImageItem } from 'ng-gallery';
+import { LightboxModule } from 'ng-gallery/lightbox';
+
 
 @Component({
   selector: 'app-group-album-page',
   standalone: true,
-  imports: [LightboxModule, CommonModule],
+  imports: [ CommonModule, GalleryModule, LightboxModule ],
   templateUrl: './group-album-page.component.html',
   styles: ``
 })
@@ -16,10 +18,9 @@ export class GroupAlbumPageComponent implements OnChanges {
   @Input() tid: string = "";
   @Input() fgroup: string = "";
   @Input() egroup: string = "";
-  items: Array<any> = [];
-  figures: Array<{src: string, caption: string, thumb: string}> = [];
+  figures: Array<any> = [];
 
-  constructor(private lightbox: Lightbox, 
+  constructor(
     private utilService: UtilService,
     private sessionService: SessionService,
     private webService: WebService) { }
@@ -27,7 +28,6 @@ export class GroupAlbumPageComponent implements OnChanges {
   async ngOnChanges() {
     this.figures = [];
     this.sessionService.setPageVisibleColumns(false, false, false, true, false, false, true, this.tid);
-    this.items = [];
     let response = await this.webService.getGroupAlbum(this.tid, this.egroup);
     if (response.entity) {
         const pdata = response.entity;
@@ -42,15 +42,11 @@ export class GroupAlbumPageComponent implements OnChanges {
           else if (pic.comment) {
             pcaption = pcaption + " : " + pic.comment;
           }
-          const figure = { "src": psrc, "caption": pcaption, "thumb": pthumb };
+          const figure = { "src": psrc, "thumb": pthumb };
           this.figures.push(figure);
         }
     } else {
       this.utilService.modalAlert(response.message, "danger", false);
     }
-  }
-
-  open(index: number) {
-    this.lightbox.open(this.figures, index, {showDownloadButton:true});
   }
 }

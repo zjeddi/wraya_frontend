@@ -1,10 +1,11 @@
 import { Component, inject, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { HtmBoxComponent } from "../htm-box/htm-box.component";
 
 @Component({
   selector: 'app-alert-htm',
   standalone: true,
-  imports: [],
+  imports: [HtmBoxComponent],
   templateUrl: './alert-htm.component.html',
   styles: ``
 })

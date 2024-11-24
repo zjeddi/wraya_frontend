@@ -1,3 +1,4 @@
+import { CacheService } from './cache.service';
 import { MenuService } from './menu.service';
 import { ConstantService } from './constant.service';
 import { SecurityService } from './security.service';
@@ -16,6 +17,7 @@ export class AuthService {
   public authenticated: boolean = false;
 
   constructor(private httpClient: HttpClient,
+    private cacheService: CacheService,
     private securityService: SecurityService, 
     private sessionService: SessionService,
     private constantService: ConstantService,
@@ -69,6 +71,7 @@ export class AuthService {
 
           this.menuService.setMenuDisablitySettings(this.user.control);
 
+          this.cacheService.setAuthData(this.user);
           return true;
         }
     }
@@ -79,6 +82,7 @@ export class AuthService {
   logout() {
     this.user = new User();
     this.authenticated = false;
+    this.cacheService.setAuthData(this.user);
   }
 
   getFullName() {

@@ -5,6 +5,5 @@
     <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('close')"></button>
 </div>
 <div class="modal-body">
-    <div style="margin:10px" [innerHTML]="htm">
-    </div>
+    <app-htm-box style="margin:10px" [context]="htm"></app-htm-box>
 </div>

@@ -37,11 +37,13 @@
         </h3>
     </div>
 } @else {
-    <div class="galleryWrapper">
+    <div class="galleryWrapper" gallerize>
         <ul class="gallery">
-            <li *ngFor="let figure of figures; index as i" style="background-color:black">
+            <li *ngFor="let image of figures" style="background-color:black">
                 <div>
-                    <img [src]="figure.thumb" (click)="open(i)" [alt]="figure.caption" [title]="figure.caption">
+                    <img [src]="image.data.thumb"
+                    [attr.imageSrc]="image.data.src"
+                    [attr.thumbSrc]="image.data.thumb" >
                 </div>
             </li>
         </ul>
