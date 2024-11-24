@@ -1,6 +1,5 @@
 import { UtilService } from './../services/util.service';
 import { WebService } from './../services/web.service';
-import { CacheService } from './../services/cache.service';
 import { ConstantService } from './../services/constant.service';
 import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -20,14 +19,12 @@ import { LightboxModule } from 'ng-gallery/lightbox';
 })
 export class AlbumPageComponent implements OnChanges {
   @Input() year!: string;
-  years: Array<any> = [];
-  album: any = { years: [], children: [], loadCat: 1, galleryicon: "", cat: "" };
+  album: any = { years: [], children: [], galleryicon: "" };
   figures: Array<any> = [];
 
   constructor(public authService: AuthService,
     private sessionService: SessionService,
     private constantService: ConstantService,
-    private cacheService: CacheService,
     private webService: WebService,
     private utilService: UtilService) { }
 
@@ -39,64 +36,45 @@ export class AlbumPageComponent implements OnChanges {
   async loadAlbum() {
     this.album.galleryicon = this.constantService.images.imageGalleryIcon;
 
-    let albumCacheData = this.cacheService.getAlbumData();
     if (this.year == '0') {
-      //if (albumCacheData) {
-      //    this.router.navigate(['album/x']);
-      //  } else {
-          let albums = this.sessionService.data.fpalbums;
-          for (let i = 0; i < albums.length; i++) {
-              let category = { link: "album/" + albums[i].id, title: albums[i].ftitle, setting: albums[i].setting };
-              this.album.children.push(category);
-          }
-      //}
+      this.album.years = [];
+      this.album.children = [];
+      let pdata = this.sessionService.data.fpalbums;
+
+      var yeartitle = this.sessionService.data.config.school ? "سال تحصيلی " : "سال ";
+      for (let i = 0; i < pdata.years.length; i++) {
+        let year = { title: (yeartitle + pdata.years[i].num), children: <any>[] };
+        for (let j = 0; j < pdata.years[i].categories.length; j++) {
+          let cat = pdata.years[i].categories[j];
+          cat.link = "album/" + cat.id;
+          cat.children = [];
+          year.children.push(cat);
+        }
+        this.album.years.push(year);
+      }
     }
     else {
-      /*if (this.year === 'x' && albumCacheData) {
-          this.album.years = albumCacheData;
-          this.album.loadCat = 0;
-      } */
-
-      if (this.album.years.length === 0) {
-          this.album.loadCat = (this.year === 'x') ? this.album.loadCat : 0;
-          let response = await this.webService.getAlbumData(this.album.loadCat, this.year === 'x' ? '0' : this.year);
-          if (response.entity) {
-            let pdata = response.entity;
-
-            var yeartitle = this.sessionService.data.config.school ? "سال تحصيلی " : "سال ";
-            if (this.album.loadCat === 1) {
-              for (let i = 0; i < pdata.years.length; i++) {
-                let year = { title: (yeartitle + pdata.years[i].num), children: <any>[] };
-                for (var j = 0; j < pdata.years[i].categories.length; j++) {
-                  let cat = pdata.years[i].categories[j];
-                  cat.link = "album/" + cat.id;
-                  cat.children = [];
-                  year.children.push(cat);
-                }
-                this.album.years.push(year);
-              }
-              this.cacheService.setAlbumData(this.album.years);
+        let response = await this.webService.getAlbumData(this.year);
+        this.figures = [];
+        if (response.entity) {
+          let pdata = response.entity;
+          for (let j = 0; j < pdata.pics.length; j++) {
+            let pic = pdata.pics[j];
+            let pcaption: string = pic.title;
+            const psrc: string = this.utilService.getFilePath(pic.img);
+            const pthumb: string = this.utilService.getFilePath(pic.simg);
+            if (!pcaption) {
+              pcaption = pic.comment;
             }
-            else {
-              for (let j = 0; j < pdata.pics.length; j++) {
-                let pic = pdata.pics[j];
-                let pcaption: string = pic.title;
-                const psrc: string = this.utilService.getFilePath(pic.img);
-                const pthumb: string = this.utilService.getFilePath(pic.simg);
-                if (!pcaption) {
-                  pcaption = pic.comment;
-                }
-                else if (pic.comment) {
-                  pcaption = pcaption + " : " + pic.comment;
-                }
-                const figure = new ImageItem({ src: psrc, thumb: pthumb });
-                this.figures.push(figure);
-              }
+            else if (pic.comment) {
+              pcaption = pcaption + " : " + pic.comment;
             }
-          } else {
-            this.utilService.modalAlert(response.message, "danger", false);
+            const figure = new ImageItem({ src: psrc, thumb: pthumb });
+            this.figures.push(figure);
           }
-      }
+        } else {
+          this.utilService.modalAlert(response.message, "danger", false);
+        }
     }
   }
 }

@@ -78,7 +78,7 @@ export class SessionData {
     eduNews: Array<ExternalNewsItem> = [];
     fpnews: Array<NewsItem> = [];
     fppics: Array<PicItem> = [];
-    fpalbums: Array<AlbumItem> = [];
+    fpalbums: any = {};
     albums: Array<any> = [];
     litems: Array<SideItem> = [];
     ritems: Array<SideItem> = [];

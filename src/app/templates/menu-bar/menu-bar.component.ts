@@ -27,12 +27,6 @@ export class MenuBarComponent implements OnChanges {
     private menuService: MenuService,
     private deviceService: DeviceService) {}
 
-  mainMenuClick(menu: any) {
-    if (menu.link) {
-      this.menuService.menuClick(menu);
-    }
-  }
-
   mobileMenuClick(menu: any, pmenu: any, psmenu: any) {
     if (menu.link) {
       this.menuService.menuClick(menu);

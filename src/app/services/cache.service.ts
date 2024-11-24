@@ -6,7 +6,6 @@ import { Injectable } from '@angular/core';
 export class CacheService {
 
   private BOOTSTRAP_KEY = {key: "bootstrap", ttl: 60000};
-  private ALBUM_KEY = {key: "album", ttl: 600000};
   private AUTH_KEY = {key: "auth", ttl: 600000};
 
   constructor() { }
@@ -17,14 +16,6 @@ export class CacheService {
 
   getBoostrapData() {
     return this.getItem(this.BOOTSTRAP_KEY);
-  }
-
-  setAlbumData(val: any) {
-    this.setItem(this.ALBUM_KEY, val);
-  }
-
-  getAlbumData() {
-    return this.getItem(this.ALBUM_KEY);
   }
 
   setAuthData(val: any) {

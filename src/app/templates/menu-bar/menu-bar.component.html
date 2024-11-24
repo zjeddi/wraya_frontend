@@ -1,84 +1,42 @@
-@if (screenmode === 'xs' || screenmode === 's' || screenmode === 'md' || screenmode === 'lg' || screenmode === 'xlg') {
-    <div class="MenuContainer">
-        <ng-template #content let-offcanvas>
-            <div class="offcanvas-header">
-                <bi name="x-lg" (click)="offcanvas.dismiss('Cross click')"></bi>
-            </div>
-            <div class="offcanvas-body">
-                <div class="MobileMenuTD">
-                    <ul class="MobileMenu">
-                        @for (menu of menus; track $index) {
-                            <li *ngIf="menu.display" [hidden]="(!authService.authenticated && !menu.ispublic)">
-                                <a disabled="true" (click)="mobileMenuClick(menu, null, null)">
-                                    {{menu.title}}
-                                    <bi name="caret-down-fill" *ngIf="menu.hasSubmenus"></bi>
-                                </a>
-                                <ul *ngIf="menu.hasSubmenus" class="collapse" [ngbCollapse]="!menu.showmenu" [id]="menu.id">
-                                    @for (submenu of menu.submenus; track $index) {
-                                        <li *ngIf="submenu.display" [hidden]="submenu.disabled || (!authService.authenticated && !submenu.ispublic)">
-                                            <a disabled="true" (click)="mobileMenuClick(submenu, menu, null)">
-                                                {{submenu.title}}
-                                                <bi name="caret-down" *ngIf="submenu.hasSubmenus"></bi>
-                                            </a>
-                                            <ul *ngIf="submenu.hasSubmenus" class="collapse" [ngbCollapse]="!submenu.showmenu">
-                                                @for (subSubmenu of submenu.submenus; track $index) {
-                                                    <li *ngIf="subSubmenu.display" [hidden]="(!authService.authenticated && !subSubmenu.ispublic)">
-                                                        <a disabled="true" (click)="mobileMenuClick(subSubmenu, null, submenu)">{{subSubmenu.title}}</a>
-                                                    </li>
-                                                }
-                                            </ul>
-                                        </li>
-                                    }
-                                </ul>
-                            </li>
-                        }
-                    </ul>
-                </div>
-            </div>
-        </ng-template>
-        <button class="btn btn-link" (click)="openOffcanvasMenu(content)">
-            <bi name="list"></bi>
-            <span>&nbsp;انتخاب</span>
-        </button>
-    </div>    
-}
-@else {
-    <ul class="MainMenu">
-        @for (menu of menus; track $index) {
-            @if (menu.display){
-                <li [hidden]="(!authService.authenticated && !menu.ispublic)">
-                    <a (click)="mainMenuClick(menu)" [ngClass]="menu.hasSubmenus ? 'menu' : 'singlemenu'">
-                        <span>{{ menu.title }}</span>
-                    </a>
-                    @if (menu.submenus.length > 0) {
-                        <ul [id]="menu.id">
-                            @for (submenu of menu.submenus; track $index) {
-                                @if (submenu.display) {
-                                    <li [hidden]="(submenu.disabled || (!authService.authenticated && !submenu.ispublic))">
-                                        <a (click)="mainMenuClick(submenu)" [ngClass]="(submenu.submenus.length > 0) ? 'submenu' : 'singlesubmenu'">
-                                            <span>{{submenu.title}}</span>
+<div class="MenuContainer">
+    <ng-template #content let-offcanvas>
+        <div class="offcanvas-header">
+            <bi name="x-lg" (click)="offcanvas.dismiss('Cross click')"></bi>
+        </div>
+        <div class="offcanvas-body">
+            <div class="MobileMenuTD">
+                <ul class="MobileMenu">
+                    @for (menu of menus; track $index) {
+                        <li *ngIf="menu.display" [hidden]="(!authService.authenticated && !menu.ispublic)">
+                            <a disabled="true" (click)="mobileMenuClick(menu, null, null)">
+                                {{menu.title}}
+                                <bi name="caret-down-fill" *ngIf="menu.hasSubmenus"></bi>
+                            </a>
+                            <ul *ngIf="menu.hasSubmenus" class="collapse" [ngbCollapse]="!menu.showmenu" [id]="menu.id">
+                                @for (submenu of menu.submenus; track $index) {
+                                    <li *ngIf="submenu.display" [hidden]="submenu.disabled || (!authService.authenticated && !submenu.ispublic)">
+                                        <a disabled="true" (click)="mobileMenuClick(submenu, menu, null)">
+                                            {{submenu.title}}
+                                            <bi name="caret-down" *ngIf="submenu.hasSubmenus"></bi>
                                         </a>
-                                        @if (submenu.submenus.length > 0) {
-                                            <ul>
-                                                @for (subSubmenu of submenu.submenus; track $index) 
-                                                {
-                                                    @if (subSubmenu.display) {
-                                                        <li [hidden]="(!authService.authenticated && !subSubmenu.ispublic)">
-                                                            <a (click)="mainMenuClick(subSubmenu)" class="singlesubsubmenu">
-                                                                <span>{{subSubmenu.title}}</span>
-                                                            </a>
-                                                        </li>
-                                                    }
-                                                }
-                                            </ul>
-                                        }
+                                        <ul *ngIf="submenu.hasSubmenus" class="collapse" [ngbCollapse]="!submenu.showmenu">
+                                            @for (subSubmenu of submenu.submenus; track $index) {
+                                                <li *ngIf="subSubmenu.display" [hidden]="(!authService.authenticated && !subSubmenu.ispublic)">
+                                                    <a disabled="true" (click)="mobileMenuClick(subSubmenu, null, submenu)">{{subSubmenu.title}}</a>
+                                                </li>
+                                            }
+                                        </ul>
                                     </li>
                                 }
-                            }
-                        </ul>
+                            </ul>
+                        </li>
                     }
-                </li>
-            }
-        }
-    </ul>
-}
+                </ul>
+            </div>
+        </div>
+    </ng-template>
+    <button class="btn btn-link" (click)="openOffcanvasMenu(content)">
+        <bi name="list"></bi>
+        <span>&nbsp;انتخاب</span>
+    </button>
+</div>    

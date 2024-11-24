@@ -138,8 +138,8 @@ export class WebService {
     return this.getData(httpData);
   }
 
-  async getAlbumData(loadCat: number, category: string) {
-    let httpData = this.httpData("Album", "Cat", category, "loadCat", loadCat.toString());
+  async getAlbumData(category: string) {
+    let httpData = this.httpData("Album", "Cat", category, "");
     return this.getData(httpData);
   }
 
