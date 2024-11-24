@@ -33,6 +33,7 @@ import { CacheService } from './services/cache.service';
 })
 export class AppComponent implements OnInit, AfterViewInit {
   
+  screenMode: string = "";
   topRowItems: Array<string> = [];
   btmRowItems: Array<string> = [];
   bootstrapData: BootstrapData = new BootstrapData();
@@ -55,6 +56,7 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   async ngOnInit() {  
     this.devicdService.setDimensions();
+    this.screenMode = this.devicdService.screenMode;
 
     let response = await this.webService.getBootStrapData();
     if (response) {
