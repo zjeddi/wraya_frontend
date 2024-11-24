@@ -1,5 +1,3 @@
-import { UtilService } from './util.service';
-import { BootstrapData } from './../models/bootstrap/bootstrap-data.model';
 import { Injectable } from '@angular/core';
 import { Meta, MetaDefinition, Title } from '@angular/platform-browser';
 import { MetaTag } from '../models/bootstrap/meta-tag.model';
@@ -20,7 +18,7 @@ export class SeoService {
     this.meta.updateTag(meta);
   }
 
-  updateHeader(title: string, metas: Array<MetaTag>) {
+  updateHeaderTags(title: string, metas: Array<MetaTag>) {
     this.updateTitle(title);
     for (let meta of metas) {
       this.updateTag(meta.name, meta.content);

@@ -4,7 +4,7 @@ import { SecurityService } from './services/security.service';
 import { SessionService } from './services/session.service';
 import { ConstantService } from './services/constant.service';
 import { BootstrapData } from './models/bootstrap/bootstrap-data.model';
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, HostBinding, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterOutlet } from '@angular/router';
 import { WebService } from './services/web.service';
@@ -23,6 +23,7 @@ import { FormsModule } from '@angular/forms';
 import { SpinnerService } from './services/spinner.service';
 import { AuthService } from './services/auth.service';
 import { CacheService } from './services/cache.service';
+import { environment } from '../environments/environment';
 
 @Component({
     selector: 'app-root',
@@ -32,7 +33,8 @@ import { CacheService } from './services/cache.service';
     imports: [CommonModule, FormsModule, RouterOutlet, SocialLinksComponent, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent]
 })
 export class AppComponent implements OnInit, AfterViewInit {
-  
+  @HostBinding('attr.app-version') appVersionAttr = environment.appVersion;
+ 
   screenMode: string = "";
   topRowItems: Array<string> = [];
   btmRowItems: Array<string> = [];
@@ -62,7 +64,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     if (response) {
         this.bootstrapData = response.entity;
         this.sessionService.loadData(this.bootstrapData, this.devicdService.deviceType);
-        this.updateHeader(this.bootstrapData);
+        this.updateHeaderTags(this.bootstrapData);
         this.loadStyle(this.bootstrapData.theme, this.bootstrapData.contact.css);
         this.loadIcon(this.bootstrapData.contact.icon);
 
@@ -83,7 +85,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     this.socialLinks = this.sessionService.data.socialLinks;
   }
 
-  private updateHeader(bootstrapData: BootstrapData) {
+  private updateHeaderTags(bootstrapData: BootstrapData) {
     let dmetas: Array<string> = this.securityService.decode_b64(bootstrapData.contact.meta).split('|');
     let metas: Array<MetaTag> = [];
     for (let i = 0; i < dmetas.length; i++) {
@@ -95,7 +97,7 @@ export class AppComponent implements OnInit, AfterViewInit {
         metas.push(mtag);
       }
     }
-    this.seoService.updateHeader(bootstrapData.title, metas);
+    this.seoService.updateHeaderTags(bootstrapData.title, metas);
   }
 
   private loadStyle(themenum: number, customCss: string) {
@@ -107,7 +109,7 @@ export class AppComponent implements OnInit, AfterViewInit {
       themeLink.href = this.constantService.urls.themeUri + "Theme" + themenum + "/FStyle_v2.css";
     }
 
-    if (customCss !== "") {
+    if (customCss) {
       let head = document.getElementsByName("head")[0];
       const cssBlock = document.createElement("style");
       cssBlock.innerText = this.securityService.decode_b64(customCss);
@@ -122,7 +124,7 @@ export class AppComponent implements OnInit, AfterViewInit {
       const ico = document.createElement("link");
       ico.rel = "icon";
       ico.type = "image/x-icon";
-      ico.href = "../T/" + this.bootstrapData.tprefix + "/icon.ico";
+      ico.href = this.utilService.getFilePath("../T/" + this.bootstrapData.tprefix + "/icon.ico");
 
       head.appendChild(ico);
     }
