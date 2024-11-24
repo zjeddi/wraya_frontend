@@ -82,5 +82,4 @@ export class LibPageComponent implements AfterViewInit, OnChanges {
   link(group:string): string {
     return "/lib/" + this.type + "/EBGroup/" + group + "/0";
   }
-
 }

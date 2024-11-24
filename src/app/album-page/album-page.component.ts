@@ -7,13 +7,13 @@ import { AuthService } from '../services/auth.service';
 import { SessionService } from '../services/session.service';
 import { RouterLink } from '@angular/router';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { GalleryModule, ImageItem } from 'ng-gallery';
-import { LightboxModule } from 'ng-gallery/lightbox';
+import { ImageItem } from 'ng-gallery';
+import { PicturesBoxComponent } from "../templates/pictures-box/pictures-box.component";
 
 @Component({
   selector: 'app-album-page',
   standalone: true,
-  imports: [ CommonModule, NgbModule, RouterLink, GalleryModule, LightboxModule ],
+  imports: [CommonModule, NgbModule, RouterLink, PicturesBoxComponent],
   templateUrl: './album-page.component.html',
   styles: ``
 })
@@ -56,6 +56,7 @@ export class AlbumPageComponent implements OnChanges {
     else {
         let response = await this.webService.getAlbumData(this.year);
         this.figures = [];
+        let figures = [];
         if (response.entity) {
           let pdata = response.entity;
           for (let j = 0; j < pdata.pics.length; j++) {
@@ -70,8 +71,9 @@ export class AlbumPageComponent implements OnChanges {
               pcaption = pcaption + " : " + pic.comment;
             }
             const figure = new ImageItem({ src: psrc, thumb: pthumb });
-            this.figures.push(figure);
+            figures.push(figure);
           }
+          this.figures = this.utilService.clone(figures);
         } else {
           this.utilService.modalAlert(response.message, "danger", false);
         }

@@ -16,7 +16,7 @@ import { SessionService } from '../services/session.service';
 })
 export class StaffPageComponent implements OnChanges, AfterViewInit {
   members: Array<StaffItem> = [];
-  @Input() type!: string;
+  @Input() type: string = "";
 
   constructor(public authService: AuthService, 
     private webService: WebService,
@@ -27,6 +27,7 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
 
   async ngOnChanges() {
     this.members = [];
+    let members = [];
     let response = await this.webService.getStaffList(this.type);
     if (response.entity) {
         const pdata = response.entity;
@@ -44,8 +45,9 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
             member.name = item.name;
             member.family = item.family;
             member.comment = item.comment;
-            this.members.push(member);
-        };
+            members.push(member);
+        }
+        this.members = this.utilService.clone(members);
     } else {
       this.utilService.modalAlert(response.message, "danger", false);
     }

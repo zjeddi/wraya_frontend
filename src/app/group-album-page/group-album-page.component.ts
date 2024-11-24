@@ -3,14 +3,13 @@ import { CommonModule } from '@angular/common';
 import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
-import { GalleryModule, ImageItem } from 'ng-gallery';
-import { LightboxModule } from 'ng-gallery/lightbox';
-
+import { ImageItem } from 'ng-gallery';
+import { PicturesBoxComponent } from "../templates/pictures-box/pictures-box.component";
 
 @Component({
   selector: 'app-group-album-page',
   standalone: true,
-  imports: [ CommonModule, GalleryModule, LightboxModule ],
+  imports: [CommonModule, PicturesBoxComponent],
   templateUrl: './group-album-page.component.html',
   styles: ``
 })
@@ -27,6 +26,7 @@ export class GroupAlbumPageComponent implements OnChanges {
 
   async ngOnChanges() {
     this.figures = [];
+    let figures = [];
     this.sessionService.setPageVisibleColumns(false, false, false, true, false, false, true, this.tid);
     let response = await this.webService.getGroupAlbum(this.tid, this.egroup);
     if (response.entity) {
@@ -42,9 +42,11 @@ export class GroupAlbumPageComponent implements OnChanges {
           else if (pic.comment) {
             pcaption = pcaption + " : " + pic.comment;
           }
-          const figure = { "src": psrc, "thumb": pthumb };
-          this.figures.push(figure);
+          const figure = new ImageItem({ src: psrc, thumb: pthumb });
+          figures.push(figure);
         }
+
+        this.figures = this.utilService.clone(figures);
     } else {
       this.utilService.modalAlert(response.message, "danger", false);
     }
