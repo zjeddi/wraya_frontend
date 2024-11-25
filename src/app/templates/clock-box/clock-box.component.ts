@@ -1,7 +1,7 @@
 import { Component} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Observable, timer } from "rxjs";
-import { map, shareReplay } from "rxjs/operators";
+import { map, min, shareReplay } from "rxjs/operators";
 
 @Component({ 
   standalone: true,
@@ -37,19 +37,19 @@ export class ClockBoxComponent {
   }
 
   get hourRotation() {
-    return this.hours$.pipe(
-      map(hours => (parseFloat(hours.toString()) / 12) * 360)
-    );
+    return (this.hours$).pipe(
+      map(hours => (hours * 30))
+    )
   }
 
   get minuteRotation() {
     return this.minutes$.pipe(
-      map(minutes => minutes / 60 * 360)
+      map(minutes => minutes * 6)
     );
   }
 
   get secondRotation() {
     return this.seconds$.pipe(
-      map(seconds => seconds / 60 * 360)
+      map(seconds => seconds * 6)
     );
   }}  

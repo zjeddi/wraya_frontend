@@ -1,4 +1,3 @@
-import { tileLayer } from 'leaflet';
 import { UtilService } from './util.service';
 import { Injectable } from '@angular/core';
 import { SecurityService } from './security.service';
@@ -13,7 +12,6 @@ import { AdvItem } from '../models/adv-item.model';
 import { LibGroup } from '../models/lib-group.model';
 import { Counter } from '../models/counter.model';
 import { GroupItem } from '../models/group-item.model';
-import { SlideItem } from '../models/bootstrap/slide-item.model';
 import { VoteItem } from '../models/vote-item.model';
 
 @Injectable({

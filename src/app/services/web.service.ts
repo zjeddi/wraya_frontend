@@ -23,13 +23,13 @@ export class WebService {
     private deviceService: DeviceService) { }
 
   private processError(err: any) {
-    if (err.message) {
+    if (err.error) {
+        return err.error;
+    } else if (err.message) {
       let errm = err.message.toString().toLowerCase();
       if (errm.includes("timeout")) {
         return {"entity": null, "message": this.constantService.messages.timeout};
       }
-    } else if (err.error) {
-        return err.error;
     } else {
       return {"entity": null, "message": this.constantService.messages.error};
     }

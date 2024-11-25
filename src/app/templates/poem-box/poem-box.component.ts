@@ -1,20 +1,20 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { PoemItem } from '../../models/poem-item.model';
-import { ConstantService } from '../../services/constant.service';
+import { ToolIconComponent } from "../tool-icon/tool-icon.component";
+import { ToolIcon } from '../../models/tool-icon.model';
 
 @Component({
   selector: 'app-poem-box',
   standalone: true,
-  imports: [],
+  imports: [ToolIconComponent],
   templateUrl: './poem-box.component.html',
   styles: ``
 })
-export class PoemBoxComponent {
-  constructor(private constantService: ConstantService) { }
-
+export class PoemBoxComponent implements OnChanges {
   @Input() poem: PoemItem = new PoemItem();
+  icon: ToolIcon = {class:"Icon", url: "", title:"لطيفه روز"};
 
-  ngOnInit() {  
-    this.poem.link = this.constantService.urls.resourceUri + "/Tools/" + this.poem.link;
+  ngOnChanges() {  
+    this.icon.url = this.poem.poet + ".png";
   }  
 }

@@ -9,5 +9,5 @@ export const environment: {
     production: true,
     title: 'Production Environment Variables',
     apiPathRoot: '',
-    userURL: 'https://user-dev.company.com/users/',
+    userURL: 'https://user-prod.company.com/users/',
 };

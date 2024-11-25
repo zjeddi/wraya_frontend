@@ -33,25 +33,25 @@
                     } @else if (item.type === 'TIMEDATE') {
                         <app-date-box [items]="item.dateItems"></app-date-box>
                     } @else if (item.type === 'QURANNEWS') {
-                        <app-external-news [news]="item.quranNews" [scroll]="true"></app-external-news>
+                        <app-external-news [news]="item.quranNews" [scroll]="true" type="quranNews"></app-external-news>
                     } @else if (item.type === 'EDUNEWS') {
-                        <app-external-news [news]="item.eduNews" [scroll]="true"></app-external-news>
+                        <app-external-news [news]="item.eduNews" [scroll]="true" type="eduNews"></app-external-news>
                     } @else if (item.type === 'SANJESHNEWS') {
-                        <app-external-news [news]="item.sanjeshNews" [scroll]="true"></app-external-news>
+                        <app-external-news [news]="item.sanjeshNews" [scroll]="true" type="sanjeshNews"></app-external-news>
                     } @else if (item.type === 'STUDENTRESEARCHNEWS') {
-                        <app-external-news [news]="item.sresearchNews" [scroll]="true"></app-external-news>
+                        <app-external-news [news]="item.sresearchNews" [scroll]="true" type="studentresearchNews"></app-external-news>
                     } @else if (item.type === 'SPORTNEWS') {
-                        <app-external-news [news]="item.sportNews" [scroll]="true"></app-external-news>
+                        <app-external-news [news]="item.sportNews" [scroll]="true" type="sportNews"></app-external-news>
                     } @else if (item.type === 'TEBYANKIDNEWS') {
-                        <app-external-news [news]="item.tebyaanKidNews" [scroll]="true"></app-external-news>
+                        <app-external-news [news]="item.tebyaanKidNews" [scroll]="true" type="tebyaanKidNews"></app-external-news>
                     } @else if (item.type === 'FOODNEWS') {
-                        <app-external-news [news]="item.foodNews" [scroll]="true"></app-external-news>
+                        <app-external-news [news]="item.foodNews" [scroll]="true" type="foodNews"></app-external-news>
                     } @else if (item.type === 'ITNEWS') {
-                        <app-external-news [news]="item.itNews" [scroll]="true"></app-external-news>
+                        <app-external-news [news]="item.itNews" [scroll]="true" type="itNews"></app-external-news>
                     } @else if (item.type === 'ARTNEWS') {
-                        <app-external-news [news]="item.artNews" [scroll]="true"></app-external-news>
+                        <app-external-news [news]="item.artNews" [scroll]="true" type="artNews"></app-external-news>
                     } @else if (item.type === 'HEALTHNEWS') {
-                        <app-external-news [news]="item.healthNews" [scroll]="true"></app-external-news>
+                        <app-external-news [news]="item.healthNews" [scroll]="true" type="healthNews"></app-external-news>
                     } @else if (item.type === 'MOLAVIPOEM') {
                         <app-poem-box [poem]="item.molaviPoem"></app-poem-box>
                     } @else if (item.type === 'SADIPOEM') {

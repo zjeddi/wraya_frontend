@@ -13,6 +13,5 @@ import { ToolIcon } from '../../models/tool-icon.model';
 export class LigBartarComponent {
   constructor() { }
 
-  icon : ToolIcon = { class: "Icon", title: "تبريک تولد", url: "balloon.png" };
   @Input() teams: Array<LeagueTeam> = [];
 }

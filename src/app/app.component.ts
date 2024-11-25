@@ -100,10 +100,6 @@ export class AppComponent implements OnInit, AfterViewInit {
       }
     }
     this.seoService.updateTitle(bootstrapData.title);
-    if (bootstrapData.contact.icon) {
-      const icon = this.utilService.getFilePath("../T/" + this.bootstrapData.tprefix + "/icon.ico");
-      this.seoService.updateIcon(icon);
-    }
     if (bootstrapData.contact.css) {
       const css = this.securityService.decode_b64(bootstrapData.contact.css);
       this.seoService.updatecss(css);

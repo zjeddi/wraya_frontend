@@ -98,7 +98,7 @@ export class ExternalItemServiceService {
       if (ligbartar) {
           for (let i = 0; i < ligbartar.length; i++) {
             let team = Object.assign({}, ligbartar[i]);
-            team.name = this.securityService.decode_b64(teams[i].name);
+            team.name = this.securityService.decode_b64(ligbartar[i].name);
             teams.push(team);
           }
       }
@@ -136,6 +136,7 @@ export class ExternalItemServiceService {
           ret.farsi = this.securityService.decode_b64(ayeh.farsi);
           ret.tafsir = this.securityService.decode_b64(ayeh.tafsir);
           ret.sooreh = ayeh.sooreh;
+          ret.soorehnum = ayeh.soorehnum;
           ret.ayeh = ayeh.ayeh;
       }
     }
@@ -208,6 +209,7 @@ export class ExternalItemServiceService {
     try {
       if (weather) {
         ret.icon = weather.weather[0].icon;
+        ret.temp = weather.main.temp;
         ret.humidity = weather.main.humidity;
         ret.maxTemp = weather.main.temp_max;
         ret.minTemp = weather.main.temp_min;
