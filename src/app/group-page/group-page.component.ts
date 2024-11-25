@@ -12,11 +12,12 @@ import { UtilService } from '../services/util.service';
 import { CommonModule } from '@angular/common';
 import { NewsItem } from '../models/news/news-item.model';
 import { MapLinks } from '../models/bootstrap/map-links.model';
+import { GroupsNewsComponent } from "../templates/groups-news/groups-news.component";
 
 @Component({
   selector: 'app-group-page',
   standalone: true,
-  imports: [CommonModule, ToolIconComponent, HtmBoxComponent, FrontPageNewsComponent],
+  imports: [CommonModule, ToolIconComponent, HtmBoxComponent, FrontPageNewsComponent, GroupsNewsComponent],
   templateUrl: './group-page.component.html',
   styles: ``
 })
@@ -31,12 +32,11 @@ export class GroupPageComponent implements AfterViewInit {
   showbesmfarsi: boolean = false;
   showfirstpage: boolean = false;
   pageorder: any;
-  news: any;
 
   constructor(private deviceService: DeviceService,
     private constantService: ConstantService,
     private utilService: UtilService,
-    private sessionService: SessionService,
+    public sessionService: SessionService,
     private menuService: MenuService,
     private webService: WebService) { }
 
@@ -66,36 +66,40 @@ export class GroupPageComponent implements AfterViewInit {
       this.showbesmarabic = (pageorder.indexOf('عبارت بسم الله الرحمن الرحيم') >= 0);
       this.showbesmfarsi = (pageorder.indexOf('عبارت به نام خدا') >= 0);
       this.showfirstpage = (pageorder.indexOf('متن صفحه نخست') >= 0);
+      let newItems = [];
+      let fpnews = [];
       for (let i = 0; i < pageorder.length; i++) {
-          if (pageorder[i] === "جديدترين مطالب") {
-            for (let j = 0; j < pdata.newItems; j++) {
-              const nitem = pdata.newItems[j];
-                let newItem = { index: nitem.index, title: nitem.title, items: <any>[] };
-                for (let k = 0; k < nitem.items.length; k++) {
-                  let kitem = nitem.items[k];
-                  let item = { id: kitem.id, title: kitem.title, date: kitem.date };
-                  newItem.items.push(item);
-                }
-                this.sessionService.groupData.newItems.push(newItem);
-              };
+        if (pageorder[i] === "جديدترين مطالب") {
+          for (let j = 0; j < pdata.newItems; j++) {
+            const nitem = pdata.newItems[j];
+            let newItem = { index: nitem.index, title: nitem.title, items: <any>[] };
+            for (let k = 0; k < nitem.items.length; k++) {
+              let kitem = nitem.items[k];
+              let item = { id: kitem.id, title: kitem.title, date: kitem.date, link: ("content/" + kitem.id + "/" + this.tid) };
+              newItem.items.push(item);
             }
-            else if (pageorder[i] === "اخبار صفحه نخست") {
-              for (let j = 0; j < pdata.newsItems; j++) {
-                const nsitem = pdata.newsItems[j];
-                let item = new NewsItem();
-                item.tid = this.tid;
-                item.id = nsitem.id;
-                item.title = nsitem.title;
-                item.abstract = nsitem.nabstract;
-                item.password = nsitem.password;
-                item.date = nsitem.date;
-                item.img = this.utilService.getThumbnail(nsitem.img, false);
-                this.sessionService.groupData.fpnews.push(item);
-            };
+            newItems.push(newItem);
           }
+          this.sessionService.groupData.newItems = this.utilService.clone(newItems);
+        }
+        else if (pageorder[i] === "اخبار صفحه نخست") {
+          for (let j = 0; j < pdata.newsItems; j++) {
+            const nsitem = pdata.newsItems[j];
+            let item = new NewsItem();
+            item.tid = this.tid;
+            item.id = nsitem.id;
+            item.title = nsitem.title;
+            item.abstract = nsitem.nabstract;
+            item.password = nsitem.password;
+            item.date = nsitem.date;
+            item.img = this.utilService.getThumbnail(nsitem.img, false);
+            fpnews.push(item);
+          }
+          this.sessionService.groupData.fpnews = this.utilService.clone(fpnews);
+        }
       }
     } else {
-        this.utilService.modalAlert(response.message, "danger", false);
+      this.utilService.modalAlert(response.message, "danger", false);
     }
   }
 }

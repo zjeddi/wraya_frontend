@@ -3,5 +3,6 @@
 <app-htm-box  *ngIf="showfirstpage" [context]="htm"></app-htm-box>
 <div *ngFor="let pageorder of pageorder">
     <app-tool-icon *ngIf="(pageorder.value === 'عبارت صلوات')" [ticon]="salavat"></app-tool-icon>
-    <app-front-page-news *ngIf="(pageorder.value === 'اخبار صفحه نخست' && news.length > 0)" [news]="news"></app-front-page-news>
+    <app-front-page-news *ngIf="(pageorder.value === 'اخبار صفحه نخست' && sessionService.groupData.fpnews.length > 0)" [news]="sessionService.groupData.fpnews"></app-front-page-news>
+    <app-groups-news *ngIf="(pageorder.value === 'جديدترين مطالب' && sessionService.groupData.newItems.length > 0)" [info]="sessionService.groupData.newItems"></app-groups-news>
 </div>
