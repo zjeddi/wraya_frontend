@@ -65,8 +65,6 @@ export class AppComponent implements OnInit, AfterViewInit {
         this.bootstrapData = response.entity;
         this.sessionService.loadData(this.bootstrapData, this.devicdService.deviceType);
         this.updateHeaderTags(this.bootstrapData);
-        this.loadStyle(this.bootstrapData.theme, this.bootstrapData.contact.css);
-        this.loadIcon(this.bootstrapData.contact.icon);
 
         this.setRowItemsData();
     }
@@ -87,46 +85,36 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   private updateHeaderTags(bootstrapData: BootstrapData) {
     let dmetas: Array<string> = this.securityService.decode_b64(bootstrapData.contact.meta).split('|');
-    let metas: Array<MetaTag> = [];
+    if (bootstrapData.contact.description) {
+      this.seoService.updateTag("description", bootstrapData.contact.description);
+    }
+    if (bootstrapData.contact.keywords) {
+      this.seoService.updateTag("keywords", bootstrapData.contact.keywords);
+    }
     for (let i = 0; i < dmetas.length; i++) {
       let dmeta = dmetas[i];
-      if (dmeta !== "") {
-        let mtag = new MetaTag();
-        mtag.name = dmetas[i].split('=')[0].trim();
-        mtag.content = dmetas[i].split('=')[1].trim();
-        metas.push(mtag);
+      if (dmeta) {
+        const mtname = dmetas[i].split('=')[0].trim();
+        const mtcontent = dmetas[i].split('=')[1].trim();
+        this.seoService.updateTag(mtname, mtcontent);
       }
     }
-    this.seoService.updateHeaderTags(bootstrapData.title, metas);
-  }
-
-  private loadStyle(themenum: number, customCss: string) {
+    this.seoService.updateTitle(bootstrapData.title);
+    if (bootstrapData.contact.icon) {
+      const icon = this.utilService.getFilePath("../T/" + this.bootstrapData.tprefix + "/icon.ico");
+      this.seoService.updateIcon(icon);
+    }
+    if (bootstrapData.contact.css) {
+      const css = this.securityService.decode_b64(bootstrapData.contact.css);
+      this.seoService.updatecss(css);
+    }
+  
     let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
     if (this.devicdService.deviceType === DeviceType.MOBILE) {
-      themeLink.href = this.constantService.urls.themeUri + "Theme" + themenum + "/FStyle_Mobile_v2.css";
+      themeLink.href = this.constantService.urls.themeUri + "Theme" + this.bootstrapData.theme + "/FStyle_Mobile_v2.css";
     }
     else {
-      themeLink.href = this.constantService.urls.themeUri + "Theme" + themenum + "/FStyle_v2.css";
-    }
-
-    if (customCss) {
-      let head = document.getElementsByName("head")[0];
-      const cssBlock = document.createElement("style");
-      cssBlock.innerText = this.securityService.decode_b64(customCss);
-      head.appendChild(cssBlock);
-    }
-  }
-
-  private loadIcon(inlineIcon: string) {
-    if (inlineIcon !== "") {
-      const head = document.getElementsByTagName('head')[0];
-
-      const ico = document.createElement("link");
-      ico.rel = "icon";
-      ico.type = "image/x-icon";
-      ico.href = this.utilService.getFilePath("../T/" + this.bootstrapData.tprefix + "/icon.ico");
-
-      head.appendChild(ico);
+      themeLink.href = this.constantService.urls.themeUri + "Theme" + this.bootstrapData.theme + "/FStyle_v2.css";
     }
   }
 

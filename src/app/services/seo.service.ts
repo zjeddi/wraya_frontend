@@ -8,20 +8,31 @@ import { MetaTag } from '../models/bootstrap/meta-tag.model';
 export class SeoService {
   constructor(private title: Title, private meta: Meta) { }
 
-  private updateTitle(title: string) {
+  public updateTitle(title: string) {
     this.title.setTitle(title);
   }
 
-  private updateTag(key: string, value: string) {
+  public updateTag(key: string, value: string) {
     let meta: MetaDefinition = { "name": key, "content": value};
 
     this.meta.updateTag(meta);
   }
 
-  updateHeaderTags(title: string, metas: Array<MetaTag>) {
-    this.updateTitle(title);
-    for (let meta of metas) {
-      this.updateTag(meta.name, meta.content);
-    }
+  public updateIcon(icon: string) {
+    const head = document.getElementsByTagName('head')[0];
+
+    const ico = document.createElement("link");
+    ico.rel = "icon";
+    ico.type = "image/x-icon";
+    ico.href = icon;
+
+    head.appendChild(ico);
   }
+
+  public updatecss(css: string) {
+    let head = document.getElementsByName("head")[0];
+    const cssBlock = document.createElement("style");
+    cssBlock.innerText = css;
+    head.appendChild(cssBlock);
+}
 }
