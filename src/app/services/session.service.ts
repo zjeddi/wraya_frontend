@@ -1,7 +1,6 @@
 import { BootstrapData } from './../models/bootstrap/bootstrap-data.model';
 import { DeviceType } from './../models/enums/DeviceType';
 import { UtilService } from './util.service';
-import { CacheService } from './cache.service';
 import { Injectable } from '@angular/core';
 import { ItemServiceService } from './item-service.service';
 import { ExternalItemServiceService } from './external-item-service.service';
@@ -18,8 +17,7 @@ export class SessionService {
   groupData: GroupData = new GroupData();
   mapLinks: MapLinks = new MapLinks();
 
-  constructor(private cacheService: CacheService, 
-    private utilService: UtilService, 
+  constructor(private utilService: UtilService, 
     private itemServiceService: ItemServiceService,
     private externalItemServiceService: ExternalItemServiceService,
     private tinfoServiceService: TinfoServiceService) { }

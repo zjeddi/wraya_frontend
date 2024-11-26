@@ -49,12 +49,12 @@ export class ItemServiceService {
     }
     else if (itype === "TIMEDATE") {
         sitem.visible = true;
-        sitem.title = sessionService.data.detaildate;
+        sitem.title = sessionService.data.date.today.detailedFormat;
         sitem.dateItems = sessionService.data.calendarItems;
     }
     else if (itype === "PRAY") {
         sitem.pray = sessionService.data.pray;
-        sitem.visible = (sitem.pray.azanmaghreb != "");
+        sitem.visible = (sitem.pray.azanmaghreb !== "");
     }
     else if (itype === "HADIS") {
         sitem.hadis = sessionService.data.hadis;
@@ -126,15 +126,15 @@ export class ItemServiceService {
     }
     else if (itype === "MOLAVIPOEM") {
         sitem.molaviPoem = sessionService.data.molaviPoem;
-        sitem.visible = (sitem.molaviPoem.poet != "");
+        sitem.visible = (sitem.molaviPoem.poet !== "");
     }
     else if (itype === "SADIPOEM") {
         sitem.sadiPoem = sessionService.data.sadiPoem;
-        sitem.visible = (sitem.sadiPoem.poet != "");
+        sitem.visible = (sitem.sadiPoem.poet !== "");
     }
     else if (itype === "HAFEZPOEM") {
         sitem.hafezPoem = sessionService.data.hafezPoem;
-        sitem.visible = (sitem.hafezPoem.poet != "");
+        sitem.visible = (sitem.hafezPoem.poet !== "");
     }
     else if (itype === "BDATE") {
         sitem.bdates = sessionService.data.bdates;
@@ -163,7 +163,7 @@ export class ItemServiceService {
     }
     else if (itype === "WEATHER") {
         sitem.weather = sessionService.data.weather;
-        sitem.visible = (sitem.weather.temp != 0);
+        sitem.visible = (sitem.weather.temp !== 0);
     }
     else if (itype === "COUNTER") {
         sitem.visible = (this.deviceService.deviceType !== DeviceType.MOBILE);
