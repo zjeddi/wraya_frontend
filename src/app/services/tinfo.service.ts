@@ -18,7 +18,7 @@ import { VoteItem } from '../models/vote-item.model';
   providedIn: 'root'
 })
 
-export class TinfoServiceService {
+export class TinfoService {
   constructor(private securityService: SecurityService,
     private utilService: UtilService) { }
 

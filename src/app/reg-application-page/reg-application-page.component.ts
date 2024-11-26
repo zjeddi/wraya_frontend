@@ -16,8 +16,8 @@ import { AshnayeeOptionsComponent } from "../templates/ashnayee-options/ashnayee
 import { FormsModule, NgForm } from '@angular/forms';
 import { IconsModule } from '../templates/icons/icons.module';
 import SignaturePad from "signature_pad";
-import { AllowInputDirective } from '../directives/allow-input.directive';
-import { SafePersianDirective } from '../directives/safe-persian.directive';
+import { AllowInputDirective } from '../services/directives/allow-input.directive';
+import { SafePersianDirective } from '../services/directives/safe-persian.directive';
 
 @Component({
     selector: 'app-reg-application-page',

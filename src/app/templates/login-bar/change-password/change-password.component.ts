@@ -6,7 +6,7 @@ import { UtilService } from '../../../services/util.service';
 import { ConstantService } from '../../../services/constant.service';
 import { SecurityService } from '../../../services/security.service';
 import { NgForm, FormsModule } from '@angular/forms';
-import { AllowInputDirective } from '../../../directives/allow-input.directive';
+import { AllowInputDirective } from '../../../services/directives/allow-input.directive';
 
 @Component({
     selector: 'app-change-password',

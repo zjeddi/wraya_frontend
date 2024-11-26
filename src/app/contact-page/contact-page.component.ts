@@ -6,7 +6,7 @@ import { AuthService } from '../services/auth.service';
 import { DeviceService } from '../services/device.service';
 import { UtilService } from '../services/util.service';
 import { FormsModule, NgForm } from '@angular/forms';
-import { AllowInputDirective } from '../directives/allow-input.directive';
+import { AllowInputDirective } from '../services/directives/allow-input.directive';
 
 @Component({
     selector: 'app-contact-page',

@@ -8,7 +8,7 @@ import { IconsModule } from './../icons/icons.module';
 import { NgbModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ChangePasswordComponent } from './change-password/change-password.component';
 import { ConstantService } from '../../services/constant.service';
-import { AllowInputDirective } from '../../directives/allow-input.directive';
+import { AllowInputDirective } from '../../services/directives/allow-input.directive';
 
 @Component({
     selector: 'app-login-bar',

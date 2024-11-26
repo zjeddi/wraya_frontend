@@ -2,9 +2,9 @@ import { BootstrapData } from './../models/bootstrap/bootstrap-data.model';
 import { DeviceType } from './../models/enums/DeviceType';
 import { UtilService } from './util.service';
 import { Injectable } from '@angular/core';
-import { ItemServiceService } from './item-service.service';
-import { ExternalItemServiceService } from './external-item-service.service';
-import { TinfoServiceService } from './tinfo-service.service';
+import { ItemService } from './item.service';
+import { ExternalItemService } from './external-item.service';
+import { TinfoService } from './tinfo.service';
 import { SessionData } from '../models/common/session-data.model';
 import { GroupData } from '../models/common/group-data.model';
 import { MapLinks } from '../models/bootstrap/map-links.model';
@@ -18,9 +18,9 @@ export class SessionService {
   mapLinks: MapLinks = new MapLinks();
 
   constructor(private utilService: UtilService, 
-    private itemServiceService: ItemServiceService,
-    private externalItemServiceService: ExternalItemServiceService,
-    private tinfoServiceService: TinfoServiceService) { }
+    private ItemService: ItemService,
+    private externalItemService: ExternalItemService,
+    private TinfoService: TinfoService) { }
 
     setPageVisibleColumns(top: boolean, first: boolean, left: boolean, center: boolean, right: boolean, last: boolean, btm: boolean, groupId: string = "") {
       let topRow = document.getElementById("topRow");
@@ -73,24 +73,24 @@ export class SessionService {
     this.utilService.copySelectedElements(bootstrapData, this.data, 
       ["sideitems", "theme", "title", "ftitle", "mapLinks"]);
     this.data.menus = bootstrapData.menus;
-    this.data.date = this.tinfoServiceService.getDates(tinfo);
-    this.data.vote = this.tinfoServiceService.getVote(tinfo);
-    this.data.advs = this.tinfoServiceService.getAdvs(tinfo, this.data.config.tprefix);
-    this.data.counter = this.tinfoServiceService.getCounter(tinfo);
-    this.data.bdates = this.tinfoServiceService.getBirthdates(tinfo);
-    this.data.friends = this.tinfoServiceService.getFriends(tinfo);
-    this.data.libGroups = this.tinfoServiceService.getLibGroups(tinfo);
-    this.data.groups = this.tinfoServiceService.getGroups(tinfo);
-    this.data.calendarItems = this.tinfoServiceService.getCalendarItems(tinfo);
-    this.data.contactInfo = this.tinfoServiceService.getContact(tinfo);
-    this.data.socialLinks = this.tinfoServiceService.getSocialLinks(tinfo);
-    this.data.fpnews = this.tinfoServiceService.getFirstPageNews(tinfo);
-    this.data.fppics = this.tinfoServiceService.getFirstPagePics(tinfo);
-    this.data.fpalbums = this.tinfoServiceService.getFirstPageAlbums(tinfo);
+    this.data.date = this.TinfoService.getDates(tinfo);
+    this.data.vote = this.TinfoService.getVote(tinfo);
+    this.data.advs = this.TinfoService.getAdvs(tinfo, this.data.config.tprefix);
+    this.data.counter = this.TinfoService.getCounter(tinfo);
+    this.data.bdates = this.TinfoService.getBirthdates(tinfo);
+    this.data.friends = this.TinfoService.getFriends(tinfo);
+    this.data.libGroups = this.TinfoService.getLibGroups(tinfo);
+    this.data.groups = this.TinfoService.getGroups(tinfo);
+    this.data.calendarItems = this.TinfoService.getCalendarItems(tinfo);
+    this.data.contactInfo = this.TinfoService.getContact(tinfo);
+    this.data.socialLinks = this.TinfoService.getSocialLinks(tinfo);
+    this.data.fpnews = this.TinfoService.getFirstPageNews(tinfo);
+    this.data.fppics = this.TinfoService.getFirstPagePics(tinfo);
+    this.data.fpalbums = this.TinfoService.getFirstPageAlbums(tinfo);
     this.utilService.copyElements(bootstrapData.sregdata, this.data.sregdata);
     this.utilService.copyElements(bootstrapData.jappdata, this.data.jappdata);
-    this.data.sregdata.context = this.tinfoServiceService.getPageData(tinfo, "reg");
-    this.data.jappdata.context = this.tinfoServiceService.getPageData(tinfo, "japp");
+    this.data.sregdata.context = this.TinfoService.getPageData(tinfo, "reg");
+    this.data.jappdata.context = this.TinfoService.getPageData(tinfo, "japp");
     this.setMapLinks(bootstrapData.maplinks);
     this.setItems(tinfo, bootstrapData, deviceType);
 
@@ -99,30 +99,30 @@ export class SessionService {
   }
 
   private setExternalData(tinfo: any) {
-    this.data.occasions = this.externalItemServiceService.getOccasions(tinfo.externaldata.occasion, this.data.config.gender, this.data.config.complextype, this.data.config.tprefix);
-    this.data.quranNews = this.externalItemServiceService.getNews(tinfo.externaldata.qurannews);
-    this.data.artNews = this.externalItemServiceService.getNews(tinfo.externaldata.artnnews);
-    this.data.healthNews = this.externalItemServiceService.getNews(tinfo.externaldata.healthnews);
-    this.data.sportNews = this.externalItemServiceService.getNews(tinfo.externaldata.sportnews);
-    this.data.itNews = this.externalItemServiceService.getNews(tinfo.externaldata.itnews);
-    this.data.tebyaanKidNews = this.externalItemServiceService.getNews(tinfo.externaldata.tebyankidnews);
-    this.data.foodNews = this.externalItemServiceService.getNews(tinfo.externaldata.foodnews);
-    this.data.sanjeshNews = this.externalItemServiceService.getNews(tinfo.externaldata.sanjeshnews);
-    this.data.eduNews = this.externalItemServiceService.getNews(tinfo.externaldata.edunews);
-    this.data.sresearchNews = this.externalItemServiceService.getNews(tinfo.externaldata.studentresearchnews);
-    this.data.teams = this.externalItemServiceService.getLigbartarData(tinfo.externaldata.ligbartar);
-    this.data.molaviPoem = this.externalItemServiceService.getPoem(tinfo.externaldata.molavipoems, "molavi");
-    this.data.sadiPoem = this.externalItemServiceService.getPoem(tinfo.externaldata.sadipoems, "sadi");
-    this.data.hafezPoem = this.externalItemServiceService.getPoem(tinfo.externaldata.hafezpoems, "hafez");
-    this.data.ayeh = this.externalItemServiceService.getAyeh(tinfo.externaldata.ayeh);
-    this.data.hadis = this.externalItemServiceService.getHadis(tinfo.pagedata.hadis);
-    this.data.verbose = this.externalItemServiceService.getVerbose(tinfo.pagedata.verbose);
-    this.data.joke = this.externalItemServiceService.getJoke(tinfo.pagedata.joke);
-    this.data.quotation = this.externalItemServiceService.getQuotation(tinfo.pagedata.successquote);
-    this.data.successQuotation = this.externalItemServiceService.getSuccessQuotation(tinfo.pagedata.successquote);
-    this.data.mashahir = this.externalItemServiceService.getMashahir(tinfo.pagedata.mashahir);
-    this.data.pray = this.externalItemServiceService.getPray(tinfo.pagedata.praydata);
-    this.data.weather = this.externalItemServiceService.getWeather(tinfo.pagedata.weatherdata);
+    this.data.occasions = this.externalItemService.getOccasions(tinfo.externaldata.occasion, this.data.config.gender, this.data.config.complextype, this.data.config.tprefix);
+    this.data.quranNews = this.externalItemService.getNews(tinfo.externaldata.qurannews);
+    this.data.artNews = this.externalItemService.getNews(tinfo.externaldata.artnnews);
+    this.data.healthNews = this.externalItemService.getNews(tinfo.externaldata.healthnews);
+    this.data.sportNews = this.externalItemService.getNews(tinfo.externaldata.sportnews);
+    this.data.itNews = this.externalItemService.getNews(tinfo.externaldata.itnews);
+    this.data.tebyaanKidNews = this.externalItemService.getNews(tinfo.externaldata.tebyankidnews);
+    this.data.foodNews = this.externalItemService.getNews(tinfo.externaldata.foodnews);
+    this.data.sanjeshNews = this.externalItemService.getNews(tinfo.externaldata.sanjeshnews);
+    this.data.eduNews = this.externalItemService.getNews(tinfo.externaldata.edunews);
+    this.data.sresearchNews = this.externalItemService.getNews(tinfo.externaldata.studentresearchnews);
+    this.data.teams = this.externalItemService.getLigbartarData(tinfo.externaldata.ligbartar);
+    this.data.molaviPoem = this.externalItemService.getPoem(tinfo.externaldata.molavipoems, "molavi");
+    this.data.sadiPoem = this.externalItemService.getPoem(tinfo.externaldata.sadipoems, "sadi");
+    this.data.hafezPoem = this.externalItemService.getPoem(tinfo.externaldata.hafezpoems, "hafez");
+    this.data.ayeh = this.externalItemService.getAyeh(tinfo.externaldata.ayeh);
+    this.data.hadis = this.externalItemService.getHadis(tinfo.pagedata.hadis);
+    this.data.verbose = this.externalItemService.getVerbose(tinfo.pagedata.verbose);
+    this.data.joke = this.externalItemService.getJoke(tinfo.pagedata.joke);
+    this.data.quotation = this.externalItemService.getQuotation(tinfo.pagedata.successquote);
+    this.data.successQuotation = this.externalItemService.getSuccessQuotation(tinfo.pagedata.successquote);
+    this.data.mashahir = this.externalItemService.getMashahir(tinfo.pagedata.mashahir);
+    this.data.pray = this.externalItemService.getPray(tinfo.pagedata.praydata);
+    this.data.weather = this.externalItemService.getWeather(tinfo.pagedata.weatherdata);
   }
   
   setItems(tinfo: any, bootstrapData: BootstrapData, deviceType: DeviceType) {
@@ -134,10 +134,10 @@ export class SessionService {
     }
 
     for (let i = 0; i < this.data.litems.length; i++) {
-      this.itemServiceService.processSideItem(this.data.litems[i], this);
+      this.ItemService.processSideItem(this.data.litems[i], this);
     }
     for (let i = 0; i < this.data.ritems.length; i++) {
-      this.itemServiceService.processSideItem(this.data.ritems[i], this);
+      this.ItemService.processSideItem(this.data.ritems[i], this);
     }
 
     let pstructures = tinfo.pagedata.pagestructure;

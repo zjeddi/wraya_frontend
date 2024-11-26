@@ -16,7 +16,7 @@ import { PoemItem } from '../models/poem-item.model';
 @Injectable({
   providedIn: 'root'
 })
-export class ExternalItemServiceService {
+export class ExternalItemService {
 
   constructor(private securityService: SecurityService) { }
 

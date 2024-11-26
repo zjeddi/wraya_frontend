@@ -12,7 +12,7 @@ import { SessionService } from '../services/session.service';
 import { ConstantService } from '../services/constant.service';
 import { NgxImageCompressService } from 'ngx-image-compress';
 import { TitleTextComponent } from "../templates/title-text/title-text.component";
-import { AllowInputDirective } from '../directives/allow-input.directive';
+import { AllowInputDirective } from '../services/directives/allow-input.directive';
 
 @Component({
     selector: 'app-job-application-page',

@@ -7,7 +7,7 @@ import { DeviceType } from '../models/enums/DeviceType';
 @Injectable({
   providedIn: 'root'
 })
-export class ItemServiceService {
+export class ItemService {
 
   constructor(private deviceService: DeviceService) { }
 

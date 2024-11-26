@@ -1,4 +1,4 @@
-import { DisableRightClickDirective } from './../directives/disable-right-click.directive';
+import { DisableRightClickDirective } from './directives/disable-right-click.directive';
 import { Injectable } from '@angular/core';
 import { DeviceService } from './device.service';
 import { MenuItemData } from '../models/bootstrap/menu-item-data.model';
