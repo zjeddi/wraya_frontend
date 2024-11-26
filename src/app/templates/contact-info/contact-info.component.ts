@@ -3,11 +3,10 @@ import { Component, Input } from '@angular/core';
 import { ContactInfo } from '../../models/contact-info.model';
 
 @Component({
-  selector: 'app-contact-info',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './contact-info.component.html',
-  styles: `app-contact-info { display: block }`
+    selector: 'app-contact-info',
+    imports: [CommonModule],
+    templateUrl: './contact-info.component.html',
+    styles: `app-contact-info { display: block }`
 })
 export class ContactInfoComponent {
 

@@ -6,11 +6,10 @@ import { GroupItem } from '../../models/group-item.model';
 import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
-  selector: 'app-groups-box',
-  standalone: true,
-  imports: [CommonModule, RouterLink],
-  templateUrl: './groups-box.component.html',
-  styles: ``
+    selector: 'app-groups-box',
+    imports: [CommonModule, RouterLink],
+    templateUrl: './groups-box.component.html',
+    styles: ``
 })
 export class GroupsBoxComponent {
   constructor(public authService: AuthService, private constantService: ConstantService) { }

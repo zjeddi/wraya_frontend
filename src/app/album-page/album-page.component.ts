@@ -11,11 +11,10 @@ import { ImageItem } from 'ng-gallery';
 import { PicturesBoxComponent } from "../templates/pictures-box/pictures-box.component";
 
 @Component({
-  selector: 'app-album-page',
-  standalone: true,
-  imports: [CommonModule, NgbModule, RouterLink, PicturesBoxComponent],
-  templateUrl: './album-page.component.html',
-  styles: ``
+    selector: 'app-album-page',
+    imports: [CommonModule, NgbModule, RouterLink, PicturesBoxComponent],
+    templateUrl: './album-page.component.html',
+    styles: ``
 })
 export class AlbumPageComponent implements OnChanges {
   @Input() year!: string;

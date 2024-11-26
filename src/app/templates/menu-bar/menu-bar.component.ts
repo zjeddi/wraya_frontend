@@ -11,10 +11,9 @@ import { MapLinks } from '../../models/bootstrap/map-links.model';
 
 @Component({
     selector: 'app-menu-bar',
-    standalone: true,
     templateUrl: './menu-bar.component.html',
     styleUrl: './menu-bar.component.less',
-    imports: [ CommonModule, NgbCollapseModule, IconsModule ]
+    imports: [CommonModule, NgbCollapseModule, IconsModule]
 })
 export class MenuBarComponent implements OnChanges {
   menus: Array<MenuItemData> = [];

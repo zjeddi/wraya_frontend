@@ -2,14 +2,13 @@ import { Component, Input } from '@angular/core';
 import { ToolIconComponent } from "../tool-icon/tool-icon.component";
 import { ToolIcon } from '../../models/tool-icon.model';
 import { ConstantService } from '../../services/constant.service';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'app-component-link',
-    standalone: true,
     templateUrl: './component-link.component.html',
     styles: ``,
-    imports: [ToolIconComponent, RouterLink, RouterOutlet]
+    imports: [ToolIconComponent, RouterLink]
 })
 export class ComponentLinkComponent {
   constructor(private constantService: ConstantService) { }

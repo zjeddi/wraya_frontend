@@ -12,11 +12,10 @@ import { ExamInfo } from '../models/exam/exam-info.model';
 import { SafeUrl } from '@angular/platform-browser';
 
 @Component({
-  selector: 'app-online-exam-page',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
-  templateUrl: './online-exam-page.component.html',
-  styleUrl: './online-exam-page.component.less'
+    selector: 'app-online-exam-page',
+    imports: [CommonModule, FormsModule],
+    templateUrl: './online-exam-page.component.html',
+    styleUrl: './online-exam-page.component.less'
 })
 export class OnlineExamPageComponent implements OnChanges {
   exam: ExamInfo = new ExamInfo();

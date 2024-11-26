@@ -13,11 +13,10 @@ import { CalenderResponseDay } from '../models/calendar/calender-response-day.mo
 import { SessionService } from '../services/session.service';
 
 @Component({
-  selector: 'app-calendar-page',
-  standalone: true,
-  imports: [CommonModule, NgbModule],
-  templateUrl: './calendar-page.component.html',
-  styles: ``
+    selector: 'app-calendar-page',
+    imports: [CommonModule, NgbModule],
+    templateUrl: './calendar-page.component.html',
+    styles: ``
 })
 export class CalendarPageComponent implements OnInit, AfterViewInit {
   calendar: CalenderResponse = new CalenderResponse();

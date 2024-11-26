@@ -5,7 +5,6 @@ import { JokeItem } from '../../models/joke-item.model';
 
 @Component({
     selector: 'app-joke-box',
-    standalone: true,
     templateUrl: './joke-box.component.html',
     styles: ``,
     imports: [CommonModule, ToolIconComponent]

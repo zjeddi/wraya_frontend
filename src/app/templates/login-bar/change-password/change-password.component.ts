@@ -9,11 +9,10 @@ import { NgForm, FormsModule } from '@angular/forms';
 import { AllowInputDirective } from '../../../directives/allow-input.directive';
 
 @Component({
-  selector: 'app-change-password',
-  standalone: true,
-  imports: [NgbModule, FormsModule, AllowInputDirective],
-  templateUrl: './change-password.component.html',
-  styleUrl: './change-password.component.less'
+    selector: 'app-change-password',
+    imports: [NgbModule, FormsModule, AllowInputDirective],
+    templateUrl: './change-password.component.html',
+    styleUrl: './change-password.component.less'
 })
 export class ChangePasswordComponent {
   passwordChanged: boolean = false;

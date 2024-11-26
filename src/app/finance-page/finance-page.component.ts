@@ -6,11 +6,10 @@ import { SessionService } from '../services/session.service';
 import { WebService } from '../services/web.service';
 
 @Component({
-  selector: 'app-finance-page',
-  standalone: true,
-  imports: [CommonModule, NgbModule],
-  templateUrl: './finance-page.component.html',
-  styleUrl: './finance-page.component.less'
+    selector: 'app-finance-page',
+    imports: [CommonModule, NgbModule],
+    templateUrl: './finance-page.component.html',
+    styleUrl: './finance-page.component.less'
 })
 export class FinancePageComponent implements OnChanges{
   activeTuitionPayment: boolean = false;

@@ -5,11 +5,10 @@ import { ConstantService } from '../../services/constant.service';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-front-page-news',
-  standalone: true,
-  imports: [CommonModule, RouterLink],
-  templateUrl: './front-page-news.component.html',
-  styles: ``
+    selector: 'app-front-page-news',
+    imports: [CommonModule, RouterLink],
+    templateUrl: './front-page-news.component.html',
+    styles: ``
 })
 export class FrontPageNewsComponent {
   constructor(private constantService: ConstantService) {

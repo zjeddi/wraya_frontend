@@ -16,10 +16,9 @@ import { AllowInputDirective } from '../directives/allow-input.directive';
 
 @Component({
     selector: 'app-job-application-page',
-    standalone: true,
     templateUrl: './job-application-page.component.html',
     styleUrl: './job-application-page.component.less',
-    imports: [ FormsModule, CommonModule, ButtonPanelComponent, StarTagComponent, TitleTextComponent, AllowInputDirective]
+    imports: [FormsModule, CommonModule, ButtonPanelComponent, StarTagComponent, TitleTextComponent, AllowInputDirective]
 })
 export class JobApplicationPageComponent implements OnInit {
   @Input() op!: string;

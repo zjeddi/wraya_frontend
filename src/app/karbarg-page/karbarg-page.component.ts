@@ -13,7 +13,6 @@ import { SessionService } from '../services/session.service';
 
 @Component({
     selector: 'app-karbarg-page',
-    standalone: true,
     templateUrl: './karbarg-page.component.html',
     styles: ``,
     imports: [CommonModule, TitleTextComponent, NoItemFoundComponent, NgbModule]

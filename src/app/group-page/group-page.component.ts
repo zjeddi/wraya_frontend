@@ -15,11 +15,10 @@ import { MapLinks } from '../models/bootstrap/map-links.model';
 import { GroupsNewsComponent } from "../templates/groups-news/groups-news.component";
 
 @Component({
-  selector: 'app-group-page',
-  standalone: true,
-  imports: [CommonModule, ToolIconComponent, HtmBoxComponent, FrontPageNewsComponent, GroupsNewsComponent],
-  templateUrl: './group-page.component.html',
-  styles: ``
+    selector: 'app-group-page',
+    imports: [CommonModule, ToolIconComponent, HtmBoxComponent, FrontPageNewsComponent, GroupsNewsComponent],
+    templateUrl: './group-page.component.html',
+    styles: ``
 })
 export class GroupPageComponent implements AfterViewInit {
   @Input() tid: string = "";

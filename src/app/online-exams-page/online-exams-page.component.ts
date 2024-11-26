@@ -10,7 +10,6 @@ import { SessionService } from '../services/session.service';
 
 @Component({
     selector: 'app-online-exam-page',
-    standalone: true,
     templateUrl: './online-exams-page.component.html',
     styles: ``,
     imports: [CommonModule, NoItemFoundComponent]

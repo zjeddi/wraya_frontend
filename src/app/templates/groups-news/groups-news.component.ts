@@ -4,11 +4,10 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-groups-news',
-  standalone: true,
-  imports: [CommonModule, NgbModule, RouterLink],
-  templateUrl: './groups-news.component.html',
-  styles: ``
+    selector: 'app-groups-news',
+    imports: [CommonModule, NgbModule, RouterLink],
+    templateUrl: './groups-news.component.html',
+    styles: ``
 })
 export class GroupsNewsComponent {
   @Input() info: Array<any> = [];

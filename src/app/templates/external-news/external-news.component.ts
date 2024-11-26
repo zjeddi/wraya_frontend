@@ -4,11 +4,10 @@ import { Component, Input } from '@angular/core';
 import { ConstantService } from '../../services/constant.service';
 
 @Component({
-  selector: 'app-external-news',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './external-news.component.html',
-  styles: ``
+    selector: 'app-external-news',
+    imports: [CommonModule],
+    templateUrl: './external-news.component.html',
+    styles: ``
 })
 export class ExternalNewsComponent {
 

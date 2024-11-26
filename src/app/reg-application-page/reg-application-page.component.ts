@@ -21,10 +21,9 @@ import { SafePersianDirective } from '../directives/safe-persian.directive';
 
 @Component({
     selector: 'app-reg-application-page',
-    standalone: true,
     templateUrl: './reg-application-page.component.html',
     styleUrl: './reg-application-page.component.less',
-    providers: [NgxImageCompressService ],
+    providers: [NgxImageCompressService],
     imports: [FormsModule, IconsModule, CommonModule, StarTagComponent, ButtonPanelComponent, TitleTextComponent, LivingWithOptionsComponent, AshnayeeOptionsComponent, AllowInputDirective, SafePersianDirective]
 })
 export class RegApplicationPageComponent implements OnInit, AfterViewInit {

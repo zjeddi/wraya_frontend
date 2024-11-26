@@ -11,7 +11,6 @@ import { SessionService } from '../services/session.service';
 
 @Component({
     selector: 'app-news-page',
-    standalone: true,
     templateUrl: './news-page.component.html',
     styles: ``,
     imports: [CommonModule, NoItemFoundComponent, PaginationComponent, RouterLink]

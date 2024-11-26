@@ -19,7 +19,6 @@ import { FriendsBoxComponent } from "../friends-box/friends-box.component";
 
 @Component({
     selector: 'app-row-items',
-    standalone: true,
     templateUrl: './row-items.component.html',
     styleUrls: [],
     imports: [CommonModule, LeafletModule, FacilitySlidesComponent, OccasionItemsComponent, PrayBoxComponent, CounterInfoComponent, WeatherBoxComponent, ContactInfoComponent, FriendsBoxComponent]

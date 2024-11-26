@@ -4,11 +4,10 @@ import { Occasion } from '../../models/bootstrap/occasion.model';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-  selector: 'app-occasion-items',
-  standalone: true,
-  imports: [CommonModule, NgbModule],
-  templateUrl: './occasion-items.component.html',
-  styles: `app-occasion { display: block }`
+    selector: 'app-occasion-items',
+    imports: [CommonModule, NgbModule],
+    templateUrl: './occasion-items.component.html',
+    styles: `app-occasion { display: block }`
 })
 export class OccasionItemsComponent {
   @Input() info: Array<Occasion> = [];

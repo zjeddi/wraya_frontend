@@ -5,11 +5,10 @@ import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 import { SessionService } from '../services/session.service';
 
 @Component({
-  selector: 'app-htm-page',
-  standalone: true,
-  imports: [HtmBoxComponent],
-  templateUrl: './htm-page.component.html',
-  styles: ``
+    selector: 'app-htm-page',
+    imports: [HtmBoxComponent],
+    templateUrl: './htm-page.component.html',
+    styles: ``
 })
 export class HtmPageComponent implements OnChanges {
   @Input() target: string = "";

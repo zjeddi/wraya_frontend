@@ -6,11 +6,10 @@ import { RouterLink } from '@angular/router';
 import { BootstrapIconsModule } from 'ng-bootstrap-icons';
 
 @Component({
-  selector: 'app-pagination',
-  standalone: true,
-  imports: [ CommonModule, RouterLink, IconsModule, BootstrapIconsModule ],
-  templateUrl: './pagination.component.html',
-  styles: ``
+    selector: 'app-pagination',
+    imports: [CommonModule, RouterLink, IconsModule, BootstrapIconsModule],
+    templateUrl: './pagination.component.html',
+    styles: ``
 })
 export class PaginationComponent {
   @Input() info!: PaginationData;

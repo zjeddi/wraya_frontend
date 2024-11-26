@@ -14,7 +14,6 @@ import { LibGroup } from '../models/lib-group.model';
 
 @Component({
     selector: 'app-lib-page',
-    standalone: true,
     templateUrl: './lib-page.component.html',
     styleUrl: './lib-page.component.less',
     imports: [CommonModule, NoItemFoundComponent, FormsModule, PaginationComponent, IconsModule, RouterLink]

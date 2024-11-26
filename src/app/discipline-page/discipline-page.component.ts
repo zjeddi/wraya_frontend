@@ -11,7 +11,6 @@ import { SessionService } from '../services/session.service';
 
 @Component({
     selector: 'app-discipline-page',
-    standalone: true,
     templateUrl: './discipline-page.component.html',
     styles: ``,
     imports: [CommonModule, TitleTextComponent, NoItemFoundComponent]

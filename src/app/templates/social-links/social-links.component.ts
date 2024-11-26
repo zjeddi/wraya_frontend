@@ -6,11 +6,10 @@ import { DeviceService } from '../../services/device.service';
 import { DeviceType } from '../../models/enums/DeviceType';
 
 @Component({
-  selector: 'app-social-links',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './social-links.component.html',
-  styles: ``
+    selector: 'app-social-links',
+    imports: [CommonModule],
+    templateUrl: './social-links.component.html',
+    styles: ``
 })
 export class SocialLinksComponent {
   constructor(private deviceService: DeviceService, private sessionService: SessionService) { }

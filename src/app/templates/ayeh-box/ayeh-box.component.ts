@@ -5,11 +5,10 @@ import { Ayeh } from '../../models/ayeh.model';
 import { HtmBoxComponent } from "../htm-box/htm-box.component";
 
 @Component({
-  selector: 'app-ayeh-box',
-  standalone: true,
-  imports: [CommonModule, HtmBoxComponent],
-  templateUrl: './ayeh-box.component.html',
-  styles: ``
+    selector: 'app-ayeh-box',
+    imports: [CommonModule, HtmBoxComponent],
+    templateUrl: './ayeh-box.component.html',
+    styles: ``
 })
 export class AyehBoxComponent {
   constructor(private constantService: ConstantService) { }

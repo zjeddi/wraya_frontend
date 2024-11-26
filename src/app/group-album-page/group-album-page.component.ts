@@ -7,11 +7,10 @@ import { ImageItem } from 'ng-gallery';
 import { PicturesBoxComponent } from "../templates/pictures-box/pictures-box.component";
 
 @Component({
-  selector: 'app-group-album-page',
-  standalone: true,
-  imports: [CommonModule, PicturesBoxComponent],
-  templateUrl: './group-album-page.component.html',
-  styles: ``
+    selector: 'app-group-album-page',
+    imports: [CommonModule, PicturesBoxComponent],
+    templateUrl: './group-album-page.component.html',
+    styles: ``
 })
 export class GroupAlbumPageComponent implements OnChanges {
   @Input() tid: string = "";

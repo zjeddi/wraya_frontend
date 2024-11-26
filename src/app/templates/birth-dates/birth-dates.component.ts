@@ -6,7 +6,6 @@ import { BirthDate } from '../../models/birth-date.model';
 
 @Component({
     selector: 'app-birth-dates',
-    standalone: true,
     templateUrl: './birth-dates.component.html',
     styles: ``,
     imports: [ToolIconComponent, CommonModule]

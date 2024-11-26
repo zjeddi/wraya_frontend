@@ -8,11 +8,10 @@ import { ConstantService } from '../../services/constant.service';
 import { FormsModule, NgForm } from '@angular/forms';
 
 @Component({
-  selector: 'app-vote-box',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
-  templateUrl: './vote-box.component.html',
-  styleUrl: './vote-box.component.less'
+    selector: 'app-vote-box',
+    imports: [CommonModule, FormsModule],
+    templateUrl: './vote-box.component.html',
+    styleUrl: './vote-box.component.less'
 })
 export class VoteBoxComponent {
   @Input() vote: VoteItem = new VoteItem();

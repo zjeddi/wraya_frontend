@@ -10,7 +10,6 @@ import { SessionService } from '../services/session.service';
 
 @Component({
     selector: 'app-noexercise-page',
-    standalone: true,
     templateUrl: './noexercise-page.component.html',
     styles: ``,
     imports: [CommonModule, NoItemFoundComponent, TitleTextComponent]

@@ -10,7 +10,6 @@ import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 
 @Component({
     selector: 'app-messages-page',
-    standalone: true,
     templateUrl: './messages-page.component.html',
     styles: `bi { width: 30px; height: 30px; display: inline-block }`,
     imports: [CommonModule, NoItemFoundComponent, HtmBoxComponent]

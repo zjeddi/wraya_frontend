@@ -13,7 +13,6 @@ import { SessionService } from '../services/session.service';
 
 @Component({
     selector: 'app-report-page',
-    standalone: true,
     templateUrl: './report-page.component.html',
     styles: ``,
     imports: [CommonModule, NoItemFoundComponent, TitleTextComponent, NgbModule]

@@ -3,11 +3,10 @@ import { SafeHtml } from '@angular/platform-browser';
 import { SecurityService } from '../../services/security.service';
 
 @Component({
-  selector: 'app-htm-box',
-  standalone: true,
-  imports: [],
-  templateUrl: './htm-box.component.html',
-  styles: ``
+    selector: 'app-htm-box',
+    imports: [],
+    templateUrl: './htm-box.component.html',
+    styles: ``
 })
 export class HtmBoxComponent implements OnChanges {
   @Input() context: string = "";

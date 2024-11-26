@@ -3,11 +3,10 @@ import { Component, Input } from '@angular/core';
 import { ConstantService } from '../../services/constant.service';
 
 @Component({
-  selector: 'app-tool-icon',
-  standalone: true,
-  imports: [],
-  templateUrl: './tool-icon.component.html',
-  styles: ``
+    selector: 'app-tool-icon',
+    imports: [],
+    templateUrl: './tool-icon.component.html',
+    styles: ``
 })
 export class ToolIconComponent {
   constructor(private constantService: ConstantService) { 

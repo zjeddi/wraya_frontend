@@ -5,11 +5,10 @@ import { SafeUrl } from '@angular/platform-browser';
 import { SessionService } from '../services/session.service';
 
 @Component({
-  selector: 'app-frame',
-  standalone: true,
-  imports: [],
-  templateUrl: './frame-page.component.html',
-  styles: ``
+    selector: 'app-frame',
+    imports: [],
+    templateUrl: './frame-page.component.html',
+    styles: ``
 })
 export class FramePageComponent implements OnChanges{
   @Input() src: string = "";

@@ -13,11 +13,10 @@ import { NgxImageCompressService } from 'ngx-image-compress';
 import { SafeUrl } from '@angular/platform-browser';
 
 @Component({
-  selector: 'app-online-dexam-page',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
-  templateUrl: './online-dexam-page.component.html',
-  styleUrl: './online-dexam-page.component.less'
+    selector: 'app-online-dexam-page',
+    imports: [CommonModule, FormsModule],
+    templateUrl: './online-dexam-page.component.html',
+    styleUrl: './online-dexam-page.component.less'
 })
 
 export class OnlineDexamPageComponent implements OnChanges {

@@ -26,7 +26,6 @@ import { HtmBoxComponent } from "../htm-box/htm-box.component";
 
 @Component({
     selector: 'app-side-items',
-    standalone: true,
     templateUrl: './side-items.component.html',
     styles: ``,
     imports: [CommonModule, VoteBoxComponent, CounterInfoComponent, PrayBoxComponent, FriendsBoxComponent, PoemBoxComponent, HadisBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, LigBartarComponent, ExternalNewsComponent, DateBoxComponent, WeatherBoxComponent, BirthDatesComponent, GroupsBoxComponent, ComponentLinkComponent, ToolIconComponent, AdvBoxComponent, MashahirBoxComponent, HtmBoxComponent]

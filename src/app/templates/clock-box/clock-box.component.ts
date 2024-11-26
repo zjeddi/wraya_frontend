@@ -3,12 +3,11 @@ import { CommonModule } from '@angular/common';
 import { merge, Observable, timer } from "rxjs";
 import { map, min, shareReplay } from "rxjs/operators";
 
-@Component({ 
-  standalone: true,
-  selector: 'app-clock-box', 
-  templateUrl: './clock-box.component.html', 
-  styleUrl: './clock-box.component.css',
-  imports: [CommonModule]
+@Component({
+    selector: 'app-clock-box',
+    templateUrl: './clock-box.component.html',
+    styleUrl: './clock-box.component.css',
+    imports: [CommonModule]
 })
 export class ClockBoxComponent { 
   private time: Observable<Date> = timer(0, 1000)

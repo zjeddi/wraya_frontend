@@ -8,11 +8,10 @@ import { EnsueBoxComponent } from '../templates/ensue-box/ensue-box.component';
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 
 @Component({
-  selector: 'app-japp-page',
-  standalone: true,
-  imports: [CommonModule, HtmBoxComponent],
-  templateUrl: './japp-page.component.html',
-  styles: ``
+    selector: 'app-japp-page',
+    imports: [CommonModule, HtmBoxComponent],
+    templateUrl: './japp-page.component.html',
+    styles: ``
 })
 
 export class JappPageComponent implements OnInit, AfterViewInit {

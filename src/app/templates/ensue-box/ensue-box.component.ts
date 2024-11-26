@@ -7,11 +7,10 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AllowInputDirective } from '../../directives/allow-input.directive';
 
 @Component({
-  selector: 'app-ensue-box',
-  standalone: true,
-  imports: [CommonModule, FormsModule, AllowInputDirective],
-  templateUrl: './ensue-box.component.html',
-  styleUrl: './ensue-box.component.less'
+    selector: 'app-ensue-box',
+    imports: [CommonModule, FormsModule, AllowInputDirective],
+    templateUrl: './ensue-box.component.html',
+    styleUrl: './ensue-box.component.less'
 })
 export class EnsueBoxComponent {
   activeModal = inject(NgbActiveModal);

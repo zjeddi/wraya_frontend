@@ -4,11 +4,10 @@ import { Weather } from '../../models/weather.model';
 import { ConstantService } from '../../services/constant.service';
 
 @Component({
-  selector: 'app-weather-box',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './weather-box.component.html',
-  styles: `app-weather-box { display: block }`
+    selector: 'app-weather-box',
+    imports: [CommonModule],
+    templateUrl: './weather-box.component.html',
+    styles: `app-weather-box { display: block }`
 })
 export class WeatherBoxComponent {
   constructor(private constantService: ConstantService) { }

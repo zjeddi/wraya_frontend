@@ -10,7 +10,6 @@ import { AllowInputDirective } from '../directives/allow-input.directive';
 
 @Component({
     selector: 'app-contact-page',
-    standalone: true,
     templateUrl: './contact-page.component.html',
     styleUrl: './contact-page.component.less',
     imports: [CommonModule, FormsModule, AllowInputDirective]

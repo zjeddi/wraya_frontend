@@ -9,11 +9,10 @@ import { IconsModule } from '../templates/icons/icons.module';
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 
 @Component({
-  selector: 'app-content-page',
-  standalone: true,
-  imports: [CommonModule, NgbModule, IconsModule, HtmBoxComponent],
-  templateUrl: './content-page.component.html',
-  styleUrl: './content-page.component.less'
+    selector: 'app-content-page',
+    imports: [CommonModule, NgbModule, IconsModule, HtmBoxComponent],
+    templateUrl: './content-page.component.html',
+    styleUrl: './content-page.component.less'
 })
 
 export class ContentPageComponent implements OnChanges, AfterViewInit {

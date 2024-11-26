@@ -9,11 +9,10 @@ import { ConstantService } from '../services/constant.service';
 import { WebService } from '../services/web.service';
 
 @Component({
-  selector: 'app-food-reserve-page',
-  standalone: true,
-  imports: [ CommonModule, NgbModule, FormsModule ],
-  templateUrl: './food-reserve-page.component.html',
-  styleUrl: './food-reserve-page.component.less'
+    selector: 'app-food-reserve-page',
+    imports: [CommonModule, NgbModule, FormsModule],
+    templateUrl: './food-reserve-page.component.html',
+    styleUrl: './food-reserve-page.component.less'
 })
 export class FoodReservePageComponent implements OnInit{
 

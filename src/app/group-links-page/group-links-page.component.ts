@@ -7,11 +7,10 @@ import { SessionService } from '../services/session.service';
 import { WebService } from '../services/web.service';
 
 @Component({
-  selector: 'app-group-links-page',
-  standalone: true,
-  imports: [TitleTextComponent, CommonModule],
-  templateUrl: './group-links-page.component.html',
-  styles: ``
+    selector: 'app-group-links-page',
+    imports: [TitleTextComponent, CommonModule],
+    templateUrl: './group-links-page.component.html',
+    styles: ``
 })
 export class GroupLinksPageComponent implements OnChanges {
   @Input() tid: string = "";

@@ -8,11 +8,10 @@ import { EnsueBoxComponent } from '../templates/ensue-box/ensue-box.component';
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 
 @Component({
-  selector: 'app-reg-page',
-  standalone: true,
-  imports: [CommonModule, HtmBoxComponent],
-  templateUrl: './reg-page.component.html',
-  styles: ``
+    selector: 'app-reg-page',
+    imports: [CommonModule, HtmBoxComponent],
+    templateUrl: './reg-page.component.html',
+    styles: ``
 })
 export class RegPageComponent implements OnInit, AfterViewInit {
   link: string = "";

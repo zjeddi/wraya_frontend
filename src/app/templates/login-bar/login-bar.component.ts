@@ -12,7 +12,6 @@ import { AllowInputDirective } from '../../directives/allow-input.directive';
 
 @Component({
     selector: 'app-login-bar',
-    standalone: true,
     templateUrl: './login-bar.component.html',
     styleUrl: './login-bar.component.less',
     imports: [CommonModule, FormsModule, IconsModule, NgbModule, AllowInputDirective]

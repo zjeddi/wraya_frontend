@@ -4,11 +4,10 @@ import { ToolIconComponent } from "../tool-icon/tool-icon.component";
 import { ToolIcon } from '../../models/tool-icon.model';
 
 @Component({
-  selector: 'app-poem-box',
-  standalone: true,
-  imports: [ToolIconComponent],
-  templateUrl: './poem-box.component.html',
-  styles: ``
+    selector: 'app-poem-box',
+    imports: [ToolIconComponent],
+    templateUrl: './poem-box.component.html',
+    styles: ``
 })
 export class PoemBoxComponent implements OnChanges {
   @Input() poem: PoemItem = new PoemItem();

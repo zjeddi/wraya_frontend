@@ -8,11 +8,10 @@ import { StaffItem } from '../models/staff-item.model';
 import { SessionService } from '../services/session.service';
 
 @Component({
-  selector: 'app-staff-page',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './staff-page.component.html',
-  styleUrl: './staff-page.component.less'
+    selector: 'app-staff-page',
+    imports: [CommonModule],
+    templateUrl: './staff-page.component.html',
+    styleUrl: './staff-page.component.less'
 })
 export class StaffPageComponent implements OnChanges, AfterViewInit {
   members: Array<StaffItem> = [];

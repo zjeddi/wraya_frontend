@@ -4,11 +4,10 @@ import { AdvItem } from '../../models/adv-item.model';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-adv-box',
-  standalone: true,
-  imports: [CommonModule, RouterLink],
-  templateUrl: './adv-box.component.html',
-  styles: ``
+    selector: 'app-adv-box',
+    imports: [CommonModule, RouterLink],
+    templateUrl: './adv-box.component.html',
+    styles: ``
 })
 export class AdvBoxComponent {
   @Input() items: Array<AdvItem> = [];

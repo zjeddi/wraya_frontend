@@ -6,11 +6,10 @@ import { WebService } from '../../services/web.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-  selector: 'app-online-payment',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
-  templateUrl: './online-payment.component.html',
-  styleUrl: "./online-payment.component.less"
+    selector: 'app-online-payment',
+    imports: [CommonModule, FormsModule],
+    templateUrl: './online-payment.component.html',
+    styleUrl: "./online-payment.component.less"
 })
 export class OnlinePaymentComponent {
   activeModal = inject(NgbActiveModal);
