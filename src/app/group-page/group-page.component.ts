@@ -70,7 +70,7 @@ export class GroupPageComponent implements AfterViewInit {
       let fpnews = [];
       for (let i = 0; i < pageorder.length; i++) {
         if (pageorder[i] === "جديدترين مطالب") {
-          for (let j = 0; j < pdata.newItems; j++) {
+          for (let j = 0; j < pdata.newItems.length; j++) {
             const nitem = pdata.newItems[j];
             let newItem = { index: nitem.index, title: nitem.title, items: <any>[] };
             for (let k = 0; k < nitem.items.length; k++) {
@@ -83,7 +83,7 @@ export class GroupPageComponent implements AfterViewInit {
           this.sessionService.groupData.newItems = this.utilService.clone(newItems);
         }
         else if (pageorder[i] === "اخبار صفحه نخست") {
-          for (let j = 0; j < pdata.newsItems; j++) {
+          for (let j = 0; j < pdata.newsItems.length; j++) {
             const nsitem = pdata.newsItems[j];
             let item = new NewsItem();
             item.tid = this.tid;

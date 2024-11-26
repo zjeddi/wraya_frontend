@@ -2,7 +2,7 @@
     @for (entity of info; track $index) {
         <div ngbAccordionItem *ngIf="(entity.items.length > 0)" [collapsed]="($index > 0)">
             <h2 ngbAccordionHeader>
-                {{entity.value.title}}
+                {{entity.title}}
             </h2>
             <div ngbAccordionCollapse>
                 <div ngbAccordionBody>
