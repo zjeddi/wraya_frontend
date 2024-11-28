@@ -229,7 +229,7 @@ export class WebService {
   }
 
   async getGroupLinks(tid: string, group: string) {
-    let httpData = this.httpData("coolLinkGroup", "TID", tid);
+    let httpData = this.httpData("TCoolLinks", "TID", tid, "coolLinkGroup", group);
     return this.getData(httpData);
   }
 

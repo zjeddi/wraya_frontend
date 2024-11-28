@@ -14,8 +14,8 @@ import { WebService } from '../services/web.service';
 })
 export class GroupLinksPageComponent implements OnChanges {
   @Input() tid: string = "";
-  @Input() fgroup: string = "";
-  @Input() egroup: string = "";
+  @Input() title: string = "";
+  @Input() group: string = "";
   control: PageControl = new PageControl();
   items: Array<any> = [];
 
@@ -24,13 +24,15 @@ export class GroupLinksPageComponent implements OnChanges {
     private webService: WebService) { }
 
   async ngOnChanges() {
+    this.title = decodeURI(this.title);
+    this.group = decodeURI(this.group);
     this.control.itemsreceived = false;
     this.sessionService.setPageVisibleColumns(false, false, false, true, false, false, true, this.tid);
     this.control.msgtype = "info";
-    this.control.msg = this.fgroup;
+    this.control.msg = this.title;
 
     this.items = [];
-    let response = await this.webService.getGroupLinks(this.tid, this.egroup);
+    let response = await this.webService.getGroupLinks(this.tid, this.group);
     this.control.itemsreceived = true;
     if (response.entity) {
         const pdata = response.entity;

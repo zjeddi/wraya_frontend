@@ -1,4 +1,3 @@
-import { DisableRightClickDirective } from './directives/disable-right-click.directive';
 import { Injectable } from '@angular/core';
 import { DeviceService } from './device.service';
 import { MenuItemData } from '../models/bootstrap/menu-item-data.model';
@@ -59,30 +58,28 @@ export class MenuService {
     }
   }
 
-  getMenus(info: Array<MenuItemData>, mapLinks: MapLinks, showOnlyOneSubmenus: boolean): Array<MenuItemData> {
+  getMenus(info: Array<MenuItemData>, mapLinks: MapLinks, showOnlyOneSubmenus: boolean, updateTitles: boolean = false): Array<MenuItemData> {
     let menus: Array<MenuItemData> = [];
 
-    if (mapLinks.item0.link || mapLinks.item1.link || mapLinks.item2.link) {
-      if (mapLinks.item0.link) {
-        let menu: MenuItemData = {
-          id: "vmenu" + menus.length, title: mapLinks.item0.title, setting: 7, link: mapLinks.item0.link, icon: '', function: 'complex', display: true, ispublic: true, disabled: false, showmenu: false, submenus: [], items: [], hasSubmenus: false };
-          menus.push(menu);
-      }
-      if (mapLinks.item1.link) {
-        let menu: MenuItemData = {
-          id: "vmenu" + menus.length, title: mapLinks.item1.title, setting: 7, link: mapLinks.item1.link, icon: '', function: 'complex', display: true, ispublic: true, disabled: false, showmenu: false, submenus: [], items: [], hasSubmenus: false };
-          menus.push(menu);
-      }
-      if (mapLinks.item2.link) {
-        let menu: MenuItemData = {
-          id: "vmenu" + menus.length, title: mapLinks.item2.title, setting: 7, link: mapLinks.item2.link, icon: '', function: 'complex', display: true, ispublic: true, disabled: false, showmenu: false, submenus: [], items: [], hasSubmenus: false };
-          menus.push(menu);
-      }
-    }
+    this.processMapLinks(mapLinks, menus);
+
     for (let i = 0; i < info.length; i++) {
       let imenu = info[i];
       let menu: MenuItemData = {
-        id: "vmenu" + menus.length, title: imenu.title, setting: imenu.setting, link: imenu.link, icon: imenu.icon, function: imenu.function, display: true, ispublic: true, disabled: false, showmenu: false, submenus: [], items: [], hasSubmenus: false };
+        id: "vmenu" + menus.length, 
+        title: updateTitles ? this.updateTitle(imenu.title) : imenu.title,
+        setting: imenu.setting,
+        link: imenu.link,
+        icon: imenu.icon,
+        function: imenu.function,
+        display: true,
+        ispublic: true,
+        disabled: false,
+        showmenu: false,
+        submenus: [],
+        items: [],
+        hasSubmenus: false 
+      };
       this.setMenuDisplaySettings(menu);
       if (menu.display) {
           menus.push(menu);
@@ -91,7 +88,19 @@ export class MenuService {
       for (let j = 0; j < imenu.submenus.length; j++) {
         let ismenu = imenu.submenus[j];
         let subm: SubmenuItemData = {
-          title: ismenu.title, setting: ismenu.setting, link: ismenu.link, icon: "", function: ismenu.function, display: true, ispublic: true, disabled: false, showmenu: false /*(this.deviceService.screenMode != "xs" && this.deviceService.screenMode !== "s")*/, submenus: [], items: [], hasSubmenus: false };
+          title: updateTitles ? this.updateTitle(ismenu.title) : ismenu.title,
+          setting: ismenu.setting,
+          link: ismenu.link, 
+          icon: "", 
+          function: ismenu.function, 
+          display: true, 
+          ispublic: true, 
+          disabled: false, 
+          showmenu: false, 
+          submenus: [], 
+          items: [], 
+          hasSubmenus: false 
+        };
         this.setMenuDisplaySettings(subm);
         if (subm.display) {
             menu.submenus.push(subm);
@@ -99,12 +108,23 @@ export class MenuService {
         }
         for (let k = 0; k < ismenu.submenus.length; k++) {
           let issmenu = ismenu.submenus[k];
-          let subSubm : SubSubmenuItemData = { title: issmenu.title, setting: issmenu.setting, link: issmenu.link, icon: "", function: issmenu.function, display: true, ispublic: true, disabled: false, showmenu: false };
-            this.setMenuDisplaySettings(subSubm);
-            if (subSubm.display) {
-              subm.submenus.push(subSubm);
-              subm.items.push(subSubm);
-            }
+          let subSubm : SubSubmenuItemData = { 
+            title: updateTitles ? this.updateTitle(issmenu.title) : issmenu.title,
+            setting: issmenu.setting, 
+            link: issmenu.link, 
+            icon: "", 
+            function: 
+            issmenu.function, 
+            display: true, 
+            ispublic: true, 
+            disabled: false, 
+            showmenu: false 
+          };
+          this.setMenuDisplaySettings(subSubm);
+          if (subSubm.display) {
+            subm.submenus.push(subSubm);
+            subm.items.push(subSubm);
+          }
         }
       }
     }
@@ -186,6 +206,69 @@ export class MenuService {
       }
       else {
           item.display = true;
+      }
+    }
+  } 
+  
+  private updateTitle(title: string): string {
+    return title.replace("@", "").replace("#", "");
+  }
+
+  processMapLinks(mapLinks: MapLinks, menus: MenuItemData[]) {
+    if (mapLinks.item0.link || mapLinks.item1.link || mapLinks.item2.link) {
+      if (mapLinks.item0.link) {
+        let menu: MenuItemData = {
+          id: "vmenu" + menus.length, 
+          title: mapLinks.item0.title,
+          setting: 7,
+          link: mapLinks.item0.link,
+          icon: '',
+          function: 'complex',
+          display: true,
+          ispublic: true,
+          disabled: false,
+          showmenu: false,
+          submenus: [],
+          items: [],
+          hasSubmenus: false 
+        };
+         menus.push(menu);
+      }
+      if (mapLinks.item1.link) {
+        let menu: MenuItemData = {
+          id: "vmenu" + menus.length,
+          title: mapLinks.item1.title,
+          setting: 7, 
+          link: mapLinks.item1.link,
+          icon: '', 
+          function: 'complex', 
+          display: true, 
+          ispublic: true, 
+          disabled: false, 
+          showmenu: false, 
+          submenus: [], 
+          items: [], 
+          hasSubmenus: false 
+        };
+        menus.push(menu);
+      }
+      if (mapLinks.item2.link) {
+        let menu: MenuItemData = {
+          id: "vmenu" + menus.length,
+          title: mapLinks.item2.title,
+          setting: 7,
+          link: mapLinks.item2.link,
+          icon: '',
+          function: 'complex',
+          display: true,
+          ispublic: true,
+          disabled: false,
+          showmenu: false,
+          submenus: [],
+          items: [],
+          hasSubmenus: false
+        };
+        menus.push(menu);
       }
     }
   }

@@ -22,7 +22,7 @@ export class SessionService {
     private externalItemService: ExternalItemService,
     private TinfoService: TinfoService) { }
 
-    setPageVisibleColumns(top: boolean, first: boolean, left: boolean, center: boolean, right: boolean, last: boolean, btm: boolean, groupId: string = "") {
+  setPageVisibleColumns(top: boolean, first: boolean, left: boolean, center: boolean, right: boolean, last: boolean, btm: boolean, groupId: string = "") {
       let topRow = document.getElementById("topRow");
       let firstRow = document.getElementById("firstRow");
       let leftRow = document.getElementById("leftRow");
@@ -62,9 +62,9 @@ export class SessionService {
       }
 
       window.scroll(0,0);
-    }
+  }
   
-    loadData(bootstrapData: BootstrapData, deviceType: DeviceType) {
+  loadData(bootstrapData: BootstrapData, deviceType: DeviceType) {
     const tinfo: any = JSON.parse(bootstrapData.tinfo);
     this.setConfig(bootstrapData, tinfo);
     this.setExternalData(tinfo);

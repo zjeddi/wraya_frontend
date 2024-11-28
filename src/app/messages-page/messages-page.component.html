@@ -1,15 +1,14 @@
 <div class="UserMessages">
     @if (messages.length > 0) {
-        <div style="margin: 8px; padding: 8px;" *ngFor="let msg of messages; index as i">
+        <div style="margin: 8px; padding: 5px" *ngFor="let msg of messages; index as i">
             <div class="card" [hidden]="msg.hidden">
-                <div clas="card-header" style="padding: 10px">
-                    <label style="width: 150px"> از طرف : {{msg.sender}}</label>
-                    <label> تاريخ : {{msg.edate}}</label>
+                <div clas="card-header" style="padding: 5px 8px 0 8px">
+                    <label style="width: 140px"> از طرف : {{msg.sender}}</label>
+                    <label> تاريخ : {{msg.date}}</label>
+                    <button type="button" class="btn btn-danger btn-sm float-end" *ngIf="msg.deletable" (click)="deleteMessage(msg.id, i)">حذف پيام</button>
                 </div>
                 <div class="card-body">
                     <app-htm-box [class]="msg.class" [context]="msg.content"></app-htm-box>
-                    <br/>
-                    <button type="button" class="btn btn-warning btn-sm float-end" *ngIf="msg.deletable" (click)="deleteMessage(msg.id, i)">حذف پيام</button>
                 </div>
             </div>
         </div>

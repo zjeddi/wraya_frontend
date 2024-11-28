@@ -8,6 +8,6 @@ export const environment: {
     appVersion: require('../../package.json').version + '--dev',
     production: false,
     title: 'Dev Environment Variables',
-    apiPathRoot: 'http://www.newraya.com/school/',
+    apiPathRoot: 'http://www.rayaschool.ir/gschool/',
     userURL: 'https://user-dev.company.com/users/',
 };

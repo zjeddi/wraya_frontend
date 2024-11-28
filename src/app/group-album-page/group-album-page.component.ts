@@ -14,8 +14,8 @@ import { PicturesBoxComponent } from "../templates/pictures-box/pictures-box.com
 })
 export class GroupAlbumPageComponent implements OnChanges {
   @Input() tid: string = "";
-  @Input() fgroup: string = "";
-  @Input() egroup: string = "";
+  @Input() title: string = "";
+  @Input() group: string = "";
   figures: Array<any> = [];
 
   constructor(
@@ -24,10 +24,12 @@ export class GroupAlbumPageComponent implements OnChanges {
     private webService: WebService) { }
 
   async ngOnChanges() {
+    this.title = decodeURI(this.title);
+    this.group = decodeURI(this.group);
     this.figures = [];
     let figures = [];
     this.sessionService.setPageVisibleColumns(false, false, false, true, false, false, true, this.tid);
-    let response = await this.webService.getGroupAlbum(this.tid, this.egroup);
+    let response = await this.webService.getGroupAlbum(this.tid, this.group);
     if (response.entity) {
         const pdata = response.entity;
         for (let j = 0; j < pdata.pics.length; j++) {

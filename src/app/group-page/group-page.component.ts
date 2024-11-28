@@ -53,7 +53,7 @@ export class GroupPageComponent implements AfterViewInit {
       this.sessionService.groupData.theme = theme;
       this.sessionService.groupData.about = pdata.about;
       this.sessionService.groupData.htm = pdata.htm;
-      this.sessionService.groupData.menus = this.menuService.getMenus(pdata.menus, new MapLinks(), true);
+      this.sessionService.groupData.menus = this.menuService.getMenus(pdata.menus, new MapLinks(), true, true);
   
       this.sessionService.groupData.id = pdata.id;
       this.sessionService.groupData.encId = pdata.encId;

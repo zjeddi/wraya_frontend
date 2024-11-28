@@ -13,7 +13,6 @@ import { DeviceService } from './services/device.service';
 import { SocialLinksComponent } from "./templates/social-links/social-links.component";
 import { RowItemsComponent } from "./templates/row-items/row-items.component";
 import { DeviceType } from './models/enums/DeviceType';
-import { MetaTag } from './models/bootstrap/meta-tag.model';
 import { SessionData } from './models/common/session-data.model';
 import { MenuBarComponent } from "./templates/menu-bar/menu-bar.component";
 import { LoginBarComponent } from "./templates/login-bar/login-bar.component";
