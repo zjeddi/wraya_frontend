@@ -39,7 +39,6 @@ export class AppComponent implements OnInit, AfterViewInit {
   bootstrapData: BootstrapData = new BootstrapData();
   socialLinks: SocialLinks = new SocialLinks();
   sessionData: SessionData = new SessionData();
-  loading = false;
 
   constructor(private router: Router,
     public spinnerService: SpinnerService,

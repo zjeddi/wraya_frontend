@@ -1,30 +1,26 @@
 <div class="Ligbartar">
-    <table class="table table table-striped">
-        <thead>
+    <table class="table">
+        <tr>
+            <td scope="col">
+                #
+            </td>
+            <td scope="col">
+                تيـم
+            </td>
+            <td scope="col" class="Plays">
+                بازی
+            </td>
+            <td scope="col">
+                امتياز
+            </td>
+        </tr>
+        @for (team of teams; track $index) {
             <tr>
-                <th scope="col">
-                    #
-                </th>
-                <th scope="col">
-                    تيـم
-                </th>
-                <th scope="col" class="Plays">
-                    بازی
-                </th>
-                <th scope="col">
-                    امتياز
-                </th>
+                <td>{{($index + 1)}}</td>
+                <td>{{team.name}}</td>
+                <td class="Plays">{{team.plays}}</td>
+                <td>{{team.score}}</td>
             </tr>
-        </thead>
-        <tbody>
-            @for (team of teams; track $index) {
-                <tr>
-                    <th scope="row">{{($index + 1)}}</th>
-                    <td>{{team.name}}</td>
-                    <td class="Plays">{{team.plays}}</td>
-                    <td>{{team.score}}</td>
-                </tr>
-            }
-        </tbody>
+        }
     </table>
 </div>

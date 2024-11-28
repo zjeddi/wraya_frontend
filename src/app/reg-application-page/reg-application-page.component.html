@@ -2,7 +2,7 @@
 @if (!control.submitted) {
     <form #regForm="ngForm" (submit)="submit(regForm)">
         <div class="card" *ngIf="control.config.showuserinfo">
-            <div class="card-header bg-primary text-light">مشخصات</div>
+            <div class="card-header wb-primary text-light">مشخصات</div>
             <div class="card-body InfoDiv" id="userifodiv">
                 @if (op === 'edit') {
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
@@ -92,7 +92,7 @@
         </div>
         <div id="eduifodiv">
             <div class="card" *ngIf="control.config.showschoolinfo">
-                <div class="card-header bg-primary text-light">{{control.config.schooltitle}}</div>
+                <div class="card-header wb-primary text-light">{{control.config.schooltitle}}</div>
                 <div class="card-body SchoolDiv">
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showschooltype > 0">
                         <label><app-star-tag *ngIf="control.config.showschooltype > 1"></app-star-tag>نوع</label>
@@ -112,7 +112,7 @@
                 </div>
             </div>
             <div class="card" *ngIf="control.config.showgradeinfo">
-                <div class="card-header bg-primary text-light">نمره ها</div>
+                <div class="card-header wb-primary text-light">نمره ها</div>
                 <div class="card-body GradeDiv">
                     @for (lesson of control.config.lessons; track $index) {
                         <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="lesson.show > 0">
@@ -137,7 +137,7 @@
         </div>
         <div id="parentifodiv">
             <div class="card" *ngIf="control.config.showfinfo">
-                <div class="card-header bg-primary text-light">مشخصات پدر</div>
+                <div class="card-header wb-primary text-light">مشخصات پدر</div>
                 <div class="card-body FatherDiv">
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfname > 0">
                         <label><app-star-tag *ngIf="control.config.showfname > 1"></app-star-tag>نام</label>
@@ -212,7 +212,7 @@
                 </div>
             </div>
             <div class="card" *ngIf="control.config.showminfo">
-                <div class="card-header bg-primary text-light">مشخصات مادر</div>
+                <div class="card-header wb-primary text-light">مشخصات مادر</div>
                 <div class="card-body MotherDiv">
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmname > 0">
                         <label><app-star-tag *ngIf="control.config.showmname > 1"></app-star-tag>نام و نام خانوادگی</label>
@@ -288,7 +288,7 @@
             </div>
         </div>
         <div class="card" *ngIf="control.config.showhomeinfo">
-            <div class="card-header bg-primary text-light">خانواده</div>
+            <div class="card-header wb-primary text-light">خانواده</div>
             <div class="card-body FamilyDiv" id="familyifodiv">
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showuniversityhistory > 0">
                     <label><app-star-tag *ngIf="control.config.showuniversityhistory > 1"></app-star-tag>دانشگاه و رشته تحصيلی فرزند دانشگاهی</label>
@@ -351,7 +351,7 @@
             </div>
         </div>
         <div class="card" *ngIf="control.config.showotherinfo">
-            <div class="card-header bg-primary text-light">ديگر تنظيمات</div>
+            <div class="card-header wb-primary text-light">ديگر تنظيمات</div>
             <div class="card-body OtherInfoDiv" id="otherifodiv">
                 <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showlefthanded > 0">
                     <label for="lefthanded">چپ دست</label>

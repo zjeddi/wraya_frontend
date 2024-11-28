@@ -2,7 +2,7 @@
 @if (!control.submitted) {
     <form #jappfrm="ngForm" (submit)="submit(jappfrm)">
         <div class="card InfoDiv" [hidden]="!control.config.showuserinfo">
-            <div class="card-header bg-primary text-light">مشخصات</div>
+            <div class="card-header wb-primary text-light">مشخصات</div>
             <div class="card-body">
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <button  type="button" class="btn btn-info" (click)="compressFile()">تصوير پرسنلی</button>
@@ -54,7 +54,7 @@
             </div>
         </div>
         <div class="card" [hidden]="!control.config.showfamilyinfo">
-            <div class="card-header bg-primary text-light">خانواده</div>
+            <div class="card-header wb-primary text-light">خانواده</div>
             <div class="card-body FamilyDiv">
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <label><app-star-tag></app-star-tag>نام پدر</label>
@@ -116,7 +116,7 @@
             </div>
         </div>
         <div class="card" [hidden]="!control.config.showexperienceinfo">
-            <div class="card-header bg-primary text-light">زمينه همکاری و سابقه کار</div>
+            <div class="card-header wb-primary text-light">زمينه همکاری و سابقه کار</div>
             <div class="card-body JobDiv">
                 <div class="form-group">
                     <label style="width: 100%"><app-star-tag></app-star-tag>مايل به همکاری در زمينه </label><br />
@@ -169,7 +169,7 @@
             </div>
         </div>
         <div class="card" [hidden]="!control.config.showeduinfo">
-            <div class="card-header bg-primary text-light">تحصيلات</div>
+            <div class="card-header wb-primary text-light">تحصيلات</div>
             <div class="card-body EduDiv">
                 <table class="table table-hover table-condensed">
                     <thead>
@@ -262,7 +262,7 @@
             </div>
         </div>
         <div class="card" [hidden]="!control.config.showlanginfo">
-            <div class="card-header bg-primary text-light">زبانهای خارجی</div>
+            <div class="card-header wb-primary text-light">زبانهای خارجی</div>
             <div class="card-body LangDiv">
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <label>محاوره انگليسی</label>
@@ -311,7 +311,7 @@
             </div>
         </div>
         <div class="card" [hidden]="!control.config.showcomputerinfo">
-            <div class="card-header bg-primary text-light">مهارتهای رايانه</div>
+            <div class="card-header wb-primary text-light">مهارتهای رايانه</div>
             <div class="card-body ItDiv">
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <label>سيستم عامل windows</label>
@@ -352,7 +352,7 @@
             </div>
         </div>
         <div class="card" [hidden]="!control.config.showotherinfo">
-            <div class="card-header bg-primary text-light">فعاليتهای جانبی</div>
+            <div class="card-header wb-primary text-light">فعاليتهای جانبی</div>
             <div class="card-body ExtraDiv">
                 <div class="form-group d-flex flex-row align-items-center flex-wrap">
                     <label>مشاوره</label>

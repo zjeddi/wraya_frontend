@@ -12,7 +12,7 @@
 <div ngbAccordion [closeOthers]="true">
     <div ngbAccordionItem *ngFor="let entity of transactions | keyvalue">
         @if (entity.value.length > 0) {
-            <h2 ngbAccordionHeader class="bg-primary">
+            <h2 ngbAccordionHeader>
                 {{entity.key}}
             </h2>
             <div ngbAccordionCollapse>
