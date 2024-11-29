@@ -7,7 +7,7 @@ import { Counter } from '../../models/counter.model';
     selector: 'app-counter-info',
     imports: [CommonModule],
     templateUrl: './counter-info.component.html',
-    styles: `app-counter-info { display: block }`
+    styleUrl: './counter-info.component.less'
 })
 export class CounterInfoComponent {
 

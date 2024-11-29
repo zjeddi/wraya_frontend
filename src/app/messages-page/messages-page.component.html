@@ -1,6 +1,6 @@
 <div class="UserMessages">
     @if (messages.length > 0) {
-        <div style="margin: 10px; padding: 5px" *ngFor="let msg of messages; index as i">
+        <div class="UserMessage" *ngFor="let msg of messages; index as i">
             <div class="card" [hidden]="msg.hidden">
                 <div clas="card-header" style="padding: 5px 8px 0 8px">
                     <label style="width: 150px"> از طرف : {{msg.sender}}</label>

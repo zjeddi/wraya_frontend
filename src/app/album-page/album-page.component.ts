@@ -14,7 +14,7 @@ import { PicturesBoxComponent } from "../templates/pictures-box/pictures-box.com
     selector: 'app-album-page',
     imports: [CommonModule, NgbModule, RouterLink, PicturesBoxComponent],
     templateUrl: './album-page.component.html',
-    styles: ``
+    styleUrl: './album-page.component.less'
 })
 export class AlbumPageComponent implements OnChanges {
   @Input() year!: string;

@@ -16,8 +16,13 @@ export class FrontPageNewsComponent {
 
   pageSize: number = 10;
   @Input() news: Array<NewsItem> = [];
+  @Input() tid: string = "";
 
   getNewsLink() {
-    return this.constantService.links.fpNewsLink;
+    if (this.tid === "-") {
+      return this.constantService.links.fpNewsLink;
+    } else {
+      return this.constantService.links.fpNewsLink.replace("/-", ("/" + this.tid));
+    }
   }
 }

@@ -1,5 +1,4 @@
 import { Component, Input, OnChanges } from '@angular/core';
-import { TitleTextComponent } from "../templates/title-text/title-text.component";
 import { CommonModule } from '@angular/common';
 import { PageControl } from '../models/common/page-control.model';
 import { UtilService } from '../services/util.service';
@@ -8,9 +7,9 @@ import { WebService } from '../services/web.service';
 
 @Component({
     selector: 'app-group-links-page',
-    imports: [TitleTextComponent, CommonModule],
+    imports: [CommonModule],
     templateUrl: './group-links-page.component.html',
-    styles: ``
+    styleUrl: './group-links-page.component.less'
 })
 export class GroupLinksPageComponent implements OnChanges {
   @Input() tid: string = "";
@@ -28,8 +27,6 @@ export class GroupLinksPageComponent implements OnChanges {
     this.group = decodeURI(this.group);
     this.control.itemsreceived = false;
     this.sessionService.setPageVisibleColumns(false, false, false, true, false, false, true, this.tid);
-    this.control.msgtype = "info";
-    this.control.msg = this.title;
 
     this.items = [];
     let response = await this.webService.getGroupLinks(this.tid, this.group);

@@ -18,7 +18,7 @@ import { GroupsNewsComponent } from "../templates/groups-news/groups-news.compon
     selector: 'app-group-page',
     imports: [CommonModule, ToolIconComponent, HtmBoxComponent, FrontPageNewsComponent, GroupsNewsComponent],
     templateUrl: './group-page.component.html',
-    styles: ``
+    styleUrl: './group-page.component.less'
 })
 export class GroupPageComponent implements AfterViewInit {
   @Input() tid: string = "";
@@ -26,11 +26,9 @@ export class GroupPageComponent implements AfterViewInit {
   besmFarsi: ToolIcon = this.constantService.icons.besmFarsi;
   salavat: ToolIcon = this.constantService.icons.salavat;
   screenMode: string = "";
-  htm: string = "";
   showbesmarabic: boolean = false;
   showbesmfarsi: boolean = false;
-  showfirstpage: boolean = false;
-  pageorder: any;
+  pageorder: Array<string> = [];
 
   constructor(private deviceService: DeviceService,
     private constantService: ConstantService,
@@ -58,17 +56,19 @@ export class GroupPageComponent implements AfterViewInit {
       this.sessionService.groupData.id = pdata.id;
       this.sessionService.groupData.encId = pdata.encId;
       this.sessionService.groupData.ftitle = pdata.title.replace('#', ' ').replace('@', ' ');
-      let pageOrder = JSON.parse(pdata.pageStructure);
+      let pageorders = JSON.parse(pdata.pageStructure);
 
-      let pageorder =pageOrder[0].items;
+      let porders =pageorders[0].items;
 
-      this.showbesmarabic = (pageorder.indexOf('عبارت بسم الله الرحمن الرحيم') >= 0);
-      this.showbesmfarsi = (pageorder.indexOf('عبارت به نام خدا') >= 0);
-      this.showfirstpage = (pageorder.indexOf('متن صفحه نخست') >= 0);
+      this.showbesmarabic = (porders.indexOf('عبارت بسم الله الرحمن الرحيم') >= 0);
+      this.showbesmfarsi = (porders.indexOf('عبارت به نام خدا') >= 0);
       let newItems = [];
       let fpnews = [];
-      for (let i = 0; i < pageorder.length; i++) {
-        if (pageorder[i] === "جديدترين مطالب") {
+      this.pageorder = [];
+      for (let i = 0; i < porders.length; i++) {
+        const porder = porders[i].trim();
+        this.pageorder.push(porder);
+        if (porder === "جديدترين مطالب") {
           for (let j = 0; j < pdata.newItems.length; j++) {
             const nitem = pdata.newItems[j];
             let newItem = { index: nitem.index, title: nitem.title, items: <any>[] };
@@ -81,7 +81,7 @@ export class GroupPageComponent implements AfterViewInit {
           }
           this.sessionService.groupData.newItems = this.utilService.clone(newItems);
         }
-        else if (pageorder[i] === "اخبار صفحه نخست") {
+        else if (porder === "اخبار صفحه نخست") {
           for (let j = 0; j < pdata.newsItems.length; j++) {
             const nsitem = pdata.newsItems[j];
             let item = new NewsItem();

@@ -29,7 +29,7 @@
             @if (library.items.length > 0) {
                 @for (book of library.items; track $index) {
                     <div class="card bg-light">
-                        <div class="card-header wb-primary text-light">
+                        <div class="card-header wb-primary">
                             <label class="float-start">کد : {{book.code}}</label>
                             <label class="float-end" *ngIf="(book.diooni && type === 'book')">رده بندی: {{book.diooni}}</label>
                         </div>

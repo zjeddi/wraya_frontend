@@ -10,9 +10,9 @@ import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 
 @Component({
     selector: 'app-messages-page',
+    imports: [CommonModule, NoItemFoundComponent, HtmBoxComponent],
     templateUrl: './messages-page.component.html',
-    styles: `bi { width: 30px; height: 30px; display: inline-block }`,
-    imports: [CommonModule, NoItemFoundComponent, HtmBoxComponent]
+    styleUrl: './messages-page.component.less'
 })
 export class MessagesPageComponent implements OnInit, AfterViewInit {
 

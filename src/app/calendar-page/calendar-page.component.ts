@@ -16,7 +16,7 @@ import { SessionService } from '../services/session.service';
     selector: 'app-calendar-page',
     imports: [CommonModule, NgbModule],
     templateUrl: './calendar-page.component.html',
-    styles: ``
+    styleUrl: './calendar-page.component.less'
 })
 export class CalendarPageComponent implements OnInit, AfterViewInit {
   calendar: CalenderResponse = new CalenderResponse();

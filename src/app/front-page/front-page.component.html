@@ -72,7 +72,7 @@
                 <div class="groupsRowSeperator"></div>
             </div>
         } @else if (pageorder === 'اخبار صفحه نخست' && data.fpnews.length > 0) {
-            <app-front-page-news [news]="data.fpnews"></app-front-page-news>
+            <app-front-page-news [news]="data.fpnews" tid="-"></app-front-page-news>
         } @else if (pageorder === 'اسلايد جديدترين عکسها' && data.fppics.length > 0) {
             <!--<div *ngIf="()">
                 <circular-images *ngIf="screenMode !== 'xs'" figures="pics"></circular-images>

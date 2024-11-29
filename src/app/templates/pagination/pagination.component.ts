@@ -9,7 +9,7 @@ import { BootstrapIconsModule } from 'ng-bootstrap-icons';
     selector: 'app-pagination',
     imports: [CommonModule, RouterLink, IconsModule, BootstrapIconsModule],
     templateUrl: './pagination.component.html',
-    styles: ``
+    styleUrl: './pagination.component.less'
 })
 export class PaginationComponent {
   @Input() info!: PaginationData;

@@ -1,4 +1,5 @@
-@if (year === '0') {
+<div class="UserAlbum">
+    @if (year === '0') {
     <div ngbAccordion [closeOthers]="true">
         @for (year of album.years; track $index) {
             <div ngbAccordionItem [collapsed]="($index > 0)">
@@ -27,3 +28,4 @@
 } @else {
     <app-pictures-box [figures]="figures"></app-pictures-box>
 }
+</div>

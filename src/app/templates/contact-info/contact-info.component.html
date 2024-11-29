@@ -1,11 +1,9 @@
 <address class="ContactBox">
-    <div>
-        <div class="Address" *ngIf="(contactInfo.address)"><span class="Icon"></span><span class="Title">{{contactInfo.address}}</span></div>
-        <div class="Zip" *ngIf="(contactInfo.zip)"><span class="Icon"></span><span class="Title">{{contactInfo.zip}}</span></div>
-        <div class="Phone" *ngIf="(contactInfo.phone)"><a href="tel:{{contactInfo.mainPhone}}"><span class="Icon"></span><span class="Title">{{contactInfo.phone}}</span></a></div>
-        <div class="Fax" *ngIf="(contactInfo.fax)"><span class="Icon"></span><span class="Title">{{contactInfo.fax}}</span></div>
-        <div class="Sms" *ngIf="(contactInfo.sms)"><a href="sms:{{contactInfo.sms}}"><span class="Icon"></span><span class="Title">{{contactInfo.sms}}</span></a></div>
-        <div class="Email" *ngIf="(contactInfo.email)"><a href="mailto:{{contactInfo.email}}"><span class="Icon"></span><span class="Title">{{ contactInfo.email }}</span></a></div>
-        <div class="Comment" *ngIf="(contactInfo.comment)"><span class="Title">{{ contactInfo.comment }}</span></div>
-    </div>
+    <div class="Address" *ngIf="(contactInfo.address)"><span class="Icon"></span><span class="Title">{{contactInfo.address}}</span></div>
+    <div class="Zip" *ngIf="(contactInfo.zip)"><span class="Icon"></span><span class="Title">{{contactInfo.zip}}</span></div>
+    <div class="Phone" *ngIf="(contactInfo.phone)"><a href="tel:{{contactInfo.mainPhone}}"><span class="Icon"></span><span class="Title">{{contactInfo.phone}}</span></a></div>
+    <div class="Fax" *ngIf="(contactInfo.fax)"><span class="Icon"></span><span class="Title">{{contactInfo.fax}}</span></div>
+    <div class="Sms" *ngIf="(contactInfo.sms)"><a href="sms:{{contactInfo.sms}}"><span class="Icon"></span><span class="Title">{{contactInfo.sms}}</span></a></div>
+    <div class="Email" *ngIf="(contactInfo.email)"><a href="mailto:{{contactInfo.email}}"><span class="Icon"></span><span class="Title">{{ contactInfo.email }}</span></a></div>
+    <div class="Comment" *ngIf="(contactInfo.comment)"><span class="Title">{{ contactInfo.comment }}</span></div>
 </address>

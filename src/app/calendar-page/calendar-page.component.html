@@ -8,7 +8,7 @@
                 <div ngbAccordionCollapse>
                     <div ngbAccordionBody>
                         <ng-template>
-                            <table class="table table-bordered">
+                            <table class="table table-bordered bg-body">
                                 @for (day of month.mdays; track $index) {
                                     <tr [style]="'vertical-align: top; color:' + day.color + ';' + day.style">
                                         <td>{{($index + 1)}}</td>

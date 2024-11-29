@@ -1,14 +1,12 @@
-<div class=card *ngIf="control.itemsreceived">
-    <div class="card-header wb-primary text-white">
-        <app-title-text [info]="control"></app-title-text>
+<div class="GroupLinkPage card" *ngIf="control.itemsreceived">
+    <div class="card-header wb-primary text-center fw-bold">
+        {{title}}
     </div>
-    <div class="card-body">
-        <div style=" text-align: center; font-size: 1.2em; padding:20px">
-            <div *ngFor="let item of items">
-                <a target="_blank" [href]="item.link">{{item.title}}</a>
-                <div *ngIf="(item.abstract)" style='margin-top:10px'>{{item.abstract}}</div>
-                <div class="groupsRowSeperator"></div>
-            </div>
+    <div class="card-body Links">
+        <div *ngFor="let item of items">
+            <a target="_blank" [href]="item.link">{{item.title}}</a>
+            <div *ngIf="(item.abstract)" style='margin-top:10px'>{{item.abstract}}</div>
+            <div class="groupsRowSeperator"></div>
         </div>
     </div>
 </div>

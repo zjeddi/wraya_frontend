@@ -5,7 +5,7 @@ import { PrayInfo } from '../../models/pray-info.model';
     selector: 'app-pray-box',
     imports: [],
     templateUrl: './pray-box.component.html',
-    styles: `app-pray-box { display: block }`
+    styleUrl: './pray-box.component.less'
 })
 export class PrayBoxComponent {
   constructor() { }

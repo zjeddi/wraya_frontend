@@ -10,7 +10,7 @@ import { PicturesBoxComponent } from "../templates/pictures-box/pictures-box.com
     selector: 'app-group-album-page',
     imports: [CommonModule, PicturesBoxComponent],
     templateUrl: './group-album-page.component.html',
-    styles: ``
+    styleUrl: './group-album-page.component.less'
 })
 export class GroupAlbumPageComponent implements OnChanges {
   @Input() tid: string = "";

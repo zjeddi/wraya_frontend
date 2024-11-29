@@ -1,8 +1,10 @@
-<app-tool-icon *ngIf="showbesmarabic" [ticon]="besmArabi"></app-tool-icon>
-<app-tool-icon *ngIf="showbesmfarsi" [ticon]="besmFarsi"></app-tool-icon>
-<app-htm-box  *ngIf="showfirstpage" [context]="htm"></app-htm-box>
-<div *ngFor="let pageorder of pageorder">
-    <app-tool-icon *ngIf="(pageorder.value === 'عبارت صلوات')" [ticon]="salavat"></app-tool-icon>
-    <app-front-page-news *ngIf="(pageorder.value === 'اخبار صفحه نخست' && sessionService.groupData.fpnews.length > 0)" [news]="sessionService.groupData.fpnews"></app-front-page-news>
-    <app-groups-news *ngIf="(pageorder.value === 'جديدترين مطالب' && sessionService.groupData.newItems.length > 0)" [info]="sessionService.groupData.newItems"></app-groups-news>
+<div class="GroupPage">
+    <app-tool-icon *ngIf="showbesmarabic" [ticon]="besmArabi"></app-tool-icon>
+    <app-tool-icon *ngIf="showbesmfarsi" [ticon]="besmFarsi"></app-tool-icon>
+    @for (porder of pageorder; track $index) {
+        <app-tool-icon *ngIf="(porder === 'عبارت صلوات')" [ticon]="salavat"></app-tool-icon>
+        <app-front-page-news *ngIf="(porder === 'اخبار صفحه نخست' && sessionService.groupData.fpnews.length > 0)" [news]="sessionService.groupData.fpnews" [tid]="tid"></app-front-page-news>
+        <app-groups-news *ngIf="(porder === 'جديدترين مطالب' && sessionService.groupData.newItems.length > 0)" [info]="sessionService.groupData.newItems"></app-groups-news>
+        <app-htm-box  *ngIf="(porder === 'متن صفحه نخست')" [context]="sessionService.groupData.htm"></app-htm-box>
+    }
 </div>

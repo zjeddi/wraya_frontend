@@ -10,8 +10,7 @@ export class ConstantService {
   private resourceUrlBase : string = "https://resource.webthinker.net";
   public webthinkerUri: string = "https://www.webthinker.net";
 
-  public links = 
-  {
+  public links = {
     regLink: "/reg",
     albumLink: "/album/0",
     contactLink: "/contact/contact/-",
@@ -25,12 +24,11 @@ export class ConstantService {
     authentication: 10000
   };
 
-  public urls = 
-  { 
+  public urls = { 
     resourceUri: this.resourceUrlBase + "/rayaSchool",
     iconUri: this.resourceUrlBase + "/rayaSchool/Icon_v1/",
     newsLogoUri: this.resourceUrlBase + "/rayaSchool/Icon_v1/newsLogo/",
-    themeUri: this.resourceUrlBase + "/rayaSchool/themes_v1_311/",
+    themeUri: this.resourceUrlBase + "/rayaSchool/themes_v1_3005/",
     textToLogoUri: this.resourceUrlBase + "/services/TextToLogo.aspx",
     authenticationUri: this.webthinkerUri + "/wbutility/AuthenticateUser.aspx",
     webformUrl: this.webthinkerUri +"/wbutility/showForm.aspx",
@@ -40,8 +38,7 @@ export class ConstantService {
     taddaborLink: "http://tadabbor.org/?page=tadabbor",
   };
 
-  public foods: { [id: number] : any } =
-  {
+  public foods: { [id: number] : any } = {
       1: { id: "GHORME_SABZI", title: "قرمه سبزی", cat: 1 },
       2: { id: "GHEIME_BADEMJAN", title: "قيمه بادمجان", cat: 1 },
       3: { id: "GHEIME_SIBZAMINI", title: "قيمه سيب زمينی", cat: 1 },

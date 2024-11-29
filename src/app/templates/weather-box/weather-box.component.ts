@@ -7,7 +7,7 @@ import { ConstantService } from '../../services/constant.service';
     selector: 'app-weather-box',
     imports: [CommonModule],
     templateUrl: './weather-box.component.html',
-    styles: `app-weather-box { display: block }`
+    styleUrl: './weather-box.component.less'
 })
 export class WeatherBoxComponent {
   constructor(private constantService: ConstantService) { }

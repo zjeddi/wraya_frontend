@@ -11,7 +11,7 @@
         }
         @else if (pageItem === 'سايت دوستان' && friends.length > 0) {
             <div class="PageFooterItem schContainer">
-                <div style="padding: 15px">
+                <div style="padding: 10px">
                     <fieldset>
                         <legend>سايت دوستان</legend>
                         <app-friends-box [friends]="friends"></app-friends-box>
@@ -21,7 +21,7 @@
         }
         @else if (pageItem === 'بازديدکنندگان سايت') {
             <div class="PageFooterItem schContainer">
-                <div style="padding: 15px">
+                <div style="padding: 10px">
                     <fieldset>
                         <legend>بازديدکنندگان</legend>
                         <app-counter-info [counter]="counter"></app-counter-info>
@@ -31,7 +31,7 @@
         }
         @else if (pageItem === 'نمايش اوقات شرعي') {
             <div class="PageFooterItem schContainer">
-                <div style="padding: 15px">
+                <div style="padding: 10px">
                     <fieldset>
                         <legend>اوقات شرعي</legend>
                         <app-pray-box [pray]="pray"></app-pray-box>
@@ -41,7 +41,7 @@
         }
         @else if (pageItem === 'وضعيت آب و هوا') {
             <div class="PageFooterItem schContainer">
-                <div style="padding: 15px">
+                <div style="padding: 10px">
                     <fieldset>
                         <legend>وضعيت آب و هوا</legend>
                         <app-weather-box [weather]="weather"></app-weather-box>
@@ -51,7 +51,7 @@
         }
         @else if (pageItem === 'اطلاعات تماس') {
             <div class="PageFooterItem schContainer">
-                <div style="padding: 15px">
+                <div style="padding: 10px">
                     <fieldset>
                         <legend>تماس با ما</legend>
                         <app-contact-info [contactInfo]="contactInfo"></app-contact-info>
