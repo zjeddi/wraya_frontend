@@ -17,7 +17,6 @@ import { ComponentLinkComponent } from "../templates/component-link/component-li
 import { FrontPageNewsComponent } from "../templates/front-page-news/front-page-news.component";
 import { ExternalNewsComponent } from "../templates/external-news/external-news.component";
 import { FacilitySlidesComponent } from "../templates/facility-slides/facility-slides.component";
-import { GroupsNewsComponent } from "../templates/groups-news/groups-news.component";
 import { OccasionItemsComponent } from "../templates/occasion-items/occasion-items.component";
 import { DeviceService } from '../services/device.service';
 import { SessionData } from '../models/common/session-data.model';
@@ -27,7 +26,7 @@ import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
     selector: 'app-first-page-items',
     templateUrl: './front-page.component.html',
     styles: ``,
-    imports: [CommonModule, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, MashahirBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, BirthDatesComponent, GroupsBoxComponent, LigBartarComponent, ComponentLinkComponent, FrontPageNewsComponent, ExternalNewsComponent, FacilitySlidesComponent, GroupsNewsComponent, OccasionItemsComponent, HtmBoxComponent]
+    imports: [CommonModule, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, MashahirBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, BirthDatesComponent, GroupsBoxComponent, LigBartarComponent, ComponentLinkComponent, FrontPageNewsComponent, ExternalNewsComponent, FacilitySlidesComponent, OccasionItemsComponent, HtmBoxComponent]
 })
 
 export class FrontPageComponent implements OnInit, AfterViewInit {

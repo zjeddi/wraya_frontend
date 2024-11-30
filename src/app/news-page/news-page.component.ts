@@ -30,6 +30,7 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
     private sessionService: SessionService) { }
 
   async ngOnChanges() {
+    let isGroup = (this.tid.length > 2);
     this.contents = [];
     this.itemsreceived = false;
     let response = (this.tid.length > 1) ? await this.webService.getGroupContents(this.tid, this.tindex, this.type, this.page) : 
@@ -43,9 +44,9 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
       for (let i = 0; i < pdata.items.length; i++) {
           let item = pdata.items[i];
           item.link = "/content/" + item.id + "/" + this.tid;
-          item.detaildate = this.dateService.detailDate(item.date);
+          item.detaildate = (isGroup) ? "" : this.dateService.detailDate(item.date);
           item.hasattachment = false;
-          item.thumbnail = this.utilService.getThumbnail(item.thumbnail, true);
+          item.thumbnail = this.utilService.getThumbnail(item.thumbnail, !isGroup);
           let icon = this.utilService.getAttachmentIcon(item.hasfile);
           if (icon) {
             item.hasattachment = true;

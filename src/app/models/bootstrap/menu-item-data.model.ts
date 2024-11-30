@@ -2,6 +2,7 @@ import { SubmenuItemData } from "./submenu-item-data.model";
 
 export class MenuItemData {
     id: string = "";
+    maplink: boolean = false;
     setting: number = 0;
     title: string = "";
     link: string = "";

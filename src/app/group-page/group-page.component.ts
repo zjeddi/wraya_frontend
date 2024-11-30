@@ -2,7 +2,6 @@ import { MenuService } from './../services/menu.service';
 import { WebService } from './../services/web.service';
 import { AfterViewInit, Component, Input } from '@angular/core';
 import { ToolIconComponent } from "../templates/tool-icon/tool-icon.component";
-import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 import { FrontPageNewsComponent } from "../templates/front-page-news/front-page-news.component";
 import { ToolIcon } from '../models/tool-icon.model';
 import { ConstantService } from '../services/constant.service';
@@ -13,10 +12,11 @@ import { CommonModule } from '@angular/common';
 import { NewsItem } from '../models/news/news-item.model';
 import { MapLinks } from '../models/bootstrap/map-links.model';
 import { GroupsNewsComponent } from "../templates/groups-news/groups-news.component";
+import { AyehBoxComponent } from "../templates/ayeh-box/ayeh-box.component";
 
 @Component({
     selector: 'app-group-page',
-    imports: [CommonModule, ToolIconComponent, HtmBoxComponent, FrontPageNewsComponent, GroupsNewsComponent],
+    imports: [CommonModule, ToolIconComponent, FrontPageNewsComponent, GroupsNewsComponent, AyehBoxComponent],
     templateUrl: './group-page.component.html',
     styleUrl: './group-page.component.less'
 })
@@ -29,6 +29,19 @@ export class GroupPageComponent implements AfterViewInit {
   showbesmarabic: boolean = false;
   showbesmfarsi: boolean = false;
   pageorder: Array<string> = [];
+  ayehIcon: ToolIcon = this.constantService.icons.ayehIcon;
+  hadisIcon: ToolIcon = this.constantService.icons.hadisIcon;
+  jokeIcon: ToolIcon = this.constantService.icons.jokeIcon;
+  mashahirIcon: ToolIcon = this.constantService.icons.mashahirIcon;
+  quranNewsIcon: ToolIcon = this.constantService.icons.quranNewsIcon;
+  itNewsIcon: ToolIcon = this.constantService.icons.itNewsIcon;
+  sportNewsIcon: ToolIcon = this.constantService.icons.sportNewsIcon;
+  foodNewsIcon: ToolIcon = this.constantService.icons.foodNewsIcon;
+  artNewsIcon: ToolIcon = this.constantService.icons.artNewsIcon;
+  sanjeshNewsIcon: ToolIcon = this.constantService.icons.sanjeshNewsIcon;
+  sresearchNewsIcon: ToolIcon = this.constantService.icons.sresearchNewsIcon;
+  kidNewsIcon: ToolIcon = this.constantService.icons.kidNewsIcon;
+  healthNewsIcon: ToolIcon = this.constantService.icons.healthNewsIcon;
 
   constructor(private deviceService: DeviceService,
     private constantService: ConstantService,

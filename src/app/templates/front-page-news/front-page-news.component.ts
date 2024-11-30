@@ -22,7 +22,7 @@ export class FrontPageNewsComponent {
     if (this.tid === "-") {
       return this.constantService.links.fpNewsLink;
     } else {
-      return this.constantService.links.fpNewsLink.replace("/-", ("/" + this.tid));
+      return "/group/news/98/-/all/0/" + this.tid;
     }
   }
 }

@@ -1,127 +1,131 @@
-label { 
-    width:110px; 
-    margin-right: 10px }
+.JAppForm {
+    margin: 10px 5px 60px 5px;
 
-input, select, textarea, button {
-    margin-bottom: 10px;
-}
+    label { 
+        width:110px; 
+        margin-right: 10px }
 
-img {
-    border-radius: 5px;
-    margin-bottom: 10px;
-}
-
-.InfoDiv {
-    label {
-        width: 110px;
+    input, select, textarea, button {
+        margin-bottom: 10px;
     }
 
-    button {
-        width: 150px;
-        margin-left: 10px;
+    img {
+        border-radius: 5px;
+        margin-bottom: 10px;
     }
 
-    input[type=text], select, textarea {
-        width: 250px;
+    .InfoDiv {
+        label {
+            width: 110px;
+        }
+
+        button {
+            width: 150px;
+            margin-left: 10px;
+        }
+
+        input[type=text], select, textarea {
+            width: 250px;
+        }
+
+        @media only screen and (max-width:576px) {
+            textarea {
+                width: 90%;
+            }
+
+            input[type=text] {
+                width: 90%;
+            }
+
+            select {
+                width: 90%;
+            }
+        }
     }
 
-    @media only screen and (max-width:576px) {
-        textarea {
-            width: 90%;
+    .FamilyDiv {
+        div {
+            label:nth-of-type(1) {
+                width: 120px;
+            }
+            label:nth-of-type(2) {
+                width: 95px;
+            }
+            label:nth-of-type(3) {
+                width: 70px;
+            }        
         }
 
         input[type=text] {
-            width: 90%;
+            width: 110px;
         }
 
         select {
-            width: 90%;
+            width: 110px;
+        }
+
+        @media only screen and (max-width:576px) {
+            input[type=text] {
+                width: 90%;
+            }
+
+            select {
+                width: 90%;
+            }
         }
     }
-}
 
-.FamilyDiv {
-    div {
-        label:nth-of-type(1) {
+    .EduDiv {
+        input, select, textarea, button {
+            margin-bottom: 0px;
+        } 
+    }
+
+    .JobDiv {
+        label {
             width: 120px;
         }
-        label:nth-of-type(2) {
-            width: 95px;
+        
+        input[type=text], textarea {
+            width: 250px;
         }
-        label:nth-of-type(3) {
-            width: 70px;
-        }        
     }
 
-    input[type=text] {
-        width: 110px;
-    }
-
-    select {
-        width: 110px;
-    }
-
-    @media only screen and (max-width:576px) {
-        input[type=text] {
-            width: 90%;
+    .ItDiv {
+        label {
+            width: 180px;
         }
-
         select {
-            width: 90%;
+            width: 160px;
         }
     }
-}
 
-.EduDiv {
-    input, select, textarea, button {
-        margin-bottom: 0px;
-    } 
-}
+    .LangDiv {
+        label {
+            width: 150px;
+        }
 
-.JobDiv {
-    label {
-        width: 120px;
-    }
-    
-    input[type=text], textarea {
-        width: 250px;
-    }
-}
-
-.ItDiv {
-    label {
-        width: 180px;
-    }
-    select {
-        width: 160px;
-    }
-}
-
-.LangDiv {
-    label {
-        width: 150px;
+        input[type=text], select, textarea {
+            width: 180px;
+        }
     }
 
-    input[type=text], select, textarea {
-        width: 180px;
+    .ExtraDiv {
+        label {
+            width: 100px;
+        }
+
+        input[type=text], textarea {
+            width: 250px;
+        }
     }
-}
 
-.ExtraDiv {
-    label {
-        width: 100px;
-    }
+    .ConfirmDiv {
+        margin-top: 20px;
+        font-size: larger;
 
-    input[type=text], textarea {
-        width: 250px;
-    }
-}
-
-.ConfirmDiv {
-    margin-top: 20px;
-    font-size: larger;
-
-    @media only screen and (max-width:576px) {
-        font-size: inherit;
+        @media only screen and (max-width:576px) {
+            font-size: inherit;
+        }
     }
 }

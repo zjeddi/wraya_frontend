@@ -1,21 +1,23 @@
 <div ngbAccordion [closeOthers]="true" class="GroupNews">
     @for (entity of info; track $index) {
-        <div ngbAccordionItem *ngIf="(entity.items.length > 0)" [collapsed]="($index > 0)">
-            <h2 ngbAccordionHeader>
-                {{entity.title}}
-            </h2>
-            <div ngbAccordionCollapse>
-                <div ngbAccordionBody>
-                    <ng-template>
-                        <ul>
-                            <li *ngFor="let item of entity.items">
-                                <span style="margin:0px 15px">{{item.date}}</span>
-                                <a [routerLink]="item.link" hreflang="fa-ir">{{item.title}}</a>
-                            </li>
-                        </ul>
-                    </ng-template>
+        @if (entity.items.length > 0) {
+            <div ngbAccordionItem [collapsed]="($index > 0)">
+                <h2 ngbAccordionHeader>
+                    <button ngbAccordionButton>{{entity.title}}</button>
+                </h2>
+                <div ngbAccordionCollapse>
+                    <div ngbAccordionBody>
+                        <ng-template>
+                            <ul>
+                                <li *ngFor="let item of entity.items">
+                                    <span style="margin:0px 15px">{{item.date}}</span>
+                                    <a [routerLink]="item.link" hreflang="fa-ir">{{item.title}}</a>
+                                </li>
+                            </ul>
+                        </ng-template>
+                    </div>
                 </div>
             </div>
-       </div>
+        }
     }
 </div>

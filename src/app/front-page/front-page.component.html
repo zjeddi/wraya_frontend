@@ -85,8 +85,6 @@
                 <picture-gallery figures="pics"></picture-gallery>
                 <div class="groupsRowSeperator"></div>
             </div>-->
-        } @else if (pageorder === 'جديدترين مطالب گروهها') {
-            <app-groups-news></app-groups-news>
         } @else if (pageorder === 'اسلايد امکانات مدرسه' && data.islides.length > 0) {
             <app-facility-slides [info]="data.islides" [multislide]="(fullPageTheme ? 1 : 0)"></app-facility-slides>
         } @else if (pageorder === 'تصاوير روز' && data.dimages.length > 0) {

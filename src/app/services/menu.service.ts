@@ -67,6 +67,7 @@ export class MenuService {
       let imenu = info[i];
       let menu: MenuItemData = {
         id: "vmenu" + menus.length, 
+        maplink: false,
         title: updateTitles ? this.updateTitle(imenu.title) : imenu.title,
         setting: imenu.setting,
         link: imenu.link,
@@ -218,7 +219,8 @@ export class MenuService {
     if (mapLinks.item0.link || mapLinks.item1.link || mapLinks.item2.link) {
       if (mapLinks.item0.link) {
         let menu: MenuItemData = {
-          id: "vmenu" + menus.length, 
+          id: "vmenu" + menus.length,
+          maplink: true, 
           title: mapLinks.item0.title,
           setting: 7,
           link: mapLinks.item0.link,
@@ -237,6 +239,7 @@ export class MenuService {
       if (mapLinks.item1.link) {
         let menu: MenuItemData = {
           id: "vmenu" + menus.length,
+          maplink: true,
           title: mapLinks.item1.title,
           setting: 7, 
           link: mapLinks.item1.link,
@@ -255,6 +258,7 @@ export class MenuService {
       if (mapLinks.item2.link) {
         let menu: MenuItemData = {
           id: "vmenu" + menus.length,
+          maplink: true,
           title: mapLinks.item2.title,
           setting: 7,
           link: mapLinks.item2.link,

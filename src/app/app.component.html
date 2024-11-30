@@ -46,20 +46,22 @@
                                                 </div>
                                             </aside>
                                         }
-                                        <article class="centerTD"  id="centerRow">
-                                            <div class="centerTDTop">
-                                                <!-- -->
-                                            </div>
-                                            <div class="centerTDBody">
-                                                <div *ngIf="spinnerService.visibility | async" class="Spinner">
-                                                    <div class="SpinnerLoading">
-                                                    </div>
+                                        <article id="centerRow">
+                                            <div class="centerTD">
+                                                <div class="centerTDTop">
+                                                    <!-- -->
                                                 </div>
-                                                <router-outlet>
-                                                </router-outlet>
-                                            </div>
-                                            <div class="centerTDBtm">
-                                                <!-- -->
+                                                <div class="centerTDBody">
+                                                    <div *ngIf="spinnerService.visibility | async" class="Spinner">
+                                                        <div class="SpinnerLoading">
+                                                        </div>
+                                                    </div>
+                                                    <router-outlet>
+                                                    </router-outlet>
+                                                </div>
+                                                <div class="centerTDBtm">
+                                                    <!-- -->
+                                                </div>
                                             </div>
                                         </article>
                                         @if (sessionData.ritems.length > 0) {

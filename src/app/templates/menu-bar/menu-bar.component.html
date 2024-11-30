@@ -7,7 +7,9 @@
             <div class="MobileMenuTD">
                 <ul class="MobileMenu">
                     @for (menu of menus; track $index) {
-                        <li *ngIf="menu.display" [hidden]="(!authService.authenticated && !menu.ispublic)">
+                        <li *ngIf="menu.display" [hidden]="(!authService.authenticated && !menu.ispublic)"
+                         [style.font-size]="menu.maplink ? '1.3em' : 'inherit'"
+                         [style.padding-bottom]="menu.maplink ? '20px' : 'inherit'">
                             <a disabled="true" (click)="mobileMenuClick(menu, null, null)">
                                 {{menu.title}}
                                 <bi name="caret-down-fill" *ngIf="menu.hasSubmenus"></bi>

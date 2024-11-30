@@ -2,9 +2,12 @@
     <app-tool-icon *ngIf="showbesmarabic" [ticon]="besmArabi"></app-tool-icon>
     <app-tool-icon *ngIf="showbesmfarsi" [ticon]="besmFarsi"></app-tool-icon>
     @for (porder of pageorder; track $index) {
+        <fieldset class="AyehBox" *ngIf="(porder === 'آيه روز')">
+            <legend><app-tool-icon [ticon]="ayehIcon"></app-tool-icon> تدبر در قرآن</legend>
+            <app-ayeh-box [ayeh]="sessionService.data.ayeh"></app-ayeh-box>
+        </fieldset>
         <app-tool-icon *ngIf="(porder === 'عبارت صلوات')" [ticon]="salavat"></app-tool-icon>
         <app-front-page-news *ngIf="(porder === 'اخبار صفحه نخست' && sessionService.groupData.fpnews.length > 0)" [news]="sessionService.groupData.fpnews" [tid]="tid"></app-front-page-news>
         <app-groups-news *ngIf="(porder === 'جديدترين مطالب' && sessionService.groupData.newItems.length > 0)" [info]="sessionService.groupData.newItems"></app-groups-news>
-        <app-htm-box  *ngIf="(porder === 'متن صفحه نخست')" [context]="sessionService.groupData.htm"></app-htm-box>
     }
 </div>
