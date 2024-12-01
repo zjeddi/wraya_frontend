@@ -104,5 +104,18 @@ export class SessionData {
             purchasedFood: []
         }
     }
+
+    removeFromRows(item: string) {
+        if (this.toporder.indexOf(item) >= 0) {
+            this.toporder = this.toporder.splice(this.toporder.indexOf(item), 1);
+        } else if (this.firstroworder.indexOf(item) >= 0) {
+            this.firstroworder = this.firstroworder.splice(this.firstroworder.indexOf(item), 1);
+        } else if (this.lastroworder.indexOf(item) >= 0) {
+            this.lastroworder = this.lastroworder.splice(this.lastroworder.indexOf(item), 1);
+        } else if (this.bottomorder.indexOf(item) >= 0) {
+            this.bottomorder = this.bottomorder.splice(this.bottomorder.indexOf(item), 1);
+        }
+    }
+    
 }
 

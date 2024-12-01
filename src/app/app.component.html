@@ -1,4 +1,4 @@
-@if (sessionData.loaded) {
+@if (this.sessionService.data.loaded) {
     <div class="MapPanel">
         <div class="MapPanelContent">
             @if (sessionService.groupData.menus.length > 0) {
@@ -30,16 +30,16 @@
                                     } 
                                     <div class="MapPanelSeperator" *ngIf="screenMode === 'xs'"></div>
                                     <div class="defaultMainBody">
-                                        @if (sessionData.firstroworder.length > 0) {
-                                            <app-row-items [pageItems]="sessionData.firstroworder" class="FirstRow" id="firstRow"></app-row-items>
+                                        @if (firstRowItems.length > 0) {
+                                            <app-row-items [pageItems]="firstRowItems" class="FirstRow" id="firstRow"></app-row-items>
                                         }
-                                        @if (sessionData.litems.length > 0) {
+                                        @if (litems.length > 0) {
                                             <aside class="leftTD"  id="leftRow">
                                                 <div class="leftTDTop">
                                                     <!-- -->
                                                 </div>
                                                 <div class="leftTDBody">
-                                                    <app-side-items [items]="sessionData.litems" direction="L"></app-side-items>
+                                                    <app-side-items [items]="litems" direction="L"></app-side-items>
                                                 </div>
                                                 <div class="leftTDBtm">
                                                     <!-- -->
@@ -64,21 +64,22 @@
                                                 </div>
                                             </div>
                                         </article>
-                                        @if (sessionData.ritems.length > 0) {
+                                        @if (ritems.length > 0) {
                                             <aside class="rightTD"  id="rightRow">
                                                 <div class="rightTDTop">
                                                     <!-- -->
                                                 </div>
                                                 <div class="rightTDBody">
-                                                    <app-side-items [items]="sessionData.ritems" direction="R"></app-side-items>
+                                                    <app-side-items [items]="ritems" direction="R"></app-side-items>
                                                 </div>
                                                 <div class="rightTDBtm">
                                                     <!-- -->
                                                 </div>
                                             </aside>
                                         }
-                                        @if (sessionData.lastroworder.length > 0) {
-                                            <app-row-items [pageItems]="sessionData.lastroworder" class="LastRow" id="lastRow"></app-row-items>
+                                        @if (lastRowItems.length > 0) {
+                                            <div>{{lastRowItems}}</div>
+                                            <app-row-items [pageItems]="lastRowItems" class="LastRow" id="lastRow"></app-row-items>
                                         }
                                     </div>
                                     <div class="btmMenuTD">

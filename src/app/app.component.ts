@@ -23,6 +23,7 @@ import { SpinnerService } from './services/spinner.service';
 import { AuthService } from './services/auth.service';
 import { CacheService } from './services/cache.service';
 import { environment } from '../environments/environment';
+import { SideItem } from './models/bootstrap/side-item.model';
 
 @Component({
     selector: 'app-root',
@@ -35,10 +36,13 @@ export class AppComponent implements OnInit, AfterViewInit {
  
   screenMode: string = "";
   topRowItems: Array<string> = [];
+  firstRowItems: Array<string> = [];
+  litems: Array<SideItem> = [];
+  ritems: Array<SideItem> = [];
+  lastRowItems: Array<string> = [];
   btmRowItems: Array<string> = [];
   bootstrapData: BootstrapData = new BootstrapData();
   socialLinks: SocialLinks = new SocialLinks();
-  sessionData: SessionData = new SessionData();
 
   constructor(private router: Router,
     public spinnerService: SpinnerService,
@@ -74,10 +78,13 @@ export class AppComponent implements OnInit, AfterViewInit {
   }
 
   private setRowItemsData() {
-    this.sessionData = this.sessionService.data;
-    this.topRowItems = this.sessionService.data.toporder;
-    this.btmRowItems = this.sessionService.data.bottomorder;
-    this.socialLinks = this.sessionService.data.socialLinks;
+    this.topRowItems = this.utilService.clone(this.sessionService.data.toporder);
+    this.firstRowItems = this.utilService.clone(this.sessionService.data.firstroworder);
+    this.litems = this.utilService.clone(this.sessionService.data.litems);
+    this.ritems = this.utilService.clone(this.sessionService.data.ritems);
+    this.lastRowItems = this.utilService.clone(this.sessionService.data.lastroworder);
+    this.btmRowItems = this.utilService.clone(this.sessionService.data.bottomorder);
+    this.socialLinks = this.utilService.clone(this.sessionService.data.socialLinks);
   }
 
   private updateHeaderTags(bootstrapData: BootstrapData) {

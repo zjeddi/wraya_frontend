@@ -23,10 +23,17 @@ bi {
             height: 40px;
         }
     }
-}
 
-.btn-link {
-    color: white;
+    .btn-link {
+        color: white;
+        text-shadow: 2px 2px 4px #000000;
+
+        span {
+            @media only screen and (max-width : 576px) {
+                display: none;
+            }
+        }
+    }   
 }
 
 .MobileMenuTD {
@@ -93,6 +100,12 @@ bi {
 
         & > li:last-child {
             border-bottom: 0;
+        }
+
+        .MapLink {
+            font-size: 1.3em;
+            padding-bottom: 20px;
+            text-shadow: 2px 2px 4px #000000;
         }
     }
 }

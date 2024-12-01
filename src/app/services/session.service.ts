@@ -144,19 +144,19 @@ export class SessionService {
     for (let i = 0; i < pstructures.length; i++) {
       let pstructure = pstructures[i];
       if (pstructure.label === "بالای صفحه") {
-        this.data.toporder = pstructure.items;
+        this.data.toporder = this.getRowItems(pstructure.items);
       }
       else if (pstructure.label === "رديف اول") {
-        this.data.firstroworder = pstructure.items;
+        this.data.firstroworder = this.getRowItems(pstructure.items);
       }
       else if (pstructure.label === "رديف آخر") {
-        this.data.lastroworder = pstructure.items;
+        this.data.lastroworder = this.getRowItems(pstructure.items);
       }
       else if (pstructure.label === "انتهای صفحه") {
-        this.data.bottomorder = pstructure.items;
+        this.data.bottomorder = this.getRowItems(pstructure.items);
       }
       else if (pstructure.label === "ستون وسط") {
-        this.data.pageorder = pstructure.items;
+        this.data.pageorder = this.getRowItems(pstructure.items);
       }
     }
 
@@ -168,6 +168,63 @@ export class SessionService {
             this.data.dailynotes.push(tmpdnote);
         }
     }
+  }
+
+  getRowItems(items: Array<any>): Array<string> {
+    let ret: Array<string> = [];
+    for (let i = 0; i < items.length; i++) {
+      let addItem: boolean = true;
+      const str = items[i].trim();
+      if (str === "نظرسنجی") {
+        addItem = (this.data.vote.id !== "");
+      } else if (str === "تصاوير مناسبت روز") {
+        addItem = (this.data.occasions.length > 0);
+      } else if (str === "اخبار صفحه نخست") {
+        addItem = (this.data.fpnews.length > 0);
+      } else if (str === "اسلايد جديدترين عکسها") {
+        addItem = (this.data.fppics.length > 0);
+      } else if (str === "اسلايد امکانات مدرسه") {
+        addItem = (this.data.islides.length > 0);
+      } else if (str === "تصاوير روز") {
+        addItem = (this.data.dimages.length > 0);
+      } else if (str === "سايت دوستان") {
+        addItem = (this.data.friends.length > 0);
+      }  else if (str === "تبريک تولد") {
+        addItem = (this.data.bdates.length > 0);
+      } else if (str === "تبليغات") {
+        addItem = (this.data.advs.length > 0);
+      }  else if (str === "ليست گروهها") {
+        addItem = (this.data.groups.length > 0);
+      } else if (str === "اخبار قرآنی") {
+        addItem = (this.data.quranNews.length > 0);
+      } else if (str === "اخبار آموزش پرورش") {
+        addItem = (this.data.eduNews.length > 0);
+      } else if (str === "اخبار سازمان سنجش") {
+        addItem = (this.data.sanjeshNews.length > 0);
+      } else if (str === "پژوهشهای دانش آموزی") {
+        addItem = (this.data.sresearchNews.length > 0);
+      } else if (str === "اخبار کودک و نوجوان") {
+        addItem = (this.data.tebyaanKidNews.length > 0);
+      } else if (str === "اخبار پزشکي و سلامت") {
+        addItem = (this.data.healthNews.length > 0);
+      } else if (str === "اخبار تغذيه و آشپزی") {
+        addItem = (this.data.foodNews.length > 0);
+      } else if (str === "اخبار هنري") {
+        addItem = (this.data.artNews.length > 0);
+      } else if (str === "اخبار دنياي فن آوري") {
+        addItem = (this.data.itNews.length > 0);
+      } else if (str === "اخبار ورزشي") {
+        addItem = (this.data.sportNews.length > 0);
+      } else if (str === "نقشه سايت") {
+        addItem = (this.data.contactInfo.hasGeoInfo);
+      }
+      
+      if (addItem) {
+        ret.push(str);
+      }
+    }
+
+    return ret;
   }
   
   setConfig(bootstrapData: BootstrapData, tinfo: any) {

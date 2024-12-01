@@ -13,7 +13,7 @@ export class ItemService {
 
   processSideItem(sitem: SideItem, sessionService: SessionService) {
 
-    if (sitem.img !== "") {
+    if (sitem.img) {
         sitem.class = "item schContainer " + sitem.type;
       } else {
         sitem.class = "item schContainer aschContainer " + sitem.type;

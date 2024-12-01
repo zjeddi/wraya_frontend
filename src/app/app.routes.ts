@@ -32,7 +32,7 @@ import { FramePageComponent } from './frame-page/frame-page.component';
 export const routes: Routes = [
     {
         path: "",
-        redirectTo: "front-page",
+        redirectTo: "firstpage",
         pathMatch: "full"
     }, {
         path: "firstpage",
