@@ -29,6 +29,8 @@ export class GroupPageComponent implements AfterViewInit {
   showbesmarabic: boolean = false;
   showbesmfarsi: boolean = false;
   pageorder: Array<string> = [];
+  fpnews: Array<NewsItem> = [];
+  newItems: Array<any> = [];
   ayehIcon: ToolIcon = this.constantService.icons.ayehIcon;
   hadisIcon: ToolIcon = this.constantService.icons.hadisIcon;
   jokeIcon: ToolIcon = this.constantService.icons.jokeIcon;
@@ -75,8 +77,8 @@ export class GroupPageComponent implements AfterViewInit {
 
       this.showbesmarabic = (porders.indexOf('عبارت بسم الله الرحمن الرحيم') >= 0);
       this.showbesmfarsi = (porders.indexOf('عبارت به نام خدا') >= 0);
-      let newItems = [];
-      let fpnews = [];
+      this.newItems = [];
+      this.fpnews = [];
       this.pageorder = [];
       for (let i = 0; i < porders.length; i++) {
         const porder = porders[i].trim();
@@ -87,12 +89,12 @@ export class GroupPageComponent implements AfterViewInit {
             let newItem = { index: nitem.index, title: nitem.title, items: <any>[] };
             for (let k = 0; k < nitem.items.length; k++) {
               let kitem = nitem.items[k];
-              let item = { id: kitem.id, title: kitem.title, date: kitem.date, link: ("content/" + kitem.id + "/" + this.tid) };
+              let item = { id: kitem.id, title: kitem.title, date: kitem.date, link: ("/content/" + kitem.id + "/" + this.tid) };
               newItem.items.push(item);
             }
-            newItems.push(newItem);
+            this.newItems.push(newItem);
           }
-          this.sessionService.groupData.newItems = this.utilService.clone(newItems);
+          this.sessionService.groupData.newItems = this.utilService.clone(this.newItems);
         }
         else if (porder === "اخبار صفحه نخست") {
           for (let j = 0; j < pdata.newsItems.length; j++) {
@@ -105,9 +107,9 @@ export class GroupPageComponent implements AfterViewInit {
             item.password = nsitem.password;
             item.date = nsitem.date;
             item.img = this.utilService.getThumbnail(nsitem.img, false);
-            fpnews.push(item);
+            this.fpnews.push(item);
           }
-          this.sessionService.groupData.fpnews = this.utilService.clone(fpnews);
+          this.sessionService.groupData.fpnews = this.utilService.clone(this.fpnews);
         }
       }
     } else {
