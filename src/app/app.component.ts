@@ -71,10 +71,10 @@ export class AppComponent implements OnInit, AfterViewInit {
     }
 
     this.loadCacheData();
+    this.router.navigate(['/firstpage']);
   }
 
   ngAfterViewInit() {
-    this.router.navigate(['/firstpage']);
   }
 
   private setRowItemsData() {

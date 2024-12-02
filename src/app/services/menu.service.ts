@@ -50,9 +50,9 @@ export class MenuService {
         }
     }
     if (mlink === "../") {
-      window.location.href = "mlink";
+      window.location.href = mlink;
     } else if (mlink.startsWith("https") || mlink.startsWith("http")) {
-      window.location.href = "mlink";
+      window.location.href = mlink;
     } else {
       this.router.navigate([mlink]);
     }

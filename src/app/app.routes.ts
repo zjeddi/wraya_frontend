@@ -31,10 +31,6 @@ import { FramePageComponent } from './frame-page/frame-page.component';
 
 export const routes: Routes = [
     {
-        path: "",
-        redirectTo: "firstpage",
-        pathMatch: "full"
-    }, {
         path: "firstpage",
         component: FrontPageComponent
     }, {
@@ -121,6 +117,10 @@ export const routes: Routes = [
     }, {
         path: "frame/:type/:op/:id/:height",
         component: FramePageComponent
+    }, {
+        path: "", redirectTo: "/firstpage", pathMatch: "full"
+    }, {
+      path: '**', redirectTo: '/firstpage' ,pathMatch: 'full'
     }
 ];
 
