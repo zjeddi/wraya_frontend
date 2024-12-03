@@ -30,7 +30,7 @@ export class EnsueBoxComponent {
   reg: string = "";
   course: string = "";
   semester: string = "";
-  code: string = "";
+  ecode: string = "";
   chairNum: number = 0;
 
   constructor(private ConstantService: ConstantService,
@@ -49,7 +49,7 @@ export class EnsueBoxComponent {
     newPage += "<div class='cardInfo'>";
     newPage += "<div class='Title'>" + this.name + " " + this.family + "</div>";
     newPage += "<div>ثبت نام در " + this.course + " (" + this.semester + ")</div>";
-    newPage += "<div>کد رهگيری <span class='code'>" +this.code + "</span></div>";
+    newPage += "<div>کد رهگيری <span class='code'>" +this.ecode + "</span></div>";
     if (this.chairNum > 0) {
       newPage += "<div class='chair'>شماره صندلی " + this.chairNum + "</div>";
     }
@@ -65,8 +65,7 @@ export class EnsueBoxComponent {
 
   async submitEnsue(form: NgForm) {
     if (form.valid) {
-      this.code = "";
-      let response = await this.webService.getEnsue(this.code, this.type);
+      let response = await this.webService.getEnsue(this.ecode, this.type);
       if (response.entity) {
         var pdata = response.entity;
         this.entered = (pdata.result == 1);

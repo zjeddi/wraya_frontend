@@ -19,20 +19,26 @@ export class SeoService {
   }
 
   public updateIcon(icon: string) {
-    const head = document.getElementsByTagName('head')[0];
+    try {
+      const head = document.getElementsByTagName('head')[0];
 
-    const ico = document.createElement("link");
-    ico.rel = "icon";
-    ico.type = "image/x-icon";
-    ico.href = icon;
+      const ico = document.createElement("link");
+      ico.rel = "icon";
+      ico.type = "image/x-icon";
+      ico.href = icon;
 
-    head.appendChild(ico);
+      head.appendChild(ico);
+    } catch {
+    }
   }
 
   public updatecss(css: string) {
-    let head = document.getElementsByName("head")[0];
-    const cssBlock = document.createElement("style");
-    cssBlock.innerText = css;
-    head.appendChild(cssBlock);
-}
+    try {
+      let head = document.getElementsByName("head")[0];
+      const cssBlock = document.createElement("style");
+      cssBlock.innerText = css;
+      head.appendChild(cssBlock);
+    } catch {
+    }
+  }
 }

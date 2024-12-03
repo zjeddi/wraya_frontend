@@ -126,140 +126,156 @@ export class SessionService {
   }
   
   setItems(tinfo: any, bootstrapData: BootstrapData, deviceType: DeviceType) {
-    if (deviceType == DeviceType.MOBILE) {
-      this.data.ritems = bootstrapData.litems.concat(bootstrapData.ritems);
-    } else {
-      this.data.litems = bootstrapData.litems;
-      this.data.ritems = bootstrapData.ritems;
-    }
+    try {
+      if (deviceType == DeviceType.MOBILE) {
+        this.data.ritems = bootstrapData.litems.concat(bootstrapData.ritems);
+      } else {
+        this.data.litems = bootstrapData.litems;
+        this.data.ritems = bootstrapData.ritems;
+      }
 
-    for (let i = 0; i < this.data.litems.length; i++) {
-      this.ItemService.processSideItem(this.data.litems[i], this);
-    }
-    for (let i = 0; i < this.data.ritems.length; i++) {
-      this.ItemService.processSideItem(this.data.ritems[i], this);
-    }
+      for (let i = 0; i < this.data.litems.length; i++) {
+        this.ItemService.processSideItem(this.data.litems[i], this);
+      }
+      for (let i = 0; i < this.data.ritems.length; i++) {
+        this.ItemService.processSideItem(this.data.ritems[i], this);
+      }
 
-    let pstructures = tinfo.pagedata.pagestructure;
-    for (let i = 0; i < pstructures.length; i++) {
-      let pstructure = pstructures[i];
-      if (pstructure.label === "بالای صفحه") {
-        this.data.toporder = this.getRowItems(pstructure.items);
-      }
-      else if (pstructure.label === "رديف اول") {
-        this.data.firstroworder = this.getRowItems(pstructure.items);
-      }
-      else if (pstructure.label === "رديف آخر") {
-        this.data.lastroworder = this.getRowItems(pstructure.items);
-      }
-      else if (pstructure.label === "انتهای صفحه") {
-        this.data.bottomorder = this.getRowItems(pstructure.items);
-      }
-      else if (pstructure.label === "ستون وسط") {
-        this.data.pageorder = this.getRowItems(pstructure.items);
-      }
-    }
-
-    this.data.managernotes = this.utilService.nextlinetoBR(bootstrapData.managernotes);
-    let dailynotes = bootstrapData.dailynotes.trim().split('\n');
-    for (let i = 0; i < dailynotes.length; i++) {
-        var tmpdnote = dailynotes[i].trim();
-        if (tmpdnote !== "") {
-            this.data.dailynotes.push(tmpdnote);
+      let pstructures = tinfo.pagedata.pagestructure;
+      for (let i = 0; i < pstructures.length; i++) {
+        let pstructure = pstructures[i];
+        if (pstructure.label === "بالای صفحه") {
+          this.data.toporder = this.getRowItems(pstructure.items);
         }
+        else if (pstructure.label === "رديف اول") {
+          this.data.firstroworder = this.getRowItems(pstructure.items);
+        }
+        else if (pstructure.label === "رديف آخر") {
+          this.data.lastroworder = this.getRowItems(pstructure.items);
+        }
+        else if (pstructure.label === "انتهای صفحه") {
+          this.data.bottomorder = this.getRowItems(pstructure.items);
+        }
+        else if (pstructure.label === "ستون وسط") {
+          this.data.pageorder = this.getRowItems(pstructure.items);
+        }
+      }
+
+      this.data.managernotes = this.utilService.nextlinetoBR(bootstrapData.managernotes);
+      let dailynotes = bootstrapData.dailynotes.trim().split('\n');
+      for (let i = 0; i < dailynotes.length; i++) {
+          var tmpdnote = dailynotes[i].trim();
+          if (tmpdnote !== "") {
+              this.data.dailynotes.push(tmpdnote);
+          }
+      }
+    } catch {
     }
   }
 
   getRowItems(items: Array<any>): Array<string> {
     let ret: Array<string> = [];
-    for (let i = 0; i < items.length; i++) {
-      let addItem: boolean = true;
-      const str = items[i].trim();
-      if (str === "نظرسنجی") {
-        addItem = (this.data.vote.id !== "");
-      } else if (str === "تصاوير مناسبت روز") {
-        addItem = (this.data.occasions.length > 0);
-      } else if (str === "اخبار صفحه نخست") {
-        addItem = (this.data.fpnews.length > 0);
-      } else if (str === "اسلايد جديدترين عکسها") {
-        addItem = (this.data.fppics.length > 0);
-      } else if (str === "اسلايد امکانات مدرسه") {
-        addItem = (this.data.islides.length > 0);
-      } else if (str === "تصاوير روز") {
-        addItem = (this.data.dimages.length > 0);
-      } else if (str === "سايت دوستان") {
-        addItem = (this.data.friends.length > 0);
-      }  else if (str === "تبريک تولد") {
-        addItem = (this.data.bdates.length > 0);
-      } else if (str === "تبليغات") {
-        addItem = (this.data.advs.length > 0);
-      }  else if (str === "ليست گروهها") {
-        addItem = (this.data.groups.length > 0);
-      } else if (str === "اخبار قرآنی") {
-        addItem = (this.data.quranNews.length > 0);
-      } else if (str === "اخبار آموزش پرورش") {
-        addItem = (this.data.eduNews.length > 0);
-      } else if (str === "اخبار سازمان سنجش") {
-        addItem = (this.data.sanjeshNews.length > 0);
-      } else if (str === "پژوهشهای دانش آموزی") {
-        addItem = (this.data.sresearchNews.length > 0);
-      } else if (str === "اخبار کودک و نوجوان") {
-        addItem = (this.data.tebyaanKidNews.length > 0);
-      } else if (str === "اخبار پزشکي و سلامت") {
-        addItem = (this.data.healthNews.length > 0);
-      } else if (str === "اخبار تغذيه و آشپزی") {
-        addItem = (this.data.foodNews.length > 0);
-      } else if (str === "اخبار هنري") {
-        addItem = (this.data.artNews.length > 0);
-      } else if (str === "اخبار دنياي فن آوري") {
-        addItem = (this.data.itNews.length > 0);
-      } else if (str === "اخبار ورزشي") {
-        addItem = (this.data.sportNews.length > 0);
-      } else if (str === "نقشه سايت") {
-        addItem = (this.data.contactInfo.hasGeoInfo);
+    try {
+      for (let i = 0; i < items.length; i++) {
+        let addItem: boolean = true;
+        const str = items[i].trim();
+        if (str === "نظرسنجی") {
+          addItem = (this.data.vote.id !== "");
+        } else if (str === "تصاوير مناسبت روز") {
+          addItem = (this.data.occasions.length > 0);
+        } else if (str === "اخبار صفحه نخست") {
+          addItem = (this.data.fpnews.length > 0);
+        } else if (str === "اسلايد جديدترين عکسها") {
+          addItem = (this.data.fppics.length > 0);
+        } else if (str === "اسلايد امکانات مدرسه") {
+          addItem = (this.data.islides.length > 0);
+        } else if (str === "تصاوير روز") {
+          addItem = (this.data.dimages.length > 0);
+        } else if (str === "سايت دوستان") {
+          addItem = (this.data.friends.length > 0);
+        }  else if (str === "تبريک تولد") {
+          addItem = (this.data.bdates.length > 0);
+        } else if (str === "تبليغات") {
+          addItem = (this.data.advs.length > 0);
+        }  else if (str === "ليست گروهها") {
+          addItem = (this.data.groups.length > 0);
+        } else if (str === "اخبار قرآنی") {
+          addItem = (this.data.quranNews.length > 0);
+        } else if (str === "اخبار آموزش پرورش") {
+          addItem = (this.data.eduNews.length > 0);
+        } else if (str === "اخبار سازمان سنجش") {
+          addItem = (this.data.sanjeshNews.length > 0);
+        } else if (str === "پژوهشهای دانش آموزی") {
+          addItem = (this.data.sresearchNews.length > 0);
+        } else if (str === "اخبار کودک و نوجوان") {
+          addItem = (this.data.tebyaanKidNews.length > 0);
+        } else if (str === "اخبار پزشکي و سلامت") {
+          addItem = (this.data.healthNews.length > 0);
+        } else if (str === "اخبار تغذيه و آشپزی") {
+          addItem = (this.data.foodNews.length > 0);
+        } else if (str === "اخبار هنري") {
+          addItem = (this.data.artNews.length > 0);
+        } else if (str === "اخبار دنياي فن آوري") {
+          addItem = (this.data.itNews.length > 0);
+        } else if (str === "اخبار ورزشي") {
+          addItem = (this.data.sportNews.length > 0);
+        } else if (str === "نقشه سايت") {
+          addItem = (this.data.contactInfo.hasGeoInfo);
+        }
+        
+        if (addItem) {
+          ret.push(str);
+        }
       }
-      
-      if (addItem) {
-        ret.push(str);
-      }
+    } catch {
     }
 
     return ret;
   }
   
   setConfig(bootstrapData: BootstrapData, tinfo: any) {
-    this.utilService.copyElements(bootstrapData, this.data.config);
-    this.data.config.schoolurl = bootstrapData.url;
-    this.data.config.url = this.utilService.extractDomainUrl(this.data.config.schoolurl);
-    this.data.config.id = bootstrapData.sid;
-    this.data.config.id = bootstrapData.sid;
-    const tp = this.data.config.tprefix;
-    if (tp.indexOf("PS") === 0) this.data.config.semesters = [{ title: "پيش دبستان", code: "0" }];
-    else if (tp.indexOf("S") === 0) this.data.config.semesters = [{ title: "پيش دبستان", code: "0" }, { title: "پايه اول", code: "1" }, { title: "پايه دوم", code: "2" }, { title: "پايه سوم", code: "3" }, { title: "پايه چهارم", code: "4" }, { title: "پايه پنجم", code: "5" }, { title: "پايه ششم", code: "6" }];
-    else if (tp.indexOf("G") === 0) this.data.config.semesters = [{ title: "پايه هفتم", code: "7" }, { title: "پايه هشتم", code: "8" }, { title: "پايه نهم", code: "9" }];
-    else if (tp.indexOf("H") === 0) this.data.config.semesters = [{ title: "پايه دهم", code: "10" }, { title: "پايه يازدهم", code: "11" }, { title: "پايه دوازدهم", code: "12" }];
-    this.data.config.courses = bootstrapData.egroups.split(';').filter(function (v) { return v !== '' });
-    this.data.config.finance.terminalInfos = this.utilService.clone(tinfo.pagedata.config.terminalInfos);
-    this.data.config.food.foodSetting = JSON.parse(tinfo.pagedata.config.foodSetting);
+    try {
+      this.utilService.copyElements(bootstrapData, this.data.config);
+      this.data.config.schoolurl = bootstrapData.url;
+      this.data.config.url = this.utilService.extractDomainUrl(this.data.config.schoolurl);
+      this.data.config.id = bootstrapData.sid;
+      this.data.config.id = bootstrapData.sid;
+      const tp = this.data.config.tprefix;
+      if (tp.indexOf("PS") === 0) this.data.config.semesters = [{ title: "پيش دبستان", code: "0" }];
+      else if (tp.indexOf("S") === 0) this.data.config.semesters = [{ title: "پيش دبستان", code: "0" }, { title: "پايه اول", code: "1" }, { title: "پايه دوم", code: "2" }, { title: "پايه سوم", code: "3" }, { title: "پايه چهارم", code: "4" }, { title: "پايه پنجم", code: "5" }, { title: "پايه ششم", code: "6" }];
+      else if (tp.indexOf("G") === 0) this.data.config.semesters = [{ title: "پايه هفتم", code: "7" }, { title: "پايه هشتم", code: "8" }, { title: "پايه نهم", code: "9" }];
+      else if (tp.indexOf("H") === 0) this.data.config.semesters = [{ title: "پايه دهم", code: "10" }, { title: "پايه يازدهم", code: "11" }, { title: "پايه دوازدهم", code: "12" }];
+      this.data.config.courses = bootstrapData.egroups.split(';').filter(function (v) { return v !== '' });
+      this.data.config.finance.terminalInfos = this.utilService.clone(tinfo.pagedata.config.terminalInfos);
+      this.data.config.food.foodSetting = JSON.parse(tinfo.pagedata.config.foodSetting);
+    } catch {
+      
+    }
   }
 
   setSlides(bootstrapData: BootstrapData, type: string): any {
-    if (type == "islides") {
-      return JSON.parse(bootstrapData.islides.toString());
-    } else if (type == "dimages") {
-      return JSON.parse(bootstrapData.dimages.toString());
-    } else if (type == "hslides") {
-      return JSON.parse(bootstrapData.hslides.toString());
+    try {
+      if (type == "islides") {
+        return JSON.parse(bootstrapData.islides.toString());
+      } else if (type == "dimages") {
+        return JSON.parse(bootstrapData.dimages.toString());
+      } else if (type == "hslides") {
+        return JSON.parse(bootstrapData.hslides.toString());
+      }
+    } catch {
     }
     return [];
   }
 
   setMapLinks(maplinks: MapLinks) {
-    this.mapLinks.item0.title = maplinks.item0.title;
-    this.mapLinks.item0.link = maplinks.item0.link;
-    this.mapLinks.item1.title = maplinks.item1.title;
-    this.mapLinks.item1.link = maplinks.item1.link;
-    this.mapLinks.item2.title = maplinks.item2.title;
-    this.mapLinks.item2.link = maplinks.item2.link;
+    try {
+      this.mapLinks.item0.title = maplinks.item0.title;
+      this.mapLinks.item0.link = maplinks.item0.link;
+      this.mapLinks.item1.title = maplinks.item1.title;
+      this.mapLinks.item1.link = maplinks.item1.link;
+      this.mapLinks.item2.title = maplinks.item2.title;
+      this.mapLinks.item2.link = maplinks.item2.link;
+    } catch {
+    }
   }
 }

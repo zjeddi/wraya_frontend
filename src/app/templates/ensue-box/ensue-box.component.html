@@ -3,48 +3,51 @@
     <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('close')"></button>
 </div>
 <div class="modal-body">
-    <div [hidden]="entered" style="min-height:100px">
-        <form #ensueForm="ngForm" (submit)="submitEnsue(ensueForm)" class="form-inline">
-            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                <label>کد رهگيری</label><br />
-                <input type="text" appAllowInput [allowNumber]="true" [allowLetter]="true" maxlength="20"  class="form-control eobj" required name="code" [(ngModel)]="code" autocomplete="off" />
+    @if (entered) {
+        <div class="card">
+            <div class="card-header" *ngIf="showPrint">
+                <button class="btn btn-primary float-end" *ngIf="showPrint" (click)="printCart()">چاپ کارت آزمون</button>
             </div>
-            <br />
-            <button class="btn btn-primary" type="submit" (disabled)="errortries > 4">  ارسال  </button>
-        </form>
-    </div>
-    <div *ngIf="entered" class="card">
-        <div class="card-header" *ngIf="showPrint">
-            <button class="btn btn-primary float-end" *ngIf="showPrint" (click)="printCart()">چاپ کارت آزمون</button>
-        </div>
-        <div class="card-body">
-            <table class="table">
-                <tr style="vertical-align:top;">
-                    <td style="width: 130px">
-                        <img [src]="image" alt="پيگيری با کد رهگيری" />
-                    </td>
-                    <td style="vertical-align: top">
-                        <p>{{date}}</p>
-                        <p>{{name}} {{family}}</p>
-                    </td>
-                </tr>
-            </table>
-        </div>
-        <div class="card-body" *ngIf="(messages.length > 0)">
-            <table class="table table-hover table-condensed">
-                <thead>
-                    <tr>
-                        <td>#</td>
-                        <td>تاريخ</td>
-                        <td>متن پيام</td>
+            <div class="card-body">
+                <table class="table">
+                    <tr style="vertical-align:top;">
+                        <td style="width: 130px">
+                            <img [src]="image" alt="پيگيری با کد رهگيری" />
+                        </td>
+                        <td style="vertical-align: top">
+                            <p>{{date}}</p>
+                            <p>{{name}} {{family}}</p>
+                        </td>
                     </tr>
-                </thead>
-                <tr *ngFor="let msg of messages; index as i">
-                    <td>{{(i + 1)}}</td>
-                    <td><span dir='ltr'>{{msg.date}}</span></td>
-                    <td [innerHTML]="msg.content"></td>
-                </tr>
-            </table>
+                </table>
+            </div>
+            <div class="card-body" *ngIf="(messages.length > 0)">
+                <table class="table table-hover table-condensed">
+                    <thead>
+                        <tr>
+                            <td>#</td>
+                            <td>تاريخ</td>
+                            <td>متن پيام</td>
+                        </tr>
+                    </thead>
+                    <tr *ngFor="let msg of messages; index as i">
+                        <td>{{(i + 1)}}</td>
+                        <td><span dir='ltr'>{{msg.date}}</span></td>
+                        <td [innerHTML]="msg.content"></td>
+                    </tr>
+                </table>
+            </div>
         </div>
-    </div>
+    } @else {
+        <div style="min-height:100px">
+            <form #ensueForm="ngForm" (submit)="submitEnsue(ensueForm)" class="form-inline">
+                <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                    <label>کد رهگيری</label><br />
+                    <input type="text" appAllowInput [allowNumber]="true" [allowLetter]="true" maxlength="20"  class="form-control eobj" required name="ecode" [(ngModel)]="ecode" autocomplete="off" />
+                </div>
+                <br />
+                <button class="btn btn-primary" type="submit" (disabled)="errortries > 4">  ارسال  </button>
+            </form>
+        </div>
+    }
 </div>

@@ -171,7 +171,7 @@ export class ConstantService {
     yearPoem: {class: "YearPoem", url: "yearpoem03.png", title: "شعار سال"},
     jokeIcon: {class: "Icon", url: "joke.png", title: "لطيفه روز"},
     mashahirIcon: {class: "Icon", url: "mashahir.png", title: "مشاهير"},
-    baloonIcon: {class: "Icon", url: "mashahir.png", title: "مشاهير"},
+    baloonIcon: {class: "Icon", url: "baloon.png", title: "تبريک تولد"},
     quranNewsIcon: {class: "Icon", url: "qurannews.png", title: "اخبار قرآنی"},
     eduNewsIcon: {class: "Icon", url: "edunews.png", title: "اخبار آموزش و پرورش"},
     itNewsIcon: {class: "Icon", url: "artnews.png", title: "اخبار فن آوری"},

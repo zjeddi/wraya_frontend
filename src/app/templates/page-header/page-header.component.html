@@ -1,5 +1,5 @@
 <header>
-    <div class="LogoTD">
+    <div class="LogoTD" [class.MainLogo]="!group" [class.GroupLogo]="group">
         @if (headerText) {
             <div class="HeaderLogo">
                 <img class="HeaderTxtImg" [src]="headerTextLogo" />

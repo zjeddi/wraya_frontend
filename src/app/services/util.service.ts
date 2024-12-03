@@ -49,8 +49,8 @@ export class UtilService {
     this.router.navigate([src]);
   }
 
-  linkGroup(tid: string) {
-    this.router.navigate(['/group/' + tid]);
+  routeTo(link: string) {
+    this.router.navigate([link]);
   }
 
   async paymentLink(terminalInfos: any, ttype: string, tdebt: number) {

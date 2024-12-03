@@ -1,6 +1,5 @@
 import { UtilService } from './services/util.service';
 import { SocialLinks } from './models/social-links.model';
-import { SecurityService } from './services/security.service';
 import { SessionService } from './services/session.service';
 import { ConstantService } from './services/constant.service';
 import { BootstrapData } from './models/bootstrap/bootstrap-data.model';
@@ -8,12 +7,10 @@ import { AfterViewInit, Component, HostBinding, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterOutlet } from '@angular/router';
 import { WebService } from './services/web.service';
-import { SeoService } from './services/seo.service';
 import { DeviceService } from './services/device.service';
 import { SocialLinksComponent } from "./templates/social-links/social-links.component";
 import { RowItemsComponent } from "./templates/row-items/row-items.component";
 import { DeviceType } from './models/enums/DeviceType';
-import { SessionData } from './models/common/session-data.model';
 import { MenuBarComponent } from "./templates/menu-bar/menu-bar.component";
 import { LoginBarComponent } from "./templates/login-bar/login-bar.component";
 import { PageHeaderComponent } from "./templates/page-header/page-header.component";
@@ -46,11 +43,9 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   constructor(private router: Router,
     public spinnerService: SpinnerService,
-    private seoService: SeoService, 
     private authService: AuthService, 
     private cacheService: CacheService, 
     private devicdService: DeviceService,
-    private securityService: SecurityService,
     private webService: WebService,
     private constantService: ConstantService,
     private utilService: UtilService,
@@ -88,26 +83,35 @@ export class AppComponent implements OnInit, AfterViewInit {
   }
 
   private updateHeaderTags(bootstrapData: BootstrapData) {
-    let dmetas: Array<string> = this.securityService.decode_b64(bootstrapData.contact.meta).split('|');
+    /*try {
+      let dmetas: Array<string> = this.securityService.decode_b64(bootstrapData.contact.meta).split('|');
+      for (let i = 0; i < dmetas.length; i++) {
+        let dmeta = dmetas[i];
+        if (dmeta) {
+          const mtname = dmetas[i].split('=')[0].trim();
+          const mtcontent = dmetas[i].split('=')[1].trim();
+          this.seoService.updateTag(mtname, mtcontent);
+        }
+      }
+    } catch {
+    }
+
     if (bootstrapData.contact.description) {
       this.seoService.updateTag("description", bootstrapData.contact.description);
     }
     if (bootstrapData.contact.keywords) {
       this.seoService.updateTag("keywords", bootstrapData.contact.keywords);
     }
-    for (let i = 0; i < dmetas.length; i++) {
-      let dmeta = dmetas[i];
-      if (dmeta) {
-        const mtname = dmetas[i].split('=')[0].trim();
-        const mtcontent = dmetas[i].split('=')[1].trim();
-        this.seoService.updateTag(mtname, mtcontent);
-      }
-    }
     this.seoService.updateTitle(bootstrapData.title);
+
     if (bootstrapData.contact.css) {
-      const css = this.securityService.decode_b64(bootstrapData.contact.css);
-      this.seoService.updatecss(css);
-    }
+      try {
+        const css = this.securityService.decode_b64(bootstrapData.contact.css);
+        this.seoService.updatecss(css);
+      }
+      catch {
+      }
+    }*/
   
     let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
     if (this.devicdService.deviceType === DeviceType.MOBILE) {
