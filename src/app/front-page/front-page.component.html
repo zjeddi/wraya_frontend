@@ -66,9 +66,9 @@
             <app-component-link type="Success"></app-component-link>
         } @else if (pageorder === 'لينک صفحه تماس با ما') {
             <app-component-link type="Contact"></app-component-link>
-        } @else if (pageorder === 'سخن مدير' && data.managernotes !== '') {
+        } @else if (pageorder === 'سخن مدير' && data.managernotes) {
             <div class="ManagerQouteBox">
-                <h3 [innerHTML]="data.managernotes"></h3>
+                <app-htm-box [context]="data.managernotes"></app-htm-box>
                 <div class="groupsRowSeperator"></div>
             </div>
         } @else if (pageorder === 'اخبار صفحه نخست') {

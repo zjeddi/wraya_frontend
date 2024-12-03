@@ -32,7 +32,8 @@ export class ExternalItemService {
           }
       }
     }
-    catch {
+    catch(ex) {
+      console.log((ex as Error).message);
     }
     return ret;
   }
@@ -87,7 +88,8 @@ export class ExternalItemService {
         }
       }
     }
-    catch {
+    catch(ex) {
+      console.log((ex as Error).message);
     }
   
     return ret;
@@ -104,7 +106,8 @@ export class ExternalItemService {
           }
       }
     }
-    catch {
+    catch(ex) {
+      console.log((ex as Error).message);
     }
 
     return teams;
@@ -123,8 +126,9 @@ export class ExternalItemService {
 
         return poem;
       }
-      catch {
-      }
+      catch(ex) {
+        console.log((ex as Error).message);
+        }
     }
     return new PoemItem();
   }
@@ -141,7 +145,8 @@ export class ExternalItemService {
           ret.ayeh = ayeh.ayeh;
       }
     }
-    catch {
+    catch(ex) {
+      console.log((ex as Error).message);
     }
 
     return ret;
@@ -156,7 +161,8 @@ export class ExternalItemService {
           ret.manba = this.securityService.decode_b64(hadis.manba);
       }
     }
-    catch {
+    catch(ex) {
+      console.log((ex as Error).message);
     }
 
     return ret;
@@ -170,7 +176,8 @@ export class ExternalItemService {
         ret.sokhan = this.securityService.decode_b64(quotation.sokhan);
       }
     }
-    catch {
+    catch(ex) {
+      console.log((ex as Error).message);
     }
     return ret;
   }
@@ -183,7 +190,8 @@ export class ExternalItemService {
         ret.sokhan = this.securityService.decode_b64(squotation.quote);
       }
     }
-    catch {
+    catch(ex) {
+      console.log((ex as Error).message);
     }
   
     return ret;
@@ -199,7 +207,8 @@ export class ExternalItemService {
         ret.abstract = this.securityService.decode_b64(mashahir.abstract);
       }
     }
-    catch {
+    catch(ex) {
+      console.log((ex as Error).message);
     }
   
     return ret;
@@ -216,7 +225,8 @@ export class ExternalItemService {
         ret.minTemp = weather.main.temp_min;
       }
     }
-    catch {
+    catch(ex) {
+      console.log((ex as Error).message);
     }
     return ret;
   }
@@ -233,7 +243,8 @@ export class ExternalItemService {
         ret.ghoroob = pray.ghoroob;
       }
     }
-    catch {
+    catch(ex) {
+      console.log((ex as Error).message);
     }
 
     return ret;
@@ -247,7 +258,8 @@ export class ExternalItemService {
           ret.meaning = this.securityService.decode_b64(verbose.meaning);
       }
     }
-    catch {
+    catch(ex) {
+      console.log((ex as Error).message);
     }
     return ret;
   }
@@ -259,7 +271,8 @@ export class ExternalItemService {
           ret.joke = this.securityService.decode_b64(joke.joke);
       }
     }
-    catch {
+    catch(ex) {
+      console.log((ex as Error).message);
     }
     return ret;
   }

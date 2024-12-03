@@ -1,3 +1,4 @@
+import { SecurityService } from './security.service';
 import { DeviceService } from './device.service';
 import { Injectable } from '@angular/core';
 import { SessionService } from './session.service';
@@ -9,7 +10,8 @@ import { DeviceType } from '../models/enums/DeviceType';
 })
 export class ItemService {
 
-  constructor(private deviceService: DeviceService) { }
+  constructor(private deviceService: DeviceService,
+    private securityService: SecurityService) { }
 
   processSideItem(sitem: SideItem, sessionService: SessionService) {
 
@@ -170,7 +172,7 @@ export class ItemService {
         sitem.counter = sessionService.data.counter;
     }
     else {
-        sitem.content = sitem.content;
+        sitem.content = this.securityService.decode_b64(sitem.content);
     }
 }
 }

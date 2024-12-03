@@ -1,5 +1,4 @@
 import { AdvItem } from "../adv-item.model";
-import { AlbumItem } from "../album-item.model";
 import { Ayeh } from "../ayeh.model";
 import { BirthDate } from "../birth-date.model";
 import { MenuItemData } from "../bootstrap/menu-item-data.model";

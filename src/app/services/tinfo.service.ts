@@ -34,6 +34,14 @@ export class TinfoService {
     return "";
   }
 
+  getManagerNote(mnotes: string): string {
+    if ((mnotes.startsWith("DECODE_"))) {
+      return  this.securityService.decode_b64(mnotes.substring(7));
+    } else {
+      return this.utilService.nextlinetoBR(mnotes);
+    }
+  }
+
   getLibGroups(tinfo: any): LibGroup[] {
     if (tinfo.pagedata.lib) {
       return tinfo.pagedata.lib;
@@ -67,7 +75,8 @@ export class TinfoService {
       } else {
         return [];
       }
-    } catch {
+    } catch(ex) {
+      console.log((ex as Error).message);
       return [];
     }
   }
@@ -81,7 +90,8 @@ export class TinfoService {
           ret.push(this.securityService.decode_b64(calendarItems[i].title));
         }
       }
-    } catch {
+    } catch(ex) {
+      console.log((ex as Error).message);
     }
 
     return ret;
@@ -101,7 +111,8 @@ export class TinfoService {
       if (tinfo.pagedata.contact) {
         this.utilService.copyElements(tinfo.pagedata.contact, ret);
       }
-    } catch {
+    } catch(ex) {
+      console.log((ex as Error).message);
     }
     return ret;
   }
@@ -112,7 +123,8 @@ export class TinfoService {
       if (tinfo.pagedata.contact) {
         this.utilService.copyElements(tinfo.pagedata.contact, ret);
       }
-    } catch {
+    } catch(ex) {
+      console.log((ex as Error).message);
     }
     return ret;
   }
@@ -133,7 +145,8 @@ export class TinfoService {
           ret.push(nitem);
         }
       }
-    } catch {
+    } catch(ex) {
+      console.log((ex as Error).message);
     }
 
     return ret;
@@ -164,8 +177,8 @@ export class TinfoService {
           bdates.push(bdate);
         }
       }
-    } catch {
-
+    } catch(ex) {
+      console.log((ex as Error).message);
     }
 
     return bdates;
@@ -192,14 +205,14 @@ export class TinfoService {
             fitem.etitle = advs[i].etitle;         
             fitem.url = advs[i].url;
             fitem.order = advs[i].order;
-            fitem.route = (fitem.url.indexOf("http") === 0);
+            fitem.route = (fitem.url.indexOf("http") < 0);
 
             ret.push(fitem);
           }
         }
       }
-    } catch {
-
+    } catch(ex) {
+      console.log((ex as Error).message);
     }
     return ret;
   }
@@ -224,8 +237,8 @@ export class TinfoService {
           }
         }
       } 
-    }catch
-    {
+    } catch(ex) {
+      console.log((ex as Error).message);
     }
     return ret;
   }
@@ -249,7 +262,8 @@ export class TinfoService {
             }
         }
       }
-    } catch {
+    } catch(ex) {
+      console.log((ex as Error).message);
     }
 
     return vote;

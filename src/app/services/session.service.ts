@@ -1,3 +1,4 @@
+import { SecurityService } from './security.service';
 import { BootstrapData } from './../models/bootstrap/bootstrap-data.model';
 import { DeviceType } from './../models/enums/DeviceType';
 import { UtilService } from './util.service';
@@ -20,7 +21,7 @@ export class SessionService {
   constructor(private utilService: UtilService, 
     private ItemService: ItemService,
     private externalItemService: ExternalItemService,
-    private TinfoService: TinfoService) { }
+    private tinfoService: TinfoService) { }
 
   setPageVisibleColumns(top: boolean, first: boolean, left: boolean, center: boolean, right: boolean, last: boolean, btm: boolean, groupId: string = "") {
       let topRow = document.getElementById("topRow");
@@ -73,24 +74,24 @@ export class SessionService {
     this.utilService.copySelectedElements(bootstrapData, this.data, 
       ["sideitems", "theme", "title", "ftitle", "mapLinks"]);
     this.data.menus = bootstrapData.menus;
-    this.data.date = this.TinfoService.getDates(tinfo);
-    this.data.vote = this.TinfoService.getVote(tinfo);
-    this.data.advs = this.TinfoService.getAdvs(tinfo, this.data.config.tprefix);
-    this.data.counter = this.TinfoService.getCounter(tinfo);
-    this.data.bdates = this.TinfoService.getBirthdates(tinfo);
-    this.data.friends = this.TinfoService.getFriends(tinfo);
-    this.data.libGroups = this.TinfoService.getLibGroups(tinfo);
-    this.data.groups = this.TinfoService.getGroups(tinfo);
-    this.data.calendarItems = this.TinfoService.getCalendarItems(tinfo);
-    this.data.contactInfo = this.TinfoService.getContact(tinfo);
-    this.data.socialLinks = this.TinfoService.getSocialLinks(tinfo);
-    this.data.fpnews = this.TinfoService.getFirstPageNews(tinfo);
-    this.data.fppics = this.TinfoService.getFirstPagePics(tinfo);
-    this.data.fpalbums = this.TinfoService.getFirstPageAlbums(tinfo);
+    this.data.date = this.tinfoService.getDates(tinfo);
+    this.data.vote = this.tinfoService.getVote(tinfo);
+    this.data.advs = this.tinfoService.getAdvs(tinfo, this.data.config.tprefix);
+    this.data.counter = this.tinfoService.getCounter(tinfo);
+    this.data.bdates = this.tinfoService.getBirthdates(tinfo);
+    this.data.friends = this.tinfoService.getFriends(tinfo);
+    this.data.libGroups = this.tinfoService.getLibGroups(tinfo);
+    this.data.groups = this.tinfoService.getGroups(tinfo);
+    this.data.calendarItems = this.tinfoService.getCalendarItems(tinfo);
+    this.data.contactInfo = this.tinfoService.getContact(tinfo);
+    this.data.socialLinks = this.tinfoService.getSocialLinks(tinfo);
+    this.data.fpnews = this.tinfoService.getFirstPageNews(tinfo);
+    this.data.fppics = this.tinfoService.getFirstPagePics(tinfo);
+    this.data.fpalbums = this.tinfoService.getFirstPageAlbums(tinfo);
     this.utilService.copyElements(bootstrapData.sregdata, this.data.sregdata);
     this.utilService.copyElements(bootstrapData.jappdata, this.data.jappdata);
-    this.data.sregdata.context = this.TinfoService.getPageData(tinfo, "reg");
-    this.data.jappdata.context = this.TinfoService.getPageData(tinfo, "japp");
+    this.data.sregdata.context = this.tinfoService.getPageData(tinfo, "reg");
+    this.data.jappdata.context = this.tinfoService.getPageData(tinfo, "japp");
     this.setMapLinks(bootstrapData.maplinks);
     this.setItems(tinfo, bootstrapData, deviceType);
 
@@ -161,7 +162,8 @@ export class SessionService {
         }
       }
 
-      this.data.managernotes = this.utilService.nextlinetoBR(bootstrapData.managernotes);
+      this.data.managernotes = this.tinfoService.getManagerNote(bootstrapData.managernotes);
+
       let dailynotes = bootstrapData.dailynotes.trim().split('\n');
       for (let i = 0; i < dailynotes.length; i++) {
           var tmpdnote = dailynotes[i].trim();
@@ -169,7 +171,8 @@ export class SessionService {
               this.data.dailynotes.push(tmpdnote);
           }
       }
-    } catch {
+    } catch(ex) {
+      console.log((ex as Error).message);
     }
   }
 
@@ -227,7 +230,8 @@ export class SessionService {
           ret.push(str);
         }
       }
-    } catch {
+    } catch(ex) {
+      console.log((ex as Error).message);
     }
 
     return ret;
@@ -248,8 +252,8 @@ export class SessionService {
       this.data.config.courses = bootstrapData.egroups.split(';').filter(function (v) { return v !== '' });
       this.data.config.finance.terminalInfos = this.utilService.clone(tinfo.pagedata.config.terminalInfos);
       this.data.config.food.foodSetting = JSON.parse(tinfo.pagedata.config.foodSetting);
-    } catch {
-      
+    } catch(ex) {
+      console.log((ex as Error).message);     
     }
   }
 
@@ -262,7 +266,8 @@ export class SessionService {
       } else if (type == "hslides") {
         return JSON.parse(bootstrapData.hslides.toString());
       }
-    } catch {
+    } catch(ex) {
+      console.log((ex as Error).message);
     }
     return [];
   }
