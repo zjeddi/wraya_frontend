@@ -173,6 +173,7 @@ export class ItemService {
         }
         else {
             sitem.content = this.securityService.decode_b64(sitem.content);
+            sitem.visible = (sitem.content.length > 10);
         }
     } catch(ex) {
         console.log((ex as Error).message);  

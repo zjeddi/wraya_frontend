@@ -75,6 +75,7 @@ export class SessionData {
     sportNews: Array<ExternalNewsItem> = [];
     quranNews: Array<ExternalNewsItem> = [];
     eduNews: Array<ExternalNewsItem> = [];
+    headlines: number = 0;
     fpnews: Array<NewsItem> = [];
     fppics: Array<PicItem> = [];
     fpalbums: any = {};

@@ -279,7 +279,7 @@ export class WebService {
     }
     formData.append("answer", answer);
 
-    return this.postData("SubmitExamAnswersV2", "", "", "", "", formData);
+    return this.postData("SubmitExamAnswers", "", "", "", "", formData);
   }
 
   async postDExamAnswers(exam: ExamInfo, resourceUri: string) {

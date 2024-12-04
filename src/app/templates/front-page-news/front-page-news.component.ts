@@ -16,6 +16,7 @@ export class FrontPageNewsComponent {
 
   pageSize: number = 10;
   @Input() news: Array<NewsItem> = [];
+  @Input() count: number = 0;
   @Input() tid: string = "";
 
   getNewsLink() {

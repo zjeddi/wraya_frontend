@@ -86,6 +86,7 @@ export class SessionService {
     this.data.contactInfo = this.tinfoService.getContact(tinfo);
     this.data.socialLinks = this.tinfoService.getSocialLinks(tinfo);
     this.data.fpnews = this.tinfoService.getFirstPageNews(tinfo);
+    this.data.headlines = bootstrapData.headlines;
     this.data.fppics = this.tinfoService.getFirstPagePics(tinfo);
     this.data.fpalbums = this.tinfoService.getFirstPageAlbums(tinfo);
     this.utilService.copyElements(bootstrapData.sregdata, this.data.sregdata);
@@ -175,14 +176,6 @@ export class SessionService {
       }
 
       this.data.managernotes = this.tinfoService.getManagerNote(bootstrapData.managernotes);
-
-      let dailynotes = bootstrapData.dailynotes.trim().split('\n');
-      for (let i = 0; i < dailynotes.length; i++) {
-          var tmpdnote = dailynotes[i].trim();
-          if (tmpdnote !== "") {
-              this.data.dailynotes.push(tmpdnote);
-          }
-      }
     } catch(ex) {
       console.log((ex as Error).message);
     }

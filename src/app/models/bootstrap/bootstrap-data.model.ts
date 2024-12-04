@@ -17,6 +17,7 @@ export class BootstrapData {
     ip: string = "";
     sid: number = 0;
     tprefix: string = "";
+    headlines: number = 0;
     dimages: Array<SlideItem> = [];
     islides: Array<SlideItem> = [];
     dailynotes: string = "";

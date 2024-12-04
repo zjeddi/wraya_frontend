@@ -51,7 +51,7 @@ export class TinfoService {
   }
 
   getDates(tinfo: any): any {
-    return tinfo.pagedata.dates;
+    return this.utilService.clone(tinfo.pagedata.dates);
   }
 
   getGroups(tinfo: any): GroupItem[] {
@@ -99,7 +99,7 @@ export class TinfoService {
 
   getCounter(tinfo: any): Counter {
     if (tinfo.pagedata.counters) {
-      return tinfo.pagedata.counters.visits;
+      return this.utilService.clone(tinfo.pagedata.counters.visits);
     } else {
       return new Counter();
     }
@@ -154,7 +154,7 @@ export class TinfoService {
 
   getFirstPagePics(tinfo: any): PicItem[] {
     if (tinfo.pagedata.fppics) {
-      return tinfo.pagedata.fppics;
+      return this.utilService.clone(tinfo.pagedata.fppics);
     } else {
       return [];
     }
@@ -186,7 +186,7 @@ export class TinfoService {
 
   getFirstPageAlbums(tinfo: any): AlbumItem[] {
     if (tinfo.pagedata.fpalbums) {
-      return tinfo.pagedata.fpalbums;
+      return this.utilService.clone(tinfo.pagedata.fpalbums);
     } else {
       return [];
     }

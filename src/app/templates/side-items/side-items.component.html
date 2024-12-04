@@ -2,17 +2,17 @@
     @if (item.visible) {
         <div [class]="item.class">
             <div class="schMUp">
-                @if (item.img !== '') {
+                @if (item.img) {
                     <span [class]="(item.img + 'Icon')">&nbsp;</span>
                     <span >&nbsp;{{item.title}}</span>
                 } @else {
-                    <span *ngIf="!item.img" class="ArbitraryHtmTitleIcon">&nbsp;</span>
-                    <span *ngIf="!item.img" class="ArbitraryHtmTitleSpan">&nbsp;{{item.title}}</span>
+                    <span class="ArbitraryHtmTitleIcon">&nbsp;</span>
+                    <span class="ArbitraryHtmTitleSpan">&nbsp;{{item.title}}</span>
                 }
             </div>
             <div class="schMBody">
                 <div class="schMBodyContent">
-                    @if (item.type === "") {
+                    @if (!item.type) {
                         <app-htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></app-htm-box>
                     } @else if (item.type === 'ADVS') {
                         <app-adv-box [items]="item.advs"></app-adv-box>
