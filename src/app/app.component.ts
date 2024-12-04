@@ -59,10 +59,14 @@ export class AppComponent implements OnInit, AfterViewInit {
     let response = await this.webService.getBootStrapData();
     if (response) {
         this.bootstrapData = response.entity;
-        this.sessionService.loadData(this.bootstrapData, this.devicdService.deviceType);
-        this.updateHeaderTags(this.bootstrapData);
+        if (this.bootstrapData.redirectUrl) {
+          window.location.href = this.bootstrapData.redirectUrl;
+        } else {
+          this.sessionService.loadData(this.bootstrapData, this.devicdService.deviceType);
+          this.updateHeaderTags(this.bootstrapData);
 
-        this.setRowItemsData();
+          this.setRowItemsData();
+        }
     }
 
     this.loadCacheData();
