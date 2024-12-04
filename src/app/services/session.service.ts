@@ -139,7 +139,7 @@ export class SessionService {
       }
       for (let i = 0; i < bootstrapData.ritems.length; i++) {
         if (bootstrapData.ritems[i]) {
-          this.data.ritems.push(bootstrapData.litems[i]);    
+          this.data.ritems.push(bootstrapData.ritems[i]);    
         }
       }
 
