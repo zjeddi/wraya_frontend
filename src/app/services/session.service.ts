@@ -128,15 +128,27 @@ export class SessionService {
   
   setItems(tinfo: any, bootstrapData: BootstrapData, deviceType: DeviceType) {
     try {
-      if (deviceType == DeviceType.MOBILE) {
-        this.data.ritems = bootstrapData.litems.concat(bootstrapData.ritems);
-      } else {
-        this.data.litems = bootstrapData.litems;
-        this.data.ritems = bootstrapData.ritems;
+      for (let i = 0; i < bootstrapData.litems.length; i++) {
+        if (bootstrapData.litems[i]) {
+          if (deviceType == DeviceType.MOBILE) {
+            this.data.ritems.push(bootstrapData.litems[i]);
+          } else {
+            this.data.litems.push(bootstrapData.litems[i]);
+          }   
+        }
+      }
+      for (let i = 0; i < bootstrapData.ritems.length; i++) {
+        if (bootstrapData.ritems[i]) {
+          this.data.ritems.push(bootstrapData.litems[i]);    
+        }
       }
 
       for (let i = 0; i < this.data.litems.length; i++) {
-        this.ItemService.processSideItem(this.data.litems[i], this);
+        if (this.data.litems[i]) {
+          this.ItemService.processSideItem(this.data.litems[i], this);
+        } else {
+          this.data.litems[i]
+        }
       }
       for (let i = 0; i < this.data.ritems.length; i++) {
         this.ItemService.processSideItem(this.data.ritems[i], this);
@@ -259,17 +271,28 @@ export class SessionService {
 
   setSlides(bootstrapData: BootstrapData, type: string): any {
     try {
+      let slides: Array<any> = [];
       if (type == "islides") {
-        return JSON.parse(bootstrapData.islides.toString());
+        slides = JSON.parse(bootstrapData.islides.toString());
       } else if (type == "dimages") {
-        return JSON.parse(bootstrapData.dimages.toString());
+        slides = JSON.parse(bootstrapData.dimages.toString());
       } else if (type == "hslides") {
-        return JSON.parse(bootstrapData.hslides.toString());
+        slides = JSON.parse(bootstrapData.hslides.toString());
       }
+      let ret = [];
+      for (let i = 0; i < slides.length; i++) {
+        let slide = slides[i];
+        if (slide) {
+          if (slide.img) {
+            ret.push(slide);
+          }
+        }
+      }
+      return ret;
     } catch(ex) {
       console.log((ex as Error).message);
+      return [];
     }
-    return [];
   }
 
   setMapLinks(maplinks: MapLinks) {
