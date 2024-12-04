@@ -21,12 +21,14 @@ import { OccasionItemsComponent } from "../templates/occasion-items/occasion-ite
 import { DeviceService } from '../services/device.service';
 import { SessionData } from '../models/common/session-data.model';
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
+import { SlideItem } from '../models/bootstrap/slide-item.model';
+import { PicSliderBoxComponent } from "../templates/pic-slider-box/pic-slider-box.component";
 
 @Component({
     selector: 'app-first-page-items',
     templateUrl: './front-page.component.html',
     styles: ``,
-    imports: [CommonModule, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, MashahirBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, BirthDatesComponent, GroupsBoxComponent, LigBartarComponent, ComponentLinkComponent, FrontPageNewsComponent, ExternalNewsComponent, FacilitySlidesComponent, OccasionItemsComponent, HtmBoxComponent]
+    imports: [CommonModule, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, MashahirBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, BirthDatesComponent, GroupsBoxComponent, LigBartarComponent, ComponentLinkComponent, FrontPageNewsComponent, ExternalNewsComponent, FacilitySlidesComponent, OccasionItemsComponent, HtmBoxComponent, PicSliderBoxComponent]
 })
 
 export class FrontPageComponent implements OnInit, AfterViewInit {
@@ -53,6 +55,7 @@ export class FrontPageComponent implements OnInit, AfterViewInit {
   healthNewsIcon: ToolIcon = this.constantService.icons.healthNewsIcon;
 
   data: SessionData = new SessionData();
+  fpslides: Array<SlideItem> = [];
 
   constructor(private deviceService: DeviceService,
     private constantService: ConstantService,

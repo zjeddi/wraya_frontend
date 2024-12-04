@@ -74,12 +74,7 @@
         } @else if (pageorder === 'اخبار صفحه نخست') {
             <app-front-page-news [news]="data.fpnews" tid="-" [count]="data.headlines"></app-front-page-news>
         } @else if (pageorder === 'اسلايد جديدترين عکسها') {
-            <!--<div *ngIf="()">
-                <circular-images *ngIf="screenMode !== 'xs'" figures="pics"></circular-images>
-                <div *ngIf="screenmode === 'xs'" style="overflow:hidden; max-height: {{ slidemaxheight }}">
-                    <app-facility-slides [info]="pics" [multislide]="false"></app-facility-slides>
-                </div>
-            </div>--> 
+            <app-pic-slider-box [pics]="data.fppics" [tp]="data.config.tprefix"></app-pic-slider-box>
         } @else if (pageorder === 'اسلايد امکانات مدرسه') {
             <app-facility-slides [info]="data.islides" [multislide]="(fullPageTheme ? 1 : 0)"></app-facility-slides>
         } @else if (pageorder === 'تصاوير روز') {

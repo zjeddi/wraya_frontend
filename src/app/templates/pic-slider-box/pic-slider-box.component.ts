@@ -1,0 +1,27 @@
+import { Component, Input, OnChanges } from '@angular/core';
+import { GalleryModule, GalleryItem, ImageItem } from 'ng-gallery';
+import { PicItem } from '../../models/pic-item.model';
+import { UtilService } from '../../services/util.service';
+
+@Component({
+  selector: 'app-pic-slider-box',
+  imports: [GalleryModule],
+  templateUrl: './pic-slider-box.component.html',
+  styles: ``
+})
+export class PicSliderBoxComponent implements OnChanges {
+  @Input() tp: string = "";
+  @Input() pics: Array<PicItem> = [];
+  images!: GalleryItem[];
+
+  constructor(private utilService: UtilService) { }
+
+  ngOnChanges() {
+    this.images = [];
+    for (let i = 0; i < this.pics.length; i++) {
+      let img = this.utilService.getFilePath("../T/" + this.tp + "/Album/" + this.pics[i].album + "/" + this.pics[i].img);
+      let simg = this.utilService.getFilePath("../T/" + this.tp + "/Album/" + this.pics[i].album + "/" + this.pics[i].simg);
+      this.images.push(new ImageItem({ src: img, thumb: simg }));      
+    }
+  }
+}
