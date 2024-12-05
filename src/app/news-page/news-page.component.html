@@ -1,26 +1,22 @@
 @if (contents.length > 0) {
     <div class="NewsBox">
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
-            <div class="col" *ngFor="let item of contents">
-                <div class="card">
-                    <div class="LogoDiv">
-                        <a [routerLink]="item.link" hreflang="fa-ir">
-                            <img [src]="item.thumbnail" alt="لوگوی مطلب" />
-                        </a>
-                    </div>
-                    <div class="Date" *ngIf="item.detaildate">
-                        <span>{{item.detaildate.day}}</span>
-                        <span>{{item.detaildate.month}}</span>
-                        <span>{{item.detaildate.year}}</span>
-                    </div>
-                    <img class="Icon" *ngIf="item.hasattachment" [src]="item.attachmenticon" alt="فايل ضميمه" />
-                    <div class="card-body">
-                        <h4 class="card-title">
-                            <a [routerLink]="item.link">{{item.title}}</a>
-                        </h4>
-                        <div class="card-text">{{item.content | slice: 0 : 75}}</div>
-                    </div>
-                </div>
+        <div class="card" *ngFor="let item of contents">
+            <div class="LogoDiv">
+                <a [routerLink]="item.link" hreflang="fa-ir">
+                    <img [src]="item.thumbnail" alt="لوگوی مطلب" />
+                </a>
+            </div>
+            <div class="Date" *ngIf="item.detaildate">
+                <span>{{item.detaildate.day}}</span>
+                <span>{{item.detaildate.month}}</span>
+                <span>{{item.detaildate.year}}</span>
+            </div>
+            <img class="Icon" *ngIf="item.hasattachment" [src]="item.attachmenticon" alt="فايل ضميمه" />
+            <div class="card-body">
+                <h4 class="card-title">
+                    <a [routerLink]="item.link">{{item.title}}</a>
+                </h4>
+                <div class="card-text">{{item.content | slice: 0 : 75}}</div>
             </div>
         </div>
         <app-pagination [info]="paging"></app-pagination>

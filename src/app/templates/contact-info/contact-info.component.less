@@ -3,7 +3,7 @@ app-contact-info {
 }
 
 .ContactBox {
-    text-align: center;
+    text-align: right;
 
     a {
         text-decoration: none;
@@ -11,21 +11,35 @@ app-contact-info {
 
     .Comment {
         display: block;
-        margin: 10px;
+        margin: 10px 7px;
     }
 
     .Address, .Zip, .Phone, .Fax, .Sms, .Email {
-        margin: 10px;
+        margin: 0;
+        text-align: right;
+        display: block;
+
+        a {
+            text-decoration: none;
+        }
 
         .Icon {
+            display: inline-block;
             font-size: 4em;
-            margin: auto;
+            text-align: right;
+            color: white;
+            vertical-align: bottom;
             width: 48px;
             height: 48px;
+            -webkit-filter: brightness(0) invert(1);
+            filter: brightness(0) invert(1);
         }
 
         .Title {
-            text-align: center;
+            display: inline-block;
+            padding-right: 5px;
+            text-align: right;
+            vertical-align: text-top;
             font-size: smaller;
         }
     }

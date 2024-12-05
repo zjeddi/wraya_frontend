@@ -8,11 +8,11 @@
                             <img [src]="item.img" alt="لوگوی مطلب" />
                         </a>
                     </div>
-                    <div class="card-body" style="height: 110px; overflow: hidden">
+                    <div class="card-body">
                         <h4 class="card-title">
                             <a [routerLink]="item.link">{{item.title}}</a>
                         </h4>
-                        <div class="card-text">{{item.abstract | slice: 0 : 75}} ...</div>
+                        <div class="card-text">{{item.abstract}}</div>
                     </div>
                 </div>
             }

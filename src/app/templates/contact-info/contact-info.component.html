@@ -1,9 +1,35 @@
 <address class="ContactBox">
-    <div class="Address" *ngIf="(contactInfo.address)"><span class="Icon"></span><span class="Title">{{contactInfo.address}}</span></div>
-    <div class="Zip" *ngIf="(contactInfo.zip)"><span class="Icon"></span><span class="Title">{{contactInfo.zip}}</span></div>
-    <div class="Phone" *ngIf="(contactInfo.phone)"><a href="tel:{{contactInfo.mainPhone}}"><span class="Icon"></span><span class="Title">{{contactInfo.phone}}</span></a></div>
-    <div class="Fax" *ngIf="(contactInfo.fax)"><span class="Icon"></span><span class="Title">{{contactInfo.fax}}</span></div>
-    <div class="Sms" *ngIf="(contactInfo.sms)"><a href="sms:{{contactInfo.sms}}"><span class="Icon"></span><span class="Title">{{contactInfo.sms}}</span></a></div>
-    <div class="Email" *ngIf="(contactInfo.email)"><a href="mailto:{{contactInfo.email}}"><span class="Icon"></span><span class="Title">{{ contactInfo.email }}</span></a></div>
-    <div class="Comment" *ngIf="(contactInfo.comment)"><span class="Title">{{ contactInfo.comment }}</span></div>
+    <div class="Address" *ngIf="(contactInfo.address)">
+        <span class="Icon"></span>
+        <div class="Title">{{contactInfo.address}}</div>
+    </div>
+    <div class="Zip" *ngIf="(contactInfo.zip)">
+        <span class="Icon"></span>
+        <div class="Title">{{contactInfo.zip}}</div>
+    </div>
+    <div class="Phone" *ngIf="(contactInfo.phone)">
+        <a href="tel:{{contactInfo.mainPhone}}">
+            <span class="Icon"></span>
+            <div class="Title">{{contactInfo.phone}}</div>
+        </a>
+    </div>
+    <div class="Fax" *ngIf="(contactInfo.fax)">
+        <span class="Icon"></span>
+        <div class="Title">{{contactInfo.fax}}</div>
+    </div>
+    <div class="Sms" *ngIf="(contactInfo.sms)">
+        <a href="sms:{{contactInfo.sms}}">
+            <span class="Icon"></span>
+            <div class="Title">{{contactInfo.sms}}</div>
+        </a>
+    </div>
+    <div class="Email" *ngIf="(contactInfo.email)">
+        <a href="mailto:{{contactInfo.email}}">
+            <span class="Icon"></span>
+            <div class="Title">{{ contactInfo.email }}</div>
+        </a>
+    </div>
+    <div class="Comment" *ngIf="(contactInfo.comment)">
+        <div class="Title">{{ contactInfo.comment }}</div>
+    </div>
 </address>
