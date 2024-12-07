@@ -13,10 +13,11 @@ import { NewsItem } from '../models/news/news-item.model';
 import { MapLinks } from '../models/bootstrap/map-links.model';
 import { GroupsNewsComponent } from "../templates/groups-news/groups-news.component";
 import { AyehBoxComponent } from "../templates/ayeh-box/ayeh-box.component";
+import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 
 @Component({
     selector: 'app-group-page',
-    imports: [CommonModule, ToolIconComponent, FrontPageNewsComponent, GroupsNewsComponent, AyehBoxComponent],
+    imports: [CommonModule, ToolIconComponent, FrontPageNewsComponent, GroupsNewsComponent, AyehBoxComponent, HtmBoxComponent],
     templateUrl: './group-page.component.html',
     styleUrl: './group-page.component.less'
 })
@@ -44,6 +45,7 @@ export class GroupPageComponent implements AfterViewInit {
   sresearchNewsIcon: ToolIcon = this.constantService.icons.sresearchNewsIcon;
   kidNewsIcon: ToolIcon = this.constantService.icons.kidNewsIcon;
   healthNewsIcon: ToolIcon = this.constantService.icons.healthNewsIcon;
+  fphtm: string = "";
 
   constructor(private deviceService: DeviceService,
     private constantService: ConstantService,
@@ -83,7 +85,10 @@ export class GroupPageComponent implements AfterViewInit {
       for (let i = 0; i < porders.length; i++) {
         const porder = porders[i].trim();
         this.pageorder.push(porder);
-        if (porder === "جديدترين مطالب") {
+        if (porder === "متن صفحه نخست") {
+          this.fphtm = pdata.htm;
+        }
+        else if (porder === "جديدترين مطالب") {
           for (let j = 0; j < pdata.newItems.length; j++) {
             const nitem = pdata.newItems[j];
             let newItem = { index: nitem.index, title: nitem.title, items: <any>[] };

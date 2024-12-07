@@ -64,10 +64,12 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
 
   async submit(form: NgForm) {
     if (form.valid) {
-      if (((this.setting & 16) === 16) || ((this.setting & 32) === 32)) {
+      if ((((this.setting & 16) === 16) || ((this.setting & 32) === 32)) && !this.reg.fmobile && !this.reg.mmobile) {
         this.utilService.modalAlert("لطفا شماره همراه پدر يا مادر را وارد کنيد تا کد رهگيری به شما پيامک شود.", "warning", false);
       } else {
-        this.reg.signature = this.sig.toDataURL();
+        if (this.sig) {
+          this.reg.signature = this.sig.toDataURL();
+        }
         this.reg.image = this.imgResultAfterCompression;
         if (this.reg.image.length > 23) {
           this.reg.image = this.reg.image.substring(23);

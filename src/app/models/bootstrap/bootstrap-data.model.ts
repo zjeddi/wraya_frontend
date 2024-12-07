@@ -33,4 +33,5 @@ export class BootstrapData {
     hslides: Array<string> = [];
     contact: PageContact = new PageContact();
     tinfo: any;
+    htm: string = "";
 }

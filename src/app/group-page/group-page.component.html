@@ -7,6 +7,7 @@
             <app-ayeh-box [ayeh]="sessionService.data.ayeh"></app-ayeh-box>
         </fieldset>
         <app-tool-icon *ngIf="(porder === 'عبارت صلوات')" [ticon]="salavat"></app-tool-icon>
+        <app-htm-box *ngIf="(porder === 'متن صفحه نخست')" [context]="fphtm"></app-htm-box>
         <app-front-page-news *ngIf="(porder === 'اخبار صفحه نخست' && fpnews.length > 0)" [news]="fpnews" [count]="10" [tid]="tid"></app-front-page-news>
         <app-groups-news *ngIf="(porder === 'جديدترين مطالب' && newItems.length > 0)" [info]="newItems"></app-groups-news>
     }

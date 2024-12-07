@@ -9,7 +9,7 @@ import { DeviceType } from '../../models/enums/DeviceType';
     selector: 'app-social-links',
     imports: [CommonModule],
     templateUrl: './social-links.component.html',
-    styles: ``
+    styleUrl: './social-links.component.less'
 })
 export class SocialLinksComponent {
   constructor(private deviceService: DeviceService, private sessionService: SessionService) { }

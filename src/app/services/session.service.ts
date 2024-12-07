@@ -74,6 +74,7 @@ export class SessionService {
     this.utilService.copySelectedElements(bootstrapData, this.data, 
       ["sideitems", "theme", "title", "ftitle", "mapLinks"]);
     this.data.menus = bootstrapData.menus;
+    this.data.htm = bootstrapData.htm;
     this.data.date = this.tinfoService.getDates(tinfo);
     this.data.vote = this.tinfoService.getVote(tinfo);
     this.data.advs = this.tinfoService.getAdvs(tinfo, this.data.config.tprefix);
@@ -228,6 +229,8 @@ export class SessionService {
         } else if (str === "اخبار ورزشي") {
           addItem = (this.data.sportNews.length > 0);
         } else if (str === "نقشه سايت") {
+          addItem = (this.data.contactInfo.hasGeoInfo);
+        } else if (str === "اوقات شرعي") {
           addItem = (this.data.contactInfo.hasGeoInfo);
         }
         

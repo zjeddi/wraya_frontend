@@ -217,7 +217,7 @@ export class MenuService {
 
   processMapLinks(mapLinks: MapLinks, menus: MenuItemData[]) {
     if (mapLinks.item0.link || mapLinks.item1.link || mapLinks.item2.link) {
-      if (mapLinks.item0.link) {
+      if (mapLinks.item0.title && mapLinks.item0.link) {
         let menu: MenuItemData = {
           id: "vmenu" + menus.length,
           maplink: true, 
@@ -236,7 +236,7 @@ export class MenuService {
         };
          menus.push(menu);
       }
-      if (mapLinks.item1.link) {
+      if (mapLinks.item1.title && mapLinks.item1.link) {
         let menu: MenuItemData = {
           id: "vmenu" + menus.length,
           maplink: true,
@@ -255,7 +255,7 @@ export class MenuService {
         };
         menus.push(menu);
       }
-      if (mapLinks.item2.link) {
+      if (mapLinks.item2.title && mapLinks.item2.link) {
         let menu: MenuItemData = {
           id: "vmenu" + menus.length,
           maplink: true,

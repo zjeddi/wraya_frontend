@@ -102,9 +102,7 @@
         <app-row-items [pageItems]="btmRowItems" className="PageFooter" id="btmRow"></app-row-items>
     }
     <div class="SocialPanel">
-        @if (socialLinks.totalItems > 1) {
-            <app-social-links [socialLinks]="socialLinks"></app-social-links>
-        }
+        <app-social-links [socialLinks]="socialLinks"></app-social-links>
         <a class="webthinker" href="https://www.webthinker.net" hreflang="fa-ir" target="_blank"></a>
     </div>
 }
