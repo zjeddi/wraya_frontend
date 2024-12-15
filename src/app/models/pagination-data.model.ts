@@ -1,3 +1,4 @@
+import { PageContact } from './bootstrap/page-contact.model';
 export class PaginationData {
     count: number = 0;
     current: number = 0;

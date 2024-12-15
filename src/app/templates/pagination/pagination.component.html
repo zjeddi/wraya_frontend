@@ -1,4 +1,4 @@
-@if (info.count >= 2 ) {
+@if (info.count > 1) {
     <div class="Pagination">
         <div>
             <a title="First page" [routerLink]="info.firstPage" *ngIf="(info.prev >= 0)">
@@ -18,7 +18,7 @@
             </a>
             <bi *ngIf="(info.next >= info.count)" name="skip-end"></bi>
         </div>
-        <div>
+        <div *ngIf="info.count != 100000000">
             <a title="Last page" [routerLink]="info.lastPage" *ngIf="(info.next < info.count)">
                 <bi name="skip-forward"></bi>
             </a>

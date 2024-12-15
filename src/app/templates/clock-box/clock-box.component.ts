@@ -1,7 +1,7 @@
 import { Component} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { merge, Observable, timer } from "rxjs";
-import { map, min, shareReplay } from "rxjs/operators";
+import { Observable, timer } from "rxjs";
+import { map, shareReplay } from "rxjs";
 
 @Component({
     selector: 'app-clock-box',

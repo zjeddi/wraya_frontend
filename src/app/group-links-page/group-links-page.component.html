@@ -1,7 +1,4 @@
 <div class="GroupLinkPage card" *ngIf="control.itemsreceived">
-    <div class="card-header wb-primary text-center fw-bold">
-        {{title}}
-    </div>
     <div class="card-body Links">
         <div *ngFor="let item of items">
             <a target="_blank" [href]="item.link">{{item.title}}</a>

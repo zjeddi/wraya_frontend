@@ -30,20 +30,27 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
     private sessionService: SessionService) { }
 
   async ngOnChanges() {
-    let isGroup = (this.tid.length > 2);
+    let isGroup = false;
+    if (this.tid) {
+      isGroup = true;
+    }
     this.contents = [];
     this.itemsreceived = false;
-    let response = (this.tid.length > 1) ? await this.webService.getGroupContents(this.tid, this.tindex, this.type, this.page) : 
-                                await this.webService.getContents(this.type, this.page);
-  
+    let response = (isGroup) ? await this.webService.getGroupContents(this.tid, this.tindex, this.type, this.page) :
+                               await this.webService.getContents(this.type, this.page);
+
     this.itemsreceived = true;
     if (response.entity) {
       let pdata = response.entity;
       this.contents = [];
 
-      for (let i = 0; i < pdata.items.length; i++) {
-          let item = pdata.items[i];
-          item.link = "/content/" + item.id + "/" + this.tid;
+      for (let i = 0; i < pdata.length; i++) {
+          let item = pdata[i];
+          if (isGroup) {
+            item.link = "/group/content/" + this.tid + "/" + item.id; 
+          } else {
+            item.link = "/content/" + item.id;
+          }
           item.detaildate = (isGroup) ? "" : this.dateService.detailDate(item.date);
           item.hasattachment = false;
           item.thumbnail = this.utilService.getThumbnail(item.thumbnail, !isGroup);
@@ -56,10 +63,13 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
           this.contents.push(item);
       }
 
-      this.paging.count = pdata.pages;
+      this.paging.count = 100000000;
       this.paging.current = this.page;
-      this.paging.base = "/news/" + this.tindex + "/" + this.type + "/";
-      this.paging.appendix = "/" + this.tid;
+      if (isGroup) {
+        this.paging.base = "/group/news/" + this.tid + "/" + this.tindex + "/" + this.type + "/";
+      } else {
+        this.paging.base = "/news/" + this.type + "/";
+      }
     } else {
       this.utilService.modalAlert(response.message, "danger", false);
     }

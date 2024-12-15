@@ -55,7 +55,7 @@ export class SessionService {
   
       groupId = (groupId === "-") ? "" : groupId;
       if (groupId) {
-        this.groupData.id = groupId;
+        this.groupData.encId = groupId;
         this.mapLinks.item2.link = "/firstpage";
       } else {
         this.groupData.clear();

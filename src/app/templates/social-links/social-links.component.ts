@@ -24,4 +24,54 @@ export class SocialLinksComponent {
     }
     return "Icon";
   }
+
+  public soroushLink(): string {
+    return "https://splus.ir/" + this.socialLinks.soroush;
+  }
+
+  public eitaaLink(): string {
+    return "https://eitaa.com/" + this.socialLinks.eitaa;
+  }
+
+  public balehLink(): string {
+    return "https://ble.ir/" + this.socialLinks.baleh;
+  }
+
+  public gapLink(): string {
+    return "https://gap.im/" + this.socialLinks.gap;
+  }
+
+  public igapLink(): string {
+    return "https://profile.igap.net/join/" + this.socialLinks.igap;
+  }
+
+  public rubikaLink(): string {
+    return "https://mychannels.ir/rubika/" + this.socialLinks.rubika;
+  }
+
+  public aparatLink(): string {
+    return "https://aparat.com/" + this.socialLinks.aparat;
+  }
+
+  public telegramLink(): string {
+    return "https://telegram.me/" + this.socialLinks.telegram;
+  }
+
+  public instagramLink(): string {
+    return "https://instagram.com/" + this.socialLinks.instagram;
+  }
+
+  public phoneLink(): string {
+    let mainPhone: string = this.socialLinks.phone.split(',')[0];
+    return "tel:" + mainPhone;
+  }
+
+  public enamadLink(): any {
+    let str = this.socialLinks.enamad;
+    if (str !== "") {
+        return { id: str.split('_')[0], code: str.split('_')[1] };
+    } else {
+        return { id: "", code: "" };
+    }
+  }
 }

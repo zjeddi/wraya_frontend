@@ -17,7 +17,7 @@ import { AllowInputDirective } from '../services/directives/allow-input.directiv
 
 export class ContactPageComponent implements OnChanges {
     @Input() type: string = "";
-    @Input() tid: string = "";
+    @Input() tid: string = "-";
     ispublic!: boolean;
     screenMode: string = "";
     showComments!: boolean;

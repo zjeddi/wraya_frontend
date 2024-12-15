@@ -3,9 +3,9 @@ import { SocialLinks } from './models/social-links.model';
 import { SessionService } from './services/session.service';
 import { ConstantService } from './services/constant.service';
 import { BootstrapData } from './models/bootstrap/bootstrap-data.model';
-import { AfterViewInit, Component, HostBinding, OnInit } from '@angular/core';
+import { Component, HostBinding, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { WebService } from './services/web.service';
 import { DeviceService } from './services/device.service';
 import { SocialLinksComponent } from "./templates/social-links/social-links.component";
@@ -21,6 +21,7 @@ import { AuthService } from './services/auth.service';
 import { CacheService } from './services/cache.service';
 import { environment } from '../environments/environment';
 import { SideItem } from './models/bootstrap/side-item.model';
+import { filter } from 'rxjs';
 
 @Component({
     selector: 'app-root',
@@ -28,7 +29,7 @@ import { SideItem } from './models/bootstrap/side-item.model';
     styleUrl: './app.component.less',
     imports: [CommonModule, FormsModule, RouterOutlet, SocialLinksComponent, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent]
 })
-export class AppComponent implements OnInit, AfterViewInit {
+export class AppComponent implements OnInit {
   @HostBinding('attr.app-version') appVersionAttr = environment.appVersion;
  
   screenMode: string = "";
@@ -40,6 +41,8 @@ export class AppComponent implements OnInit, AfterViewInit {
   btmRowItems: Array<string> = [];
   bootstrapData: BootstrapData = new BootstrapData();
   socialLinks: SocialLinks = new SocialLinks();
+  previousUrl: any;
+  currentUrl: any;
 
   constructor(private router: Router,
     public spinnerService: SpinnerService,
@@ -49,11 +52,17 @@ export class AppComponent implements OnInit, AfterViewInit {
     private webService: WebService,
     private constantService: ConstantService,
     private utilService: UtilService,
-    public sessionService: SessionService) {
-    }
+    public sessionService: SessionService) {}
 
   async ngOnInit() {  
-    this.devicdService.setDimensions();
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd)
+    ).subscribe((event: NavigationEnd) => {
+     this.previousUrl = this.currentUrl;
+     this.currentUrl = event.url;
+    });
+
+  this.devicdService.setDimensions();
     this.screenMode = this.devicdService.screenMode;
 
     let response = await this.webService.getBootStrapData();
@@ -70,10 +79,6 @@ export class AppComponent implements OnInit, AfterViewInit {
     }
 
     this.loadCacheData();
-    this.router.navigate(['/firstpage']);
-  }
-
-  ngAfterViewInit() {
   }
 
   private setRowItemsData() {

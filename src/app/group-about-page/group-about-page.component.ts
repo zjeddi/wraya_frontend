@@ -1,5 +1,4 @@
 import { Component, Input } from '@angular/core';
-import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 
@@ -13,8 +12,7 @@ export class GroupAboutPageComponent {
   @Input() tid: string = "";
   context: string = "";
 
-  constructor(private utilService: UtilService,
-    private sessionService: SessionService) {  }
+  constructor(private sessionService: SessionService) {  }
 
   async ngOnChanges() {
     this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true, this.tid);

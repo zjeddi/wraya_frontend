@@ -20,10 +20,12 @@ export class FrontPageNewsComponent {
   @Input() tid: string = "";
 
   getNewsLink() {
-    if (this.tid === "-") {
-      return this.constantService.links.fpNewsLink;
-    } else {
-      return "/group/news/98/-/all/0/" + this.tid;
+    if (this.tid) {
+      if (this.tid.length > 2) {
+        return "/group/news/" + this.tid + "/98/all/0";
+      }
     }
+    
+    return this.constantService.links.fpNewsLink;
   }
 }

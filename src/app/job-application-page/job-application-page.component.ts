@@ -54,24 +54,28 @@ export class JobApplicationPageComponent implements OnInit {
 
   async submit(form: NgForm) {
     if (form.valid) {
-      if ((this.setting & 8) === 8) {
-        this.utilService.modalAlert("لطفا شماره تلفن همراهتان را وارد کنيد تا کد رهگيری به شما پيامک شود.", "warning", false);
+      let errmsg = "";
+      if (((this.setting & 8) === 8) && !this.japp.mobile) {
+        errmsg = "لطفا شماره تلفن همراهتان را وارد کنيد تا کد رهگيری به شما پيامک شود.";
       } else {
         if (this.control.config.showexperienceinfo) {
           let interest = this.japp.eduinterest || this.japp.executiveinterest || this.japp.officialinterest || this.japp.cosultinterest || this.japp.publishinterest || this.japp.researchinterest;
           if (!interest) {
-            this.utilService.modalAlert("لطفا زمينه ای که تمايل به همکاری داريد را مشخص کنيد.", "warning", false);
-            return;
+            errmsg = "لطفا زمينه ای که تمايل به همکاری داريد را مشخص کنيد.";
           }
         }
 
         if (this.control.config.showeduinfo) {
           if (!this.japp.diploma && !this.japp.ad && !this.japp.bs && !this.japp.ms && this.japp.phd) {
-            this.utilService.modalAlert("لطفا ميزان تحصيلات خود را وارد نماييد.", "warning", false);
-              return;
+            errmsg = "لطفا ميزان تحصيلات خود را وارد نماييد.";
           }
         }
+      }
 
+      if (errmsg) {
+        this.utilService.modalAlert(errmsg, "warning", false);
+        return;
+      } else {
         this.japp.image = this.imgResultAfterCompression;
         if (this.japp.image.length > 23) {
           this.japp.image = this.japp.image.substring(23);
@@ -86,13 +90,15 @@ export class JobApplicationPageComponent implements OnInit {
           this.control.enabled = true;
           this.control.submitting = false;
           this.control.submitted = true;
-          this.control.msgtype = (pdata.Status == 1) ? "text-success" : "text-danger";
+          this.control.msgtype = (pdata.Status > 0) ? "text-success" : "text-danger";
         } else {
             this.utilService.modalAlert(response.message, "danger", false);
+            return;
         }
       }
     } else {
       this.utilService.alertIncompleteForm();
+      return;
     }
   }
 

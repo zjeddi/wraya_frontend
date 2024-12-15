@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { FormsModule, NgForm } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { PageControl } from '../models/common/page-control.model';
 import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
@@ -22,7 +22,7 @@ export class FoodReservePageComponent implements OnInit{
   thisweek: Array<any> = [];
   nextweek: Array<any> = [];
   reserve: any = {};
-  schoolFoodPrices: any = {};
+  schoolFoodPrices = new Map<number, number>();
   changeReserveDayLimit: number = 0;
   originalReserve: any = {};
   purchasedFood: Array<any> = [];
@@ -36,18 +36,21 @@ export class FoodReservePageComponent implements OnInit{
     throw new Error('Method not implemented.');
   }
 
-  changeReserve(option: number, day: string, fcode: string) {
+  changeReserve(option: number, day: string, food: any) {
     const week = (option === 1) ? this.nextweek : this.thisweek;
 
     for (let i = 0; i < week.length; i++) {
-        var d = week[i];
+        let d = week[i];
         if (d.date === day) {
-            for (let j = 0; j < d.foods.length; j++) {
-                var f = d.foods[j];
-                if (f.code != fcode) {
-                    f.reserved = false;
+            if (food.reserved) {
+                for (let j = 0; j < d.foods.length; j++) {
+                    let f = d.foods[j];
+                    if (f.code != food.code) {
+                        f.reserved = false;
+                    }
                 }
             }
+            break;
         }
     }
   }
@@ -87,7 +90,7 @@ export class FoodReservePageComponent implements OnInit{
                     code: fcode,
                     id: this.constantService.foods[fcode].id,
                     title: this.constantService.foods[fcode].title,
-                    price: this.schoolFoodPrices[fcode],
+                    price: this.schoolFoodPrices.get(fcode),
                     reserved: freserved
                 });
             }
@@ -110,7 +113,7 @@ export class FoodReservePageComponent implements OnInit{
       let sfood = this.sessionService.data.config.food.foodSetting.foods[i];
       let key = sfood.code;
       let val = sfood.price;
-      this.schoolFoodPrices.key = val;
+      this.schoolFoodPrices.set(key, val);
     }
     if (this.sessionService.data.food.loaded) {
         this.originalReserve = this.utilService.clone(this.sessionService.data.food.reserve);
@@ -132,7 +135,7 @@ export class FoodReservePageComponent implements OnInit{
                     let pfdate = pfitems[0].substring(0, 2) + "/" + pfitems[0].substring(2, 4);
                     let pfcode = parseInt(pfitems[1]);
                     let pftitle = this.constantService.foods[pfcode].title;
-                    let pfprice = this.schoolFoodPrices[pfcode];
+                    let pfprice = this.schoolFoodPrices.get(pfcode);
                     this.purchasedFood.push({ date: pfdate, title: pftitle, price: pfprice });
                 }
             }
@@ -155,7 +158,7 @@ export class FoodReservePageComponent implements OnInit{
     for (let i1 = 0; i1 < week.length; i1++) {
         let d = week[i1];
         for (let j1 = 0; j1 < d.foods.length; j1++) {
-            var f = d.foods[j1];
+            let f = d.foods[j1];
             if (f.reserved) {
                 reserveList[d.date] = f.code + "," + f.price;
                 break;
@@ -166,7 +169,7 @@ export class FoodReservePageComponent implements OnInit{
     for (let i2 = 0; i2 < week.length; i2++) {
         let d = week[i2];
         for (let j2 = 0; j2 < d.foods.length; j2++) {
-            var f = d.foods[j2];
+            let f = d.foods[j2];
             if (f.reserved) {
                 reserveList[d.date] = f.code + "," + f.price;
                 break;

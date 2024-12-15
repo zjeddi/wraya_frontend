@@ -31,16 +31,18 @@ import { FramePageComponent } from './frame-page/frame-page.component';
 
 export const routes: Routes = [
     {
+        path: "", redirectTo: "/firstpage", pathMatch: "full"
+    }, {
         path: "firstpage",
         component: FrontPageComponent
     }, {
-        path: "contact/:type/:tid", 
+        path: "contact/:type", 
         component: ContactPageComponent 
     }, {
-        path: "content/:id/:tid",
+        path: "content/:id",
         component: ContentPageComponent 
     }, {
-        path: "news/:tindex/:type/:page/:tid",
+        path: "news/:type/:page",
         component: NewsPageComponent 
     }, {
         path: "reg",
@@ -106,21 +108,26 @@ export const routes: Routes = [
         path: "group/about/:tid",
         component: GroupAboutPageComponent
     }, {
-        path: "group/news/:tindex/:title/:type/:page/:tid",
+        path: "group/contact/:tid",
+        component: ContactPageComponent
+    }, {
+        path: "group/content/:tid/:id",
+        component: ContentPageComponent
+    }, {
+        path: "group/news/:tid/:tindex/:type/:page",
         component: NewsPageComponent
     }, {
-        path: "group/links/:tindex/:title/:group/:page/:tid",
+        path: "group/links/:tid/:tindex/:group/:page",
         component: GroupLinksPageComponent
     }, {
-        path: "group/album/:tindex/:title/:group/:page/:tid",
+        path: "group/album/:tid/:tindex/:group/:page",
         component: GroupAlbumPageComponent
     }, {
         path: "frame/:type/:op/:id/:height",
         component: FramePageComponent
-    }, {
-        path: "", redirectTo: "/firstpage", pathMatch: "full"
-    }, {
-      path: '**', redirectTo: '/firstpage' ,pathMatch: 'full'
+    }, { 
+        path: '**', 
+        component: FrontPageComponent
     }
 ];
 

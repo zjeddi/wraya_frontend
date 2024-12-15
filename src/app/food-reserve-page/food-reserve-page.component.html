@@ -2,36 +2,42 @@
     <div ngbAccordion [closeOthers]="true">
         <div ngbAccordionItem>
             <h2 ngbAccordionHeader>
-                اعتبار
+                <button ngbAccordionButton>اعتبار</button>
             </h2>
             <div ngbAccordionCollapse>
                 <div ngbAccordionBody class="media text-danger">
-                    اعتبار: {{credit | number}} ريال
-                    <br />
-                    <button [hidden]=!activeMealPayment (click)="paymentLink('meal')" class="btn btn-success PaymentLink">افزايش اعتبار</button>
+                    <ng-template>
+                        اعتبار: {{credit | number}} ريال
+                        <br />
+                        @if (activeMealPayment) {
+                            <button (click)="paymentLink('meal')" class="btn btn-success PaymentLink">افزايش اعتبار</button>
+                        }
+                    </ng-template>
                 </div>
             </div>
         </div>
         <div ngbAccordionItem *ngIf="(purchasedFood.length > 0)">
             <h2 ngbAccordionHeader>
-                غذاهای خريداری شده
+                <button ngbAccordionButton>غذاهای خريداری شده</button>
             </h2>
             <div ngbAccordionCollapse>
                 <div ngbAccordionBody>
-                    <table class="table table-condensed">
-                        <tr>
-                            <td class="hidden-xs">#</td>
-                            <td>تاريخ</td>
-                            <td>غذا</td>
-                            <td>مبلغ</td>
-                        </tr>
-                        <tr *ngFor="let food of purchasedFood; index as i">
-                            <td>{{(i + 1)}}</td>
-                            <td>{{food.date}}</td>
-                            <td>{{food.title}}</td>
-                            <td>{{food.price | number}} ريال</td>
-                        </tr>
-                    </table>
+                    <ng-template>
+                        <table class="table table-condensed">
+                            <tr>
+                                <td class="hidden-xs">#</td>
+                                <td>تاريخ</td>
+                                <td>غذا</td>
+                                <td>مبلغ</td>
+                            </tr>
+                            <tr *ngFor="let food of purchasedFood; index as i">
+                                <td>{{(i + 1)}}</td>
+                                <td>{{food.date}}</td>
+                                <td>{{food.title}}</td>
+                                <td>{{food.price | number}} ريال</td>
+                            </tr>
+                        </table>
+                    </ng-template>
                 </div>
             </div>
         </div>
@@ -48,7 +54,7 @@
                         <p>
                             <label for="{{day.date1}}_{{food.code}}">{{ food.title }}<br /><span>{{ food.price | number}} ريال</span></label>
                             <br />
-                            <input type="checkbox" id="{{day.date1}}_{{food.code}}" [name]="day.date1" [(ngModel)]="food.reserved" [disabled]="!day.active" (change)="changeReserve(0, day.date, food.code)" />
+                            <input type="checkbox" id="{{day.date1}}_{{food.code}}" [name]="day.date1" [(ngModel)]="food.reserved" [disabled]="!day.active" (change)="changeReserve(0, day.date, food)" />
                         </p>
                     </div>
                 </td>

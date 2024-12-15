@@ -6,7 +6,8 @@ import { Inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.dev';
 import { HttpGetData } from '../models/common/http-get-data.model';
 import { HttpResponseData } from '../models/common/http-response-data.model';
-import { lastValueFrom, retry, timeout } from 'rxjs';
+import { lastValueFrom } from 'rxjs';
+import { retry, timeout } from 'rxjs';
 import { JobApplication } from '../models/application/job-application.model';
 import { ExamInfo } from '../models/exam/exam-info.model';
 import { DOCUMENT } from '@angular/common';
@@ -124,7 +125,7 @@ export class WebService {
   async getContent(tid: string, id: string) {
     tid = (tid === "-") ? "" : tid;
     let op = (tid) ? "TContent" : "Content";
-    let httpData = this.httpData(op, "tid", tid, "id", id);
+    let httpData = this.httpData(op, "TID", tid, "id", id);
     return this.getData(httpData);
   }
 
@@ -252,7 +253,15 @@ export class WebService {
   }
 
   async postComment(op: string, tid: string, name: string, email: string, mobile: string, message: string) {
-    tid = (tid === "-") ? "" : tid;
+    if (tid) {
+      tid = (tid === "-") ? "" : tid;
+    } else {
+      tid = "";
+    }
+
+    if (!op) {
+      op = "contact";
+    }
     let formData = new FormData();
     formData.append("name", name);
     formData.append("email", email);

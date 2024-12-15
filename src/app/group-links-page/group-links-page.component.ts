@@ -13,7 +13,6 @@ import { WebService } from '../services/web.service';
 })
 export class GroupLinksPageComponent implements OnChanges {
   @Input() tid: string = "";
-  @Input() title: string = "";
   @Input() group: string = "";
   control: PageControl = new PageControl();
   items: Array<any> = [];
@@ -23,7 +22,6 @@ export class GroupLinksPageComponent implements OnChanges {
     private webService: WebService) { }
 
   async ngOnChanges() {
-    this.title = decodeURI(this.title);
     this.group = decodeURI(this.group);
     this.control.itemsreceived = false;
     this.sessionService.setPageVisibleColumns(false, false, false, true, false, false, true, this.tid);

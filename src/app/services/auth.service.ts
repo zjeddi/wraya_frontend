@@ -6,7 +6,8 @@ import { User } from '../models/user.model';
 import { Injectable } from '@angular/core';
 import { SessionService } from './session.service';
 import { HttpClient } from '@angular/common/http';
-import { lastValueFrom, throwError, timeout } from 'rxjs';
+import { timeout } from 'rxjs';
+import { lastValueFrom } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'

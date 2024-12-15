@@ -151,6 +151,10 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
       this.semesters = semesters;
       this.reg.semester = semesters[0].code;
     }
+
+    if (this.control.config.showsemester <= 0) {
+      this.reg.semester = this.semesters[0].code;
+    }
   }
 
   clear() {

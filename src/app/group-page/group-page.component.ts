@@ -94,7 +94,7 @@ export class GroupPageComponent implements AfterViewInit {
             let newItem = { index: nitem.index, title: nitem.title, items: <any>[] };
             for (let k = 0; k < nitem.items.length; k++) {
               let kitem = nitem.items[k];
-              let item = { id: kitem.id, title: kitem.title, date: kitem.date, link: ("/content/" + kitem.id + "/" + this.tid) };
+              let item = { id: kitem.id, title: kitem.title, date: kitem.date, link: ("/group/content/" + this.tid + "/" + kitem.id) };
               newItem.items.push(item);
             }
             this.newItems.push(newItem);
