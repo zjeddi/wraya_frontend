@@ -1,7 +1,8 @@
 bi {
     display: inline-block;
-    width: 18px; 
-    height: 18px
+    width: 26px; 
+    height: 26px;
+    padding-left: 5px;
 }
 
 .offcanvas-header {
@@ -57,7 +58,6 @@ bi {
 
         li {
             cursor: pointer;
-            text-align: center;
             display: block;
             width: 100%;
             padding: 5px 0;
@@ -71,9 +71,12 @@ bi {
                 & > li {
                     display: block;
                     width: 100%;
-                    text-align: center;
                     border-radius: 4px;
 
+                    a {
+                        padding-right: 45px;
+                    }
+        
                     & > ul {
                         width: 100%;
                         border-radius: 5px;
@@ -82,8 +85,11 @@ bi {
                         & > li {
                             display: block;
                             width: 100%;
-                            text-align: center;
                             border-radius: 4px;
+
+                            a {
+                                padding-right: 70px;
+                            }
                         }
 
                         & > a {

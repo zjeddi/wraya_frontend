@@ -5,7 +5,7 @@ import { ConstantService } from './services/constant.service';
 import { BootstrapData } from './models/bootstrap/bootstrap-data.model';
 import { Component, HostBinding, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { WebService } from './services/web.service';
 import { DeviceService } from './services/device.service';
 import { SocialLinksComponent } from "./templates/social-links/social-links.component";
@@ -21,7 +21,6 @@ import { AuthService } from './services/auth.service';
 import { CacheService } from './services/cache.service';
 import { environment } from '../environments/environment';
 import { SideItem } from './models/bootstrap/side-item.model';
-import { filter } from 'rxjs';
 
 @Component({
     selector: 'app-root',
@@ -44,7 +43,8 @@ export class AppComponent implements OnInit {
   previousUrl: any;
   currentUrl: any;
 
-  constructor(private router: Router,
+  constructor(private route: ActivatedRoute,
+    private router: Router,
     public spinnerService: SpinnerService,
     private authService: AuthService, 
     private cacheService: CacheService, 
@@ -55,14 +55,15 @@ export class AppComponent implements OnInit {
     public sessionService: SessionService) {}
 
   async ngOnInit() {  
-    this.router.events.pipe(
-      filter((event) => event instanceof NavigationEnd)
-    ).subscribe((event: NavigationEnd) => {
-     this.previousUrl = this.currentUrl;
-     this.currentUrl = event.url;
-    });
+    this.route.queryParamMap
+    .subscribe((params) => {
+      const p = { ...params.keys, ...params };
+      //let app = p.params.app;
+      //this.sessionService.data.app = (app === "1");
+    }
+  );
 
-  this.devicdService.setDimensions();
+    this.devicdService.setDimensions();
     this.screenMode = this.devicdService.screenMode;
 
     let response = await this.webService.getBootStrapData();

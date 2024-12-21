@@ -7,7 +7,9 @@
             @else if (sessionService.data.menus.length > 0) {
                 <app-menu-bar class="float-start" [info]="sessionService.data.menus" [mapLinks]="sessionService.mapLinks"></app-menu-bar>
             }
-            <app-login-bar class="float-end"></app-login-bar>
+            @if (!sessionService.data.app) {
+                <app-login-bar class="float-end"></app-login-bar>
+            }
         </div>
     </div>
     @if (topRowItems.length > 0) {
@@ -30,55 +32,61 @@
                                     } 
                                     <div class="MapPanelSeperator" *ngIf="screenMode === 'xs'"></div>
                                     <div class="defaultMainBody">
-                                        @if (firstRowItems.length > 0) {
-                                            <app-row-items [pageItems]="firstRowItems" class="FirstRow" id="firstRow"></app-row-items>
-                                        }
-                                        @if (litems.length > 0) {
-                                            <aside class="leftTD"  id="leftRow">
-                                                <div class="leftTDTop">
-                                                    <!-- -->
-                                                </div>
-                                                <div class="leftTDBody">
-                                                    <app-side-items [items]="litems" direction="L"></app-side-items>
-                                                </div>
-                                                <div class="leftTDBtm">
-                                                    <!-- -->
-                                                </div>
-                                            </aside>
-                                        }
-                                        <article id="centerRow">
-                                            <div class="centerTD">
-                                                <div class="centerTDTop">
-                                                    <!-- -->
-                                                </div>
-                                                <div class="centerTDBody">
-                                                    <div *ngIf="spinnerService.visibility | async" class="Spinner">
-                                                        <div class="SpinnerLoading">
-                                                        </div>
-                                                    </div>
-                                                    <router-outlet>
-                                                    </router-outlet>
-                                                </div>
-                                                <div class="centerTDBtm">
-                                                    <!-- -->
-                                                </div>
+                                        @if (sessionService.data.app) {
+                                            <div *ngIf="spinnerService.visibility | async" class="Spinner">
+                                                <div class="SpinnerLoading"></div>
                                             </div>
-                                        </article>
-                                        @if (ritems.length > 0) {
-                                            <aside class="rightTD"  id="rightRow">
-                                                <div class="rightTDTop">
-                                                    <!-- -->
+                                            <router-outlet></router-outlet>
+                                        } @else {
+                                            @if (firstRowItems.length > 0) {
+                                                <app-row-items [pageItems]="firstRowItems" class="FirstRow" id="firstRow"></app-row-items>
+                                            }
+                                            @if (litems.length > 0) {
+                                                <aside class="leftTD"  id="leftRow">
+                                                    <div class="leftTDTop">
+                                                        <!-- -->
+                                                    </div>
+                                                    <div class="leftTDBody">
+                                                        <app-side-items [items]="litems" direction="L"></app-side-items>
+                                                    </div>
+                                                    <div class="leftTDBtm">
+                                                        <!-- -->
+                                                    </div>
+                                                </aside>
+                                            }
+                                            <article id="centerRow">
+                                                <div class="centerTD">
+                                                    <div class="centerTDTop">
+                                                        <!-- -->
+                                                    </div>
+                                                    <div class="centerTDBody">
+                                                        <div *ngIf="spinnerService.visibility | async" class="Spinner">
+                                                            <div class="SpinnerLoading">
+                                                            </div>
+                                                        </div>
+                                                        <router-outlet></router-outlet>
+                                                    </div>
+                                                    <div class="centerTDBtm">
+                                                        <!-- -->
+                                                    </div>
                                                 </div>
-                                                <div class="rightTDBody">
-                                                    <app-side-items [items]="ritems" direction="R"></app-side-items>
-                                                </div>
-                                                <div class="rightTDBtm">
-                                                    <!-- -->
-                                                </div>
-                                            </aside>
-                                        }
-                                        @if (lastRowItems.length > 0) {
-                                            <app-row-items [pageItems]="lastRowItems" class="LastRow" id="lastRow"></app-row-items>
+                                            </article>
+                                            @if (ritems.length > 0) {
+                                                <aside class="rightTD"  id="rightRow">
+                                                    <div class="rightTDTop">
+                                                        <!-- -->
+                                                    </div>
+                                                    <div class="rightTDBody">
+                                                        <app-side-items [items]="ritems" direction="R"></app-side-items>
+                                                    </div>
+                                                    <div class="rightTDBtm">
+                                                        <!-- -->
+                                                    </div>
+                                                </aside>
+                                            }
+                                            @if (lastRowItems.length > 0) {
+                                                <app-row-items [pageItems]="lastRowItems" class="LastRow" id="lastRow"></app-row-items>
+                                            }
                                         }
                                     </div>
                                     <div class="btmMenuTD">
@@ -98,7 +106,7 @@
             </div>
         </div>
     </div>
-    @if (btmRowItems.length > 0) {
+    @if (!sessionService.data.app && btmRowItems.length > 0) {
         <app-row-items [pageItems]="btmRowItems" className="PageFooter" id="btmRow"></app-row-items>
     }
     <div class="SocialPanel">

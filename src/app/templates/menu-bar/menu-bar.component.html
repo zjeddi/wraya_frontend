@@ -8,6 +8,25 @@
                 <ul class="MobileMenu">
                     @for (menu of menus; track $index) {
                         <li *ngIf="menu.display" [hidden]="(!authService.authenticated && !menu.ispublic)" [class.MapLink]="menu.maplink">
+                            @if (menu.function === "complex") {
+                                <bi name="building"></bi>
+                            } @else if (menu.function === "Home") {
+                                <bi name="house-fill"></bi>
+                            } @else if (menu.function === "User") {
+                                <bi name="person-fill"></bi>
+                            } @else if (menu.function === "About") {
+                                <bi name="people-fill"></bi>
+                            } @else if (menu.function === "News") {
+                                <bi name="newspaper"></bi>
+                            } @else if (menu.function === "Facility") {
+                                <bi name="images"></bi>
+                            } @else if (menu.function === "Register") {
+                                <bi name="pencil-square"></bi>
+                            } @else if (menu.function === "JobApplication") {
+                                <bi name="person-lines-fill"></bi>
+                            } @else if (menu.function === "Contact") {
+                                <bi name="chat-text"></bi>
+                            }
                             <a disabled="true" (click)="mobileMenuClick(menu, null, null)">
                                 {{menu.title}}
                                 <bi name="caret-down-fill" *ngIf="menu.hasSubmenus"></bi>

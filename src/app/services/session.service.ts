@@ -205,33 +205,49 @@ export class SessionService {
         }  else if (str === "تبريک تولد") {
           addItem = (this.data.bdates.length > 0);
         } else if (str === "تبليغات") {
-          addItem = (this.data.advs.length > 0);
+          addItem = (!this.data.app && this.data.advs.length > 0);
         }  else if (str === "ليست گروهها") {
           addItem = (this.data.groups.length > 0);
-        } else if (str === "اخبار قرآنی") {
-          addItem = (this.data.quranNews.length > 0);
-        } else if (str === "اخبار آموزش پرورش") {
-          addItem = (this.data.eduNews.length > 0);
+        } else if (!this.data.app && str === "اخبار قرآنی") {
+          addItem = (!this.data.app && this.data.quranNews.length > 0);
+        } else if (!this.data.app && str === "اخبار آموزش پرورش") {
+          addItem = (!this.data.app && this.data.eduNews.length > 0);
         } else if (str === "اخبار سازمان سنجش") {
-          addItem = (this.data.sanjeshNews.length > 0);
+          addItem = (!this.data.app && this.data.sanjeshNews.length > 0);
         } else if (str === "پژوهشهای دانش آموزی") {
-          addItem = (this.data.sresearchNews.length > 0);
+          addItem = (!this.data.app && this.data.sresearchNews.length > 0);
         } else if (str === "اخبار کودک و نوجوان") {
-          addItem = (this.data.tebyaanKidNews.length > 0);
+          addItem = (!this.data.app && this.data.tebyaanKidNews.length > 0);
         } else if (str === "اخبار پزشکي و سلامت") {
-          addItem = (this.data.healthNews.length > 0);
+          addItem = (!this.data.app && this.data.healthNews.length > 0);
         } else if (str === "اخبار تغذيه و آشپزی") {
-          addItem = (this.data.foodNews.length > 0);
+          addItem = (!this.data.app && this.data.foodNews.length > 0);
         } else if (str === "اخبار هنري") {
-          addItem = (this.data.artNews.length > 0);
+          addItem = (!this.data.app && this.data.artNews.length > 0);
         } else if (str === "اخبار دنياي فن آوري") {
-          addItem = (this.data.itNews.length > 0);
+          addItem = (!this.data.app && this.data.itNews.length > 0);
         } else if (str === "اخبار ورزشي") {
-          addItem = (this.data.sportNews.length > 0);
+          addItem = (!this.data.app && this.data.sportNews.length > 0);
         } else if (str === "نقشه سايت") {
           addItem = (this.data.contactInfo.hasGeoInfo);
         } else if (str === "اوقات شرعي") {
-          addItem = (this.data.contactInfo.hasGeoInfo);
+          addItem = (!this.data.app && this.data.contactInfo.hasGeoInfo);
+        } else if (str === "عبارت بسم الله الرحمن الرحيم") {
+          addItem = !this.data.app; 
+        } else if (str === "عبارت به نام خدا") {
+          addItem = !this.data.app; 
+        } else if (str === "عبارت صلوات") {
+          addItem = !this.data.app; 
+        } else if (str === "لينک صفحه پيش ثبت نام") {
+          addItem = !this.data.app; 
+        } else if (str === "لينک صفحه آلبوم") {
+          addItem = !this.data.app; 
+        } else if (str === "لينک صفحه دستاوردها") {
+          addItem = !this.data.app; 
+        } else if (str === "لينک صفحه پيش ثبت نام") {
+          addItem = !this.data.app; 
+        } else if (str === "لينک صفحه تماس با ما") {
+          addItem = !this.data.app; 
         }
         
         if (addItem) {
