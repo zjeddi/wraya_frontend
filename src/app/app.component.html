@@ -1,15 +1,13 @@
 @if (this.sessionService.data.loaded) {
     <div class="MapPanel">
-        <div class="MapPanelContent">
+        <div class="MapPanelContent" *ngIf="!sessionService.data.app">
             @if (sessionService.groupData.menus.length > 0) {
                 <app-menu-bar class="float-start" [info]="sessionService.groupData.menus" [mapLinks]="sessionService.mapLinks"></app-menu-bar>
             }
             @else if (sessionService.data.menus.length > 0) {
                 <app-menu-bar class="float-start" [info]="sessionService.data.menus" [mapLinks]="sessionService.mapLinks"></app-menu-bar>
             }
-            @if (!sessionService.data.app) {
-                <app-login-bar class="float-end"></app-login-bar>
-            }
+            <app-login-bar class="float-end"></app-login-bar>
         </div>
     </div>
     @if (topRowItems.length > 0) {

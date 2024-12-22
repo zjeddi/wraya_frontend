@@ -1,156 +1,160 @@
 <div class="FrontPage">
-    @for (pageorder of data.pageorder; track $index) {
-        @if (pageorder === 'عبارت بسم الله الرحمن الرحيم') {
-            <app-tool-icon [ticon]="besmArabi"></app-tool-icon>
-        } @else if (pageorder === 'عبارت به نام خدا') {
-            <app-tool-icon [ticon]="besmFarsi"></app-tool-icon>
-        } @else if (pageorder === 'عبارت صلوات') {
-            <app-tool-icon [ticon]="salavat"></app-tool-icon>
-        } @else if (pageorder === 'آيه روز') {
-            <fieldset class="AyehBox">
-                <legend><app-tool-icon [ticon]="ayehIcon"></app-tool-icon> تدبر در قرآن</legend>
-                <app-ayeh-box [ayeh]="data.ayeh"></app-ayeh-box>
-            </fieldset>    
-        } @else if (pageorder === 'حديث روز') {
-            <fieldset class="HadisBox">
-                <legend><app-tool-icon [ticon]="hadisIcon"></app-tool-icon> حديث روز</legend>
-                <app-hadis-box [hadis]="data.hadis"></app-hadis-box>
-            </fieldset>    
-        } @else if (pageorder === 'مشاهير') {
-            <fieldset class="MashahirBox">
-                <legend><app-tool-icon [ticon]="mashahirIcon"></app-tool-icon> معرفی مشاهير</legend>
-                <app-mashahir-box [mashahir]="data.mashahir"></app-mashahir-box>
-            </fieldset>    
-        } @else if (pageorder === 'سخني از بزرگان') {
-            <fieldset class="QuotationBox">
-                <legend>سخني از بزرگان</legend>
-                <app-quotation-box [quotation]="data.quotation"></app-quotation-box>
-            </fieldset>    
-        } @else if (pageorder === 'ضرب المثل روز') {
-            <fieldset class="VerboseBox">
-                <legend>ضرب المثل روز</legend>
-                <app-verbose-box [verbose]="data.verbose"></app-verbose-box>
-            </fieldset>
-        } @else if (pageorder === 'لطيفه روز') {
-            <fieldset class="JokeBox">
-                <legend><app-tool-icon [ticon]="jokeIcon"></app-tool-icon> لطيفه روز</legend>
-                <app-joke-box [joke]="data.joke" [icon]="false"></app-joke-box>
-            </fieldset>
-        } @else if (pageorder === 'جمله موفقيت') {
-            <fieldset class="SuccessQuoteBox">
-                <legend>جمله موفقيت</legend>
-                <app-quotation-box [quotation]="data.successQuotation"></app-quotation-box>
-            </fieldset>
-        } @else if (pageorder === 'متن صفحه نخست') {
-            <app-htm-box [context]="data.htm"></app-htm-box>
-        } @else if (pageorder === 'تبريک تولد' && data.bdates.length > 0) {
-            <fieldset class="BdateBox">
-                <legend><app-tool-icon style="width:64px" [ticon]="baloonIcon"></app-tool-icon> تبريک تولد</legend>
-                <app-birth-dates [bdates]="data.bdates"></app-birth-dates>
-            </fieldset>
-        } @else if (pageorder === 'ليست گروهها') {
-            <fieldset class="GroupsBox">
-                <legend>گروههای آموزشی پژوهشی</legend>
-                <app-groups-box [groups]="data.groups"></app-groups-box>
-            </fieldset>
-        } @else if (pageorder === 'جدول ليگ برتر') {
-            <fieldset class="FootbalLigBox">
-                <legend>⚽ جدول ليگ برتر</legend>
-                <app-lig-bartar [teams]="data.teams"></app-lig-bartar>
-            </fieldset>
-        } @else if (pageorder === 'لينک صفحه پيش ثبت نام') {
-            <app-component-link type="Reg"></app-component-link>
-        } @else if (pageorder === 'لينک صفحه آلبوم') {
-            <app-component-link type="Album"></app-component-link>
-        } @else if (pageorder === 'لينک صفحه دستاوردها') {
-            <app-component-link type="Success"></app-component-link>
-        } @else if (pageorder === 'لينک صفحه تماس با ما') {
-            <app-component-link type="Contact"></app-component-link>
-        } @else if (pageorder === 'سخن مدير' && data.managernotes) {
-            <div class="ManagerQouteBox">
-                <app-htm-box [context]="data.managernotes"></app-htm-box>
-                <div class="groupsRowSeperator"></div>
-            </div>
-        } @else if (pageorder === 'اخبار صفحه نخست') {
-            <app-front-page-news [news]="data.fpnews" tid="-" [count]="data.headlines"></app-front-page-news>
-        } @else if (pageorder === 'اسلايد جديدترين عکسها') {
-            <app-pic-slider-box [pics]="data.fppics" [tp]="data.config.tprefix"></app-pic-slider-box>
-        } @else if (pageorder === 'اسلايد امکانات مدرسه') {
-            <app-facility-slides [info]="data.islides" [multislide]="(fullPageTheme ? 1 : 0)"></app-facility-slides>
-        } @else if (pageorder === 'تصاوير روز') {
-            <app-facility-slides [info]="data.dimages" [multislide]="(fullPageTheme ? 1 : 0)"></app-facility-slides>
-        } @else if (pageorder === 'تصاوير مناسبت روز' && data.occasions.length > 0) {
-            <app-occasion-items [info]="data.occasions" [showtitle]="true" [multislide]="(fullPageTheme ? 1 : 0)"></app-occasion-items>
-        } @else if (pageorder === 'اخبار قرآنی') {
-            <div class="ExternalNewsContainerBox">
-                <fieldset>
-                    <legend><app-tool-icon [ticon]="quranNewsIcon"></app-tool-icon> اخبار قرآنی</legend>
-                    <app-external-news [news]="data.quranNews" [scroll]="false" type="quranNews"></app-external-news>
+    @if (data.app) {
+        <app-application-menu></app-application-menu>
+    } @else {
+        @for (pageorder of data.pageorder; track $index) {
+            @if (pageorder === 'عبارت بسم الله الرحمن الرحيم') {
+                <app-tool-icon [ticon]="besmArabi"></app-tool-icon>
+            } @else if (pageorder === 'عبارت به نام خدا') {
+                <app-tool-icon [ticon]="besmFarsi"></app-tool-icon>
+            } @else if (pageorder === 'عبارت صلوات') {
+                <app-tool-icon [ticon]="salavat"></app-tool-icon>
+            } @else if (pageorder === 'آيه روز') {
+                <fieldset class="AyehBox">
+                    <legend><app-tool-icon [ticon]="ayehIcon"></app-tool-icon> تدبر در قرآن</legend>
+                    <app-ayeh-box [ayeh]="data.ayeh"></app-ayeh-box>
+                </fieldset>    
+            } @else if (pageorder === 'حديث روز') {
+                <fieldset class="HadisBox">
+                    <legend><app-tool-icon [ticon]="hadisIcon"></app-tool-icon> حديث روز</legend>
+                    <app-hadis-box [hadis]="data.hadis"></app-hadis-box>
+                </fieldset>    
+            } @else if (pageorder === 'مشاهير') {
+                <fieldset class="MashahirBox">
+                    <legend><app-tool-icon [ticon]="mashahirIcon"></app-tool-icon> معرفی مشاهير</legend>
+                    <app-mashahir-box [mashahir]="data.mashahir"></app-mashahir-box>
+                </fieldset>    
+            } @else if (pageorder === 'سخني از بزرگان') {
+                <fieldset class="QuotationBox">
+                    <legend>سخني از بزرگان</legend>
+                    <app-quotation-box [quotation]="data.quotation"></app-quotation-box>
+                </fieldset>    
+            } @else if (pageorder === 'ضرب المثل روز') {
+                <fieldset class="VerboseBox">
+                    <legend>ضرب المثل روز</legend>
+                    <app-verbose-box [verbose]="data.verbose"></app-verbose-box>
                 </fieldset>
-            </div>    
-        } @else if (pageorder === 'اخبار آموزش پرورش') {
-            <div class="ExternalNewsContainerBox">
-                <fieldset>
-                    <legend><app-tool-icon [ticon]="eduNewsIcon"></app-tool-icon> آموزش پرورش</legend>
-                    <app-external-news [news]="data.eduNews" [scroll]="false" type="eduNews"></app-external-news>
+            } @else if (pageorder === 'لطيفه روز') {
+                <fieldset class="JokeBox">
+                    <legend><app-tool-icon [ticon]="jokeIcon"></app-tool-icon> لطيفه روز</legend>
+                    <app-joke-box [joke]="data.joke" [icon]="false"></app-joke-box>
                 </fieldset>
-            </div>
-        } @else if (pageorder === 'اخبار سازمان سنجش') {
-            <div class="ExternalNewsContainerBox">
-                <fieldset>
-                    <legend><app-tool-icon [ticon]="quranNewsIcon"></app-tool-icon> سازمان سنجش</legend>
-                    <app-external-news [news]="data.sanjeshNews" [scroll]="false" type="sanjeshNews"></app-external-news>
+            } @else if (pageorder === 'جمله موفقيت') {
+                <fieldset class="SuccessQuoteBox">
+                    <legend>جمله موفقيت</legend>
+                    <app-quotation-box [quotation]="data.successQuotation"></app-quotation-box>
                 </fieldset>
-            </div>
-        } @else if (pageorder === 'پژوهشهای دانش آموزی') {
-            <div class="ExternalNewsContainerBox">
-                <fieldset>
-                    <legend><app-tool-icon [ticon]="sresearchNewsIcon"></app-tool-icon> پژوهشهای دانش آموزی</legend>
-                    <app-external-news [news]="data.sresearchNews" [scroll]="false" type="studentresearchNews"></app-external-news>
+            } @else if (pageorder === 'متن صفحه نخست') {
+                <app-htm-box [context]="data.htm"></app-htm-box>
+            } @else if (pageorder === 'تبريک تولد' && data.bdates.length > 0) {
+                <fieldset class="BdateBox">
+                    <legend><app-tool-icon style="width:64px" [ticon]="baloonIcon"></app-tool-icon> تبريک تولد</legend>
+                    <app-birth-dates [bdates]="data.bdates"></app-birth-dates>
                 </fieldset>
-            </div>
-        } @else if (pageorder === 'اخبار کودک و نوجوان') {
-            <div class="ExternalNewsContainerBox">
-                <fieldset>
-                    <legend><app-tool-icon [ticon]="kidNewsIcon"></app-tool-icon> کودک و نوجوان</legend>
-                    <app-external-news [news]="data.tebyaanKidNews" [scroll]="false" type="tebyaanKidNews"></app-external-news>
+            } @else if (pageorder === 'ليست گروهها') {
+                <fieldset class="GroupsBox">
+                    <legend>گروههای آموزشی پژوهشی</legend>
+                    <app-groups-box [groups]="data.groups"></app-groups-box>
                 </fieldset>
-            </div>
-        } @else if (pageorder === 'اخبار پزشکي و سلامت') {
-            <div class="ExternalNewsContainerBox">
-                <fieldset>
-                    <legend><app-tool-icon [ticon]="healthNewsIcon"></app-tool-icon> پزشکی و سلامت</legend>
-                    <app-external-news [news]="data.healthNews" [scroll]="false" type="healthNews"></app-external-news>
+            } @else if (pageorder === 'جدول ليگ برتر') {
+                <fieldset class="FootbalLigBox">
+                    <legend>⚽ جدول ليگ برتر</legend>
+                    <app-lig-bartar [teams]="data.teams"></app-lig-bartar>
                 </fieldset>
-            </div>
-        } @else if (pageorder === 'اخبار تغذيه و آشپزی') {
-            <div class="ExternalNewsContainerBox">
-                <fieldset>
-                    <legend><app-tool-icon [ticon]="foodNewsIcon"></app-tool-icon> تغذيه و آشپزی</legend>
-                    <app-external-news [news]="data.foodNews" [scroll]="false" type="foodhNews"></app-external-news>
-                </fieldset>
-            </div>
-        } @else if (pageorder === 'اخبار هنري') {
-            <div class="ExternalNewsContainerBox">
-                <fieldset>
-                    <legend><app-tool-icon [ticon]="artNewsIcon"></app-tool-icon> هنری</legend>
-                    <app-external-news [news]="data.artNews" [scroll]="false" type="arthNews"></app-external-news>
-                </fieldset>
-            </div>
-        } @else if (pageorder === 'اخبار دنياي فن آوري') {
-            <div class="ExternalNewsContainerBox">
-                <fieldset>
-                    <legend><app-tool-icon [ticon]="itNewsIcon"></app-tool-icon> دنيای فن آوری</legend>
-                    <app-external-news [news]="data.itNews" [scroll]="false" type="itNews"></app-external-news>
-                </fieldset>
-            </div>
-        } @else if (pageorder === 'اخبار ورزشي') {
-            <div class="ExternalNewsContainerBox">
-                <fieldset>
-                    <legend><app-tool-icon [ticon]="sportNewsIcon"></app-tool-icon> ورزشی</legend>
-                    <app-external-news [news]="data.sportNews" [scroll]="false" type="sporthNews"></app-external-news>
-                </fieldset>
-            </div>
+            } @else if (pageorder === 'لينک صفحه پيش ثبت نام') {
+                <app-component-link type="Reg"></app-component-link>
+            } @else if (pageorder === 'لينک صفحه آلبوم') {
+                <app-component-link type="Album"></app-component-link>
+            } @else if (pageorder === 'لينک صفحه دستاوردها') {
+                <app-component-link type="Success"></app-component-link>
+            } @else if (pageorder === 'لينک صفحه تماس با ما') {
+                <app-component-link type="Contact"></app-component-link>
+            } @else if (pageorder === 'سخن مدير' && data.managernotes) {
+                <div class="ManagerQouteBox">
+                    <app-htm-box [context]="data.managernotes"></app-htm-box>
+                    <div class="groupsRowSeperator"></div>
+                </div>
+            } @else if (pageorder === 'اخبار صفحه نخست') {
+                <app-front-page-news [news]="data.fpnews" tid="-" [count]="data.headlines"></app-front-page-news>
+            } @else if (pageorder === 'اسلايد جديدترين عکسها') {
+                <app-pic-slider-box [pics]="data.fppics" [tp]="data.config.tprefix"></app-pic-slider-box>
+            } @else if (pageorder === 'اسلايد امکانات مدرسه') {
+                <app-facility-slides [info]="data.islides" [multislide]="(fullPageTheme ? 1 : 0)"></app-facility-slides>
+            } @else if (pageorder === 'تصاوير روز') {
+                <app-facility-slides [info]="data.dimages" [multislide]="(fullPageTheme ? 1 : 0)"></app-facility-slides>
+            } @else if (pageorder === 'تصاوير مناسبت روز' && data.occasions.length > 0) {
+                <app-occasion-items [info]="data.occasions" [showtitle]="true" [multislide]="(fullPageTheme ? 1 : 0)"></app-occasion-items>
+            } @else if (pageorder === 'اخبار قرآنی') {
+                <div class="ExternalNewsContainerBox">
+                    <fieldset>
+                        <legend><app-tool-icon [ticon]="quranNewsIcon"></app-tool-icon> اخبار قرآنی</legend>
+                        <app-external-news [news]="data.quranNews" [scroll]="false" type="quranNews"></app-external-news>
+                    </fieldset>
+                </div>    
+            } @else if (pageorder === 'اخبار آموزش پرورش') {
+                <div class="ExternalNewsContainerBox">
+                    <fieldset>
+                        <legend><app-tool-icon [ticon]="eduNewsIcon"></app-tool-icon> آموزش پرورش</legend>
+                        <app-external-news [news]="data.eduNews" [scroll]="false" type="eduNews"></app-external-news>
+                    </fieldset>
+                </div>
+            } @else if (pageorder === 'اخبار سازمان سنجش') {
+                <div class="ExternalNewsContainerBox">
+                    <fieldset>
+                        <legend><app-tool-icon [ticon]="quranNewsIcon"></app-tool-icon> سازمان سنجش</legend>
+                        <app-external-news [news]="data.sanjeshNews" [scroll]="false" type="sanjeshNews"></app-external-news>
+                    </fieldset>
+                </div>
+            } @else if (pageorder === 'پژوهشهای دانش آموزی') {
+                <div class="ExternalNewsContainerBox">
+                    <fieldset>
+                        <legend><app-tool-icon [ticon]="sresearchNewsIcon"></app-tool-icon> پژوهشهای دانش آموزی</legend>
+                        <app-external-news [news]="data.sresearchNews" [scroll]="false" type="studentresearchNews"></app-external-news>
+                    </fieldset>
+                </div>
+            } @else if (pageorder === 'اخبار کودک و نوجوان') {
+                <div class="ExternalNewsContainerBox">
+                    <fieldset>
+                        <legend><app-tool-icon [ticon]="kidNewsIcon"></app-tool-icon> کودک و نوجوان</legend>
+                        <app-external-news [news]="data.tebyaanKidNews" [scroll]="false" type="tebyaanKidNews"></app-external-news>
+                    </fieldset>
+                </div>
+            } @else if (pageorder === 'اخبار پزشکي و سلامت') {
+                <div class="ExternalNewsContainerBox">
+                    <fieldset>
+                        <legend><app-tool-icon [ticon]="healthNewsIcon"></app-tool-icon> پزشکی و سلامت</legend>
+                        <app-external-news [news]="data.healthNews" [scroll]="false" type="healthNews"></app-external-news>
+                    </fieldset>
+                </div>
+            } @else if (pageorder === 'اخبار تغذيه و آشپزی') {
+                <div class="ExternalNewsContainerBox">
+                    <fieldset>
+                        <legend><app-tool-icon [ticon]="foodNewsIcon"></app-tool-icon> تغذيه و آشپزی</legend>
+                        <app-external-news [news]="data.foodNews" [scroll]="false" type="foodhNews"></app-external-news>
+                    </fieldset>
+                </div>
+            } @else if (pageorder === 'اخبار هنري') {
+                <div class="ExternalNewsContainerBox">
+                    <fieldset>
+                        <legend><app-tool-icon [ticon]="artNewsIcon"></app-tool-icon> هنری</legend>
+                        <app-external-news [news]="data.artNews" [scroll]="false" type="arthNews"></app-external-news>
+                    </fieldset>
+                </div>
+            } @else if (pageorder === 'اخبار دنياي فن آوري') {
+                <div class="ExternalNewsContainerBox">
+                    <fieldset>
+                        <legend><app-tool-icon [ticon]="itNewsIcon"></app-tool-icon> دنيای فن آوری</legend>
+                        <app-external-news [news]="data.itNews" [scroll]="false" type="itNews"></app-external-news>
+                    </fieldset>
+                </div>
+            } @else if (pageorder === 'اخبار ورزشي') {
+                <div class="ExternalNewsContainerBox">
+                    <fieldset>
+                        <legend><app-tool-icon [ticon]="sportNewsIcon"></app-tool-icon> ورزشی</legend>
+                        <app-external-news [news]="data.sportNews" [scroll]="false" type="sporthNews"></app-external-news>
+                    </fieldset>
+                </div>
+            }
         }
     }
 </div>
