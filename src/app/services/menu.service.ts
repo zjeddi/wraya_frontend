@@ -61,7 +61,9 @@ export class MenuService {
   getMenus(info: Array<MenuItemData>, mapLinks: MapLinks, showOnlyOneSubmenus: boolean, updateTitles: boolean = false): Array<MenuItemData> {
     let menus: Array<MenuItemData> = [];
 
-    this.processMapLinks(mapLinks, menus);
+    if (!this.sessionService.data.app && !this.sessionService.data.gapp) {
+      this.processMapLinks(mapLinks, menus);
+    }
 
     for (let i = 0; i < info.length; i++) {
       let imenu = info[i];

@@ -29,6 +29,7 @@ import { RegisterationData } from '../bootstrap/registeration-data.model';
 
 export class SessionData {
     app: boolean = false;
+    gapp: boolean = false;
     htm: string = "";
     loaded: boolean = false;
     counter: Counter = new Counter();

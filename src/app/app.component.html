@@ -1,16 +1,16 @@
 @if (this.sessionService.data.loaded) {
-    <div class="MapPanel">
-        <div class="MapPanelContent" *ngIf="!sessionService.data.app">
+    <div class="MapPanel" *ngIf="!sessionService.data.app">
+        <div class="MapPanelContent">
             @if (sessionService.groupData.menus.length > 0) {
                 <app-menu-bar class="float-start" [info]="sessionService.groupData.menus" [mapLinks]="sessionService.mapLinks"></app-menu-bar>
             }
             @else if (sessionService.data.menus.length > 0) {
                 <app-menu-bar class="float-start" [info]="sessionService.data.menus" [mapLinks]="sessionService.mapLinks"></app-menu-bar>
             }
-            <app-login-bar class="float-end"></app-login-bar>
+            <app-login-bar class="float-end" *ngIf="!sessionService.data.gapp"></app-login-bar>
         </div>
     </div>
-    @if (topRowItems.length > 0) {
+    @if (!sessionService.data.app && topRowItems.length > 0) {
         <app-row-items [pageItems]="topRowItems" className="PageHeader" id="topRow"></app-row-items>
     }
     <div class="bakTable">
@@ -18,23 +18,37 @@
             <div class="bakTable3">
                 <div class="bakTable4">
                     <div class="bakTable5">
-                        <div class="MapPanelSeperator"></div>
+                        <div class="MapPanelSeperator" *ngIf="!sessionService.data.app"></div>
                         <div class="table0">
                             <div class="PUp"></div>
                             <div class="PBody">
                                 <div class="table1">
-                                    @if (sessionService.groupData.id.length > 1) {
-                                        <app-page-header [headerText]="sessionService.groupData.ftitle" [group]="true"></app-page-header>
-                                    } @else {
-                                        <app-page-header [headerText]="sessionService.data.ftitle" [group]="false"></app-page-header>
-                                    } 
-                                    <div class="MapPanelSeperator" *ngIf="screenMode === 'xs'"></div>
+                                    @if (!sessionService.data.app) {
+                                        @if (sessionService.groupData.id.length > 1) {
+                                            <app-page-header [headerText]="sessionService.groupData.ftitle" [group]="true"></app-page-header>
+                                        } @else {
+                                            <app-page-header [headerText]="sessionService.data.ftitle" [group]="false"></app-page-header>
+                                        } 
+                                        <div class="MapPanelSeperator" *ngIf="screenMode === 'xs'"></div>
+                                    }
                                     <div class="defaultMainBody">
                                         @if (sessionService.data.app) {
-                                            <div *ngIf="spinnerService.visibility | async" class="Spinner">
-                                                <div class="SpinnerLoading"></div>
-                                            </div>
-                                            <router-outlet></router-outlet>
+                                            <article id="centerRow">
+                                                <div class="centerTD">
+                                                    <div class="centerTDTop">
+                                                        <!-- -->
+                                                    </div>
+                                                    <div class="centerTDBody">
+                                                        <div *ngIf="spinnerService.visibility | async" class="Spinner">
+                                                            <div class="SpinnerLoading"></div>
+                                                        </div>
+                                                        <router-outlet></router-outlet>
+                                                    </div>
+                                                    <div class="centerTDBtm">
+                                                        <!-- -->
+                                                    </div>
+                                                </div>
+                                            </article>
                                         } @else {
                                             @if (firstRowItems.length > 0) {
                                                 <app-row-items [pageItems]="firstRowItems" class="FirstRow" id="firstRow"></app-row-items>
@@ -104,10 +118,10 @@
             </div>
         </div>
     </div>
-    @if (!sessionService.data.app && btmRowItems.length > 0) {
+    @if (!sessionService.data.app && !sessionService.data.gapp && btmRowItems.length > 0) {
         <app-row-items [pageItems]="btmRowItems" className="PageFooter" id="btmRow"></app-row-items>
     }
-    <div class="SocialPanel">
+    <div class="SocialPanel" *ngIf="!sessionService.data.app && !sessionService.data.gapp">
         <app-social-links [socialLinks]="socialLinks"></app-social-links>
         <a class="webthinker" href="https://www.webthinker.net" hreflang="fa-ir" target="_blank"></a>
     </div>
