@@ -8,7 +8,6 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterOutlet } from '@angular/router';
 import { WebService } from './services/web.service';
 import { DeviceService } from './services/device.service';
-import { SocialLinksComponent } from "./templates/social-links/social-links.component";
 import { RowItemsComponent } from "./templates/row-items/row-items.component";
 import { DeviceType } from './models/enums/DeviceType';
 import { MenuBarComponent } from "./templates/menu-bar/menu-bar.component";
@@ -21,12 +20,13 @@ import { AuthService } from './services/auth.service';
 import { CacheService } from './services/cache.service';
 import { environment } from '../environments/environment';
 import { SideItem } from './models/bootstrap/side-item.model';
+import { SocialLinksComponent } from "./templates/social-links/social-links.component";
 
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrl: './app.component.less',
-    imports: [CommonModule, FormsModule, RouterOutlet, SocialLinksComponent, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent]
+    imports: [CommonModule, FormsModule, RouterOutlet, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent, SocialLinksComponent]
 })
 export class AppComponent implements OnInit {
   @HostBinding('attr.app-version') appVersionAttr = environment.appVersion;
@@ -55,8 +55,8 @@ export class AppComponent implements OnInit {
 
   async ngOnInit() {  
     this.route.queryParams.subscribe(params => {
-      let app =params["app"];
-      let gapp =params["app"];
+      let app = params["app"];
+      let gapp = params["gapp"];
       this.sessionService.data.app = (app === "1");
       this.sessionService.data.gapp = (gapp === "1");
     });
