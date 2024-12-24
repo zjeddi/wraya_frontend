@@ -36,94 +36,123 @@ export const routes: Routes = [
         path: "firstpage",
         component: FrontPageComponent
     }, {
-        path: "contact/:type", 
+        path: "contact/:type",
+        title: "تماس", 
         component: ContactPageComponent 
     }, {
         path: "content/:id",
+        title: "مشاهده مطلب", 
         component: ContentPageComponent 
     }, {
         path: "news/:type/:page",
+        title: "خبر", 
         component: NewsPageComponent 
     }, {
         path: "reg",
+        title: "پيش ثبت نام", 
         component: RegPageComponent 
     }, {
         path: "reg/:op",
+        title: "فرم پيش ثبت نام", 
         component: RegApplicationPageComponent 
     }, {
         path: "japp",
+        title: "دعوت به همکاری", 
         component: JappPageComponent 
     }, {
         path: "japp/:op",
+        title: "فرم دعوت به همکاری", 
         component: JobApplicationPageComponent 
     }, {
         path: "introduce/:target",
         component: HtmPageComponent 
     }, {
         path: "album/:year",
+        title: "آلبوم تصاوير", 
         component: AlbumPageComponent
     }, {
         path: "testExams/:type",
+        title: "آزمونهای برخط", 
         component: OnlineExamsPageComponent
     }, {
         path: "exam/:intro/:id/:wp/:token",
+        title: "آزمون برخط چندگزينه ای", 
         component: OnlineExamPageComponent
     }, {
         path: "dexam/:intro/:id/:wp/:token",
+        title: "آزمون برخط تشريحی", 
         component: OnlineDexamPageComponent
     }, {
         path: "karbarg",
+        title: "کاربرگ", 
         component: KarbargPageComponent
     }, {
         path: "noExercise",
+        title: "گزارش عدم انجام تکاليف", 
         component: NoexercisePageComponent
     }, {
         path: "messages",
+        title: "پيامها", 
         component: MessagesPageComponent
     }, {
         path: "reports/:type",
+        title: "گزارشهای درسی", 
         component: ReportPageComponent
     }, {
         path: "discipline/:type",
+        title: "گزارش انظباطی", 
         component: DisciplinePageComponent
     }, {
         path: "calendar",
+        title: "تقويم مدرسه", 
         component: CalendarPageComponent
     }, {
         path: "foodReserve/:tmp",
+        title: "رزرو غذا", 
         component: FoodReservePageComponent
     }, {
         path: "staff/:type",
+        title: "معرفی کادر مجموعه", 
         component: StaffPageComponent
     }, {
         path: "lib/:type/:cat/:search/:page",
+        title: "معرفی کتابها", 
         component: LibPageComponent
     }, {
         path: "payment/:tmp",
+        title: "پرداخت برخط", 
         component: FinancePageComponent
     }, {
         path: "group/:tid",
+        title: "صفحه گروه", 
         component: GroupPageComponent
     }, {
         path: "group/about/:tid",
+        title: "درباره صفحه گروه", 
         component: GroupAboutPageComponent
     }, {
         path: "group/contact/:tid",
+        title: "تماس با مدير گروه", 
         component: ContactPageComponent
     }, {
         path: "group/content/:tid/:id",
+        title: "مطلب گروه", 
         component: ContentPageComponent
     }, {
         path: "group/news/:tid/:tindex/:type/:page",
+        title: "اخبار گروه", 
         component: NewsPageComponent
     }, {
         path: "group/links/:tid/:tindex/:group/:page",
+        title: "لينکهای گروه", 
         component: GroupLinksPageComponent
     }, {
         path: "group/album/:tid/:tindex/:group/:page",
+        title: "آلبوم تصاوير گروه", 
         component: GroupAlbumPageComponent
     }, {
         path: "frame/:type/:op/:id/:height",
+        title: "فرمساز", 
         component: FramePageComponent
     }, { 
         path: '**', 

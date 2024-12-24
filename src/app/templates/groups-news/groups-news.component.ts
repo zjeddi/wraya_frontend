@@ -11,4 +11,5 @@ import { RouterLink } from '@angular/router';
 })
 export class GroupsNewsComponent {
   @Input() info: Array<any> = [];
+  @Input() gapp: boolean = false;
 }

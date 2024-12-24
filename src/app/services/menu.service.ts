@@ -54,7 +54,11 @@ export class MenuService {
     } else if (mlink.startsWith("https") || mlink.startsWith("http")) {
       window.location.href = mlink;
     } else {
-      this.router.navigate([mlink]);
+      if (this.sessionService.data.app) {
+        this.router.navigate([mlink], { queryParams: { app: "1"}});
+      } else if (this.sessionService.data.gapp) {
+        this.router.navigate([mlink], { queryParams: { gapp: "1"}});
+      }
     }
   }
 

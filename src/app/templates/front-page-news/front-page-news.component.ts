@@ -1,3 +1,4 @@
+import { SessionService } from './../../services/session.service';
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NewsItem } from '../../models/news/news-item.model';
@@ -11,8 +12,9 @@ import { RouterLink } from '@angular/router';
     styles: ``
 })
 export class FrontPageNewsComponent {
-  constructor(private constantService: ConstantService) {
-  };
+  constructor(private constantService: ConstantService,
+    public sessionService: SessionService
+  ) {};
 
   pageSize: number = 10;
   @Input() news: Array<NewsItem> = [];
