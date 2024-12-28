@@ -58,6 +58,8 @@ export class MenuService {
         this.router.navigate([mlink], { queryParams: { app: "1"}});
       } else if (this.sessionService.data.gapp) {
         this.router.navigate([mlink], { queryParams: { gapp: "1"}});
+      } else {
+        this.router.navigate([mlink]);
       }
     }
   }

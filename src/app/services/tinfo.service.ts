@@ -169,7 +169,7 @@ export class TinfoService {
           let bdate = new BirthDate();
           bdate.name = this.securityService.decode_b64(tinfo.pagedata.bdates[i].name);
           bdate.family = this.securityService.decode_b64(tinfo.pagedata.bdates[i].family);
-          bdate.img = tinfo.pagedata.bdates.bdates[i].img;
+          bdate.img = tinfo.pagedata.bdates[i].img;
           if (bdate.img) {
             bdate.img = this.constantService.images.emptyImage;
           }
