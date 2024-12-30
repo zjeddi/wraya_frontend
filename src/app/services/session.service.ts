@@ -62,7 +62,7 @@ export class SessionService {
         this.mapLinks.item2.link = "";
       }
 
-      window.scroll(0,0);
+      window.scrollTo(0,1);
   }
   
   loadData(bootstrapData: BootstrapData, deviceType: DeviceType) {

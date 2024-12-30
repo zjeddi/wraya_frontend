@@ -45,7 +45,7 @@
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showbdate > 0">
                         <label><app-star-tag *ngIf="control.config.showbdate > 1"></app-star-tag>تاريخ تولد</label>
-                        <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="/" maxLength="10" name="bdate" [(ngModel)]="reg.bdate" [required]="control.config.showbdate > 1" />
+                        <input title="سال بايد چهار رقم باشد و ماه و روز هم دو رقم مثل 1390/08/12" type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="/" maxLength="10" name="bdate" [(ngModel)]="reg.bdate" [required]="control.config.showbdate > 1" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showgender > 0">
                         <label><app-star-tag *ngIf="control.config.showgender > 1"></app-star-tag>جنسيت</label>
@@ -87,7 +87,7 @@
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showinterviewdate > 0">
                         <label><app-star-tag *ngIf="control.config.showinterviewdate > 1"></app-star-tag>تاريخ پيشنهادی مصاحبه</label>
-                        <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="/" maxLength="10" name="interviewdate" [(ngModel)]="reg.interviewdate" [required]="control.config.showinterviewdate > 1" />
+                        <input title="سال بايد چهار رقم باشد و ماه و روز هم دو رقم مثل 1390/08/12" type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="/" maxLength="10" name="interviewdate" [(ngModel)]="reg.interviewdate" [required]="control.config.showinterviewdate > 1" />
                     </div>
                 </div>
             </div>
@@ -136,8 +136,8 @@
                     </div>
                 </div>
             </div>
-            <div id="parentifodiv FatherDiv">
-                <div class="card" *ngIf="control.config.showfinfo">
+            <div id="parentifodiv">
+                <div class="card FatherDiv" *ngIf="control.config.showfinfo">
                     <div class="card-header wb-primary">مشخصات پدر</div>
                     <div class="card-body">
                         <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfname > 0">
@@ -150,7 +150,7 @@
                         </div>
                         <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfbdate > 0">
                             <label><app-star-tag *ngIf="control.config.showfbdate > 1"></app-star-tag>تاريخ تولد</label>
-                            <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="/" maxLength="10" name="fbdate" [(ngModel)]="reg.fbdate" [required]="control.config.showfbdate > 1" />
+                            <input title="سال بايد چهار رقم باشد و ماه و روز هم دو رقم مثل 1390/08/12" type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="/" maxLength="10" name="fbdate" [(ngModel)]="reg.fbdate" [required]="control.config.showfbdate > 1" />
                         </div>
                         <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfncode > 0">
                             <label><app-star-tag *ngIf="control.config.showfncode > 1"></app-star-tag>شماره کد ملی</label>
@@ -225,7 +225,7 @@
                         </div>
                         <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmbdate > 0">
                             <label><app-star-tag *ngIf="control.config.showmbdate > 1"></app-star-tag>تاريخ تولد</label>
-                            <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="/" maxLength="10" name="mbdate" [(ngModel)]="reg.mbdate" [required]="control.config.showmbdate > 1" />
+                            <input title="سال بايد چهار رقم باشد و ماه و روز هم دو رقم مثل 1390/08/12" type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="/" maxLength="10" name="mbdate" [(ngModel)]="reg.mbdate" [required]="control.config.showmbdate > 1" />
                         </div>
                         <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmncode > 0">
                             <label><app-star-tag *ngIf="control.config.showmncode > 1"></app-star-tag>شماره کد ملی</label>

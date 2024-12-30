@@ -219,7 +219,7 @@ export class OnlineExamPageComponent implements OnChanges {
   }
 
   openConfirmBox() {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 1);
     this.confirmBox = true;
   }
 

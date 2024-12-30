@@ -205,7 +205,7 @@ export class OnlineDexamPageComponent implements OnChanges {
     const hasAnswer = (this.img1AfterCompression || this.img2AfterCompression || this.img3AfterCompression || this.img4AfterCompression ||
       this.img5AfterCompression || this.img6AfterCompression || this.img7AfterCompression || this.img8AfterCompression);
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 1);
 
     if (!hasAnswer && !this.disableOptions) {
         this.confirmBox = false;

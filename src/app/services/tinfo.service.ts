@@ -170,7 +170,7 @@ export class TinfoService {
           bdate.name = this.securityService.decode_b64(tinfo.pagedata.bdates[i].name);
           bdate.family = this.securityService.decode_b64(tinfo.pagedata.bdates[i].family);
           bdate.img = tinfo.pagedata.bdates[i].img;
-          if (bdate.img) {
+          if (!bdate.img) {
             bdate.img = this.constantService.images.emptyImage;
           }
           bdate.bdate = tinfo.pagedata.bdates[i].bdate;

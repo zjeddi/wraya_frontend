@@ -57,8 +57,16 @@ export class AppComponent implements OnInit {
     this.route.queryParams.subscribe(params => {
       let app = params["app"];
       let gapp = params["gapp"];
+      let wt = params["wt"];
       this.sessionService.data.app = (app === "1");
       this.sessionService.data.gapp = (gapp === "1");
+
+      if (wt) {
+        this.authService.authenticated = true;
+        this.authService.user.token = wt;
+        this.authService.user.uname = "app-user";
+        this.cacheService.setAuthData(this.authService.user);
+      }
     });
 
     this.devicdService.setDimensions();
