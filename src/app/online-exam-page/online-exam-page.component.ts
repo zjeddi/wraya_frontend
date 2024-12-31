@@ -274,9 +274,9 @@ export class OnlineExamPageComponent implements OnChanges {
   ngOnChanges() {
     this.screenMode = this.deviceService.screenMode;
     if (this.screenMode === "xs") {
-      this.questionFileFrameHeight = "400px";
+      this.questionFileFrameHeight = "500px";
     } else if (this.screenMode === "s") {
-      this.questionFileFrameHeight = "600px";
+      this.questionFileFrameHeight = "700px";
     } else {
       this.questionFileFrameHeight = "900px";
     }

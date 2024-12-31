@@ -23,6 +23,8 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
   itemsreceived: boolean = false;
   paging: PaginationData = new PaginationData();
   contents: Array<any> = [];
+  app: boolean = false;
+  gapp: boolean = false;
 
   constructor(private webService: WebService, 
     private dateService: DateService,
@@ -30,6 +32,8 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
     private sessionService: SessionService) { }
 
   async ngOnChanges() {
+    this.app = this.sessionService.data.app;
+    this.gapp = this.sessionService.data.gapp;
     let isGroup = false;
     if (this.tid) {
       isGroup = true;
