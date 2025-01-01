@@ -13,6 +13,8 @@ export class Config {
     semesters: Array<any> = [];
     finance: any = {};
     food: any = {};
+    menu: number = 0;
+    smenu: number = 0;
   
     public get school(): boolean {
         return (this.stype === "G" || this.stype === "H");

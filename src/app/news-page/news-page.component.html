@@ -2,19 +2,9 @@
     <div class="NewsBox">
         <div class="card" *ngFor="let item of contents">
             <div class="LogoDiv">
-                @if (app) {
-                    <a [routerLink]="item.link" [queryParams]="{app: '1'}" hreflang="fa-ir">
-                        <img [src]="item.thumbnail" alt="لوگوی مطلب" />
-                    </a>
-                } @else if (gapp) {
-                    <a [routerLink]="item.link" [queryParams]="{gapp: '1'}" hreflang="fa-ir">
-                        <img [src]="item.thumbnail" alt="لوگوی مطلب" />
-                    </a>
-                } @else {
-                    <a [routerLink]="item.link" hreflang="fa-ir">
-                        <img [src]="item.thumbnail" alt="لوگوی مطلب" />
-                    </a>
-                }
+                <a [routerLink]="item.link" hreflang="fa-ir">
+                    <img [src]="item.thumbnail" alt="لوگوی مطلب" />
+                </a>
             </div>
             <div class="Date" *ngIf="item.detaildate">
                 <span>{{item.detaildate.day}}</span>
@@ -24,20 +14,12 @@
             <img class="Icon" *ngIf="item.hasattachment" [src]="item.attachmenticon" alt="فايل ضميمه" />
             <div class="card-body">
                 <h4 class="card-title">
-                    @if (app) {
-                        <a [routerLink]="item.link" [queryParams]="{app: '1'}">{{item.title}}</a>
-                    } @else if (gapp) {
-                        <a [routerLink]="item.link" [queryParams]="{gapp: '1'}">{{item.title}}</a>
-                    } @else {
-                        <a [routerLink]="item.link">{{item.title}}</a>
-                    }
+                    <a [routerLink]="item.link">{{item.title}}</a>
                 </h4>
                 <div class="card-text">{{item.content | slice: 0 : 75}}</div>
             </div>
         </div>
-        @if (!app && !gapp) {
-            <app-pagination [info]="paging"></app-pagination>
-        }
+        <app-pagination [info]="paging"></app-pagination>
     </div>
 } @else if (itemsreceived) {
     <app-no-item-found></app-no-item-found>

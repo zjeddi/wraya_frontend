@@ -5,7 +5,7 @@ import { ConstantService } from './services/constant.service';
 import { BootstrapData } from './models/bootstrap/bootstrap-data.model';
 import { Component, HostBinding, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterOutlet } from '@angular/router';
+import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { WebService } from './services/web.service';
 import { DeviceService } from './services/device.service';
 import { RowItemsComponent } from "./templates/row-items/row-items.component";
@@ -21,12 +21,13 @@ import { CacheService } from './services/cache.service';
 import { environment } from '../environments/environment';
 import { SideItem } from './models/bootstrap/side-item.model';
 import { SocialLinksComponent } from "./templates/social-links/social-links.component";
+import { FooterMenuComponent } from "./templates/application/footer-menu/footer-menu.component";
 
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrl: './app.component.less',
-    imports: [CommonModule, FormsModule, RouterOutlet, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent, SocialLinksComponent]
+    imports: [CommonModule, FormsModule, RouterOutlet, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent, SocialLinksComponent, FooterMenuComponent]
 })
 export class AppComponent implements OnInit {
   @HostBinding('attr.app-version') appVersionAttr = environment.appVersion;
@@ -42,8 +43,10 @@ export class AppComponent implements OnInit {
   socialLinks: SocialLinks = new SocialLinks();
   previousUrl: any;
   currentUrl: any;
+  maxHeight: string = "";
 
-  constructor(private route: ActivatedRoute,
+  constructor(private router: Router,
+    private route: ActivatedRoute,
     public spinnerService: SpinnerService,
     private authService: AuthService, 
     private cacheService: CacheService, 
@@ -54,21 +57,6 @@ export class AppComponent implements OnInit {
     public sessionService: SessionService) {}
 
   async ngOnInit() {  
-    this.route.queryParams.subscribe(params => {
-      let app = params["app"];
-      let gapp = params["gapp"];
-      let wt = params["wt"];
-      this.sessionService.data.app = (app === "1");
-      this.sessionService.data.gapp = (gapp === "1");
-
-      if (wt) {
-        this.authService.authenticated = true;
-        this.authService.user.token = wt;
-        this.authService.user.uname = "app-user";
-        this.cacheService.setAuthData(this.authService.user);
-      }
-    });
-
     this.devicdService.setDimensions();
     this.screenMode = this.devicdService.screenMode;
 
@@ -85,7 +73,30 @@ export class AppComponent implements OnInit {
         }
     }
 
-    this.loadCacheData();
+    this.route.queryParams.subscribe(params => {
+      let wt = params["wt"];
+      let uinfo = params["uinfo"].split(';');
+
+      if (wt) {
+        this.sessionService.data.app = true;
+        this.authService.authenticated = true;
+        this.authService.user.token = wt;
+        this.authService.user.uname = uinfo[0];
+        this.authService.user.name = uinfo[1];
+        this.authService.user.family = uinfo[2];
+        this.authService.user.ncode = uinfo[3];
+        this.authService.user.scourse = uinfo[4];
+        this.authService.user.ssemester = uinfo[5];
+        this.authService.user.sclass = uinfo[6];
+        this.cacheService.setAuthData(this.authService.user);
+
+        this.maxHeight = (this.devicdService.screenHeight - 70).toString() + "px";
+        let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
+        themeLink.href = this.constantService.urls.themeUri + "Theme1000/FStyle_Mobile_v2.css";
+      }
+    });
+
+    this.loadCacheData(); 
   }
 
   private setRowItemsData() {

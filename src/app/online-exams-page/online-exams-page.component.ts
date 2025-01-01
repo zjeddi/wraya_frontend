@@ -52,33 +52,32 @@ export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
   }
 
   loadExam(exam: ExamItem) {
-    const appVal = this.sessionService.data.app ? "1" : "";
     if (exam.status === "ACTIVE") {
         if (this.type === "DExam" || this.type === "Homework") {
-          this.router.navigate(["dexam/1/" + exam.id + "_/" + exam.penalty + "/0"], { queryParams: { app: appVal}});
+          this.router.navigate(["dexam/1/" + exam.id + "_/" + exam.penalty + "/0"]);
         } else {
-          this.router.navigate(["exam/1/" + exam.id + "_/" + exam.penalty + "/0"], { queryParams: { app: appVal}});
+          this.router.navigate(["exam/1/" + exam.id + "_/" + exam.penalty + "/0"]);
         }
     }
     else if (exam.status === "PASSED") {
         if (this.type === "DExam" || this.type === "Homework") {
-            this.router.navigate(["dexam/0/" + exam.id + "_/0/0"], { queryParams: { app: appVal}});
+            this.router.navigate(["dexam/0/" + exam.id + "_/0/0"]);
         } else {
-            this.router.navigate(["exam/0/" + exam.id + "_/0/0"], { queryParams: { app: appVal}});
+            this.router.navigate(["exam/0/" + exam.id + "_/0/0"]);
         }
     }
     else if (exam.status === "BEEN_ANSWERED") {
         if (this.type === "DExam" || this.type === "Homework") {
-            this.router.navigate(["dexam/0/" + exam.id + "_" + exam.answers + "_" + exam.start + "_" + exam.end + "_" + exam.grade + "/0/0"], { queryParams: { app: appVal}});
+            this.router.navigate(["dexam/0/" + exam.id + "_" + exam.answers + "_" + exam.start + "_" + exam.end + "_" + exam.grade + "/0/0"]);
         } else {
-            this.router.navigate(["exam/0/" + exam.id + "_" + exam.answers + "_" + exam.start + "_" + exam.end + "_/0/0"], { queryParams: { app: appVal}});
+            this.router.navigate(["exam/0/" + exam.id + "_" + exam.answers + "_" + exam.start + "_" + exam.end + "_/0/0"]);
         }
     }
     else if (exam.status === "AVAILABLE_ANSWER") {
         if (this.type === "DExam" || this.type === "Homework") {
-            this.router.navigate(["dexam/0/" + exam.id + "_/0/0"], { queryParams: { app: appVal}});
+            this.router.navigate(["dexam/0/" + exam.id + "_/0/0"]);
         } else {
-            this.router.navigate(["exam/0/" + exam.id + "_/0/0"], { queryParams: { app: appVal}});
+            this.router.navigate(["exam/0/" + exam.id + "_/0/0"]);
         }
     }
   }

@@ -4,29 +4,13 @@
             @if ($index < count) {
                 <div class="card">
                     <div class="LogoDiv">
-                        @if (this.sessionService.data.app) {
-                            <a [routerLink]="item.link" [queryParams]="{app: '1'}" hreflang="fa-ir">
-                                <img [src]="item.img" alt="لوگوی مطلب" />
-                            </a>
-                        } @else if (this.sessionService.data.gapp) {
-                            <a [routerLink]="item.link" [queryParams]="{gapp: '1'}" hreflang="fa-ir">
-                                <img [src]="item.img" alt="لوگوی مطلب" />
-                            </a>
-                        } @else {
-                            <a [routerLink]="item.link + '?gapp=1'" hreflang="fa-ir">
-                                <img [src]="item.img" alt="لوگوی مطلب" />
-                            </a>
-                        }
+                        <a [routerLink]="item.link" hreflang="fa-ir">
+                            <img [src]="item.img" alt="لوگوی مطلب" />
+                        </a>
                     </div>
                     <div class="card-body">
                         <h4 class="card-title">
-                            @if (this.sessionService.data.app) {
-                                <a [routerLink]="item.link" [queryParams]="{app: '1'}" hreflang="fa-ir">{{item.title}}</a>
-                            } @else if (this.sessionService.data.gapp) {
-                                <a [routerLink]="item.link" [queryParams]="{gapp: '1'}" hreflang="fa-ir">{{item.title}}</a>
-                            } @else {
-                                <a [routerLink]="item.link" hreflang="fa-ir">{{item.title}}</a>
-                            }
+                            <a [routerLink]="item.link" hreflang="fa-ir">{{item.title}}</a>
                         </h4>
                         <div class="card-text">{{item.abstract}}</div>
                     </div>
@@ -34,13 +18,7 @@
             }
         }
         <h3 style="display:block" *ngIf="(news.length >= pageSize)">
-            @if (this.sessionService.data.app) {
-                <a [routerLink]="getNewsLink()" [queryParams]="{app: '1'}" hreflang="fa-ir">مشاهده تمام اخبار برگزيده</a>
-            } @else if (this.sessionService.data.gapp) {
-                <a [routerLink]="getNewsLink()" [queryParams]="{gapp: '1'}" hreflang="fa-ir">مشاهده تمام اخبار برگزيده</a>
-            } @else {
-                <a [routerLink]="getNewsLink()" hreflang="fa-ir">مشاهده تمام اخبار برگزيده</a>
-            }
+            <a [routerLink]="getNewsLink()" hreflang="fa-ir">مشاهده تمام اخبار برگزيده</a>
         </h3>
     </div>
 }

@@ -54,20 +54,14 @@ export class MenuService {
     } else if (mlink.startsWith("https") || mlink.startsWith("http")) {
       window.location.href = mlink;
     } else {
-      if (this.sessionService.data.app) {
-        this.router.navigate([mlink], { queryParams: { app: "1"}});
-      } else if (this.sessionService.data.gapp) {
-        this.router.navigate([mlink], { queryParams: { gapp: "1"}});
-      } else {
-        this.router.navigate([mlink]);
-      }
+      this.router.navigate([mlink]);
     }
   }
 
   getMenus(info: Array<MenuItemData>, mapLinks: MapLinks, showOnlyOneSubmenus: boolean, updateTitles: boolean = false): Array<MenuItemData> {
     let menus: Array<MenuItemData> = [];
 
-    if (!this.sessionService.data.app && !this.sessionService.data.gapp) {
+    if (!this.sessionService.data.app) {
       this.processMapLinks(mapLinks, menus);
     }
 

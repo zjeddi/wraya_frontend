@@ -11,11 +11,7 @@
                             <ul>
                                 <li *ngFor="let item of entity.items">
                                     <span style="margin:0px 15px">{{item.date}}</span>
-                                    @if (gapp) {
-                                        <a [routerLink]="item.link" [queryParams]="{gapp: '1'}" hreflang="fa-ir">{{item.title}}</a>
-                                    } @else {
-                                        <a [routerLink]="item.link" hreflang="fa-ir">{{item.title}}</a>
-                                    }
+                                    <a [routerLink]="item.link" hreflang="fa-ir">{{item.title}}</a>
                                 </li>
                             </ul>
                         </ng-template>

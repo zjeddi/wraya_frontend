@@ -1,0 +1,73 @@
+<div class="AppTodayMenu">
+    @if (showToday) {
+        <div class="Calendar" (click)="todayClick()"></div>
+    }
+    @if (showQuran) {
+        <div class="Quran" (click)="quranClick()"></div>
+    }
+    @if (showHadith) {
+        <div class="Hadis" (click)="hadithClick()"></div>
+    }
+    @if (showVerbose) {
+        <div class="Verbose" (click)="verboseClick()"></div>
+    }
+    @if (showJoke) {
+        <div class="Joke" (click)="jokeClick()"></div>
+    }
+    @if (showSuccessQuotation) {
+        <div class="SuccessQuotation" (click)="successQuotationClick()"></div>
+    }
+    @if (showFootball) {
+        <div class="Football" (click)="footballClick()"></div>
+    }
+</div>
+<div class="AppTodayContent">
+    <div *ngIf="today">
+        <p class="TodayDate">{{data.date.today.detailedFormat}}</p>
+        @if (data.calendarItems.length > 0) {
+        <div style="margin: 10px auto">
+            @for (item of data.calendarItems; track $index) {
+                <div style="border-top:1px solid #aaa; text-align: center;">&bull; {{item}}</div>
+            }
+        </div>
+        }
+        <hr/>
+        <div class="ManagerQouteBox" *ngIf="showManagerNote">
+            <app-htm-box [context]="data.managernotes"></app-htm-box>
+            <div class="groupsRowSeperator"></div>
+        </div>
+        <fieldset class="PrayBox" *ngIf="showPray">
+            <legend>اوقات شرعي</legend>
+            <app-pray-box [pray]="data.pray"></app-pray-box>
+        </fieldset>
+        <hr/>
+        <fieldset class="WeatherBox" *ngIf="showWeather">
+            <legend>وضعيت آب و هوا</legend>
+            <app-weather-box [weather]="data.weather"></app-weather-box>
+        </fieldset>
+    </div>
+
+    <fieldset class="AyehBox" *ngIf="quran">
+        <legend><app-tool-icon [ticon]="ayehIcon"></app-tool-icon></legend>
+        <app-ayeh-box [ayeh]="data.ayeh"></app-ayeh-box>
+    </fieldset>    
+    <fieldset class="HadisBox" *ngIf="hadith">
+        <app-hadis-box [hadis]="data.hadis"></app-hadis-box>
+    </fieldset>    
+    <fieldset class="VerboseBox" *ngIf="verbose">
+        <legend>ضرب المثل روز</legend>
+        <app-verbose-box [verbose]="data.verbose"></app-verbose-box>
+    </fieldset>
+    <fieldset class="JokeBox" *ngIf="joke">
+        <legend><app-tool-icon [ticon]="jokeIcon"></app-tool-icon> لطيفه روز</legend>
+        <app-joke-box [joke]="data.joke" [icon]="false"></app-joke-box>
+    </fieldset>
+    <fieldset class="SuccessQuoteBox" *ngIf="successQuotation">
+        <legend>جمله موفقيت</legend>
+        <app-quotation-box [quotation]="data.successQuotation"></app-quotation-box>
+    </fieldset>
+    <fieldset class="FootbalLigBox" *ngIf="football">
+        <legend>جدول ليگ برتر</legend>
+        <app-lig-bartar [teams]="data.teams"></app-lig-bartar>
+    </fieldset>
+</div>

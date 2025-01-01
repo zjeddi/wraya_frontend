@@ -28,6 +28,10 @@ import { GroupLinksPageComponent } from './group-links-page/group-links-page.com
 import { GroupAboutPageComponent } from './group-about-page/group-about-page.component';
 import { GroupAlbumPageComponent } from './group-album-page/group-album-page.component';
 import { FramePageComponent } from './frame-page/frame-page.component';
+import { AppMenuPageComponent } from './application/app-menu-page/app-menu-page.component';
+import { AppTodayPageComponent } from './application/app-today-page/app-today-page.component';
+import { AppGroupsPageComponent } from './application/app-groups-page/app-groups-page.component';
+import { AppContactPageComponent } from './application/app-contact-page/app-contact-page.component';
 
 export const routes: Routes = [
     {
@@ -154,6 +158,18 @@ export const routes: Routes = [
         path: "frame/:type/:op/:id/:height",
         title: "فرمساز", 
         component: FramePageComponent
+    }, {
+        path: "app/menu",
+        component: AppMenuPageComponent
+    }, {
+        path: "app/today",
+        component: AppTodayPageComponent
+    }, {
+        path: "app/groups",
+        component: AppGroupsPageComponent
+    }, {
+        path: "app/contact",
+        component: AppContactPageComponent
     }, { 
         path: '**', 
         component: FrontPageComponent

@@ -1,0 +1,73 @@
+<div style="width: 88%; margin: 10px 6%; padding: 10px">
+    <form #commentfrm="ngForm" (ngSubmit)="submitComment(commentfrm)">
+        <div class="form-group">
+            <textarea class="form-control" placeholder="پيام" required name="umessage" [(ngModel)]="umessage" rows="5" maxlength="200"></textarea>
+        </div>
+        <div [class.d-grid]="(screenMode === 'xs')" [class.gap-2]="(screenMode === 'xs')">
+            <button class="btn btn-primary" type="submit" id="sendBtn">      ارسال      </button>
+        </div>
+    </form>
+</div>
+<hr/>
+<div class="Social">
+    <div (onclick)="mapUri()" class="Address" *ngIf="(contactInfo.address)">
+        <span class="Icon"></span>
+        <div class="Title">{{contactInfo.address}}</div>
+    </div>
+    <div class="Phone" *ngIf="(contactInfo.phone)">
+        <a href="tel:{{contactInfo.mainPhone}}">
+            <span class="Icon"></span>
+        </a>
+    </div>
+    <div class="Sms" *ngIf="(contactInfo.sms)">
+        <a href="sms:{{contactInfo.sms}}">
+            <span class="Icon"></span>
+        </a>
+    </div>
+    <div class="Email" *ngIf="(contactInfo.email)">
+        <a href="mailto:{{contactInfo.email}}">
+            <span class="Icon"></span>
+        </a>
+    </div>
+    <div class="Soroush" *ngIf="socialLinks.soroush">
+        <a title="soroush channel" [href]="soroushLink()" target="_blank">
+            <span class="Icon"></span>
+        </a>
+    </div>
+    <div class="Eitaa" *ngIf="socialLinks.eitaa">
+        <a title="eitaa channel" [href]="eitaaLink()" target="_blank">
+            <span class="Icon"></span>
+        </a>
+    </div>
+    <div class="Baleh" *ngIf="socialLinks.baleh">
+        <a title="baleh channel" [href]="balehLink()" target="_blank">
+            <span class="Icon"></span>
+        </a>
+    </div>
+    <div class="Gap" *ngIf="socialLinks.gap">
+        <a title="gap channel" [href]="gapLink()" target="_blank">
+            <span class="Icon"></span>
+        </a>
+    </div>
+    <div class="Igap" *ngIf="socialLinks.igap">
+        <a title="igap channel" [href]="igapLink()" target="_blank">
+            <span class="Icon"></span>
+        </a>
+    </div>
+    <div class="Rubika" *ngIf="socialLinks.rubika">
+        <a title="rubika channel" [href]="rubikaLink()" target="_blank">
+            <span class="Icon"></span>
+        </a>
+    </div>
+    <div class="Aparat" *ngIf="socialLinks.aparat">
+        <a title="aparat channel" [href]="aparatLink()" target="_blank">
+            <span class="Icon"></span>
+        </a>
+    </div>
+    <div class="Telegram" *ngIf="socialLinks.telegram">
+        <a title="telegram channel" [href]="telegramLink()" target="_blank">
+            <span class="Icon"></span>
+        </a>
+    </div>
+</div>
+

@@ -1,0 +1,17 @@
+<div class="AppFooterMenu">
+    @if (menu) {
+        <bi name="house" (click)="menuClick()"></bi>
+    }
+    @if (today) {
+        <bi name="calendar-check" (click)="todayClick()"></bi>
+    }
+    @if (news) {
+        <bi name="newspaper" (click)="newsClick()"></bi>
+    }
+    @if (album) {
+        <bi name="images" (click)="albumClick()"></bi>
+    }
+    @if (contact) {
+        <bi name="chat-text" (click)="contactClick()"></bi>
+    }
+</div>

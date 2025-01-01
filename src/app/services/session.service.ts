@@ -1,4 +1,3 @@
-import { SecurityService } from './security.service';
 import { BootstrapData } from './../models/bootstrap/bootstrap-data.model';
 import { DeviceType } from './../models/enums/DeviceType';
 import { UtilService } from './util.service';
@@ -174,6 +173,9 @@ export class SessionService {
         else if (pstructure.label === "ستون وسط") {
           this.data.pageorder = this.getRowItems(pstructure.items);
         }
+        else if (pstructure.label === "ستون چپ" || pstructure.label === "ستون راست") {
+          this.getRowItems(pstructure.items);
+        }
       }
 
       this.data.managernotes = this.tinfoService.getManagerNote(bootstrapData.managernotes);
@@ -184,6 +186,10 @@ export class SessionService {
 
   getRowItems(items: Array<any>): Array<string> {
     let ret: Array<string> = [];
+    const appItems = ["ليست گروهها", "اخبار قرآنی", "اخبار سازمان سنجش", "پژوهشهای دانش آموزی", "اخبار پزشکي و سلامت",
+      "اخبار تغذيه و آشپزی", "اخبار هنري", "اخبار دنياي فن آوري", "اخبار ورزشي", "نقشه سايت", "نمايش اوقات شرعي", "لطيفه روز",
+      "ضرب المثل روز", "حديث روز", "آيه روز", "جدول ليگ برتر", "سخن مدير", "جمله موفقيت", "وضعيت آب و هوا"
+    ];
     try {
       for (let i = 0; i < items.length; i++) {
         let addItem: boolean = true;
@@ -205,53 +211,72 @@ export class SessionService {
         }  else if (str === "تبريک تولد") {
           addItem = (this.data.bdates.length > 0);
         } else if (str === "تبليغات") {
-          addItem = (!this.data.app && this.data.advs.length > 0);
+          addItem = (this.data.advs.length > 0);
         }  else if (str === "ليست گروهها") {
           addItem = (this.data.groups.length > 0);
-        } else if (!this.data.app && str === "اخبار قرآنی") {
-          addItem = (!this.data.app && this.data.quranNews.length > 0);
-        } else if (!this.data.app && str === "اخبار آموزش پرورش") {
-          addItem = (!this.data.app && this.data.eduNews.length > 0);
+        } else if (str === "اخبار قرآنی") {
+          addItem = (this.data.quranNews.length > 0);
+        } else if (str === "اخبار آموزش پرورش") {
+          addItem = (this.data.eduNews.length > 0);
         } else if (str === "اخبار سازمان سنجش") {
-          addItem = (!this.data.app && this.data.sanjeshNews.length > 0);
+          addItem = (this.data.sanjeshNews.length > 0);
         } else if (str === "پژوهشهای دانش آموزی") {
-          addItem = (!this.data.app && this.data.sresearchNews.length > 0);
+          addItem = (this.data.sresearchNews.length > 0);
         } else if (str === "اخبار کودک و نوجوان") {
-          addItem = (!this.data.app && this.data.tebyaanKidNews.length > 0);
+          addItem = (this.data.tebyaanKidNews.length > 0);
         } else if (str === "اخبار پزشکي و سلامت") {
-          addItem = (!this.data.app && this.data.healthNews.length > 0);
+          addItem = (this.data.healthNews.length > 0);
         } else if (str === "اخبار تغذيه و آشپزی") {
-          addItem = (!this.data.app && this.data.foodNews.length > 0);
+          addItem = (this.data.foodNews.length > 0);
         } else if (str === "اخبار هنري") {
-          addItem = (!this.data.app && this.data.artNews.length > 0);
+          addItem = (this.data.artNews.length > 0);
         } else if (str === "اخبار دنياي فن آوري") {
-          addItem = (!this.data.app && this.data.itNews.length > 0);
+          addItem = (this.data.itNews.length > 0);
         } else if (str === "اخبار ورزشي") {
-          addItem = (!this.data.app && this.data.sportNews.length > 0);
+          addItem = (this.data.sportNews.length > 0);
         } else if (str === "نقشه سايت") {
           addItem = (this.data.contactInfo.hasGeoInfo);
-        } else if (str === "اوقات شرعي") {
-          addItem = (!this.data.app && this.data.contactInfo.hasGeoInfo);
+        } else if (str === "نمايش اوقات شرعي") {
+          addItem = (this.data.contactInfo.hasGeoInfo);
+        } else if (str === "وضعيت آب و هوا") {
+          addItem = (this.data.contactInfo.hasGeoInfo);
         } else if (str === "عبارت بسم الله الرحمن الرحيم") {
-          addItem = !this.data.app; 
+          addItem = true; 
         } else if (str === "عبارت به نام خدا") {
-          addItem = !this.data.app; 
+          addItem = true; 
         } else if (str === "عبارت صلوات") {
-          addItem = !this.data.app; 
+          addItem = true; 
         } else if (str === "لينک صفحه پيش ثبت نام") {
-          addItem = !this.data.app; 
+          addItem = true; 
         } else if (str === "لينک صفحه آلبوم") {
-          addItem = !this.data.app; 
+          addItem = true; 
         } else if (str === "لينک صفحه دستاوردها") {
-          addItem = !this.data.app; 
+          addItem = true; 
         } else if (str === "لينک صفحه پيش ثبت نام") {
-          addItem = !this.data.app; 
+          addItem = true; 
         } else if (str === "لينک صفحه تماس با ما") {
-          addItem = !this.data.app; 
+          addItem = true; 
+        } else if (str === "لطيفه روز") {
+          addItem = true; 
+        } else if (str === "ضرب المثل روز") {
+          addItem = true; 
+        } else if (str === "حديث روز") {
+          addItem = true; 
+        } else if (str === "آيه روز") {
+          addItem = true; 
+        } else if (str === "جدول ليگ برتر") {
+          addItem = true; 
+        } else if (str === "سخن مدير") {
+          addItem = true; 
+        } else if (str === "جمله موفقيت") {
+          addItem = true; 
         }
         
         if (addItem) {
           ret.push(str);
+          if (appItems.indexOf(str) >= 0) {
+            this.data.appItems.push(str);
+          }
         }
       }
     } catch(ex) {
@@ -276,8 +301,47 @@ export class SessionService {
       this.data.config.courses = bootstrapData.egroups.split(';').filter(function (v) { return v !== '' });
       this.data.config.finance.terminalInfos = this.utilService.clone(tinfo.pagedata.config.terminalInfos);
       this.data.config.food.foodSetting = JSON.parse(tinfo.pagedata.config.foodSetting);
+      this.setAppMenuItems(tinfo.pagedata.config);
     } catch(ex) {
       console.log((ex as Error).message);     
+    }
+  }
+
+  setAppMenuItems(config: any) {
+    this.data.config.menu = parseInt(config.menu);
+    this.data.config.smenu = parseInt(config.smenu);
+    if ((this.data.config.menu & 4096) === 4096) {
+      this.data.appItems.push("آلبوم");
+    }
+    if ((this.data.config.smenu & 1) === 1) {
+      this.data.appItems.push("پيامها");
+    }
+    if ((this.data.config.smenu & 2) === 2) {
+      this.data.appItems.push("گزارش ماهانه");
+    }
+    if ((this.data.config.smenu & 4) === 4) {
+      this.data.appItems.push("گزارش دوره ای");
+    }
+    if ((this.data.config.smenu & 8) === 8) {
+      this.data.appItems.push("گزارش توصيفی ماهانه");
+    }
+    if ((this.data.config.smenu & 16) === 16) {
+      this.data.appItems.push("گزارش توصيفی دوره ای");
+    }
+    if ((this.data.config.smenu & 32) === 32) {
+      this.data.appItems.push("گزارش انضباطی");
+    }
+    if ((this.data.config.smenu & 128) === 128) {
+      this.data.appItems.push("آزمون چندگزينه ای");
+    }
+    if ((this.data.config.smenu & 32768) === 32768) {
+      this.data.appItems.push("آزمون تشريحی");
+    }
+    if ((this.data.config.smenu & 2048) === 2048) {
+      this.data.appItems.push("گزارش تکاليف");
+    }
+    if ((this.data.config.smenu & 16384) === 16384) {
+      this.data.appItems.push("نظرسنجی");
     }
   }
 
