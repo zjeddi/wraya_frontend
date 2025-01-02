@@ -1,18 +1,20 @@
 import { SessionService } from './../../services/session.service';
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NewsItem } from '../../models/news/news-item.model';
 import { ConstantService } from '../../services/constant.service';
 import { RouterLink } from '@angular/router';
+import { DeviceService } from '../../services/device.service';
 
 @Component({
     selector: 'app-front-page-news',
     imports: [CommonModule, RouterLink],
     templateUrl: './front-page-news.component.html',
-    styles: ``
+    styleUrl: './front-page-news.component.less'
 })
-export class FrontPageNewsComponent {
+export class FrontPageNewsComponent implements OnInit {
   constructor(private constantService: ConstantService,
+    private devicdService: DeviceService,
     public sessionService: SessionService
   ) {};
 
@@ -20,6 +22,13 @@ export class FrontPageNewsComponent {
   @Input() news: Array<NewsItem> = [];
   @Input() count: number = 0;
   @Input() tid: string = "";
+  app: boolean = false;
+  screenMode: string = "";
+
+  ngOnInit() {
+    this.app = this.sessionService.data.app;
+    this.screenMode = this.devicdService.screenMode;
+  }
 
   getNewsLink() {
     if (this.tid) {

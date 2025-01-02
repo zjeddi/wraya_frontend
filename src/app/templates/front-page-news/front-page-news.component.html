@@ -1,14 +1,14 @@
 @if (news.length > 0) {
-    <div class="NewsBox">
+    <div [class.NewsBox]="screenMode !== 'xs'" [class.container]="screenMode === 'xs'">
         @for (item of news; track $index) {
             @if ($index < count) {
-                <div class="card">
-                    <div class="LogoDiv">
+                <div [class.card]="screenMode !== 'xs'"  [class.row]="screenMode === 'xs'">
+                    <div [class.LogoDiv]="screenMode !== 'xs'" [class.col-md-auto]="screenMode === 'xs'">
                         <a [routerLink]="item.link" hreflang="fa-ir">
                             <img [src]="item.img" alt="لوگوی مطلب" />
                         </a>
                     </div>
-                    <div class="card-body">
+                    <div [class.card-body]="screenMode !== 'xs'" [class.col]="screenMode === 'xs'">
                         <h4 class="card-title">
                             <a [routerLink]="item.link" hreflang="fa-ir">{{item.title}}</a>
                         </h4>

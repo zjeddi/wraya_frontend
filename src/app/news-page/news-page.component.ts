@@ -8,11 +8,12 @@ import { UtilService } from '../services/util.service';
 import { PaginationData } from '../models/pagination-data.model';
 import { RouterLink } from '@angular/router';
 import { SessionService } from '../services/session.service';
+import { DeviceService } from '../services/device.service';
 
 @Component({
     selector: 'app-news-page',
     templateUrl: './news-page.component.html',
-    styles: ``,
+    styleUrl: './news-page.component.less',
     imports: [CommonModule, NoItemFoundComponent, PaginationComponent, RouterLink]
 })
 export class NewsPageComponent implements OnChanges, AfterViewInit {
@@ -23,11 +24,17 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
   itemsreceived: boolean = false;
   paging: PaginationData = new PaginationData();
   contents: Array<any> = [];
+  screenMode: string = "";
 
   constructor(private webService: WebService, 
+    private devicdService: DeviceService,
     private dateService: DateService,
     private utilService: UtilService,
     private sessionService: SessionService) { }
+
+  ngOnInit() {  
+    this.screenMode = this.devicdService.screenMode;
+  }
 
   async ngOnChanges() {
     let isGroup = false;

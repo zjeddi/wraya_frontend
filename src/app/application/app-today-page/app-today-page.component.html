@@ -23,7 +23,7 @@
 </div>
 <div class="AppTodayContent">
     <div *ngIf="today">
-        <p class="TodayDate">{{data.date.today.detailedFormat}}</p>
+        <div class="TodayDate">{{data.date.today.detailedFormat}}</div>
         @if (data.calendarItems.length > 0) {
         <div style="margin: 10px auto">
             @for (item of data.calendarItems; track $index) {
@@ -36,12 +36,11 @@
             <app-htm-box [context]="data.managernotes"></app-htm-box>
             <div class="groupsRowSeperator"></div>
         </div>
-        <fieldset class="PrayBox" *ngIf="showPray">
+        <fieldset class="PrayBox" [class.float-start]="showPray && showWeather" *ngIf="showPray">
             <legend>اوقات شرعي</legend>
             <app-pray-box [pray]="data.pray"></app-pray-box>
         </fieldset>
-        <hr/>
-        <fieldset class="WeatherBox" *ngIf="showWeather">
+        <fieldset class="WeatherBox" [class.float-end]="showPray && showWeather" *ngIf="showWeather">
             <legend>وضعيت آب و هوا</legend>
             <app-weather-box [weather]="data.weather"></app-weather-box>
         </fieldset>
