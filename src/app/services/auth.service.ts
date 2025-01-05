@@ -8,6 +8,7 @@ import { SessionService } from './session.service';
 import { HttpClient } from '@angular/common/http';
 import { timeout } from 'rxjs';
 import { lastValueFrom } from 'rxjs';
+import { Counter } from '../models/counter.model';
 
 @Injectable({
   providedIn: 'root'
@@ -78,6 +79,28 @@ export class AuthService {
     }
   
     return false;
+  }
+
+  loadCounters(countersObj: any) {
+    let messages: Counter = countersObj.messages;
+    let exams: Counter = countersObj.exams;
+    let dexams: Counter = countersObj.dexams;
+    let homeworks: Counter = countersObj.homeworks;
+    let votes: Counter = countersObj.votes;
+    let karbargs: Counter = countersObj.karbargs;
+    let yreports: Counter = countersObj.yreports;
+    let mreports: Counter = countersObj.mreports;
+    let mtreports: Counter = countersObj.mtreports;
+    let preports: Counter = countersObj.preports;
+    let ptreports: Counter = countersObj.ptreports;
+    let dreports: Counter = countersObj.dreports;
+    let pdreports: Counter = countersObj.pdreports;
+    let noexercises: Counter = countersObj.noexercises;
+    let absences: Counter = countersObj.absences;
+    let latenesses: Counter = countersObj.latenesses;
+    let applauses: Counter = countersObj.applauses;
+    let diciplinaris: Counter = countersObj.diciplinaris;
+    let outests: Counter = countersObj.outests;
   }
 
   logout() {

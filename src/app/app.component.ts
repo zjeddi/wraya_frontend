@@ -78,7 +78,10 @@ export class AppComponent implements OnInit {
       let uinfo = params["uinfo"].split(';');
 
       if (wt) {
-        this.sessionService.data.app = true;
+        let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
+        themeLink.href = this.constantService.urls.themeUri + "Theme1000/FStyle_Mobile_v2.css";
+        this.maxHeight = (this.devicdService.screenHeight - 70).toString() + "px";
+
         this.authService.authenticated = true;
         this.authService.user.token = wt;
         this.authService.user.uname = uinfo[0];
@@ -90,13 +93,8 @@ export class AppComponent implements OnInit {
         this.authService.user.sclass = uinfo[6];
         this.authService.user.control = parseInt(uinfo[7]);
         const ncounters = parseInt(uinfo[8]);
-        this.sessionService.loadNotification(ncounters);
-
+        this.sessionService.loadAppData(ncounters);
         this.cacheService.setAuthData(this.authService.user);
-
-        this.maxHeight = (this.devicdService.screenHeight - 70).toString() + "px";
-        let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
-        themeLink.href = this.constantService.urls.themeUri + "Theme1000/FStyle_Mobile_v2.css";
       }
     });
 
@@ -114,36 +112,6 @@ export class AppComponent implements OnInit {
   }
 
   private updateHeaderTags(bootstrapData: BootstrapData) {
-    /*try {
-      let dmetas: Array<string> = this.securityService.decode_b64(bootstrapData.contact.meta).split('|');
-      for (let i = 0; i < dmetas.length; i++) {
-        let dmeta = dmetas[i];
-        if (dmeta) {
-          const mtname = dmetas[i].split('=')[0].trim();
-          const mtcontent = dmetas[i].split('=')[1].trim();
-          this.seoService.updateTag(mtname, mtcontent);
-        }
-      }
-    } catch {
-    }
-
-    if (bootstrapData.contact.description) {
-      this.seoService.updateTag("description", bootstrapData.contact.description);
-    }
-    if (bootstrapData.contact.keywords) {
-      this.seoService.updateTag("keywords", bootstrapData.contact.keywords);
-    }
-    this.seoService.updateTitle(bootstrapData.title);
-
-    if (bootstrapData.contact.css) {
-      try {
-        const css = this.securityService.decode_b64(bootstrapData.contact.css);
-        this.seoService.updatecss(css);
-      }
-      catch {
-      }
-    }*/
-  
     let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
     if (this.devicdService.deviceType === DeviceType.MOBILE) {
       themeLink.href = this.constantService.urls.themeUri + "Theme" + this.bootstrapData.theme + "/FStyle_Mobile_v2.css";

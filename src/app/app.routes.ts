@@ -45,11 +45,9 @@ export const routes: Routes = [
         component: ContactPageComponent 
     }, {
         path: "content/:id",
-        title: "مشاهده مطلب", 
         component: ContentPageComponent 
     }, {
         path: "news/:type/:page",
-        title: "خبر", 
         component: NewsPageComponent 
     }, {
         path: "reg",
@@ -104,7 +102,7 @@ export const routes: Routes = [
         component: ReportPageComponent
     }, {
         path: "discipline/:type",
-        title: "گزارش انظباطی", 
+        title: "گزارش انضباطی", 
         component: DisciplinePageComponent
     }, {
         path: "calendar",
@@ -128,11 +126,9 @@ export const routes: Routes = [
         component: FinancePageComponent
     }, {
         path: "group/:tid",
-        title: "صفحه گروه", 
         component: GroupPageComponent
     }, {
         path: "group/about/:tid",
-        title: "درباره صفحه گروه", 
         component: GroupAboutPageComponent
     }, {
         path: "group/contact/:tid",
@@ -140,15 +136,12 @@ export const routes: Routes = [
         component: ContactPageComponent
     }, {
         path: "group/content/:tid/:id",
-        title: "مطلب گروه", 
         component: ContentPageComponent
     }, {
         path: "group/news/:tid/:tindex/:type/:page",
-        title: "اخبار گروه", 
         component: NewsPageComponent
     }, {
         path: "group/links/:tid/:tindex/:group/:page",
-        title: "لينکهای گروه", 
         component: GroupLinksPageComponent
     }, {
         path: "group/album/:tid/:tindex/:group/:page",
@@ -156,7 +149,6 @@ export const routes: Routes = [
         component: GroupAlbumPageComponent
     }, {
         path: "frame/:type/:op/:id/:height",
-        title: "فرمساز", 
         component: FramePageComponent
     }, {
         path: "app/menu",

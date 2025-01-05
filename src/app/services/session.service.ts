@@ -66,13 +66,14 @@ export class SessionService {
       window.scrollTo(0,1);
   }
 
-  loadNotification(counters: number) {
+  loadAppData(ncounters: number) {
+    this.data.app = true;
     let notifications = this.cacheService.getNotificationData();
     if (notifications)
     {
       this.data.notifications.copy(notifications); 
     }
-    this.data.notifications.load(counters);
+    this.data.notifications.load(ncounters);
     this.cacheService.setNotificationData(this.data.notifications);
   }
 
@@ -87,8 +88,7 @@ export class SessionService {
     this.setExternalData(tinfo);
     this.data.islides = this.setSlides(bootstrapData, "islides");
     this.data.dimages = this.setSlides(bootstrapData, "dimages");
-    this.utilService.copySelectedElements(bootstrapData, this.data, 
-      ["sideitems", "theme", "title", "ftitle", "mapLinks"]);
+    this.utilService.copySelectedElements(bootstrapData, this.data, ["sideitems", "theme", "title", "ftitle", "mapLinks"]);
     this.data.menus = bootstrapData.menus;
     this.data.htm = bootstrapData.htm;
     this.data.date = this.tinfoService.getDates(tinfo);
@@ -113,7 +113,6 @@ export class SessionService {
     this.setMapLinks(bootstrapData.maplinks);
     this.setItems(tinfo, bootstrapData, deviceType);
 
-    /**this.cacheService.setBoostrapData(this.datjappdataa);**/
     this.data.loaded = true;
   }
 
