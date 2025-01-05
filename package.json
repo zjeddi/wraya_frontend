@@ -28,6 +28,7 @@
     "ng-gallery": "^12.0.0-beta.4",
     "ngx-device-detector": "^7.0.0",
     "ngx-image-compress": "^18.1.5",
+    "ngx-persian": "^2.0.1",
     "rxjs": "~7.8.0",
     "signature_pad": "^5.0.4",
     "tslib": "^2.3.0",

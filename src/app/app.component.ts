@@ -88,6 +88,10 @@ export class AppComponent implements OnInit {
         this.authService.user.scourse = uinfo[4];
         this.authService.user.ssemester = uinfo[5];
         this.authService.user.sclass = uinfo[6];
+        this.authService.user.control = parseInt(uinfo[7]);
+        const ncounters = parseInt(uinfo[8]);
+        this.sessionService.loadNotification(ncounters);
+
         this.cacheService.setAuthData(this.authService.user);
 
         this.maxHeight = (this.devicdService.screenHeight - 70).toString() + "px";

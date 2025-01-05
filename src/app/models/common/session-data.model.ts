@@ -1,3 +1,4 @@
+import { UserNotifications } from './user-notifications.model';
 import { AdvItem } from "../adv-item.model";
 import { Ayeh } from "../ayeh.model";
 import { BirthDate } from "../birth-date.model";
@@ -30,6 +31,7 @@ import { RegisterationData } from '../bootstrap/registeration-data.model';
 export class SessionData {
     app: boolean = false;
     appItems: Array<string> = [];
+    notifications: UserNotifications = new UserNotifications(); 
     htm: string = "";
     loaded: boolean = false;
     counter: Counter = new Counter();

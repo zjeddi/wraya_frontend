@@ -8,6 +8,7 @@ import { UtilService } from '../services/util.service';
 import { FormsModule, NgForm } from '@angular/forms';
 import { AllowInputDirective } from '../services/directives/allow-input.directive';
 
+
 @Component({
     selector: 'app-contact-page',
     templateUrl: './contact-page.component.html',

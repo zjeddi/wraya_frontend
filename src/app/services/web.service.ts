@@ -1,3 +1,4 @@
+import { PersianNumberService } from 'ngx-persian';
 import { ConstantService } from './constant.service';
 import { DeviceService } from './device.service';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
@@ -18,6 +19,7 @@ import { RegisterApplication } from '../models/application/register-application.
 })
 export class WebService {
   constructor(@Inject(DOCUMENT) private document: Document, 
+    private persianNumberService: PersianNumberService,
     private httpClient: HttpClient, 
     private authService: AuthService,
     private constantService: ConstantService,
@@ -265,7 +267,7 @@ export class WebService {
     let formData = new FormData();
     formData.append("name", name);
     formData.append("email", email);
-    formData.append("mobile", mobile);
+    formData.append("mobile", this.persianNumberService.toEnglish(mobile));
     formData.append("sid", "");
     formData.append("receiver", "Manager");
     formData.append("message", message);
@@ -379,7 +381,11 @@ export class WebService {
     let formData = new FormData();
     const entries = Object.entries(japp);
     entries.forEach(([key, value]) => {
-      formData.append(key, value);
+      if (key === "bdate") {
+        formData.append(key, this.persianNumberService.toEnglish(value));
+      } else {
+        formData.append(key, value);
+      }
     });
       
     return this.postData("JobApplication", "JAppSetting", setting.toString(), "", "", formData);
@@ -389,7 +395,11 @@ export class WebService {
     let formData = new FormData();
     const entries = Object.entries(reg);
     entries.forEach(([key, value]) => {
-      formData.append(key, value);
+      if (key === "bdate" || key === "fbdate" || key === "fbdate" || key === "regdate") {
+        formData.append(key, this.persianNumberService.toEnglish(value));
+      } else {
+        formData.append(key, value);
+      }
     });
       
     for (let i = 0; i < reg.grades.length; i++) {
@@ -401,7 +411,7 @@ export class WebService {
 
   async changePass(oldPass: string, newPass: string) {
     let formData = new FormData();
-    formData.append("prm1", oldPass);
+    formData.append("prm1", this.persianNumberService.toEnglish(oldPass));
     formData.append("prm2", newPass);
     return this.postData("ChangePass", "", "", "", "", formData);
   }

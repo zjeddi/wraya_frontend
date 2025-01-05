@@ -1,17 +1,30 @@
 <div class="AppFooterMenu">
     @if (menu) {
-        <bi name="house" (click)="menuClick()"></bi>
+        <div>
+            <bi name="house" (click)="menuClick()"></bi>
+        </div>
     }
     @if (today) {
-        <bi name="calendar-check" (click)="todayClick()"></bi>
+        <div>
+            <bi name="calendar-check" (click)="todayClick()"></bi>
+            <span class="Notification" *ngIf="sessionService.data.notifications.today"></span>
+        </div>
     }
     @if (news) {
-        <bi name="newspaper" (click)="newsClick()"></bi>
+        <div>
+            <bi name="newspaper" (click)="newsClick()"></bi>
+            <span class="Notification" *ngIf="sessionService.data.notifications.news"></span>
+        </div>
     }
     @if (album) {
-        <bi name="images" (click)="albumClick()"></bi>
+        <div>
+            <bi name="images" (click)="albumClick()"></bi>
+            <span class="Notification" *ngIf="sessionService.data.notifications.album"></span>
+        </div>
     }
     @if (contact) {
-        <bi name="chat-text" (click)="contactClick()"></bi>
+        <div>
+            <bi name="chat-text" (click)="contactClick()"></bi>
+        </div>
     }
 </div>

@@ -1,3 +1,4 @@
+import { CacheService } from './cache.service';
 import { BootstrapData } from './../models/bootstrap/bootstrap-data.model';
 import { DeviceType } from './../models/enums/DeviceType';
 import { UtilService } from './util.service';
@@ -18,7 +19,8 @@ export class SessionService {
   mapLinks: MapLinks = new MapLinks();
 
   constructor(private utilService: UtilService, 
-    private ItemService: ItemService,
+    private itemService: ItemService,
+    private cacheService: CacheService,
     private externalItemService: ExternalItemService,
     private tinfoService: TinfoService) { }
 
@@ -63,7 +65,22 @@ export class SessionService {
 
       window.scrollTo(0,1);
   }
-  
+
+  loadNotification(counters: number) {
+    let notifications = this.cacheService.getNotificationData();
+    if (notifications)
+    {
+      this.data.notifications.copy(notifications); 
+    }
+    this.data.notifications.load(counters);
+    this.cacheService.setNotificationData(this.data.notifications);
+  }
+
+  resetNotification(item: string) {
+    this.data.notifications.reset(item);
+    this.cacheService.setNotificationData(this.data.notifications);
+  }
+
   loadData(bootstrapData: BootstrapData, deviceType: DeviceType) {
     const tinfo: any = JSON.parse(bootstrapData.tinfo);
     this.setConfig(bootstrapData, tinfo);
@@ -146,13 +163,13 @@ export class SessionService {
 
       for (let i = 0; i < this.data.litems.length; i++) {
         if (this.data.litems[i]) {
-          this.ItemService.processSideItem(this.data.litems[i], this);
+          this.itemService.processSideItem(this.data.litems[i], this);
         } else {
           this.data.litems[i]
         }
       }
       for (let i = 0; i < this.data.ritems.length; i++) {
-        this.ItemService.processSideItem(this.data.ritems[i], this);
+        this.itemService.processSideItem(this.data.ritems[i], this);
       }
 
       let pstructures = tinfo.pagedata.pagestructure;

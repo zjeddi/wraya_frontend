@@ -67,7 +67,7 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
       if ((((this.setting & 16) === 16) || ((this.setting & 32) === 32)) && !this.reg.fmobile && !this.reg.mmobile) {
         this.utilService.modalAlert("لطفا شماره همراه پدر يا مادر را وارد کنيد تا کد رهگيری به شما پيامک شود.", "warning", false);
       } else {
-        if (this.sig) {
+          if (this.sig) {
           this.reg.signature = this.sig.toDataURL();
         }
         this.reg.image = this.imgResultAfterCompression;

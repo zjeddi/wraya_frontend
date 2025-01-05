@@ -3,10 +3,11 @@ import { SessionService } from '../../../services/session.service';
 import { IconsModule } from './../../icons/icons.module';
 import { Router } from '@angular/router';
 import { ConstantService } from '../../../services/constant.service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-footer-menu',
-  imports: [IconsModule],
+  imports: [IconsModule, CommonModule],
   templateUrl: './footer-menu.component.html',
   styleUrl: './footer-menu.component.less'
 })
@@ -19,7 +20,7 @@ export class FooterMenuComponent implements OnInit {
 
   constructor(private router: Router, 
     private constantService: ConstantService,
-    private sessionService: SessionService) { }
+    public sessionService: SessionService) { }
 
   ngOnInit() {
     this.album = (this.sessionService.data.appItems.indexOf("آلبوم") >= 0);
@@ -32,14 +33,17 @@ export class FooterMenuComponent implements OnInit {
 
   todayClick() {
     this.router.navigate(['app/today']);
+    this.sessionService.resetNotification("today");
   }
 
   newsClick() {
     this.router.navigate([this.constantService.links.fpNewsLink]);
+    this.sessionService.resetNotification("news");
   }
 
   albumClick() {
     this.router.navigate(['album/0']);
+    this.sessionService.resetNotification("album");
   }
 
   contactClick() {
