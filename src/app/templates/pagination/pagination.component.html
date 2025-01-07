@@ -2,25 +2,25 @@
     <div class="Pagination">
         <div>
             <a title="First page" [routerLink]="info.firstPage" *ngIf="(info.prev >= 0)">
-                <bi name="skip-backward"></bi>
+                <bi name="skip-backward-fill"></bi>
             </a>
             <bi *ngIf="(info.prev < 0)" name="skip-backward"></bi>
         </div>
         <div>
             <a title="Previous page" [routerLink]="info.prevPage" *ngIf="(info.prev >= 0)">
-                <bi name="skip-start"></bi>
+                <bi name="skip-start-fill"></bi>
             </a>
             <bi *ngIf="(info.prev < 0)" name="skip-start"></bi>
         </div>
         <div>
             <a title="Next page" [routerLink]="info.nextPage" *ngIf="(info.next < info.count)">
-                <bi name="skip-end"></bi>
+                <bi name="skip-end-fill"></bi>
             </a>
             <bi *ngIf="(info.next >= info.count)" name="skip-end"></bi>
         </div>
         <div *ngIf="info.count != 100000000">
             <a title="Last page" [routerLink]="info.lastPage" *ngIf="(info.next < info.count)">
-                <bi name="skip-forward"></bi>
+                <bi name="skip-forward-fill"></bi>
             </a>
             <bi *ngIf="(info.next >= info.count)" name="skip-forward"></bi>
         </div>

@@ -1,6 +1,14 @@
 @if (this.sessionService.data.loaded) {
     @if (sessionService.data.app) {
         <div class="AppPage">
+            <div class="HeaderLogo">
+                <app-title-bar class="float-start"></app-title-bar>
+                @if (sessionService.data.appFirstpage) {
+                    <app-profile-bar class="float-end"></app-profile-bar>
+                } @else {
+                    <app-bak-bar class="float-end"></app-bak-bar>
+                }
+            </div>
             <div class="Container" [style.max-height]="maxHeight">
                 <div *ngIf="spinnerService.visibility | async" class="Spinner">
                     <div class="SpinnerLoading"></div>

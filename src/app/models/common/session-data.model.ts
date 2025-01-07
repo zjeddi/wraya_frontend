@@ -30,6 +30,7 @@ import { RegisterationData } from '../bootstrap/registeration-data.model';
 
 export class SessionData {
     app: boolean = false;
+    appFirstpage: boolean = false;
     appItems: Array<string> = [];
     notifications: UserNotifications = new UserNotifications(); 
     htm: string = "";

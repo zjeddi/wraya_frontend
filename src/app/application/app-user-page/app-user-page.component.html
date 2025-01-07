@@ -1,0 +1,13 @@
+<div class="UserProfile">
+    <div class="UserTitle">
+        {{user.name}} {{user.family}}
+    </div>
+    <hr/>
+    <div class="UserInfo">
+        {{user.scourse}}<br />
+        پايه: {{user.ssemester}}<br />
+        کلاس: {{user.sclass}}
+    </div>
+    <hr/>
+    <button (click)="changePass()" class="btn btn-warning">تغيير گذرواژه</button>
+</div>

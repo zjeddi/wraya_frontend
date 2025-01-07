@@ -1,3 +1,4 @@
+import { SecurityService } from './services/security.service';
 import { UtilService } from './services/util.service';
 import { SocialLinks } from './models/social-links.model';
 import { SessionService } from './services/session.service';
@@ -5,7 +6,7 @@ import { ConstantService } from './services/constant.service';
 import { BootstrapData } from './models/bootstrap/bootstrap-data.model';
 import { Component, HostBinding, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
+import { ActivatedRoute, NavigationStart, Router, RouterOutlet } from '@angular/router';
 import { WebService } from './services/web.service';
 import { DeviceService } from './services/device.service';
 import { RowItemsComponent } from "./templates/row-items/row-items.component";
@@ -22,12 +23,15 @@ import { environment } from '../environments/environment';
 import { SideItem } from './models/bootstrap/side-item.model';
 import { SocialLinksComponent } from "./templates/social-links/social-links.component";
 import { FooterMenuComponent } from "./templates/application/footer-menu/footer-menu.component";
+import { TitleBarComponent } from "./templates/application/title-bar/title-bar.component";
+import { BakBarComponent } from "./templates/application/bak-bar/bak-bar.component";
+import { ProfileBarComponent } from "./templates/application/profile-bar/profile-bar.component";
 
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrl: './app.component.less',
-    imports: [CommonModule, FormsModule, RouterOutlet, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent, SocialLinksComponent, FooterMenuComponent]
+    imports: [CommonModule, FormsModule, RouterOutlet, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent, SocialLinksComponent, FooterMenuComponent, TitleBarComponent, BakBarComponent, ProfileBarComponent]
 })
 export class AppComponent implements OnInit {
   @HostBinding('attr.app-version') appVersionAttr = environment.appVersion;
@@ -51,10 +55,17 @@ export class AppComponent implements OnInit {
     private authService: AuthService, 
     private cacheService: CacheService, 
     private devicdService: DeviceService,
+    private securityService: SecurityService,
     private webService: WebService,
     private constantService: ConstantService,
     private utilService: UtilService,
-    public sessionService: SessionService) {}
+    public sessionService: SessionService) {
+      this.router.events.forEach((event) => {
+        if(event instanceof NavigationStart) {
+          this.sessionService.data.appFirstpage = (event.url.endsWith("app/menu"));
+        }
+      });
+    }
 
   async ngOnInit() {  
     this.devicdService.setDimensions();
@@ -67,36 +78,25 @@ export class AppComponent implements OnInit {
           window.location.href = this.bootstrapData.redirectUrl;
         } else {
           this.sessionService.loadData(this.bootstrapData, this.devicdService.deviceType);
-          this.updateHeaderTags(this.bootstrapData);
+          this.updateHeaderTags();
 
           this.setRowItemsData();
         }
     }
 
+    //Check for app data
     this.route.queryParams.subscribe(params => {
-      let wt = params["wt"];
-      let uinfo = params["uinfo"].split(';');
+      let uinfo = params["uinfo"];
 
-      if (wt) {
+      if (uinfo) {
         let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
         themeLink.href = this.constantService.urls.themeUri + "Theme1000/FStyle_Mobile_v2.css";
         this.maxHeight = (this.devicdService.screenHeight - 70).toString() + "px";
 
-        this.authService.authenticated = true;
-        this.authService.user.token = wt;
-        this.authService.user.uname = uinfo[0];
-        this.authService.user.name = uinfo[1];
-        this.authService.user.family = uinfo[2];
-        this.authService.user.ncode = uinfo[3];
-        this.authService.user.scourse = uinfo[4];
-        this.authService.user.ssemester = uinfo[5];
-        this.authService.user.sclass = uinfo[6];
-        this.authService.user.control = parseInt(uinfo[7]);
-        const ncounters = parseInt(uinfo[8]);
-        this.sessionService.loadAppData(ncounters);
-        this.cacheService.setAuthData(this.authService.user);
+        this.authService.loadUser(uinfo);
       }
     });
+    //Check for app data
 
     this.loadCacheData(); 
   }
@@ -111,7 +111,7 @@ export class AppComponent implements OnInit {
     this.socialLinks = this.utilService.clone(this.sessionService.data.socialLinks);
   }
 
-  private updateHeaderTags(bootstrapData: BootstrapData) {
+  private updateHeaderTags() {
     let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
     if (this.devicdService.deviceType === DeviceType.MOBILE) {
       themeLink.href = this.constantService.urls.themeUri + "Theme" + this.bootstrapData.theme + "/FStyle_Mobile_v2.css";

@@ -26,7 +26,7 @@ export class LoginBarComponent {
   
   constructor(public authService: AuthService,
     private constantService: ConstantService,
-    private utilService: UtilService
+    private utilService: UtilService,
   ) { }
 
   logout() {

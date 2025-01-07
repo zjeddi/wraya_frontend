@@ -11,7 +11,7 @@ import { KarbargPageComponent } from './karbarg-page/karbarg-page.component';
 import { NoexercisePageComponent } from './noexercise-page/noexercise-page.component';
 import { MessagesPageComponent } from './messages-page/messages-page.component';
 import { DisciplinePageComponent } from './discipline-page/discipline-page.component';
-import { ReportPageComponent } from './report-page/report-page.component';
+import { ReportsPageComponent } from './reports-page/reports-page.component';
 import { CalendarPageComponent } from './calendar-page/calendar-page.component';
 import { JappPageComponent } from './japp-page/japp-page.component';
 import { FoodReservePageComponent } from './food-reserve-page/food-reserve-page.component';
@@ -32,6 +32,7 @@ import { AppMenuPageComponent } from './application/app-menu-page/app-menu-page.
 import { AppTodayPageComponent } from './application/app-today-page/app-today-page.component';
 import { AppGroupsPageComponent } from './application/app-groups-page/app-groups-page.component';
 import { AppContactPageComponent } from './application/app-contact-page/app-contact-page.component';
+import { AppUserPageComponent } from './application/app-user-page/app-user-page.component';
 
 export const routes: Routes = [
     {
@@ -99,7 +100,7 @@ export const routes: Routes = [
     }, {
         path: "reports/:type",
         title: "گزارشهای درسی", 
-        component: ReportPageComponent
+        component: ReportsPageComponent
     }, {
         path: "discipline/:type",
         title: "گزارش انضباطی", 
@@ -162,6 +163,9 @@ export const routes: Routes = [
     }, {
         path: "app/contact",
         component: AppContactPageComponent
+    }, {
+        path: "app/user",
+        component: AppUserPageComponent
     }, { 
         path: '**', 
         component: FrontPageComponent

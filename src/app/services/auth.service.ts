@@ -64,12 +64,7 @@ export class AuthService {
               this.user.img = "data:image/jpeg;base64," + this.user.img;
           }
 
-          const tk = this.sessionService.data.config.id + ";" + this.user.uname + ";" + this.user.type + ";" + this.securityService.encode_b64(this.user.scourse) + ";" + this.user.ssemester + ";" + this.user.sclass + ";" + this.user.ncode;
-          this.user.token = this.securityService.encrypt(tk);
-
-          if (this.user.token.length < (tk.length * 4)) {
-              this.user.token = this.securityService.encrypt(tk);
-          }
+          this.setToken();
 
           this.menuService.setMenuDisablitySettings(this.user.control);
 
@@ -79,6 +74,36 @@ export class AuthService {
     }
   
     return false;
+  }
+
+  setToken() {
+    const tk = this.sessionService.data.config.id + ";" + this.user.uname + ";" + this.user.type + ";" + this.securityService.encode_b64(this.user.scourse) + ";" + this.user.ssemester + ";" + this.user.sclass + ";" + this.user.ncode;
+    this.user.token = this.securityService.encrypt(tk);
+    if (this.user.token.length < (tk.length * 4)) {
+      this.user.token = this.securityService.encrypt(tk);
+    }
+  }
+
+  loadUser(userInfo: string) {
+    userInfo = userInfo.replace("_", "/").replace("-", "+");
+    let uinfo = this.securityService.decode_b64(userInfo).split(';');
+
+    this.authenticated = true;
+    this.sessionService.data.config.id = parseInt(uinfo[0]);
+    this.user.uname = uinfo[1];
+    this.user.pass = uinfo[2];
+    this.user.name = uinfo[3];
+    this.user.family = uinfo[4];
+    this.user.ncode = uinfo[5];
+    this.user.scourse = uinfo[6];
+    this.user.ssemester = uinfo[7];
+    this.user.sclass = uinfo[8];
+    this.user.control = parseInt(uinfo[9]);
+    this.setToken();
+    this.cacheService.setAuthData(this.user);
+
+    const ncounters = parseInt(uinfo[10]);
+    this.sessionService.loadAppData(ncounters);
   }
 
   loadCounters(countersObj: any) {

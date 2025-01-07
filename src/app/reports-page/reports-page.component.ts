@@ -13,16 +13,17 @@ import { SessionService } from '../services/session.service';
 
 @Component({
     selector: 'app-report-page',
-    templateUrl: './report-page.component.html',
+    templateUrl: './reports-page.component.html',
     styles: ``,
     imports: [CommonModule, NoItemFoundComponent, TitleTextComponent, NgbModule]
 })
-export class ReportPageComponent implements OnChanges, AfterViewInit {
+export class ReportsPageComponent implements OnChanges, AfterViewInit {
   reports: Array<ReportList> = [];
   wt: string = "";
   screenmode: string = "";
   control: PageControl = new PageControl();
   @Input() type!: string;
+  app!: boolean;
   
   constructor(private deviceService: DeviceService, 
     private authService: AuthService,
@@ -34,6 +35,7 @@ export class ReportPageComponent implements OnChanges, AfterViewInit {
   async ngOnChanges() {
     this.wt = this.authService.user.token;
     this.screenmode = this.deviceService.screenMode;
+    this.app = this.sessionService.data.app;
     this.reports = [];
 
     this.control.itemsreceived = false;
