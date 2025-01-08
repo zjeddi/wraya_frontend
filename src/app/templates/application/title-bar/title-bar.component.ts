@@ -1,5 +1,5 @@
 import { SessionService } from './../../../services/session.service';
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-title-bar',
@@ -8,7 +8,7 @@ import { Component } from '@angular/core';
   styleUrl: './title-bar.component.less'
 })
 export class TitleBarComponent {
-
+  @Input() maxWidth!: string;
   constructor(private sessionService: SessionService) {} 
 
   getTitle() {

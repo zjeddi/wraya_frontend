@@ -17,7 +17,7 @@ import { AllowInputDirective } from '../../services/directives/allow-input.direc
     imports: [CommonModule, FormsModule, IconsModule, NgbModule, AllowInputDirective]
 })
 export class LoginBarComponent {
-
+  hidePass: boolean = true;
 	modalService = inject(NgbModal);
   formVisible: boolean = false;
   linksData: string = "";
@@ -63,4 +63,8 @@ export class LoginBarComponent {
   toggleFormVisible() {
     this.formVisible = ! this.formVisible;
   }
+
+  togglePasswordVisibility() {
+    this.hidePass = !this.hidePass;
+  }  
 }

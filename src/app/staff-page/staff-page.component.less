@@ -3,7 +3,9 @@
     text-align: center;
 
     .card {
-        border-radius: 7px;
+        border-radius: 15px;
+        border: 8px solid #f6f6f6;
+        background-color: #f6f6f6;
         display: inline-block;
         margin: 15px;
         width: 190px;
@@ -14,18 +16,25 @@
 
     .img_div {
         overflow: hidden;
-        height: 220px;
+        height: 200px;
         width: 100%;
     }
 
     img {
-        width: 100%
+        width: 100%;
+        border-radius: 10px;
     }
 
     .card-link {
         position: absolute;
-        top: 300px;
-        right: 100px;
+        top: 290px;
+        right: 85px;
         cursor: pointer;
+        border-radius: 7px;
+
+        &:hover {
+            background-color: #72a8f2;
+            color: white;
+        }
     }
 }

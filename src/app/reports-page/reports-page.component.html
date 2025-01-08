@@ -11,7 +11,11 @@
                         <ng-template>
                             <p>&nbsp;</p>
                             <p style="margin:10px" class="Info" *ngFor="let report of year.reports">
-                                <a [href]="report.file" target="_blank">{{report.title}}</a>
+                                @if (app) {
+                                    <label (click)="openReport(report)">{{report.title}}</label>
+                                } @else {
+                                    <a [href]="report.file" target="_blank">{{report.title}}</a>
+                                }
                             </p>
                         </ng-template>
                     </div>

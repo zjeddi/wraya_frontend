@@ -4,7 +4,7 @@ import { BootstrapIconsModule } from 'ng-bootstrap-icons';
 import { House, HouseFill, Newspaper, Telephone, Check, CheckCircle, Exclamation, ExclamationTriangle, ExclamationCircle, SkipBackward, SkipForward, SkipStart, 
   SkipEnd, People, PeopleFill, Person, PersonBadge, PersonLinesFill, Trash, CaretDown, CaretDownFill, List, XLg, BookHalf, DiscFill, ChevronLeft, BarChartLineFill, 
   ChatText, PencilSquare, Building, Images, PersonFill, CalendarCheck, EmojiLaughing, CalendarEvent,
-  SkipBackwardFill, SkipForwardFill, SkipStartFill, SkipEndFill, ArrowLeft} from 'ng-bootstrap-icons/icons';
+  SkipBackwardFill, SkipForwardFill, SkipStartFill, SkipEndFill, ArrowLeft, Eye, EyeSlash} from 'ng-bootstrap-icons/icons';
 
 // Select some icons (use an object, not an array)
 const icons = {
@@ -47,7 +47,9 @@ const icons = {
   CalendarCheck,
   EmojiLaughing,
   CalendarEvent,
-  ArrowLeft  
+  ArrowLeft,
+  Eye,
+  EyeSlash 
 };
 
 @NgModule({

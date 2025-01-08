@@ -225,7 +225,7 @@ showAnswers(type: string) {
     ltitle = "پاسخهای شما";
     link = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/Exam/" + this.exam.examId + "/" + this.exam.sanswers + "?ct=" + Date.now())
   }
-  if (this.screenMode === 'xs' || this.screenMode === 's') {
+  if (!this.sessionService.data.app && (this.screenMode === 'xs')) {
     window.open(link);
   } else {
     this.utilService.modalUrl(ltitle, link, "lg");

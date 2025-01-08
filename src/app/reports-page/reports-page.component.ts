@@ -10,6 +10,7 @@ import { AuthService } from '../services/auth.service';
 import { DeviceService } from '../services/device.service';
 import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
+import { ReportData } from '../models/report/report-data.model';
 
 @Component({
     selector: 'app-report-page',
@@ -69,5 +70,9 @@ export class ReportsPageComponent implements OnChanges, AfterViewInit {
 
   ngAfterViewInit() {
     this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
+  }
+
+  openReport(report: ReportData) {
+    this.utilService.modalUrl(report.title, report.file, "xl");
   }
 }

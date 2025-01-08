@@ -7,10 +7,11 @@ import { ConstantService } from '../../../services/constant.service';
 import { SecurityService } from '../../../services/security.service';
 import { NgForm, FormsModule } from '@angular/forms';
 import { AllowInputDirective } from '../../../services/directives/allow-input.directive';
+import { IconsModule } from '../../icons/icons.module';
 
 @Component({
     selector: 'app-change-password',
-    imports: [NgbModule, FormsModule, AllowInputDirective],
+    imports: [NgbModule, FormsModule, AllowInputDirective, IconsModule],
     templateUrl: './change-password.component.html',
     styleUrl: './change-password.component.less'
 })
@@ -20,6 +21,9 @@ export class ChangePasswordComponent {
   newPass: string = "";
   repeatPass: string = "";
   activeModal = inject(NgbActiveModal);
+  hidePass1: boolean = true;
+  hidePass2: boolean = true;
+  hidePass3: boolean = true;
 
   constructor(private utilService: UtilService,
     private authService: AuthService,
@@ -71,4 +75,13 @@ export class ChangePasswordComponent {
     }
   }
     
+  togglePasswordVisibility(num: number) {
+    if (num === 1) {
+      this.hidePass1 = !this.hidePass1;
+    } else if (num === 2) {
+        this.hidePass2 = !this.hidePass2;
+    } else {
+      this.hidePass3 = !this.hidePass3;
+    }
+  }
 }

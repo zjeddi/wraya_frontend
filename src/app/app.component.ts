@@ -1,4 +1,3 @@
-import { SecurityService } from './services/security.service';
 import { UtilService } from './services/util.service';
 import { SocialLinks } from './models/social-links.model';
 import { SessionService } from './services/session.service';
@@ -47,7 +46,8 @@ export class AppComponent implements OnInit {
   socialLinks: SocialLinks = new SocialLinks();
   previousUrl: any;
   currentUrl: any;
-  maxHeight: string = "";
+  maxWidth!: string;
+  maxHeight!: string;
 
   constructor(private router: Router,
     private route: ActivatedRoute,
@@ -55,7 +55,6 @@ export class AppComponent implements OnInit {
     private authService: AuthService, 
     private cacheService: CacheService, 
     private devicdService: DeviceService,
-    private securityService: SecurityService,
     private webService: WebService,
     private constantService: ConstantService,
     private utilService: UtilService,
@@ -92,6 +91,7 @@ export class AppComponent implements OnInit {
         let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
         themeLink.href = this.constantService.urls.themeUri + "Theme1000/FStyle_Mobile_v2.css";
         this.maxHeight = (this.devicdService.screenHeight - 70).toString() + "px";
+        this.maxWidth = (this.devicdService.screenWidth - 60).toString() + "px";
 
         this.authService.loadUser(uinfo);
       }

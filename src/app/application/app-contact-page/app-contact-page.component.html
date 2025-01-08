@@ -15,21 +15,18 @@
         <div class="Title">{{contactInfo.address}}</div>
     </div>
     <div class="Phone" *ngIf="(contactInfo.phone)">
-        <a href="tel:{{contactInfo.mainPhone}}">
-            <span class="Icon"></span>
-        </a>
+        <span class="Icon"></span>
+        <div class="Title">{{contactInfo.mainPhone}}</div>
     </div>
     <div class="Sms" *ngIf="(contactInfo.sms)">
-        <a href="sms:{{contactInfo.sms}}">
-            <span class="Icon"></span>
-        </a>
+        <span class="Icon"></span>
+        <div class="Title">{{contactInfo.sms}}</div>
     </div>
     <div class="Email" *ngIf="(contactInfo.email)">
-        <a href="mailto:{{contactInfo.email}}">
-            <span class="Icon"></span>
-        </a>
+        <span class="Icon"></span>
+        <div class="Title">{{contactInfo.email}}</div>
     </div>
-    <div class="Soroush" *ngIf="socialLinks.soroush">
+    <!--<div class="Soroush" *ngIf="socialLinks.soroush">
         <a title="soroush channel" [href]="soroushLink()" target="_blank">
             <span class="Icon"></span>
         </a>
@@ -68,6 +65,6 @@
         <a title="telegram channel" [href]="telegramLink()" target="_blank">
             <span class="Icon"></span>
         </a>
-    </div>
+    </div>-->
 </div>
 
