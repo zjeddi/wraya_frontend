@@ -17,13 +17,13 @@
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
                         <label><app-star-tag></app-star-tag>کد ملی</label>
-                        <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="10" name="ncode" [(ngModel)]="japp.ncode" required />
+                        <input [showMaskTyped]="true" mask="0000000000" type="text" class="form-control eobj" name="ncode" [(ngModel)]="japp.ncode" required />
                         <label><app-star-tag></app-star-tag>محل صدور شناسنامه</label>
                         <input type="text" class="form-control" name="issue" [(ngModel)]="japp.sissue" maxlength="25" required />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
                         <label><app-star-tag></app-star-tag>تاريخ تولد</label>
-                        <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="/" maxLength="10" name="bdate" [(ngModel)]="japp.bdate" required />
+                        <input [showMaskTyped]="true" [leadZeroDateTime]="true" [dropSpecialCharacters]="false" mask="0000/M0/d0" type="text" class="form-control eobj" name="bdate" [(ngModel)]="japp.bdate" required />
                         <label>دين و مذهب</label>
                         <select class="form-control form-select" name="religion" [(ngModel)]="japp.religion" required>
                             <option>اسلام-تشيع</option>
@@ -38,7 +38,7 @@
                         <label><app-star-tag></app-star-tag>تلفن</label>
                         <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="-," maxLength="25" class="form-control eobj" type="text" name="phone" [(ngModel)]="japp.phone" required />
                         <label><app-star-tag></app-star-tag>تلفن همراه</label>
-                        <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="11" name="mobile" [(ngModel)]="japp.mobile" required />
+                        <input [showMaskTyped]="true" prefix="09" mask="000000000" [dropSpecialCharacters]="false" type="text" class="form-control eobj" name="mobile" [(ngModel)]="japp.mobile" required />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap">
                         <label><app-star-tag></app-star-tag>آدرس</label>
@@ -157,7 +157,7 @@
                     </div>
                     <div class="form-group">
                         <label style="width:140px">حقوق درخواستی (ريال)</label>
-                        <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="8" name="askedsalary" [(ngModel)]="japp.askedsalary" />
+                        <input mask="separator" thousandSeparator="," type="text" class="form-control eobj" name="askedsalary" [(ngModel)]="japp.askedsalary" />
                     </div>
                     <div class="form-group">
                         <label style="width: 120px">مشغول به کار<input type="checkbox" name="employed" [(ngModel)]="japp.employed"></label>
@@ -192,7 +192,7 @@
                                     <input appSafePersian maxlength="50" class="form-control" type="text" name="diplomaplace" [(ngModel)]="japp.diplomaplace" />
                                 </td>
                                 <td>
-                                    <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="diplomayear" [(ngModel)]="japp.diplomayear" />
+                                    <input [showMaskTyped]="true" mask="0000" type="text" class="form-control eobj" name="diplomayear" [(ngModel)]="japp.diplomayear" />
                                 </td>
                                 <td>
                                     <input class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="." maxLength="5" type="text" name="diplomaavg" [(ngModel)]="japp.diplomaavg" />
@@ -207,7 +207,7 @@
                                     <input appSafePersian maxlength="50" class="form-control" type="text" name="adplace" [(ngModel)]="japp.adplace" />
                                 </td>
                                 <td>
-                                    <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="adyear" [(ngModel)]="japp.adyear" />
+                                    <input [showMaskTyped]="true" mask="0000" type="text" class="form-control eobj" name="adyear" [(ngModel)]="japp.adyear" />
                                 </td>
                                 <td>
                                     <input class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="." maxLength="5" type="text" name="adavg" [(ngModel)]="japp.adavg" />
@@ -222,7 +222,7 @@
                                     <input appSafePersian maxlength="50" class="form-control" type="text" name="bsplace" [(ngModel)]="japp.bsplace" />
                                 </td>
                                 <td>
-                                    <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="bsyear" [(ngModel)]="japp.bsyear" />
+                                    <input [showMaskTyped]="true" mask="0000"  type="text" class="form-control eobj" name="bsyear" [(ngModel)]="japp.bsyear" />
                                 </td>
                                 <td>
                                     <input class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="." maxLength="5" type="text" name="bsavg" [(ngModel)]="japp.bsavg" />
@@ -237,7 +237,7 @@
                                     <input appSafePersian maxlength="50" class="form-control" type="text" name="msplace" [(ngModel)]="japp.msplace" />
                                 </td>
                                 <td>
-                                    <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="msyear" [(ngModel)]="japp.msyear" />
+                                    <input [showMaskTyped]="true" mask="0000"  type="text" class="form-control eobj" name="msyear" [(ngModel)]="japp.msyear" />
                                 </td>
                                 <td>
                                     <input class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="." maxLength="5" type="text" name="msavg" [(ngModel)]="japp.msavg" />
@@ -252,7 +252,7 @@
                                     <input appSafePersian maxlength="50" class="form-control" type="text" name="phdplace" [(ngModel)]="japp.phdplace" />
                                 </td>
                                 <td>
-                                    <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="phdyear" [(ngModel)]="japp.phdyear" />
+                                    <input [showMaskTyped]="true" mask="0000"  type="text" class="form-control eobj" name="phdyear" [(ngModel)]="japp.phdyear" />
                                 </td>
                                 <td>
                                     <input class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="." maxLength="5" type="text" name="phdavg" [(ngModel)]="japp.phdavg" />

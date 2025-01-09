@@ -13,12 +13,13 @@ import { ConstantService } from '../services/constant.service';
 import { NgxImageCompressService } from 'ngx-image-compress';
 import { TitleTextComponent } from "../templates/title-text/title-text.component";
 import { AllowInputDirective } from '../services/directives/allow-input.directive';
+import { NgxMaskDirective } from 'ngx-mask';
 
 @Component({
     selector: 'app-job-application-page',
     templateUrl: './job-application-page.component.html',
     styleUrl: './job-application-page.component.less',
-    imports: [FormsModule, CommonModule, ButtonPanelComponent, StarTagComponent, TitleTextComponent, AllowInputDirective]
+    imports: [NgxMaskDirective, FormsModule, CommonModule, ButtonPanelComponent, StarTagComponent, TitleTextComponent, AllowInputDirective]
 })
 export class JobApplicationPageComponent implements OnInit {
   @Input() op!: string;

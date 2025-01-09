@@ -3,7 +3,7 @@
         <div class="form-group">
             <input type="text" class="form-control" placeholder="نام" required name="uname" [(ngModel)]="uname" maxlength="30" />
             <input type="text" appAllowInput [allowNumber]="true" [allowLetter]="true" allowSpecialCharacter="_@." maxLength="60" class="form-control eobj" placeholder="رايانامه" name="uemail" [(ngModel)]="uemail" />
-            <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" [allowLetter]="false" maxLength="11" name="umobile" [(ngModel)]="umobile" placeholder="شماره همراه" />
+            <input [showMaskTyped]="true" prefix="09" mask="000000000" type="text" class="form-control eobj" name="umobile" [(ngModel)]="umobile" placeholder="شماره همراه" />
             <textarea class="form-control" placeholder="پيام" required name="umessage" [(ngModel)]="umessage" rows="5" maxlength="200"></textarea>
         </div>
         <div [class.d-grid]="(screenMode === 'xs')" [class.gap-2]="(screenMode === 'xs')">

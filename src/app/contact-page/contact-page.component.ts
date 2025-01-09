@@ -7,13 +7,14 @@ import { DeviceService } from '../services/device.service';
 import { UtilService } from '../services/util.service';
 import { FormsModule, NgForm } from '@angular/forms';
 import { AllowInputDirective } from '../services/directives/allow-input.directive';
+import { NgxMaskDirective } from 'ngx-mask';
 
 
 @Component({
     selector: 'app-contact-page',
     templateUrl: './contact-page.component.html',
     styleUrl: './contact-page.component.less',
-    imports: [CommonModule, FormsModule, AllowInputDirective]
+    imports: [CommonModule, FormsModule, AllowInputDirective, NgxMaskDirective]
 })
 
 export class ContactPageComponent implements OnChanges {

@@ -5,9 +5,11 @@ import { provideAnimations } from '@angular/platform-browser/animations';
 import { routes } from './app.routes';
 import { HttpLoadStatusInterceptor } from './services/http-interceptor';
 import { GalleryModule } from 'ng-gallery';
+import { provideNgxMask } from 'ngx-mask';
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideNgxMask(),
     provideRouter(routes, withComponentInputBinding()),
     importProvidersFrom(GalleryModule),
     provideHttpClient(
