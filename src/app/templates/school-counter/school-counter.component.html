@@ -29,6 +29,36 @@
         </p>
         <label>قبولی المپياد</label>
     </div>
+    <div *ngIf="counters.olympiadgold">
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.olympiadgold, interval: oginterval, increment: 1}"></ngx-animated-counter>
+        </p>
+        <label>طلای المپياد</label>
+    </div>
+    <div *ngIf="counters.olympiadsilver">
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.olympiadsilver, interval: osinterval, increment: 1}"></ngx-animated-counter>
+        </p>
+        <label>نقره و برنز المپياد</label>
+    </div>
+    <div *ngIf="counters.conquereonedigit">
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.conquereonedigit, interval: u1interval, increment: 1}"></ngx-animated-counter>
+        </p>
+        <label>رتبه تک رقمی کنکور</label>
+    </div>
+    <div *ngIf="counters.conqueretwodigit">
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.conqueretwodigit, interval: u2interval, increment: 1}"></ngx-animated-counter>
+        </p>
+        <label>رتبه دو رقمی کنکور</label>
+    </div>
+    <div *ngIf="counters.conquerethreedigit">
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.conquerethreedigit, interval: u3interval, increment: 1}"></ngx-animated-counter>
+        </p>
+        <label>رتبه دو رقمی کنکور</label>
+    </div>
     <div *ngIf="counters.university">
         <p>
             <ngx-animated-counter [params]="{start: 1, end: counters.university, interval:uinterval, increment: uincrement}"></ngx-animated-counter>

@@ -18,7 +18,12 @@ export class SchoolCounterComponent implements OnInit {
   aincrement: number = 1;
   pinterval: number = 1;
   ointerval: number = 1;
+  oginterval: number = 1;
+  osinterval: number = 1;
   uinterval: number = 1;
+  u1interval: number = 1;
+  u2interval: number = 1;
+  u3interval: number = 1;
   uincrement: number = 1;
   arinterval: number = 1;
   arincrement: number = 1;
@@ -26,14 +31,19 @@ export class SchoolCounterComponent implements OnInit {
   ngOnInit() {
     this.yinterval = 5000 / this.counters.yexperience;
     this.sinterval =  (this.counters.student > 5000) ? 1 : Math.round(5000 / this.counters.student);
-    this.sincrement = (this.counters.student > 5000) ? Math.round(this.counters.student / 5000) : 1;
+    this.sincrement = (this.counters.student > 5000) ? Math.round(this.counters.student / 2500) : 1;
     this.ainterval = (this.counters.alumni > 5000) ? 1 : Math.round(5000 / this.counters.alumni);
-    this.aincrement = (this.counters.alumni > 5000) ? Math.round(this.counters.alumni / 5000) : 1;
+    this.aincrement = (this.counters.alumni > 5000) ? Math.round(this.counters.alumni / 2500) : 1;
     this.pinterval = (this.counters.staff > 5000) ? 1 : Math.round(5000 / this.counters.staff);
     this.ointerval = (this.counters.olympiad > 5000) ? 1 : Math.round(5000 / this.counters.olympiad);
+    this.oginterval = (this.counters.olympiadgold > 5000) ? 1 : Math.round(5000 / this.counters.olympiadgold);
+    this.osinterval = (this.counters.olympiadsilver > 5000) ? 1 : Math.round(5000 / this.counters.olympiadsilver);
     this.uinterval =  (this.counters.university > 5000) ? 1 : Math.round(5000 / this.counters.university);
-    this.uincrement = (this.counters.university > 5000) ? 2 : 1;
+    this.uincrement = (this.counters.university > 5000) ? Math.round(this.counters.university / 2500) : 1;
+    this.u1interval =  (this.counters.conquereonedigit > 5000) ? 1 : Math.round(5000 / this.counters.conquereonedigit);
+    this.u2interval =  (this.counters.conqueretwodigit > 5000) ? 1 : Math.round(5000 / this.counters.conqueretwodigit);
+    this.u3interval =  (this.counters.conquerethreedigit > 5000) ? 1 : Math.round(5000 / this.counters.conquerethreedigit);
     this.arinterval = (this.counters.area > 5000) ? 1 : Math.round(5000 / this.counters.area);
-    this.arincrement = (this.counters.area > 5000) ? Math.round(this.counters.area / 5000) : 1;
+    this.arincrement = (this.counters.area > 5000) ? Math.round(this.counters.area / 2500) : 1;
   }
 }
