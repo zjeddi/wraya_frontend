@@ -35,7 +35,15 @@ export class TinfoService {
   }
 
   getDailyNote(dnotes: string): string {
-    return JSON.parse(dnotes);
+    let ret = JSON.parse(dnotes);
+    ret.yexperience = parseInt(ret.yexperience);
+    ret.student = parseInt(ret.student);
+    ret.alumni = parseInt(ret.alumni);
+    ret.staff = parseInt(ret.staff);
+    ret.olympiad = parseInt(ret.olympiad);
+    ret.university = parseInt(ret.university);
+    ret.area = parseInt(ret.area);
+    return ret;
   }
 
   getManagerNote(mnotes: string): string {
