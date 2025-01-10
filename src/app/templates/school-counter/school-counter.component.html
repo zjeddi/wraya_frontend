@@ -1,30 +1,44 @@
-<div class="SchoolContainer">
+<div class="SchoolCounter">
     <div *ngIf="counters.yexperience">
-        <p>{{counters.yexperience | number}}</p>
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.yexperience, interval: (3000 / counters.yexperience), increment: 1}"></ngx-animated-counter>
+        </p>
         <label>سال سابقه</label>
     </div>
     <div *ngIf="counters.student">
-        <p>{{counters.student | number}}</p>
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.student, interval: (500 / counters.student), increment: 10}"></ngx-animated-counter>
+        </p>
         <label>دانش آموز</label>
     </div>
     <div *ngIf="counters.alumni">
-        <p>{{counters.alumni | number}}</p>
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.alumni, interval: (500 / counters.alumni), increment: 10}"></ngx-animated-counter>
+        </p>
         <label>فارغ التحصيل</label>
     </div>
     <div *ngIf="counters.staff">
-        <p>{{counters.staff | number}}</p>
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.staff, interval: (3000 / counters.staff), increment: 1}"></ngx-animated-counter>
+        </p>
         <label>پرسنل</label>
     </div>
     <div *ngIf="counters.olympiad">
-        <p>{{counters.olympiad | number}}</p>
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.olympiad, interval: (3000 / counters.olympiad), increment: 1}"></ngx-animated-counter>
+        </p>
         <label>قبولی المپياد</label>
     </div>
     <div *ngIf="counters.university">
-        <p>{{counters.university | number}}</p>
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.university, interval: (1000 / counters.university), increment: 5}"></ngx-animated-counter>
+        </p>
         <label>قبولی دانشگاه</label>
     </div>
     <div *ngIf="counters.area">
-        <p>{{counters.area | number}}</p>
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.area, interval: (1000 / counters.area), increment: 5}"></ngx-animated-counter>
+        </p>
         <label>متر مربع زيربنا</label>
     </div>
 </div>

@@ -16,12 +16,13 @@ import { CounterInfoComponent } from "../counter-info/counter-info.component";
 import { WeatherBoxComponent } from "../weather-box/weather-box.component";
 import { ContactInfoComponent } from "../contact-info/contact-info.component";
 import { FriendsBoxComponent } from "../friends-box/friends-box.component";
+import { SchoolCounterComponent } from "../school-counter/school-counter.component";
 
 @Component({
     selector: 'app-row-items',
     templateUrl: './row-items.component.html',
-    styleUrls: [],
-    imports: [CommonModule, LeafletModule, FacilitySlidesComponent, OccasionItemsComponent, PrayBoxComponent, CounterInfoComponent, WeatherBoxComponent, ContactInfoComponent, FriendsBoxComponent]
+    styleUrl: './row-items.component.less',
+    imports: [CommonModule, LeafletModule, FacilitySlidesComponent, OccasionItemsComponent, PrayBoxComponent, CounterInfoComponent, WeatherBoxComponent, ContactInfoComponent, FriendsBoxComponent, SchoolCounterComponent]
 })
 export class RowItemsComponent {
   @Input() className: string = "";
@@ -34,6 +35,7 @@ export class RowItemsComponent {
   counter: Counter = new Counter();
   pray: PrayInfo = new PrayInfo();
   weather: Weather = new Weather();
+  dailynotes: any = {};
 
   mapOptions: object = {};
   
@@ -48,6 +50,7 @@ export class RowItemsComponent {
     this.pray = this.sessionService.data.pray;
     this.weather = this.sessionService.data.weather;
     this.contactInfo = this.sessionService.data.contactInfo;
+    this.dailynotes = this.sessionService.data.dailynotes;
 
     this.mapOptions = {
       layers: [

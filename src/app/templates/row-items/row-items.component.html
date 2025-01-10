@@ -9,6 +9,9 @@
         @else if (pageItem === 'تصاوير مناسبت روز') {
             <app-occasion-items [info]="occasions" [showtitle]="false"></app-occasion-items>
         }
+        @else if (pageItem === 'شمارنده اطلاعات مدرسه') {
+            <app-school-counter [counters]="dailynotes"></app-school-counter>
+        }
         @else if (pageItem === 'سايت دوستان') {
             <div class="PageFooterItem schContainer">
                 <div style="padding: 10px">
