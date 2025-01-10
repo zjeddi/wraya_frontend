@@ -1,0 +1,30 @@
+<div class="SchoolContainer">
+    <div *ngIf="counters.yexperience">
+        <p>{{counters.yexperience | number}}</p>
+        <label>سال سابقه</label>
+    </div>
+    <div *ngIf="counters.student">
+        <p>{{counters.student | number}}</p>
+        <label>دانش آموز</label>
+    </div>
+    <div *ngIf="counters.alumni">
+        <p>{{counters.alumni | number}}</p>
+        <label>فارغ التحصيل</label>
+    </div>
+    <div *ngIf="counters.staff">
+        <p>{{counters.staff | number}}</p>
+        <label>پرسنل</label>
+    </div>
+    <div *ngIf="counters.olympiad">
+        <p>{{counters.olympiad | number}}</p>
+        <label>قبولی المپياد</label>
+    </div>
+    <div *ngIf="counters.university">
+        <p>{{counters.university | number}}</p>
+        <label>قبولی دانشگاه</label>
+    </div>
+    <div *ngIf="counters.area">
+        <p>{{counters.area | number}}</p>
+        <label>متر مربع زيربنا</label>
+    </div>
+</div>

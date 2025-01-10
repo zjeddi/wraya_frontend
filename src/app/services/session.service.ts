@@ -171,6 +171,9 @@ export class SessionService {
         this.itemService.processSideItem(this.data.ritems[i], this);
       }
 
+      this.data.dailynotes = this.tinfoService.getDailyNote(bootstrapData.dailynotes);
+      this.data.managernotes = this.tinfoService.getManagerNote(bootstrapData.managernotes);
+
       let pstructures = tinfo.pagedata.pagestructure;
       for (let i = 0; i < pstructures.length; i++) {
         let pstructure = pstructures[i];
@@ -193,8 +196,6 @@ export class SessionService {
           this.getRowItems(pstructure.items);
         }
       }
-
-      this.data.managernotes = this.tinfoService.getManagerNote(bootstrapData.managernotes);
     } catch(ex) {
       console.log((ex as Error).message);
     }
@@ -286,6 +287,11 @@ export class SessionService {
           addItem = true; 
         } else if (str === "جمله موفقيت") {
           addItem = true; 
+        } else if (str === "شمارنده اطلاعات مدرسه") {
+          addItem = (this.data.dailynotes.yexperience !== "" || this.data.dailynotes.student !== ""
+          || this.data.dailynotes.alumni !== "" || this.data.dailynotes.staff !== ""
+          || this.data.dailynotes.area !== "" || this.data.dailynotes.olympiad !== ""
+          || this.data.dailynotes.university !== ""); 
         }
         
         if (addItem) {

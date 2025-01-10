@@ -23,12 +23,13 @@ import { SessionData } from '../models/common/session-data.model';
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 import { SlideItem } from '../models/bootstrap/slide-item.model';
 import { PicSliderBoxComponent } from "../templates/pic-slider-box/pic-slider-box.component";
+import { SchoolCounterComponent } from "../templates/school-counter/school-counter.component";
 
 @Component({
     selector: 'app-first-page-items',
     templateUrl: './front-page.component.html',
     styles: ``,
-    imports: [CommonModule, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, MashahirBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, BirthDatesComponent, GroupsBoxComponent, LigBartarComponent, ComponentLinkComponent, FrontPageNewsComponent, ExternalNewsComponent, FacilitySlidesComponent, OccasionItemsComponent, HtmBoxComponent, PicSliderBoxComponent]
+    imports: [CommonModule, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, MashahirBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, BirthDatesComponent, GroupsBoxComponent, LigBartarComponent, ComponentLinkComponent, FrontPageNewsComponent, ExternalNewsComponent, FacilitySlidesComponent, OccasionItemsComponent, HtmBoxComponent, PicSliderBoxComponent, SchoolCounterComponent]
 })
 
 export class FrontPageComponent implements OnInit, AfterViewInit {

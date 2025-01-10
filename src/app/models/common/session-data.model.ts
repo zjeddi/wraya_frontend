@@ -95,7 +95,7 @@ export class SessionData {
     ftitle: string = "";
     title: string = "";
     libGroups: Array<LibGroup> = [];
-    dailynotes: Array<string> = [];
+    dailynotes: any = {};
     managernotes: string = "";
     sregdata: RegisterationData = new RegisterationData();
     jappdata: RegisterationData = new RegisterationData();

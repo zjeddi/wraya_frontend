@@ -34,6 +34,10 @@ export class TinfoService {
     return "";
   }
 
+  getDailyNote(dnotes: string): string {
+    return JSON.parse(dnotes);
+  }
+
   getManagerNote(mnotes: string): string {
     if ((mnotes.startsWith("DECODE_"))) {
       return  this.securityService.decode_b64(mnotes.substring(7));
