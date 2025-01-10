@@ -289,9 +289,10 @@ export class SessionService {
           addItem = true; 
         } else if (str === "شمارنده اطلاعات مدرسه") {
           addItem = (this.data.dailynotes.yexperience !== "" || this.data.dailynotes.student !== ""
-          || this.data.dailynotes.alumni !== "" || this.data.dailynotes.staff !== ""
-          || this.data.dailynotes.area !== "" || this.data.dailynotes.olympiad !== ""
-          || this.data.dailynotes.university !== ""); 
+          || this.data.dailynotes.alumni !== "" || this.data.dailynotes.staff !== "" || this.data.dailynotes.area !== "" 
+          || this.data.dailynotes.olympiad !== "" || this.data.dailynotes.olympiadgold || this.data.dailynotes.olympiadsilver``
+          || this.data.dailynotes.university !== "" || this.data.dailynotes.conquereonedigit !== ""|| this.data.dailynotes.conqueretwodigit !== ""
+          || this.data.dailynotes.conquerethreedigit !== "" ); 
         }
         
         if (addItem) {

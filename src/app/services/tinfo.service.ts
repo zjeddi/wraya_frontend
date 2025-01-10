@@ -46,6 +46,7 @@ export class TinfoService {
     ret.olympiadgold = parseInt(ret.olympiadgold);
     ret.olympiadsilver = parseInt(ret.olympiadsilver);
     ret.conquereonedigit = parseInt(ret.conquereonedigit);
+    ret.conqueretwodigit = parseInt(ret.conqueretwodigit);
     ret.conquerethreedigit = parseInt(ret.conquerethreedigit);
     ret.area = parseInt(ret.area);
     return ret;
