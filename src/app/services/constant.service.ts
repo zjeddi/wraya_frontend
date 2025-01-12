@@ -146,7 +146,7 @@ export class ConstantService {
         quality: 60 
       },
       maxHtmlSize: 512000,
-      emptyImage: this.urls.resourceUri + "/images/Nophoto.jpg",
+      emptyImage: this.urls.resourceUri + "/images/Nophoto.png",
       noThumbnail: this.urls.resourceUri + "/images/nothumbnail.png",
       imageGalleryIcon: this.urls.resourceUri + "/images/imageGallery.png",
       balloon: this.urls.resourceUri + "/tools/balloon.png",

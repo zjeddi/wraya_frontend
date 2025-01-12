@@ -229,7 +229,7 @@
                         </div>
                         <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmncode > 0">
                             <label><app-star-tag *ngIf="control.config.showmncode > 1"></app-star-tag>شماره کد ملی</label>
-                            <input [showMaskTyped]="true" mask="000000000" type="text" class="form-control eobj" name="mncode" [(ngModel)]="reg.mncode" [required]="control.config.showmncode > 1" >
+                            <input [showMaskTyped]="true" mask="0000000000" type="text" class="form-control eobj" name="mncode" [(ngModel)]="reg.mncode" [required]="control.config.showmncode > 1" >
                         </div>
                         <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmedu > 0">
                             <label><app-star-tag *ngIf="control.config.showmedu > 1"></app-star-tag>تحصيلات</label>
