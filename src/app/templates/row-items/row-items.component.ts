@@ -2,7 +2,7 @@ import { SessionService } from '../../services/session.service';
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { LeafletModule } from '@asymmetrik/ngx-leaflet';
-import { latLng, marker, tileLayer } from 'leaflet';
+import { Icon, icon, latLng, marker, tileLayer } from 'leaflet';
 import { FacilitySlidesComponent } from "../facility-slides/facility-slides.component";
 import { OccasionItemsComponent } from "../occasion-items/occasion-items.component";
 import { DeviceService } from '../../services/device.service';
@@ -55,7 +55,14 @@ export class RowItemsComponent {
     this.mapOptions = {
       layers: [
         tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '...' }),
-        marker([ 46.879966, -121.726909 ])
+        marker([parseFloat(this.contactInfo.longitude), parseFloat(this.contactInfo.latitude) ], {
+          icon: icon({
+            ...Icon.Default.prototype.options,
+            iconUrl: 'assets/marker-icon.png',
+            iconRetinaUrl: 'assets/marker-icon-2x.png',
+            shadowUrl: 'assets/marker-shadow.png'
+           })
+        })
       ],
       zoom: 15,
       center: latLng(parseFloat(this.contactInfo.longitude), parseFloat(this.contactInfo.latitude))
