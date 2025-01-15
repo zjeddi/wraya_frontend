@@ -269,9 +269,11 @@ export class SessionService {
           addItem = true; 
         } else if (str === "لينک صفحه دستاوردها") {
           addItem = true; 
-        } else if (str === "لينک صفحه پيش ثبت نام") {
+        } else if (str === "لينک صفحه آلبوم") {
           addItem = true; 
-        } else if (str === "لينک صفحه تماس با ما") {
+        } else if (str === "لينک صفحه دستاوردها") {
+          addItem = true; 
+        } else if (str === "لينک دانلود برنامه موبايل") {
           addItem = true; 
         } else if (str === "لطيفه روز") {
           addItem = true; 
@@ -315,7 +317,7 @@ export class SessionService {
       this.data.config.schoolurl = bootstrapData.url;
       this.data.config.url = this.utilService.extractDomainUrl(this.data.config.schoolurl);
       this.data.config.id = bootstrapData.sid;
-      this.data.config.id = bootstrapData.sid;
+      this.data.config.sid = tinfo.pagedata.config.sid;
       const tp = this.data.config.tprefix;
       if (tp.indexOf("PS") === 0) this.data.config.semesters = [{ title: "پيش دبستان", code: "0" }];
       else if (tp.indexOf("S") === 0) this.data.config.semesters = [{ title: "پيش دبستان", code: "0" }, { title: "پايه اول", code: "1" }, { title: "پايه دوم", code: "2" }, { title: "پايه سوم", code: "3" }, { title: "پايه چهارم", code: "4" }, { title: "پايه پنجم", code: "5" }, { title: "پايه ششم", code: "6" }];

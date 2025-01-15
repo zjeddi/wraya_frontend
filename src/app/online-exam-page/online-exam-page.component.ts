@@ -42,6 +42,7 @@ export class OnlineExamPageComponent implements OnChanges {
   reminderSpanColor: string = "";
   answerTime: string = "";
   questionFileFrameHeight: string = "";
+  app: boolean = false;
 
   constructor(private dateService: DateService,
     private deviceService: DeviceService,
@@ -283,6 +284,7 @@ export class OnlineExamPageComponent implements OnChanges {
 
     this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
 
+    this.app = this.sessionService.data.app;
     if (this.intro === "0") {
       this.introduction = false;
       this.startExam();

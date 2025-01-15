@@ -59,6 +59,7 @@ export class OnlineDexamPageComponent implements OnChanges {
   img7AfterCompression: string = "";
   img8BeforeCompression: string = "";
   img8AfterCompression: string = "";
+  app: boolean = false;
 
   constructor(private imageCompress: NgxImageCompressService,
     private dateService: DateService,
@@ -318,6 +319,7 @@ startCounter() {
     }
 
     this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
+    this.app = this.sessionService.data.app;
 
     if (this.intro === "0") {
       this.introduction = false;

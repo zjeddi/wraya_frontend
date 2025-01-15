@@ -73,6 +73,8 @@
             </div>
         } @else if (pageorder === 'اخبار صفحه نخست') {
             <app-front-page-news [news]="data.fpnews" tid="-" [count]="data.headlines"></app-front-page-news>
+        } @else if (pageorder === 'لينک دانلود برنامه موبايل') {
+            <app-application-download [sid]="data.config.sid"></app-application-download>
         } @else if (pageorder === 'شمارنده اطلاعات مدرسه') {
             <app-school-counter [counters]="data.dailynotes"></app-school-counter>
         } @else if (pageorder === 'اسلايد جديدترين عکسها') {
