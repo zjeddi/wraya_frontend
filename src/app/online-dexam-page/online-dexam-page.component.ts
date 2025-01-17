@@ -229,7 +229,7 @@ showAnswers(type: string) {
   if (!this.sessionService.data.app && (this.screenMode === 'xs')) {
     window.open(link);
   } else {
-    this.utilService.modalUrl(ltitle, link, "lg");
+    this.utilService.modalUrl(ltitle, link, "xl");
   }
 };
 

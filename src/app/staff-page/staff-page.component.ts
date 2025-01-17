@@ -60,7 +60,7 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
     const comment = member.comment.trim();
     if (comment) {
       const ptitle = member.name + " " + member.family;
-      this.utilService.modalHtm(ptitle, member.comment, true, "md");
+      this.utilService.modalHtm(ptitle, member.comment, true, "lg");
     }
   }
 }

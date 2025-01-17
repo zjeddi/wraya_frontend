@@ -6,7 +6,7 @@ import { SecurityService } from '../../services/security.service';
     selector: 'app-htm-box',
     imports: [],
     templateUrl: './htm-box.component.html',
-    styles: ``
+    styleUrl: './htm-box.component.less'
 })
 export class HtmBoxComponent implements OnChanges {
   @Input() context: string = "";
