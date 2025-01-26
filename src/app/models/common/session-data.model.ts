@@ -2,12 +2,8 @@ import { UserNotifications } from './user-notifications.model';
 import { AdvItem } from "../adv-item.model";
 import { Ayeh } from "../ayeh.model";
 import { BirthDate } from "../birth-date.model";
-import { MenuItemData } from "../bootstrap/menu-item-data.model";
 import { Occasion } from "../bootstrap/occasion.model";
-import { SideItem } from "../bootstrap/side-item.model";
-import { SlideItem } from "../bootstrap/slide-item.model";
 import { Config } from "./config.model";
-import { ContactInfo } from "../contact-info.model";
 import { Counter } from "../counter.model";
 import { FriendItem } from "../friend-item.model";
 import { GroupItem } from "../group-item.model";
@@ -29,6 +25,7 @@ import { Weather } from "../weather.model";
 import { RegisterationData } from '../bootstrap/registeration-data.model';
 
 export class SessionData {
+    config: Config = new Config();
     app: boolean = false;
     appFirstpage: boolean = false;
     appItems: Array<string> = [];
@@ -39,13 +36,14 @@ export class SessionData {
     weather: Weather = new Weather();
     ip: string = "";
     ayeh: Ayeh = new Ayeh();
+    leftorder: Array<string> = [];
+    rightorder: Array<string> = [];
     pageorder: Array<string> = [];
     toporder: Array<string> = [];
     firstroworder: Array<string> = [];
     lastroworder: Array<string> = [];
     bottomorder: Array<string> = [];
     bdates: Array<BirthDate> = [];
-    contactInfo: ContactInfo = new ContactInfo();
     calendarItems: Array<string> = [];
     advs: Array<AdvItem> = [];
     friends: Array<FriendItem> = [];
@@ -58,14 +56,8 @@ export class SessionData {
     quotation: QuotationItem = new QuotationItem();
     successQuotation: QuotationItem = new QuotationItem();
     groups: Array<GroupItem> = [];
-    cgroups: Array<GroupItem> = [];
-    rgroups: Array<GroupItem> = [];
     socialLinks: SocialLinks = new SocialLinks();
-    config: Config = new Config();
     occasions: Array<Occasion> = [];
-    islides: Array<SlideItem> = [];
-    dimages: Array<SlideItem> = [];
-    hslides: Array<string> = [];
     vote: VoteItem = new VoteItem();
     molaviPoem: PoemItem = new PoemItem();
     sadiPoem: PoemItem = new PoemItem();
@@ -80,35 +72,17 @@ export class SessionData {
     sportNews: Array<ExternalNewsItem> = [];
     quranNews: Array<ExternalNewsItem> = [];
     eduNews: Array<ExternalNewsItem> = [];
-    headlines: number = 0;
     fpnews: Array<NewsItem> = [];
     fppics: Array<PicItem> = [];
     fpalbums: any = {};
     albums: Array<any> = [];
-    litems: Array<SideItem> = [];
-    ritems: Array<SideItem> = [];
     date: any;
     detaildate: string = "";
     menuRedirect: string = "";
-    menus: Array<MenuItemData> = [];
-    theme: number = 0;
-    ftitle: string = "";
-    title: string = "";
     libGroups: Array<LibGroup> = [];
-    dailynotes: any = {};
-    managernotes: string = "";
     sregdata: RegisterationData = new RegisterationData();
     jappdata: RegisterationData = new RegisterationData();
     food: any;
-
-    constructor() {
-        this.food = {
-            loaded: false,
-            credit: 0,
-            reserve: {},
-            purchasedFood: []
-        }
-    }
 
     removeFromRows(item: string) {
         if (this.toporder.indexOf(item) >= 0) {
@@ -121,6 +95,13 @@ export class SessionData {
             this.bottomorder = this.bottomorder.splice(this.bottomorder.indexOf(item), 1);
         }
     }
-    
-}
 
+    constructor() {
+        this.food = {
+            loaded: false,
+            credit: 0,
+            reserve: {},
+            purchasedFood: []
+        }
+    }
+}

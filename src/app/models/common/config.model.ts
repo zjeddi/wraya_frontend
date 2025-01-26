@@ -1,27 +1,56 @@
+import { MapLinks } from "../bootstrap/map-links.model";
+import { MenuItemData } from "../bootstrap/menu-item-data.model";
+import { SlideItem } from "../bootstrap/slide-item.model";
+import { ContactInfo } from "../contact-info.model";
+
 export class Config {
     id: number = 0;
     sid: number =0;
-    tprefix: string = "";
-    title: string = "";
+    tp: string = "";
+    eduid: string = "";
+    ftitle: string = "";
+    headlines: number = 0;
+    schoolname: string = "";
     url: string = "";
-    schoolurl: string = "";
-    stype: string = "";
-    complextype: string = "";
-    gender: string = "";
+    type: string = "";
+    schooltype: string = "";
+    gender: boolean = false;
     usertitle: string = "";
-    courses: Array<string> = [];
-    semesters: Array<any> = [];
-    finance: any = {};
-    food: any = {};
+    logintitle: string = "";
+    egroup: string = "";
     menu: number = 0;
-    smenu: number = 0;
-  
+    regmenu: number = 0;
+    regitems: any;
+    jappmenu: number = 0;
+    jappitems: any;
+    repcardmenu: number = 0;
+    menus: Array<MenuItemData> = [];
+    arbitrarytables: Array<string> = [];
+    theme: number = 0;
+    managernotes: string = "";
+    redirecturl: string = "";
+    smsactive: boolean = false;
+    schoolcounters: any;
+    foodsetting: any;
+    terminalinfos: any;
+    contact: ContactInfo = new ContactInfo();
+    pagestructure: Array<any> = [];
+    islides: Array<SlideItem> = [];
+    dimages: Array<SlideItem> = [];
+    maplinks: MapLinks = new MapLinks();
+
+    schoolurl: string = "";
+    semesters: Array<any> = [];
+    courses: Array<string> = [];
+    finance: any;
+    food: any;
+    
     public get school(): boolean {
-        return (this.stype === "G" || this.stype === "H");
+        return (this.schooltype === "G" || this.schooltype === "H");
     }
 
     public get highschool(): boolean {
-        return (this.stype === "H");
+        return (this.schooltype === "H");
     }
 
     constructor() {

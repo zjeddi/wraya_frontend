@@ -27,8 +27,8 @@ export class JobApplication {
     cosultinterest: boolean = false;
     publishinterest: boolean = false;
     researchinterest: boolean = false;
-    dwork: string = "1";
-    hwork: string = "1";
+    dwork: string = "0";
+    hwork: string = "0";
     lessoninterest: string = "";
     askedsalary: string = "";
     eduemployee: boolean = false;

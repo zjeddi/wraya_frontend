@@ -31,8 +31,8 @@ export class JappPageComponent implements OnInit, AfterViewInit {
 		const modalRef = this.modalService.open(EnsueBoxComponent);
 		modalRef.componentInstance.type = "1";
 		modalRef.componentInstance.showPrint = this.print;
-		modalRef.componentInstance.schoolName = this.sessionService.data.title;
-		modalRef.componentInstance.schoolAddress = this.sessionService.data.contactInfo.address;
+		modalRef.componentInstance.schoolName = this.sessionService.data.config.ftitle;
+		modalRef.componentInstance.schoolAddress = this.sessionService.data.config.contact.address;
   }
  
   jappFormPage() {

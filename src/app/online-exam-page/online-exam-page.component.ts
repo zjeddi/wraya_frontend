@@ -113,16 +113,16 @@ export class OnlineExamPageComponent implements OnChanges {
         this.exam.type = pdata.type;
         if (this.exam.type !== "multiVote" && pdata.answerFile) {
             const answerFile = decodeURIComponent(pdata.answerFile);
-            this.exam.answerFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + answerFile);
+            this.exam.answerFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tp + "/" + answerFile);
         }
         this.exam.questionFile = decodeURIComponent(pdata.questionFile);
 
         this.exam.questionFileType = pdata.questionFileType;
         if (this.exam.questionFileType === "pdf") {
-          let pdfLink = "../../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile;
+          let pdfLink = "../../T/" + this.sessionService.data.config.tp + "/" + this.exam.questionFile;
           this.exam.questionFile = this.utilService.getFilePath("../Scripts/ViewerJS_v2/viewer.html?file=" + pdfLink);
         } else {
-          this.exam.questionFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tprefix + "/" + this.exam.questionFile);
+          this.exam.questionFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tp + "/" + this.exam.questionFile);
         }
 
         this.qfileUrl = this.securityService.getSafeUrl(this.exam.questionFile);

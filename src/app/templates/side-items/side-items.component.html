@@ -1,96 +1,88 @@
-@for (item of items; track $index) {
-    @if (item.visible) {
-        <div [class]="item.class">
-            <div class="schMUp">
-                @if (item.img) {
-                    <span [class]="(item.img + 'Icon')">&nbsp;</span>
-                    <span >&nbsp;{{item.title}}</span>
-                } @else {
-                    <span class="ArbitraryHtmTitleIcon">&nbsp;</span>
-                    <span class="ArbitraryHtmTitleSpan">&nbsp;{{item.title}}</span>
+@for (item of sitems; track $index) {
+    <div class="item schContainer">
+        <div class="schMUp">
+            <span>&nbsp;{{item.title}}</span>
+        </div>
+        <div class="schMBody">
+            <div class="schMBodyContent">
+                @if (item.type === 'تبليغات') {
+                    <app-adv-box [items]="data.advs"></app-adv-box>
+                } @else if (item.type === 'نظرسنجی') {
+                    <app-vote-box [vote]="data.vote"></app-vote-box>
+                } @else if (item.type === 'ليست گروهها') {
+                    <app-groups-box [groups]="data.groups"></app-groups-box>
+                } @else if (item.type === 'تبريک تولد') {
+                    <app-birth-dates [bdates]="data.bdates"></app-birth-dates>
+                } @else if (item.type === 'ساعت و تاريخ') {
+                    <app-date-box [items]="data.calendarItems"></app-date-box>
+                } @else if (item.type === 'اخبار قرآنی') {
+                    <app-external-news [news]="data.quranNews" [scroll]="true" type="quranNews"></app-external-news>
+                } @else if (item.type === 'اخبار آموزش پرورش') {
+                    <app-external-news [news]="data.eduNews" [scroll]="true" type="eduNews"></app-external-news>
+                } @else if (item.type === 'اخبار سازمان سنجش') {
+                    <app-external-news [news]="data.sanjeshNews" [scroll]="true" type="sanjeshNews"></app-external-news>
+                } @else if (item.type === 'پژوهشهای دانش آموزی') {
+                    <app-external-news [news]="data.sresearchNews" [scroll]="true" type="studentresearchNews"></app-external-news>
+                } @else if (item.type === 'اخبار ورزشي') {
+                    <app-external-news [news]="data.sportNews" [scroll]="true" type="sportNews"></app-external-news>
+                } @else if (item.type === 'اخبار کودک و نوجوان') {
+                    <app-external-news [news]="data.tebyaanKidNews" [scroll]="true" type="tebyaanKidNews"></app-external-news>
+                } @else if (item.type === 'اخبار تغذيه و آشپزی') {
+                    <app-external-news [news]="data.foodNews" [scroll]="true" type="foodNews"></app-external-news>
+                } @else if (item.type === 'اخبار دنياي فن آوري') {
+                    <app-external-news [news]="data.itNews" [scroll]="true" type="itNews"></app-external-news>
+                } @else if (item.type === 'اخبار هنري') {
+                    <app-external-news [news]="data.artNews" [scroll]="true" type="artNews"></app-external-news>
+                } @else if (item.type === 'اخبار پزشکي و سلامت') {
+                    <app-external-news [news]="data.healthNews" [scroll]="true" type="healthNews"></app-external-news>
+                } @else if (item.type === 'سخني از مولانا') {
+                    <app-poem-box [poem]="data.molaviPoem"></app-poem-box>
+                } @else if (item.type === 'سخني از سعدی') {
+                    <app-poem-box [poem]="data.sadiPoem"></app-poem-box>
+                } @else if (item.type === 'سخني از حافظ') {
+                    <app-poem-box [poem]="data.hafezPoem"></app-poem-box>
+                } @else if (item.type === 'مشاهير') {
+                    <app-mashahir-box [mashahir]="data.mashahir"></app-mashahir-box>
+                } @else if (item.type === 'حديث روز') {
+                    <app-hadis-box [hadis]="data.hadis"></app-hadis-box>
+                } @else if (item.type === 'ضرب المثل روز') {
+                    <app-verbose-box [verbose]="data.verbose"></app-verbose-box>
+                } @else if (item.type === 'لطيفه روز') {
+                    <app-joke-box [joke]="data.joke" [icon]="true"></app-joke-box>
+                } @else if (item.type === 'سخني از بزرگان') {
+                    <app-quotation-box [quotation]="data.quotation"></app-quotation-box>
+                } @else if (item.type === 'جمله موفقيت') {
+                    <app-quotation-box [quotation]="data.successQuotation"></app-quotation-box>
+                } @else if (item.type === 'جدول ليگ برتر') {
+                    <app-lig-bartar [teams]="data.teams"></app-lig-bartar>
+                } @else if (item.type === 'شعار سال') {
+                    <app-tool-icon [ticon]="yearPoem"></app-tool-icon>
+                } @else if (item.type === 'دعاي فرج') {
+                    <app-tool-icon [ticon]="farajPray"></app-tool-icon>
+                } @else if (item.type === 'لينک صفحه تماس با ما') {
+                    <app-component-link type="Contact"></app-component-link>
+                } @else if (item.type === 'لينک صفحه پيش ثبت نام') {
+                    <app-component-link type="Reg"></app-component-link>
+                } @else if (item.type === 'لينک صفحه آلبوم') {
+                    <app-component-link type="Album"></app-component-link>
+                } @else if (item.type === 'لينک صفحه دستاوردها') {
+                    <app-component-link type="Success"></app-component-link>
+                } @else if (item.type === 'فال حافظ') {
+                    <app-component-link type="FalHafez"></app-component-link>
+                } @else if (item.type === 'جدول اختياري يک' && item.visible) {
+                    <app-htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></app-htm-box>
+                } @else if (item.type === 'جدول اختياري دو' && item.visible) {
+                    <app-htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></app-htm-box>
+                } @else if (item.type === 'جدول اختياري سه' && item.visible) {
+                    <app-htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></app-htm-box>
+                } @else if (item.type === 'جدول اختياري چهار' && item.visible) {
+                    <app-htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></app-htm-box>
+                } @else if (item.type === 'جدول اختياري پنج' && item.visible) {
+                    <app-htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></app-htm-box>
                 }
             </div>
-            <div class="schMBody">
-                <div class="schMBodyContent">
-                    @if (!item.type) {
-                        <app-htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></app-htm-box>
-                    } @else if (item.type === 'ADVS') {
-                        <app-adv-box [items]="item.advs"></app-adv-box>
-                    } @else if (item.type === 'FRIENDS') {
-                        <app-friends-box [friends]="item.friends"></app-friends-box>
-                    } @else if (item.type === 'VOTE') {
-                        <app-vote-box [vote]="item.vote"></app-vote-box>
-                    } @else if (item.type === 'GROUPS' || item.type === 'CGROUPS' || item.type === 'RGROUPS') {
-                        <app-groups-box [groups]="item.groups"></app-groups-box>
-                    } @else if (item.type === 'PRAY') {
-                        <app-pray-box [pray]="item.pray"></app-pray-box>
-                    } @else if (item.type === 'WEATHER') {
-                        <app-weather-box [weather]="item.weather"></app-weather-box>
-                    } @else if (item.type === 'COUNTER') {
-                        <app-counter-info [counter]="item.counter"></app-counter-info>
-                    } @else if (item.type === 'BDATE') {
-                        <app-birth-dates [bdates]="item.bdates"></app-birth-dates>
-                    } @else if (item.type === 'TIMEDATE') {
-                        <app-date-box [items]="item.dateItems"></app-date-box>
-                    } @else if (item.type === 'QURANNEWS') {
-                        <app-external-news [news]="item.quranNews" [scroll]="true" type="quranNews"></app-external-news>
-                    } @else if (item.type === 'EDUNEWS') {
-                        <app-external-news [news]="item.eduNews" [scroll]="true" type="eduNews"></app-external-news>
-                    } @else if (item.type === 'SANJESHNEWS') {
-                        <app-external-news [news]="item.sanjeshNews" [scroll]="true" type="sanjeshNews"></app-external-news>
-                    } @else if (item.type === 'STUDENTRESEARCHNEWS') {
-                        <app-external-news [news]="item.sresearchNews" [scroll]="true" type="studentresearchNews"></app-external-news>
-                    } @else if (item.type === 'SPORTNEWS') {
-                        <app-external-news [news]="item.sportNews" [scroll]="true" type="sportNews"></app-external-news>
-                    } @else if (item.type === 'TEBYANKIDNEWS') {
-                        <app-external-news [news]="item.tebyaanKidNews" [scroll]="true" type="tebyaanKidNews"></app-external-news>
-                    } @else if (item.type === 'FOODNEWS') {
-                        <app-external-news [news]="item.foodNews" [scroll]="true" type="foodNews"></app-external-news>
-                    } @else if (item.type === 'ITNEWS') {
-                        <app-external-news [news]="item.itNews" [scroll]="true" type="itNews"></app-external-news>
-                    } @else if (item.type === 'ARTNEWS') {
-                        <app-external-news [news]="item.artNews" [scroll]="true" type="artNews"></app-external-news>
-                    } @else if (item.type === 'HEALTHNEWS') {
-                        <app-external-news [news]="item.healthNews" [scroll]="true" type="healthNews"></app-external-news>
-                    } @else if (item.type === 'MOLAVIPOEM') {
-                        <app-poem-box [poem]="item.molaviPoem"></app-poem-box>
-                    } @else if (item.type === 'SADIPOEM') {
-                        <app-poem-box [poem]="item.sadiPoem"></app-poem-box>
-                    } @else if (item.type === 'HAFEZPOEM') {
-                        <app-poem-box [poem]="item.hafezPoem"></app-poem-box>
-                    } @else if (item.type === 'MASHAHIR') {
-                        <app-mashahir-box [mashahir]="item.mashahir"></app-mashahir-box>
-                    } @else if (item.type === 'HADIS') {
-                        <app-hadis-box [hadis]="item.hadis"></app-hadis-box>
-                    } @else if (item.type === 'VERBOSE') {
-                        <app-verbose-box [verbose]="item.verbose"></app-verbose-box>
-                    } @else if (item.type === 'JOKE') {
-                        <app-joke-box [joke]="item.joke" [icon]="true"></app-joke-box>
-                    } @else if (item.type === 'QUOTATION') {
-                        <app-quotation-box [quotation]="item.quotation"></app-quotation-box>
-                    } @else if (item.type === 'SUCCESSQUOTE') {
-                        <app-quotation-box [quotation]="item.successQuotation"></app-quotation-box>
-                    } @else if (item.type === 'LIGBARTAR') {
-                        <app-lig-bartar [teams]="item.teams"></app-lig-bartar>
-                    } @else if (item.type === 'YEARPOEM') {
-                        <app-tool-icon [ticon]="yearPoem"></app-tool-icon>
-                    } @else if (item.type === 'DOAFARAJ') {
-                        <app-tool-icon [ticon]="farajPray"></app-tool-icon>
-                    } @else if (item.type === 'CONTACTLINK') {
-                        <app-component-link type="Contact"></app-component-link>
-                    } @else if (item.type === 'REGLINK') {
-                        <app-component-link type="Reg"></app-component-link>
-                    } @else if (item.type === 'ALBUMLINK') {
-                        <app-component-link type="Album"></app-component-link>
-                    } @else if (item.type === 'SUCCESSLINK') {
-                        <app-component-link type="Success"></app-component-link>
-                    } @else if (item.type === 'FALHAFEZ') {
-                        <app-component-link type="FalHafez"></app-component-link>
-                    }
-                </div>
-            </div>
-            <div class="schMBtm"></div>
-            <br class="schSeperator" />
         </div>
-    }
+        <div class="schMBtm"></div>
+        <br class="schSeperator" />
+    </div>
 }

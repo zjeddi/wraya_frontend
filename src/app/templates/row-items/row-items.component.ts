@@ -35,7 +35,7 @@ export class RowItemsComponent {
   counter: Counter = new Counter();
   pray: PrayInfo = new PrayInfo();
   weather: Weather = new Weather();
-  dailynotes: any = {};
+  schoolcounters: any = {};
 
   mapOptions: object = {};
   
@@ -44,13 +44,13 @@ export class RowItemsComponent {
   async ngOnInit() {
     this.screenMode = this.deviceService.screenMode;
     this.occasions = this.sessionService.data.occasions;
-    this.islides = this.sessionService.data.islides;
+    this.islides = this.sessionService.data.config.islides;
     this.friends = this.sessionService.data.friends;
     this.counter = this.sessionService.data.counter;
     this.pray = this.sessionService.data.pray;
     this.weather = this.sessionService.data.weather;
-    this.contactInfo = this.sessionService.data.contactInfo;
-    this.dailynotes = this.sessionService.data.dailynotes;
+    this.contactInfo = this.sessionService.data.config.contact;
+    this.schoolcounters = this.sessionService.data.config.schoolcounters;
 
     this.mapOptions = {
       layers: [

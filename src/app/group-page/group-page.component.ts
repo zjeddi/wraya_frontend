@@ -63,7 +63,7 @@ export class GroupPageComponent implements AfterViewInit {
       const pdata = response.entity;
       let theme = pdata.theme;
       if (theme < 1) {
-        theme = this.sessionService.data.theme;
+        theme = this.sessionService.data.config.theme;
       }
       this.sessionService.groupData.theme = theme;
       this.sessionService.groupData.about = pdata.about;

@@ -12,6 +12,6 @@ export class TitleBarComponent {
   constructor(private sessionService: SessionService) {} 
 
   getTitle() {
-    return this.sessionService.data.ftitle.replace("@", " ").replace("#", " ");
+    return this.sessionService.data.config.ftitle.replace("@", " ").replace("#", " ");
   }
 }

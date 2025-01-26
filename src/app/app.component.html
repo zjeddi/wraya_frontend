@@ -21,12 +21,12 @@
         <div class="MapPanel">
             <div class="MapPanelContent">
                 @if (sessionService.groupData.menus.length > 0) {
-                    <app-menu-bar class="float-start" [info]="sessionService.groupData.menus" [mapLinks]="sessionService.mapLinks"></app-menu-bar>
+                    <app-menu-bar class="float-start" [info]="sessionService.groupData.menus" [mapLinks]="sessionService.data.config.maplinks"></app-menu-bar>
                 }
-                @else if (sessionService.data.menus.length > 0) {
-                    <app-menu-bar class="float-start" [info]="sessionService.data.menus" [mapLinks]="sessionService.mapLinks"></app-menu-bar>
+                @else if (sessionService.data.config.menus.length > 0) {
+                    <app-menu-bar class="float-start" [info]="sessionService.data.config.menus" [mapLinks]="sessionService.data.config.maplinks"></app-menu-bar>
                 }
-                <app-login-bar class="float-end"></app-login-bar>
+                <app-login-bar class="float-end" [loginTitle]="sessionService.data.config.logintitle"></app-login-bar>
             </div>
         </div>
         @if (topRowItems.length > 0) {
@@ -45,7 +45,7 @@
                                         @if (sessionService.groupData.id.length > 1) {
                                             <app-page-header [headerText]="sessionService.groupData.ftitle" [group]="true"></app-page-header>
                                         } @else {
-                                            <app-page-header [headerText]="sessionService.data.ftitle" [group]="false"></app-page-header>
+                                            <app-page-header [headerText]="sessionService.data.config.ftitle" [group]="false"></app-page-header>
                                         } 
                                         <div class="MapPanelSeperator" *ngIf="screenMode === 'xs'"></div>
                                         <div class="defaultMainBody">

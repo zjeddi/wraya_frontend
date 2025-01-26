@@ -77,7 +77,11 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
         this.content.attachmentIcon = this.utilService.getAttachmentIcon(this.content.file);
         if (this.content.file) {
           if (this.tid) {
-            this.content.file = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(this.sessionService.groupData.id + "/Content/" + this.content.file));
+            let gid = this.sessionService.groupData.id;
+            if (!gid) {
+              //gid = this.securityService.decrypt(this.tid);
+            }
+            this.content.file = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(gid + "/Content/" + this.content.file));
           } else {
             this.content.file = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.file));
           }
@@ -85,7 +89,11 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
         this.content.img1 = decodeURIComponent(cimg1!);
         if (this.content.img1) {
           if (this.tid) {
-            this.content.img1 = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(this.sessionService.groupData.id + "/Content/" + this.content.img1));
+            let gid = this.sessionService.groupData.id;
+            if (!gid) {
+              //gid = this.securityService.decrypt(this.tid);
+            }
+            this.content.img1 = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(gid + "/Content/" + this.content.img1));
           } else {
             this.content.img1 = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.img1));
           }
@@ -93,7 +101,11 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
         this.content.img2 = decodeURIComponent(cimg2!);
         if (this.content.img2) {
           if (this.tid) {
-            this.content.img2 = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(this.sessionService.groupData.id + "/Content/" + this.content.img2));
+            let gid = this.sessionService.groupData.id;
+            if (!gid) {
+              //gid = this.securityService.decrypt(this.tid);
+            }
+            this.content.img2 = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(gid + "/Content/" + this.content.img2));
           } else {
             this.content.img1 = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.img2));
           }
@@ -101,7 +113,11 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
         this.content.img3 = decodeURIComponent(cimg3!);
         if (this.content.img3) {
           if (this.tid) {
-            this.content.img3 = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(this.sessionService.groupData.id + "/Content/" + this.content.img3));
+            let gid = this.sessionService.groupData.id;
+            if (!gid) {
+              //gid = this.securityService.decrypt(this.tid);
+            }
+            this.content.img3 = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(gid + "/Content/" + this.content.img3));
           } else {
             this.content.img1 = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.img3));
           }
@@ -109,7 +125,11 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
         this.content.img4 = decodeURIComponent(cimg4!);
         if (this.content.img4) {
           if (this.tid) {
-            this.content.img4 = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(this.sessionService.groupData.id + "/Content/" + this.content.img4));
+            let gid = this.sessionService.groupData.id;
+            if (!gid) {
+              //gid = this.securityService.decrypt(this.tid);
+            }
+            this.content.img4 = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(gid + "/Content/" + this.content.img4));
           } else {
             this.content.img1 = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.img4));
           }

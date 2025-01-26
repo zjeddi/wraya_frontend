@@ -1,6 +1,6 @@
 import { UtilService } from './../../services/util.service';
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { User } from '../../models/user.model';
 import { FormsModule, NgForm } from '@angular/forms';
@@ -17,6 +17,7 @@ import { AllowInputDirective } from '../../services/directives/allow-input.direc
     imports: [CommonModule, FormsModule, IconsModule, NgbModule, AllowInputDirective]
 })
 export class LoginBarComponent {
+  @Input() loginTitle!: string;
   hidePass: boolean = true;
 	modalService = inject(NgbModal);
   formVisible: boolean = false;
@@ -56,7 +57,7 @@ export class LoginBarComponent {
   }
 
   greeting() {
-    const userTitle = this.authService.authenticated ? (this.authService.user.name + " " + this.authService.user.family) : ("ورود به سايت");
+    const userTitle = this.authService.authenticated ? (this.authService.user.name + " " + this.authService.user.family) : this.loginTitle;
     return userTitle;
   }
   

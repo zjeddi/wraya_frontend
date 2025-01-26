@@ -1,14 +1,11 @@
 import { CacheService } from './cache.service';
-import { BootstrapData } from './../models/bootstrap/bootstrap-data.model';
 import { DeviceType } from './../models/enums/DeviceType';
 import { UtilService } from './util.service';
 import { Injectable } from '@angular/core';
-import { ItemService } from './item.service';
 import { ExternalItemService } from './external-item.service';
 import { TinfoService } from './tinfo.service';
 import { SessionData } from '../models/common/session-data.model';
 import { GroupData } from '../models/common/group-data.model';
-import { MapLinks } from '../models/bootstrap/map-links.model';
 
 @Injectable({
   providedIn: 'root'
@@ -16,10 +13,8 @@ import { MapLinks } from '../models/bootstrap/map-links.model';
 export class SessionService {
   data: SessionData = new SessionData();
   groupData: GroupData = new GroupData();
-  mapLinks: MapLinks = new MapLinks();
 
   constructor(private utilService: UtilService, 
-    private itemService: ItemService,
     private cacheService: CacheService,
     private externalItemService: ExternalItemService,
     private tinfoService: TinfoService) { }
@@ -57,10 +52,10 @@ export class SessionService {
       groupId = (groupId === "-") ? "" : groupId;
       if (groupId) {
         this.groupData.encId = groupId;
-        this.mapLinks.item2.link = "/firstpage";
+        this.data.config.maplinks.item2.link = "/firstpage";
       } else {
         this.groupData.clear();
-        this.mapLinks.item2.link = "";
+        this.data.config.maplinks.item2.link = "";
       }
 
       window.scrollTo(0,1);
@@ -82,42 +77,34 @@ export class SessionService {
     this.cacheService.setNotificationData(this.data.notifications);
   }
 
-  loadData(bootstrapData: BootstrapData, deviceType: DeviceType) {
-    const tinfo: any = JSON.parse(bootstrapData.tinfo);
-    this.setConfig(bootstrapData, tinfo);
-    this.setExternalData(tinfo);
-    this.data.islides = this.setSlides(bootstrapData, "islides");
-    this.data.dimages = this.setSlides(bootstrapData, "dimages");
-    this.utilService.copySelectedElements(bootstrapData, this.data, ["sideitems", "theme", "title", "ftitle", "mapLinks"]);
-    this.data.menus = bootstrapData.menus;
-    this.data.htm = bootstrapData.htm;
-    this.data.date = this.tinfoService.getDates(tinfo);
-    this.data.vote = this.tinfoService.getVote(tinfo);
-    this.data.advs = this.tinfoService.getAdvs(tinfo, this.data.config.tprefix);
-    this.data.counter = this.tinfoService.getCounter(tinfo);
-    this.data.bdates = this.tinfoService.getBirthdates(tinfo);
-    this.data.friends = this.tinfoService.getFriends(tinfo);
-    this.data.libGroups = this.tinfoService.getLibGroups(tinfo);
-    this.data.groups = this.tinfoService.getGroups(tinfo);
-    this.data.calendarItems = this.tinfoService.getCalendarItems(tinfo);
-    this.data.contactInfo = this.tinfoService.getContact(tinfo);
-    this.data.socialLinks = this.tinfoService.getSocialLinks(tinfo);
-    this.data.fpnews = this.tinfoService.getFirstPageNews(tinfo);
-    this.data.headlines = bootstrapData.headlines;
-    this.data.fppics = this.tinfoService.getFirstPagePics(tinfo);
-    this.data.fpalbums = this.tinfoService.getFirstPageAlbums(tinfo);
-    this.utilService.copyElements(bootstrapData.sregdata, this.data.sregdata);
-    this.utilService.copyElements(bootstrapData.jappdata, this.data.jappdata);
-    this.data.sregdata.context = this.tinfoService.getPageData(tinfo, "reg");
-    this.data.jappdata.context = this.tinfoService.getPageData(tinfo, "japp");
-    this.setMapLinks(bootstrapData.maplinks);
-    this.setItems(tinfo, bootstrapData, deviceType);
+  loadData(bootstrapData: any, deviceType: DeviceType) {
+    this.setConfig(bootstrapData);
+    this.setExternalData(bootstrapData);
+    this.data.config.islides = this.setSlides(bootstrapData, "islides");
+    this.data.config.dimages = this.setSlides(bootstrapData, "dimages");
+    this.data.date = this.tinfoService.getDates(bootstrapData);
+    this.data.vote = this.tinfoService.getVote(bootstrapData);
+    this.data.advs = this.tinfoService.getAdvs(bootstrapData, this.data.config.tp);
+    this.data.counter = this.tinfoService.getCounter(bootstrapData);
+    this.data.bdates = this.tinfoService.getBirthdates(bootstrapData);
+    this.data.friends = this.tinfoService.getFriends(bootstrapData);
+    this.data.libGroups = this.tinfoService.getLibGroups(bootstrapData);
+    this.data.groups = this.tinfoService.getGroups(bootstrapData);
+    this.data.calendarItems = this.tinfoService.getCalendarItems(bootstrapData);
+    this.data.socialLinks = this.tinfoService.getSocialLinks(bootstrapData);
+    this.data.fpnews = this.tinfoService.getFirstPageNews(bootstrapData);
+    this.data.fppics = this.tinfoService.getFirstPagePics(bootstrapData);
+    this.data.fpalbums = this.tinfoService.getFirstPageAlbums(bootstrapData);
+    this.data.htm = this.tinfoService.getPageData(bootstrapData, "htm");
+    this.data.sregdata.context = this.tinfoService.getPageData(bootstrapData, "reg");
+    this.data.jappdata.context = this.tinfoService.getPageData(bootstrapData, "japp");
+    this.setItems(deviceType);
 
     this.data.loaded = true;
   }
 
   private setExternalData(tinfo: any) {
-    this.data.occasions = this.externalItemService.getOccasions(tinfo.externaldata.occasion, this.data.config.gender, this.data.config.complextype, this.data.config.tprefix);
+    this.data.occasions = this.externalItemService.getOccasions(tinfo.externaldata.occasion, this.data.config.gender.toString(), this.data.config.type, this.data.config.tp);
     this.data.quranNews = this.externalItemService.getNews(tinfo.externaldata.qurannews);
     this.data.artNews = this.externalItemService.getNews(tinfo.externaldata.artnnews);
     this.data.healthNews = this.externalItemService.getNews(tinfo.externaldata.healthnews);
@@ -143,38 +130,9 @@ export class SessionService {
     this.data.weather = this.externalItemService.getWeather(tinfo.pagedata.weatherdata);
   }
   
-  setItems(tinfo: any, bootstrapData: BootstrapData, deviceType: DeviceType) {
+  setItems(deviceType: DeviceType) {
     try {
-      for (let i = 0; i < bootstrapData.litems.length; i++) {
-        if (bootstrapData.litems[i]) {
-          if (deviceType == DeviceType.MOBILE) {
-            this.data.ritems.push(bootstrapData.litems[i]);
-          } else {
-            this.data.litems.push(bootstrapData.litems[i]);
-          }   
-        }
-      }
-      for (let i = 0; i < bootstrapData.ritems.length; i++) {
-        if (bootstrapData.ritems[i]) {
-          this.data.ritems.push(bootstrapData.ritems[i]);    
-        }
-      }
-
-      for (let i = 0; i < this.data.litems.length; i++) {
-        if (this.data.litems[i]) {
-          this.itemService.processSideItem(this.data.litems[i], this);
-        } else {
-          this.data.litems[i]
-        }
-      }
-      for (let i = 0; i < this.data.ritems.length; i++) {
-        this.itemService.processSideItem(this.data.ritems[i], this);
-      }
-
-      this.data.dailynotes = this.tinfoService.getDailyNote(bootstrapData.dailynotes);
-      this.data.managernotes = this.tinfoService.getManagerNote(bootstrapData.managernotes);
-
-      let pstructures = tinfo.pagedata.pagestructure;
+      let pstructures = this.data.config.pagestructure;
       for (let i = 0; i < pstructures.length; i++) {
         let pstructure = pstructures[i];
         if (pstructure.label === "بالای صفحه") {
@@ -192,8 +150,15 @@ export class SessionService {
         else if (pstructure.label === "ستون وسط") {
           this.data.pageorder = this.getRowItems(pstructure.items);
         }
-        else if (pstructure.label === "ستون چپ" || pstructure.label === "ستون راست") {
-          this.getRowItems(pstructure.items);
+        else if (pstructure.label === "ستون راست") {
+          if (deviceType == DeviceType.MOBILE) {
+            this.data.rightorder =  this.data.rightorder.concat(this.getRowItems(pstructure.items));
+          } else {
+            this.data.leftorder = this.data.leftorder.concat(this.getRowItems(pstructure.items));
+          }
+        }
+        else if (pstructure.label === "ستون چپ") {
+          this.data.rightorder = this.data.rightorder.concat(this.getRowItems(pstructure.items));
         }
       }
     } catch(ex) {
@@ -220,9 +185,9 @@ export class SessionService {
         } else if (str === "اسلايد جديدترين عکسها") {
           addItem = (this.data.fppics.length > 0);
         } else if (str === "اسلايد امکانات مدرسه") {
-          addItem = (this.data.islides.length > 0);
+          addItem = (this.data.config.islides.length > 0);
         } else if (str === "تصاوير روز") {
-          addItem = (this.data.dimages.length > 0);
+          addItem = (this.data.config.dimages.length > 0);
         } else if (str === "سايت دوستان") {
           addItem = (this.data.friends.length > 0);
         }  else if (str === "تبريک تولد") {
@@ -252,49 +217,43 @@ export class SessionService {
         } else if (str === "اخبار ورزشي") {
           addItem = (this.data.sportNews.length > 0);
         } else if (str === "نقشه سايت") {
-          addItem = (this.data.contactInfo.hasGeoInfo);
+          addItem = (this.data.config.contact.hasGeoInfo);
         } else if (str === "نمايش اوقات شرعي") {
-          addItem = (this.data.contactInfo.hasGeoInfo);
+          addItem = (this.data.config.contact.hasGeoInfo);
         } else if (str === "وضعيت آب و هوا") {
-          addItem = (this.data.contactInfo.hasGeoInfo);
-        } else if (str === "عبارت بسم الله الرحمن الرحيم") {
-          addItem = true; 
-        } else if (str === "عبارت به نام خدا") {
-          addItem = true; 
-        } else if (str === "عبارت صلوات") {
-          addItem = true; 
-        } else if (str === "لينک صفحه پيش ثبت نام") {
-          addItem = true; 
-        } else if (str === "لينک صفحه آلبوم") {
-          addItem = true; 
-        } else if (str === "لينک صفحه دستاوردها") {
-          addItem = true; 
-        } else if (str === "لينک صفحه آلبوم") {
-          addItem = true; 
-        } else if (str === "لينک صفحه دستاوردها") {
-          addItem = true; 
-        } else if (str === "لينک دانلود برنامه موبايل") {
-          addItem = true; 
+          addItem = (this.data.config.contact.hasGeoInfo);
         } else if (str === "لطيفه روز") {
-          addItem = true; 
+          addItem = (this.data.joke.joke !== ""); 
         } else if (str === "ضرب المثل روز") {
-          addItem = true; 
+          addItem = (this.data.verbose.verbose !== ""); 
         } else if (str === "حديث روز") {
-          addItem = true; 
-        } else if (str === "آيه روز") {
-          addItem = true; 
+          addItem = (this.data.hadis.hadis !== ""); 
         } else if (str === "جدول ليگ برتر") {
-          addItem = true; 
-        } else if (str === "سخن مدير") {
-          addItem = true; 
+          addItem = (this.data.teams.length > 0);
         } else if (str === "جمله موفقيت") {
-          addItem = true; 
+          addItem = (this.data.successQuotation.sokhan !== ""); 
+        } else if (str === "سخني از بزرگان") {
+          addItem = (this.data.quotation.sokhan !== ""); 
+        } else if (str === "مشاهير") {
+          addItem = (this.data.mashahir.title !== ""); 
+        } else if (str === "جدول اختياري يک") {
+          addItem = (this.data.config.arbitrarytables[1].length > 10); 
+        } else if (str === "جدول اختياري دو") {
+          addItem = (this.data.config.arbitrarytables[3].length > 10); 
+        } else if (str === "جدول اختياري سه") {
+          addItem = (this.data.config.arbitrarytables[5].length > 10); 
+        } else if (str === "جدول اختياري چهار") {
+          addItem = (this.data.config.arbitrarytables[7].length > 10); 
+        } else if (str === "جدول اختياري پنج") {
+          addItem = (this.data.config.arbitrarytables[9].length > 10); 
         } else if (str === "شمارنده اطلاعات مدرسه") {
-          addItem = (this.data.dailynotes.yexperience !== "" || this.data.dailynotes.student !== ""
-          || this.data.dailynotes.alumni !== "" || this.data.dailynotes.staff !== "" || this.data.dailynotes.area !== "" 
-          || this.data.dailynotes.olympiad !== "" || this.data.dailynotes.olympiadgold || this.data.dailynotes.olympiadsilver``
-          || this.data.dailynotes.university !== "" || this.data.dailynotes.conquereonedigit !== ""|| this.data.dailynotes.conqueretwodigit !== ""
-          || this.data.dailynotes.conquerethreedigit !== "" ); 
+          addItem = (this.data.config.schoolcounters.yexperience !== "" || this.data.config.schoolcounters.student !== ""
+          || this.data.config.schoolcounters.alumni !== "" || this.data.config.schoolcounters.staff !== "" || this.data.config.schoolcounters.area !== "" 
+          || this.data.config.schoolcounters.olympiad !== "" || this.data.config.schoolcounters.olympiadgold || this.data.config.schoolcounters.olympiadsilver``
+          || this.data.config.schoolcounters.university !== "" || this.data.config.schoolcounters.conquereonedigit !== ""|| this.data.config.schoolcounters.conqueretwodigit !== ""
+          || this.data.config.schoolcounters.conquerethreedigit !== "" ); 
+        } else {
+          addItem = true;
         }
         
         if (addItem) {
@@ -311,75 +270,82 @@ export class SessionService {
     return ret;
   }
   
-  setConfig(bootstrapData: BootstrapData, tinfo: any) {
+  setConfig(bootstrapData: any) {
     try {
-      this.utilService.copyElements(bootstrapData, this.data.config);
-      this.data.config.schoolurl = bootstrapData.url;
+      this.utilService.copyElements(bootstrapData.pagedata.config, this.data.config);
+      this.data.config.regitems = bootstrapData.pagedata.config.regitems;
+      this.data.config.jappitems = bootstrapData.pagedata.config.jappitems;
+      this.data.config.finance.terminalInfos = this.utilService.clone(bootstrapData.pagedata.config.terminalinfos);
+      this.data.config.food.foodSetting = this.utilService.clone(bootstrapData.pagedata.config.foodsetting);
+      this.data.config.schoolurl = this.data.config.url;
       this.data.config.url = this.utilService.extractDomainUrl(this.data.config.schoolurl);
-      this.data.config.id = bootstrapData.sid;
-      this.data.config.sid = tinfo.pagedata.config.sid;
-      const tp = this.data.config.tprefix;
+      const tp = this.data.config.tp;
       if (tp.indexOf("PS") === 0) this.data.config.semesters = [{ title: "پيش دبستان", code: "0" }];
       else if (tp.indexOf("S") === 0) this.data.config.semesters = [{ title: "پيش دبستان", code: "0" }, { title: "پايه اول", code: "1" }, { title: "پايه دوم", code: "2" }, { title: "پايه سوم", code: "3" }, { title: "پايه چهارم", code: "4" }, { title: "پايه پنجم", code: "5" }, { title: "پايه ششم", code: "6" }];
       else if (tp.indexOf("G") === 0) this.data.config.semesters = [{ title: "پايه هفتم", code: "7" }, { title: "پايه هشتم", code: "8" }, { title: "پايه نهم", code: "9" }];
       else if (tp.indexOf("H") === 0) this.data.config.semesters = [{ title: "پايه دهم", code: "10" }, { title: "پايه يازدهم", code: "11" }, { title: "پايه دوازدهم", code: "12" }];
-      this.data.config.courses = bootstrapData.egroups.split(';').filter(function (v) { return v !== '' });
-      this.data.config.finance.terminalInfos = this.utilService.clone(tinfo.pagedata.config.terminalInfos);
-      this.data.config.food.foodSetting = JSON.parse(tinfo.pagedata.config.foodSetting);
-      this.setAppMenuItems(tinfo.pagedata.config);
+      this.data.config.courses = this.data.config.egroup.split(';').filter(function (v) { return v !== '' });
+      this.setAppMenuItems();
+
+      this.data.sregdata.setting = this.data.config.regmenu;
+      this.data.sregdata.link = ((this.data.sregdata.setting & 2) === 2);
+      this.data.sregdata.ensue = ((this.data.sregdata.setting & 4) === 4);
+      this.data.sregdata.print = ((this.data.sregdata.setting & 8) === 8);
+
+      this.data.jappdata.setting = this.data.config.jappmenu;
+      this.data.jappdata.link = ((this.data.jappdata.setting & 2) === 2);
+      this.data.jappdata.ensue = ((this.data.jappdata.setting & 4) === 4);
+      this.data.jappdata.print = ((this.data.jappdata.setting & 8) === 8);
     } catch(ex) {
       console.log((ex as Error).message);     
     }
   }
 
-  setAppMenuItems(config: any) {
-    this.data.config.menu = parseInt(config.menu);
-    this.data.config.smenu = parseInt(config.smenu);
+  setAppMenuItems() {
     if ((this.data.config.menu & 4096) === 4096) {
       this.data.appItems.push("آلبوم");
     }
-    if ((this.data.config.smenu & 1) === 1) {
+    if ((this.data.config.repcardmenu & 1) === 1) {
       this.data.appItems.push("پيامها");
     }
-    if ((this.data.config.smenu & 2) === 2) {
+    if ((this.data.config.repcardmenu & 2) === 2) {
       this.data.appItems.push("گزارش ماهانه");
     }
-    if ((this.data.config.smenu & 4) === 4) {
+    if ((this.data.config.repcardmenu & 4) === 4) {
       this.data.appItems.push("گزارش دوره ای");
     }
-    if ((this.data.config.smenu & 8) === 8) {
+    if ((this.data.config.repcardmenu & 8) === 8) {
       this.data.appItems.push("گزارش توصيفی ماهانه");
     }
-    if ((this.data.config.smenu & 16) === 16) {
+    if ((this.data.config.repcardmenu & 16) === 16) {
       this.data.appItems.push("گزارش توصيفی دوره ای");
     }
-    if ((this.data.config.smenu & 32) === 32) {
+    if ((this.data.config.repcardmenu & 32) === 32) {
       this.data.appItems.push("گزارش انضباطی");
     }
-    if ((this.data.config.smenu & 128) === 128) {
+    if ((this.data.config.repcardmenu & 128) === 128) {
       this.data.appItems.push("آزمون چندگزينه ای");
     }
-    if ((this.data.config.smenu & 32768) === 32768) {
+    if ((this.data.config.repcardmenu & 32768) === 32768) {
       this.data.appItems.push("آزمون تشريحی");
     }
-    if ((this.data.config.smenu & 2048) === 2048) {
+    if ((this.data.config.repcardmenu & 2048) === 2048) {
       this.data.appItems.push("گزارش تکاليف");
     }
-    if ((this.data.config.smenu & 16384) === 16384) {
+    if ((this.data.config.repcardmenu & 16384) === 16384) {
       this.data.appItems.push("نظرسنجی");
     }
   }
 
-  setSlides(bootstrapData: BootstrapData, type: string): any {
+  setSlides(bootstrapData: any, type: string): any {
     try {
       let slides: Array<any> = [];
       if (type == "islides") {
-        slides = JSON.parse(bootstrapData.islides.toString());
+        slides = bootstrapData.pagedata.config.islides;
       } else if (type == "dimages") {
-        slides = JSON.parse(bootstrapData.dimages.toString());
-      } else if (type == "hslides") {
-        slides = JSON.parse(bootstrapData.hslides.toString());
+        slides = bootstrapData.pagedata.config.dimages;
       }
+
       let ret = [];
       for (let i = 0; i < slides.length; i++) {
         let slide = slides[i];
@@ -393,18 +359,6 @@ export class SessionService {
     } catch(ex) {
       console.log((ex as Error).message);
       return [];
-    }
-  }
-
-  setMapLinks(maplinks: MapLinks) {
-    try {
-      this.mapLinks.item0.title = maplinks.item0.title;
-      this.mapLinks.item0.link = maplinks.item0.link;
-      this.mapLinks.item1.title = maplinks.item1.title;
-      this.mapLinks.item1.link = maplinks.item1.link;
-      this.mapLinks.item2.title = maplinks.item2.title;
-      this.mapLinks.item2.link = maplinks.item2.link;
-    } catch {
     }
   }
 }

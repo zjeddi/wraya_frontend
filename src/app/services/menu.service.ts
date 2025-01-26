@@ -164,7 +164,7 @@ export class MenuService {
     let dexam = ((control & 16384) === 16384);
     let vote = ((control & 32768) === 32768);
 
-    let menus = this.sessionService.data.menus;
+    let menus = this.sessionService.data.config.menus;
     for (let i = 0; i < menus.length; i++) {
         let menu = menus[i];
         if (!menu.ispublic) {

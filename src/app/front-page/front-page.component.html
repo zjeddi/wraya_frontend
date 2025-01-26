@@ -66,23 +66,23 @@
             <app-component-link type="Success"></app-component-link>
         } @else if (pageorder === 'لينک صفحه تماس با ما') {
             <app-component-link type="Contact"></app-component-link>
-        } @else if (pageorder === 'سخن مدير' && data.managernotes) {
+        } @else if (pageorder === 'سخن مدير' && data.config.managernotes) {
             <div class="ManagerQouteBox">
-                <app-htm-box [context]="data.managernotes"></app-htm-box>
+                <app-htm-box [context]="data.config.managernotes"></app-htm-box>
                 <div class="groupsRowSeperator"></div>
             </div>
         } @else if (pageorder === 'اخبار صفحه نخست') {
-            <app-front-page-news [news]="data.fpnews" tid="-" [count]="data.headlines"></app-front-page-news>
+            <app-front-page-news [news]="data.fpnews" tid="-" [count]="data.config.headlines"></app-front-page-news>
         } @else if (pageorder === 'لينک دانلود برنامه موبايل') {
             <app-application-download [sid]="data.config.sid"></app-application-download>
         } @else if (pageorder === 'شمارنده اطلاعات مدرسه') {
-            <app-school-counter [counters]="data.dailynotes"></app-school-counter>
+            <app-school-counter [counters]="data.config.schoolcounters"></app-school-counter>
         } @else if (pageorder === 'اسلايد جديدترين عکسها') {
-            <app-pic-slider-box [pics]="data.fppics" [tp]="data.config.tprefix"></app-pic-slider-box>
+            <app-pic-slider-box [pics]="data.fppics" [tp]="data.config.tp"></app-pic-slider-box>
         } @else if (pageorder === 'اسلايد امکانات مدرسه') {
-            <app-facility-slides [info]="data.islides" [multislide]="(fullPageTheme ? 1 : 0)"></app-facility-slides>
+            <app-facility-slides [info]="data.config.islides" [multislide]="(fullPageTheme ? 1 : 0)"></app-facility-slides>
         } @else if (pageorder === 'تصاوير روز') {
-            <app-facility-slides [info]="data.dimages" [multislide]="(fullPageTheme ? 1 : 0)"></app-facility-slides>
+            <app-facility-slides [info]="data.config.dimages" [multislide]="(fullPageTheme ? 1 : 0)"></app-facility-slides>
         } @else if (pageorder === 'تصاوير مناسبت روز' && data.occasions.length > 0) {
             <app-occasion-items [info]="data.occasions" [showtitle]="true" [multislide]="(fullPageTheme ? 1 : 0)"></app-occasion-items>
         } @else if (pageorder === 'اخبار قرآنی') {

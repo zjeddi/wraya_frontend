@@ -29,27 +29,11 @@ export class TinfoService {
       return this.securityService.decode_b64(tinfo.pagedata.regpage);
     } else if (page === "japp") {
       return this.securityService.decode_b64(tinfo.pagedata.japppage);
+    } else if (page === "htm") {
+      return this.securityService.decode_b64(tinfo.pagedata.htm);
     }
 
     return "";
-  }
-
-  getDailyNote(dnotes: string): string {
-    let ret = JSON.parse(dnotes);
-    ret.yexperience = parseInt(ret.yexperience);
-    ret.student = parseInt(ret.student);
-    ret.alumni = parseInt(ret.alumni);
-    ret.staff = parseInt(ret.staff);
-    ret.olympiad = parseInt(ret.olympiad);
-    ret.university = parseInt(ret.university);
-    ret.area = parseInt(ret.area);
-    ret.olympiadgold = parseInt(ret.olympiadgold);
-    ret.olympiadsilver = parseInt(ret.olympiadsilver);
-    ret.conquereonedigit = parseInt(ret.conquereonedigit);
-    ret.conqueretwodigit = parseInt(ret.conqueretwodigit);
-    ret.conquerethreedigit = parseInt(ret.conquerethreedigit);
-    ret.area = parseInt(ret.area);
-    return ret;
   }
 
   getManagerNote(mnotes: string): string {
@@ -123,23 +107,11 @@ export class TinfoService {
     }
   }
 
-  getContact(tinfo: any): ContactInfo {
-    let ret: ContactInfo = new ContactInfo();
-    try {
-      if (tinfo.pagedata.contact) {
-        this.utilService.copyElements(tinfo.pagedata.contact, ret);
-      }
-    } catch(ex) {
-      console.log((ex as Error).message);
-    }
-    return ret;
-  }
-
   getSocialLinks(tinfo: any): SocialLinks {
     let ret = new SocialLinks();
     try {
-      if (tinfo.pagedata.contact) {
-        this.utilService.copyElements(tinfo.pagedata.contact, ret);
+      if (tinfo.pagedata.config.contact) {
+        this.utilService.copyElements(tinfo.pagedata.config.contact, ret);
       }
     } catch(ex) {
       console.log((ex as Error).message);

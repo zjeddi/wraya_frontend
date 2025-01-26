@@ -84,6 +84,7 @@ export class JobApplicationPageComponent implements OnInit {
 
         this.control.enabled = false;
         this.control.submitting = true;
+        this.prepareApplication();
         let response = await this.webService.postJobApplication(this.japp, this.setting);
         if (response.entity) {
           let pdata = response.entity;
@@ -107,10 +108,22 @@ export class JobApplicationPageComponent implements OnInit {
     this.screenMode = this.deviceService.screenMode;
     this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
     this.setting = this.sessionService.data.jappdata.setting;
-    this.control.config = JSON.parse(this.sessionService.data.jappdata.items);
+    this.control.config = this.sessionService.data.config.jappitems;
     this.control.op = "submit";
     this.control.enabled = false;
     this.control.msg = "وارد کردن مقادير ستاره دار اجباری است";
     this.control.msgtype = "text-primary";
+  }
+
+  prepareApplication() {
+    if (!this.japp.askedsalary) {
+      this.japp.askedsalary = "0";
+    }
+    if (!this.japp.dwork) {
+      this.japp.dwork = "0";
+    }
+    if (!this.japp.hwork) {
+      this.japp.hwork = "0";
+    }
   }
 }

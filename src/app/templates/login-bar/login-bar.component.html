@@ -17,7 +17,7 @@
                     <input appAllowInput [allowNumber]="true" [allowLetter]="true" allowSpecialCharacter="_" maxLength="15" class="form-control eobj" required placeholder="کد" type="text" name="uname" [(ngModel)]="user.uname" autocomplete="off" />
                     <div>
                         <input appAllowInput [allowNumber]="true" [allowLetter]="true" allowSpecialCharacter="_" maxLength="10" class="form-control eobj" required placeholder="گذرواژه" [type]="hidePass ? 'password' : 'text'" name="upass" [(ngModel)]="user.pass" />
-                        <bi class="PassToggle" [name]="hidePass ? 'eye-slash' : 'eye'" (click)="togglePasswordVisibility()"></bi>
+                        <bi class="PassToggle" [name]="hidePass ? 'eye' : 'eye-slash'" (click)="togglePasswordVisibility()"></bi>
                     </div>
                     <div class="d-grid gap-2">
                     <button type="submit" class="btn btn-light" [disabled]="(errortries > 5)"> ورود </button>

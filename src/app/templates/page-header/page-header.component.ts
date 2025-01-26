@@ -20,7 +20,7 @@ export class PageHeaderComponent implements AfterViewInit {
   ngAfterViewInit() {
     if (this.headerText) {
       let imgSrc = this.constantService.urls.textToLogoUri + "?Lang=F";
-      const theme = this.group ? this.sessionService.groupData.theme : this.sessionService.data.theme;
+      const theme = this.group ? this.sessionService.groupData.theme : this.sessionService.data.config.theme;
 
       if (this.headerText.indexOf("@") > 0) {
           let txt1 = this.headerText.split('@')[0];

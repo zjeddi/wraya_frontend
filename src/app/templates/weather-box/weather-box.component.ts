@@ -15,8 +15,10 @@ export class WeatherBoxComponent {
   @Input() weather: Weather = new Weather();
 
   ngOnInit() {  
-    if (this.weather.icon !== "") {
-      this.weather.icon = this.constantService.urls.openWeatherMapUri + this.weather.icon + ".png";
+    if (this.weather.icon) {
+      if (!this.weather.icon.startsWith(this.constantService.urls.openWeatherMapUri)) {
+        this.weather.icon = this.constantService.urls.openWeatherMapUri + this.weather.icon + ".png";
+      }
+    }
   }
-}
 }

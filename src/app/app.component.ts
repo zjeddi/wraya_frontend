@@ -1,8 +1,8 @@
+import { Config } from './models/common/config.model';
 import { UtilService } from './services/util.service';
 import { SocialLinks } from './models/social-links.model';
 import { SessionService } from './services/session.service';
 import { ConstantService } from './services/constant.service';
-import { BootstrapData } from './models/bootstrap/bootstrap-data.model';
 import { Component, HostBinding, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, NavigationStart, Router, RouterOutlet } from '@angular/router';
@@ -19,7 +19,6 @@ import { SpinnerService } from './services/spinner.service';
 import { AuthService } from './services/auth.service';
 import { CacheService } from './services/cache.service';
 import { environment } from '../environments/environment';
-import { SideItem } from './models/bootstrap/side-item.model';
 import { SocialLinksComponent } from "./templates/social-links/social-links.component";
 import { FooterMenuComponent } from "./templates/application/footer-menu/footer-menu.component";
 import { TitleBarComponent } from "./templates/application/title-bar/title-bar.component";
@@ -38,11 +37,11 @@ export class AppComponent implements OnInit {
   screenMode: string = "";
   topRowItems: Array<string> = [];
   firstRowItems: Array<string> = [];
-  litems: Array<SideItem> = [];
-  ritems: Array<SideItem> = [];
+  litems: Array<string> = [];
+  ritems: Array<string> = [];
   lastRowItems: Array<string> = [];
   btmRowItems: Array<string> = [];
-  bootstrapData: BootstrapData = new BootstrapData();
+  bootstrapData: any;
   socialLinks: SocialLinks = new SocialLinks();
   previousUrl: any;
   currentUrl: any;
@@ -73,8 +72,8 @@ export class AppComponent implements OnInit {
     let response = await this.webService.getBootStrapData();
     if (response) {
         this.bootstrapData = response.entity;
-        if (this.bootstrapData.redirectUrl) {
-          window.location.href = this.bootstrapData.redirectUrl;
+        if (this.bootstrapData.pagedata.config.redirecturl) {
+          window.location.href = this.bootstrapData.pagedata.config.redirectUrl;
         } else {
           this.sessionService.loadData(this.bootstrapData, this.devicdService.deviceType);
           this.updateHeaderTags();
@@ -104,8 +103,8 @@ export class AppComponent implements OnInit {
   private setRowItemsData() {
     this.topRowItems = this.utilService.clone(this.sessionService.data.toporder);
     this.firstRowItems = this.utilService.clone(this.sessionService.data.firstroworder);
-    this.litems = this.utilService.clone(this.sessionService.data.litems);
-    this.ritems = this.utilService.clone(this.sessionService.data.ritems);
+    this.litems = this.utilService.clone(this.sessionService.data.leftorder);
+    this.ritems = this.utilService.clone(this.sessionService.data.rightorder);
     this.lastRowItems = this.utilService.clone(this.sessionService.data.lastroworder);
     this.btmRowItems = this.utilService.clone(this.sessionService.data.bottomorder);
     this.socialLinks = this.utilService.clone(this.sessionService.data.socialLinks);
@@ -114,10 +113,10 @@ export class AppComponent implements OnInit {
   private updateHeaderTags() {
     let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
     if (this.devicdService.deviceType === DeviceType.MOBILE) {
-      themeLink.href = this.constantService.urls.themeUri + "Theme" + this.bootstrapData.theme + "/FStyle_Mobile_v2.css";
+      themeLink.href = this.constantService.urls.themeUri + "Theme" + this.bootstrapData.pagedata.config.theme + "/FStyle_Mobile_v2.css";
     }
     else {
-      themeLink.href = this.constantService.urls.themeUri + "Theme" + this.bootstrapData.theme + "/FStyle_v2.css";
+      themeLink.href = this.constantService.urls.themeUri + "Theme" + this.bootstrapData.pagedata.config.theme + "/FStyle_v2.css";
     }
   }
 

@@ -103,7 +103,7 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
   ngOnInit() {
     this.screenMode = this.deviceService.screenMode;
     this.setting = this.sessionService.data.sregdata.setting;
-    this.control.config = JSON.parse(this.sessionService.data.sregdata.items);
+    this.control.config = this.sessionService.data.config.regitems;
     this.control.op = "submit";
     this.control.enabled = false;
     this.control.msg = "وارد کردن مقادير ستاره دار اجباری است";

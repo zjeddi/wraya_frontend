@@ -48,9 +48,9 @@ export class AppContactPageComponent implements OnInit {
 
   ngOnInit() {
     this.screenMode = this.deviceService.screenMode;
-    this.contactInfo = this.sessionService.data.contactInfo;
+    this.contactInfo = this.sessionService.data.config.contact;
     this.socialLinks = this.sessionService.data.socialLinks;
-    this.title = this.sessionService.data.title;
+    this.title = this.sessionService.data.config.ftitle;
   }
 
   public soroushLink(): string {

@@ -140,7 +140,7 @@ export class AuthService {
   }
 
   private getLoginUrl(ucode: string, upass: string): string {
-    let tmp = this.sessionService.data.config.id + ";" + this.sessionService.data.config.tprefix + ";" + ucode + ";" + upass;
+    let tmp = this.sessionService.data.config.id + ";" + this.sessionService.data.config.tp + ";" + ucode + ";" + upass;
     var param = this.securityService.encrypt(tmp);
 
     return this.constantService.urls.authenticationUri + "?lprm1=" + param;
