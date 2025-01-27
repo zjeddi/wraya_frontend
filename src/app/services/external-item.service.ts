@@ -26,7 +26,7 @@ export class ExternalItemService {
       if (itemnews) {
           for (var i = 0; i < itemnews.length; i++) {
             let item = new ExternalNewsItem();
-            item.title = this.securityService.decode_b64(itemnews[i].title);
+            item.title = itemnews[i].title;
             item.link = this.securityService.decode_b64(itemnews[i].link);
             ret.push(item);
           }

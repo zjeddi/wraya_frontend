@@ -104,30 +104,30 @@ export class SessionService {
   }
 
   private setExternalData(tinfo: any) {
-    this.data.occasions = this.externalItemService.getOccasions(tinfo.externaldata.occasion, this.data.config.gender.toString(), this.data.config.type, this.data.config.tp);
-    this.data.quranNews = this.externalItemService.getNews(tinfo.externaldata.qurannews);
-    this.data.artNews = this.externalItemService.getNews(tinfo.externaldata.artnnews);
-    this.data.healthNews = this.externalItemService.getNews(tinfo.externaldata.healthnews);
-    this.data.sportNews = this.externalItemService.getNews(tinfo.externaldata.sportnews);
-    this.data.itNews = this.externalItemService.getNews(tinfo.externaldata.itnews);
-    this.data.tebyaanKidNews = this.externalItemService.getNews(tinfo.externaldata.tebyankidnews);
-    this.data.foodNews = this.externalItemService.getNews(tinfo.externaldata.foodnews);
-    this.data.sanjeshNews = this.externalItemService.getNews(tinfo.externaldata.sanjeshnews);
-    this.data.eduNews = this.externalItemService.getNews(tinfo.externaldata.edunews);
-    this.data.sresearchNews = this.externalItemService.getNews(tinfo.externaldata.studentresearchnews);
-    this.data.teams = this.externalItemService.getLigbartarData(tinfo.externaldata.ligbartar);
-    this.data.molaviPoem = this.externalItemService.getPoem(tinfo.externaldata.molavipoems, "molavi");
-    this.data.sadiPoem = this.externalItemService.getPoem(tinfo.externaldata.sadipoems, "sadi");
-    this.data.hafezPoem = this.externalItemService.getPoem(tinfo.externaldata.hafezpoems, "hafez");
-    this.data.ayeh = this.externalItemService.getAyeh(tinfo.externaldata.ayeh);
-    this.data.hadis = this.externalItemService.getHadis(tinfo.pagedata.hadis);
-    this.data.verbose = this.externalItemService.getVerbose(tinfo.pagedata.verbose);
-    this.data.joke = this.externalItemService.getJoke(tinfo.pagedata.joke);
-    this.data.quotation = this.externalItemService.getQuotation(tinfo.pagedata.successquote);
-    this.data.successQuotation = this.externalItemService.getSuccessQuotation(tinfo.pagedata.successquote);
-    this.data.mashahir = this.externalItemService.getMashahir(tinfo.pagedata.mashahir);
-    this.data.pray = this.externalItemService.getPray(tinfo.pagedata.praydata);
-    this.data.weather = this.externalItemService.getWeather(tinfo.pagedata.weatherdata);
+    this.data.occasions = this.externalItemService.getOccasions(tinfo.occasion, this.data.config.gender.toString(), this.data.config.type, this.data.config.tp);
+    this.data.quranNews = this.externalItemService.getNews(tinfo.qurannews);
+    this.data.artNews = this.externalItemService.getNews(tinfo.artnnews);
+    this.data.healthNews = this.externalItemService.getNews(tinfo.healthnews);
+    this.data.sportNews = this.externalItemService.getNews(tinfo.sportnews);
+    this.data.itNews = this.externalItemService.getNews(tinfo.itnews);
+    this.data.tebyaanKidNews = this.externalItemService.getNews(tinfo.tebyankidnews);
+    this.data.foodNews = this.externalItemService.getNews(tinfo.foodnews);
+    this.data.sanjeshNews = this.externalItemService.getNews(tinfo.sanjeshnews);
+    this.data.eduNews = this.externalItemService.getNews(tinfo.edunews);
+    this.data.sresearchNews = this.externalItemService.getNews(tinfo.studentresearchnews);
+    this.data.teams = this.externalItemService.getLigbartarData(tinfo.ligbartar);
+    this.data.molaviPoem = this.externalItemService.getPoem(tinfo.molavipoems, "molavi");
+    this.data.sadiPoem = this.externalItemService.getPoem(tinfo.sadipoems, "sadi");
+    this.data.hafezPoem = this.externalItemService.getPoem(tinfo.hafezpoems, "hafez");
+    this.data.ayeh = this.externalItemService.getAyeh(tinfo.ayeh);
+    this.data.hadis = this.externalItemService.getHadis(tinfo.hadis);
+    this.data.verbose = this.externalItemService.getVerbose(tinfo.verbose);
+    this.data.joke = this.externalItemService.getJoke(tinfo.joke);
+    this.data.quotation = this.externalItemService.getQuotation(tinfo.quotation);
+    this.data.successQuotation = this.externalItemService.getSuccessQuotation(tinfo.successquote);
+    this.data.mashahir = this.externalItemService.getMashahir(tinfo.mashahir);
+    this.data.pray = this.externalItemService.getPray(tinfo.praydata);
+    this.data.weather = this.externalItemService.getWeather(tinfo.weatherdata);
   }
   
   setItems(deviceType: DeviceType) {
@@ -272,11 +272,11 @@ export class SessionService {
   
   setConfig(bootstrapData: any) {
     try {
-      this.utilService.copyElements(bootstrapData.pagedata.config, this.data.config);
-      this.data.config.regitems = bootstrapData.pagedata.config.regitems;
-      this.data.config.jappitems = bootstrapData.pagedata.config.jappitems;
-      this.data.config.finance.terminalInfos = this.utilService.clone(bootstrapData.pagedata.config.terminalinfos);
-      this.data.config.food.foodSetting = this.utilService.clone(bootstrapData.pagedata.config.foodsetting);
+      this.utilService.copyElements(bootstrapData.config, this.data.config);
+      this.data.config.regitems = bootstrapData.config.regitems;
+      this.data.config.jappitems = bootstrapData.config.jappitems;
+      this.data.config.finance.terminalInfos = this.utilService.clone(bootstrapData.config.terminalinfos);
+      this.data.config.food.foodSetting = this.utilService.clone(bootstrapData.config.foodsetting);
       this.data.config.schoolurl = this.data.config.url;
       this.data.config.url = this.utilService.extractDomainUrl(this.data.config.schoolurl);
       const tp = this.data.config.tp;
@@ -341,9 +341,9 @@ export class SessionService {
     try {
       let slides: Array<any> = [];
       if (type == "islides") {
-        slides = bootstrapData.pagedata.config.islides;
+        slides = bootstrapData.config.islides;
       } else if (type == "dimages") {
-        slides = bootstrapData.pagedata.config.dimages;
+        slides = bootstrapData.config.dimages;
       }
 
       let ret = [];

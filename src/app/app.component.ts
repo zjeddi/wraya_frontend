@@ -72,8 +72,8 @@ export class AppComponent implements OnInit {
     let response = await this.webService.getBootStrapData();
     if (response) {
         this.bootstrapData = response.entity;
-        if (this.bootstrapData.pagedata.config.redirecturl) {
-          window.location.href = this.bootstrapData.pagedata.config.redirectUrl;
+        if (this.bootstrapData.config.redirecturl) {
+          window.location.href = this.bootstrapData.config.redirectUrl;
         } else {
           this.sessionService.loadData(this.bootstrapData, this.devicdService.deviceType);
           this.updateHeaderTags();
@@ -113,10 +113,10 @@ export class AppComponent implements OnInit {
   private updateHeaderTags() {
     let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
     if (this.devicdService.deviceType === DeviceType.MOBILE) {
-      themeLink.href = this.constantService.urls.themeUri + "Theme" + this.bootstrapData.pagedata.config.theme + "/FStyle_Mobile_v2.css";
+      themeLink.href = this.constantService.urls.themeUri + "Theme" + this.bootstrapData.config.theme + "/FStyle_Mobile_v2.css";
     }
     else {
-      themeLink.href = this.constantService.urls.themeUri + "Theme" + this.bootstrapData.pagedata.config.theme + "/FStyle_v2.css";
+      themeLink.href = this.constantService.urls.themeUri + "Theme" + this.bootstrapData.config.theme + "/FStyle_v2.css";
     }
   }
 

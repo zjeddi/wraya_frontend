@@ -1,7 +1,6 @@
 import { UtilService } from './util.service';
 import { Injectable } from '@angular/core';
 import { SecurityService } from './security.service';
-import { ContactInfo } from '../models/contact-info.model';
 import { SocialLinks } from '../models/social-links.model';
 import { PicItem } from '../models/pic-item.model';
 import { NewsItem } from '../models/news/news-item.model';
@@ -26,11 +25,11 @@ export class TinfoService {
 
   getPageData(tinfo: any, page: string): string {
     if (page === "reg") {
-      return this.securityService.decode_b64(tinfo.pagedata.regpage);
+      return this.securityService.decode_b64(tinfo.regpage);
     } else if (page === "japp") {
-      return this.securityService.decode_b64(tinfo.pagedata.japppage);
+      return this.securityService.decode_b64(tinfo.japppage);
     } else if (page === "htm") {
-      return this.securityService.decode_b64(tinfo.pagedata.htm);
+      return this.securityService.decode_b64(tinfo.htm);
     }
 
     return "";
@@ -45,23 +44,23 @@ export class TinfoService {
   }
 
   getLibGroups(tinfo: any): LibGroup[] {
-    if (tinfo.pagedata.lib) {
-      return tinfo.pagedata.lib;
+    if (tinfo.lib) {
+      return tinfo.lib;
     } else {
       return [];
     }
   }
 
   getDates(tinfo: any): any {
-    return this.utilService.clone(tinfo.pagedata.dates);
+    return this.utilService.clone(tinfo.dates);
   }
 
   getGroups(tinfo: any): GroupItem[] {
     try {
-      if (tinfo.pagedata.fpgroups) {
+      if (tinfo.fpgroups) {
         let ret = [];
-        for (let i = 0; i < tinfo.pagedata.fpgroups.length; i++) {
-          let group = tinfo.pagedata.fpgroups[i];
+        for (let i = 0; i < tinfo.fpgroups.length; i++) {
+          let group = tinfo.fpgroups[i];
           let gitem: GroupItem = new GroupItem();
           gitem.id = group.id;
           gitem.title = this.securityService.decode_b64(group.fname);
@@ -86,8 +85,8 @@ export class TinfoService {
   getCalendarItems(tinfo: any): string[] {
     let ret: Array<string> = [];
     try {
-      if (tinfo.pagedata.calendar) {
-        let calendarItems = tinfo.pagedata.calendar;
+      if (tinfo.calendar) {
+        let calendarItems = tinfo.calendar;
         for (let i = 0; i < calendarItems.length; i++) {
           ret.push(this.securityService.decode_b64(calendarItems[i].title));
         }
@@ -100,8 +99,8 @@ export class TinfoService {
   }
 
   getCounter(tinfo: any): Counter {
-    if (tinfo.pagedata.counters) {
-      return this.utilService.clone(tinfo.pagedata.counters.visits);
+    if (tinfo.counters) {
+      return this.utilService.clone(tinfo.counters.visits);
     } else {
       return new Counter();
     }
@@ -110,8 +109,8 @@ export class TinfoService {
   getSocialLinks(tinfo: any): SocialLinks {
     let ret = new SocialLinks();
     try {
-      if (tinfo.pagedata.config.contact) {
-        this.utilService.copyElements(tinfo.pagedata.config.contact, ret);
+      if (tinfo.config.contact) {
+        this.utilService.copyElements(tinfo.config.contact, ret);
       }
     } catch(ex) {
       console.log((ex as Error).message);
@@ -122,8 +121,8 @@ export class TinfoService {
   getFirstPageNews(tinfo: any): NewsItem[] {
     let ret: Array<NewsItem> = [];
     try {
-      if (tinfo.pagedata.fpnews) {
-        let fpnews = tinfo.pagedata.fpnews;
+      if (tinfo.fpnews) {
+        let fpnews = tinfo.fpnews;
         for (let i = 0; i < fpnews.length; i++) {
           let nitem: NewsItem = new NewsItem();
           nitem.id = fpnews[i].id;
@@ -143,8 +142,8 @@ export class TinfoService {
   }
 
   getFirstPagePics(tinfo: any): PicItem[] {
-    if (tinfo.pagedata.fppics) {
-      return this.utilService.clone(tinfo.pagedata.fppics);
+    if (tinfo.fppics) {
+      return this.utilService.clone(tinfo.fppics);
     } else {
       return [];
     }
@@ -154,16 +153,16 @@ export class TinfoService {
     let bdates: BirthDate[] = [];
     try
     {
-      if (tinfo.pagedata.bdates) {
-        for (let i = 0; i < tinfo.pagedata.bdates.length; i++) {
+      if (tinfo.bdates) {
+        for (let i = 0; i < tinfo.bdates.length; i++) {
           let bdate = new BirthDate();
-          bdate.name = this.securityService.decode_b64(tinfo.pagedata.bdates[i].name);
-          bdate.family = this.securityService.decode_b64(tinfo.pagedata.bdates[i].family);
-          bdate.img = tinfo.pagedata.bdates[i].img;
+          bdate.name = this.securityService.decode_b64(tinfo.bdates[i].name);
+          bdate.family = this.securityService.decode_b64(tinfo.bdates[i].family);
+          bdate.img = tinfo.bdates[i].img;
           if (!bdate.img) {
             bdate.img = this.constantService.images.emptyImage;
           }
-          bdate.bdate = tinfo.pagedata.bdates[i].bdate;
+          bdate.bdate = tinfo.bdates[i].bdate;
           bdates.push(bdate);
         }
       }
@@ -175,8 +174,8 @@ export class TinfoService {
   }
 
   getFirstPageAlbums(tinfo: any): AlbumItem[] {
-    if (tinfo.pagedata.fpalbums) {
-      return this.utilService.clone(tinfo.pagedata.fpalbums);
+    if (tinfo.fpalbums) {
+      return this.utilService.clone(tinfo.fpalbums);
     } else {
       return [];
     }
@@ -185,8 +184,8 @@ export class TinfoService {
   getFriends(tinfo: any): FriendItem[] {
     let ret: Array<FriendItem> = [];
     try {
-      if (tinfo.pagedata.advs) {
-        let advs = tinfo.pagedata.advs;
+      if (tinfo.advs) {
+        let advs = tinfo.advs;
         for (let i = 0; i < advs.length; i++) {
           if (advs[i].type === 0) {
             let fitem = new FriendItem();
@@ -210,8 +209,8 @@ export class TinfoService {
   getAdvs(tinfo: any, tprefix: string): AdvItem[] {
     let ret: Array<AdvItem> = [];
     try {
-      if (tinfo.pagedata.advs) {
-        let advs = tinfo.pagedata.advs;
+      if (tinfo.advs) {
+        let advs = tinfo.advs;
         for (let i = 0; i < advs.length; i++) {
           if (advs[i].type === 1) {
             let aitem = new AdvItem();
@@ -220,7 +219,7 @@ export class TinfoService {
             aitem.etitle = advs[i].etitle;         
             aitem.url = advs[i].url;
             aitem.order = advs[i].order;
-            aitem.route = (aitem.url.indexOf("http") === 0);
+            aitem.route = (aitem.url.indexOf("http") < 0);
             aitem.img = this.utilService.getFilePath("../T/" + tprefix + "/Advertise/" + aitem.id + ".jpg");
 
             ret.push(aitem);
@@ -236,8 +235,8 @@ export class TinfoService {
   getVote(tinfo: any): VoteItem {
     let vote = new VoteItem();
     try {
-      if (tinfo.pagedata.votes.length > 0) {
-        const v = tinfo.pagedata.votes[0];
+      if (tinfo.votes.length > 0) {
+        const v = tinfo.votes[0];
         vote.id = v.id;
         vote.title = v.title;
         vote.maxAnswers = v.maxAnswers;
