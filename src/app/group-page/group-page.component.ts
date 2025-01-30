@@ -1,3 +1,4 @@
+import { SecurityService } from './../services/security.service';
 import { MenuService } from './../services/menu.service';
 import { WebService } from './../services/web.service';
 import { AfterViewInit, Component, Input } from '@angular/core';
@@ -49,6 +50,7 @@ export class GroupPageComponent implements AfterViewInit {
 
   constructor(private deviceService: DeviceService,
     private constantService: ConstantService,
+    private securityService: SecurityService,
     private utilService: UtilService,
     public sessionService: SessionService,
     private menuService: MenuService,
@@ -58,6 +60,7 @@ export class GroupPageComponent implements AfterViewInit {
     this.screenMode = this.deviceService.screenMode;
     this.sessionService.setPageVisibleColumns(false, false, false, true, false, false, true, this.tid);
 
+    
     let response = await this.webService.getGroupData(this.tid);
     if (response.entity) {
       const pdata = response.entity;
@@ -66,14 +69,14 @@ export class GroupPageComponent implements AfterViewInit {
         theme = this.sessionService.data.config.theme;
       }
       this.sessionService.groupData.theme = theme;
-      this.sessionService.groupData.about = pdata.about;
-      this.sessionService.groupData.htm = pdata.htm;
+      this.sessionService.groupData.about = pdata.about ? this.securityService.decode_b64(pdata.about) : "";
+      this.sessionService.groupData.htm = pdata.htm ? this.securityService.decode_b64(pdata.htm) : "";
       this.sessionService.groupData.menus = this.menuService.getMenus(pdata.menus, new MapLinks(), true, true);
   
       this.sessionService.groupData.id = pdata.id;
       this.sessionService.groupData.encId = pdata.encId;
       this.sessionService.groupData.ftitle = pdata.title.replace('#', ' ').replace('@', ' ');
-      let pageorders = JSON.parse(pdata.pageStructure);
+      let pageorders = pdata.pageStructure;
 
       let porders =pageorders[0].items;
 
@@ -86,7 +89,7 @@ export class GroupPageComponent implements AfterViewInit {
         const porder = porders[i].trim();
         this.pageorder.push(porder);
         if (porder === "متن صفحه نخست") {
-          this.fphtm = pdata.htm;
+          this.fphtm = this.sessionService.groupData.htm;
         }
         else if (porder === "جديدترين مطالب") {
           for (let j = 0; j < pdata.newItems.length; j++) {

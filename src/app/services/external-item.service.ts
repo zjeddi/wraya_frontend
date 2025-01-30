@@ -27,7 +27,7 @@ export class ExternalItemService {
           for (var i = 0; i < itemnews.length; i++) {
             let item = new ExternalNewsItem();
             item.title = itemnews[i].title;
-            item.link = this.securityService.decode_b64(itemnews[i].link);
+            item.link = itemnews[i].link;
             ret.push(item);
           }
       }
@@ -38,25 +38,23 @@ export class ExternalItemService {
     return ret;
   }
 
-  getOccasions(occasion: any, gender: string, complexType: string, tprefix: string) {
+  getOccasions(occasions: any, gender: string, complexType: string, tprefix: string) {
     let ret: Array<Occasion> = [];
     try {
-      if (occasion) {
-        let occasions = occasion.items;
-        if (occasions !== null) {
+      if (occasions) {
             for (var i = 0; i < occasions.length; i++) {
-                let occassion = occasions[i];
+                let occasion = occasions[i];
 
                 let addOccasion = false;
-                let ogender = occassion.setting[0];
+                let ogender = occasion.setting[0];
                 if (ogender === "-" || ogender === gender) {
-                    let ops = (occassion.setting[1] == "1");
-                    let os = (occassion.setting[2] == "1");
-                    let og = (occassion.setting[3] == "1");
-                    let oh = (occassion.setting[4] == "1");
-                    let oedu = (occassion.setting[5] == "1");
-                    let opersonal = (occassion.setting[6] == "1");
-                    let ounv = (occassion.setting[7] == "1");
+                    let ops = (occasion.setting[1] == "1");
+                    let os = (occasion.setting[2] == "1");
+                    let og = (occasion.setting[3] == "1");
+                    let oh = (occasion.setting[4] == "1");
+                    let oedu = (occasion.setting[5] == "1");
+                    let opersonal = (occasion.setting[6] == "1");
+                    let ounv = (occasion.setting[7] == "1");
 
                     if (complexType === ComplexType.UNIVERSITY && ounv) {
                         addOccasion = true;
@@ -81,16 +79,15 @@ export class ExternalItemService {
                     }
 
                     if (addOccasion) {
-                        ret.push(occassion);
+                        ret.push(occasion);
                     }
                 }
             }
         }
       }
-    }
-    catch(ex) {
-      console.log((ex as Error).message);
-    }
+      catch(ex) {
+        console.log((ex as Error).message);
+      }
   
     return ret;
   };
@@ -120,9 +117,9 @@ export class ExternalItemService {
         let rand = Math.floor(Math.random() * n) % n;
         let poem = poems[rand];
         poem.poet = poet;
-        poem.m1 = this.securityService.decode_b64(poem.m1);
-        poem.m2 = this.securityService.decode_b64(poem.m2);
-        poem.link = this.securityService.decode_b64(poem.link);
+        poem.m1 = poem.m1;
+        poem.m2 = poem.m2;
+        poem.link = poem.link;
 
         return poem;
       }

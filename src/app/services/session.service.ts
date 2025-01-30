@@ -217,11 +217,11 @@ export class SessionService {
         } else if (str === "اخبار ورزشي") {
           addItem = (this.data.sportNews.length > 0);
         } else if (str === "نقشه سايت") {
-          addItem = (this.data.config.contact.hasGeoInfo);
+          addItem = (this.data.config.contact.longitude !== "");
         } else if (str === "نمايش اوقات شرعي") {
-          addItem = (this.data.config.contact.hasGeoInfo);
+          addItem = (this.data.config.contact.longitude !== "");
         } else if (str === "وضعيت آب و هوا") {
-          addItem = (this.data.config.contact.hasGeoInfo);
+          addItem = (this.data.config.contact.longitude !== "");
         } else if (str === "لطيفه روز") {
           addItem = (this.data.joke.joke !== ""); 
         } else if (str === "ضرب المثل روز") {
@@ -275,6 +275,7 @@ export class SessionService {
       this.utilService.copyElements(bootstrapData.config, this.data.config);
       this.data.config.regitems = bootstrapData.config.regitems;
       this.data.config.jappitems = bootstrapData.config.jappitems;
+      this.data.config.schoolcounters = bootstrapData.config.schoolcounters;
       this.data.config.finance.terminalInfos = this.utilService.clone(bootstrapData.config.terminalinfos);
       this.data.config.food.foodSetting = this.utilService.clone(bootstrapData.config.foodsetting);
       this.data.config.schoolurl = this.data.config.url;
