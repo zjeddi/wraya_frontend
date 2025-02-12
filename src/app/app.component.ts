@@ -72,14 +72,10 @@ export class AppComponent implements OnInit {
     let response = await this.webService.getBootStrapData();
     if (response) {
         this.bootstrapData = response.entity;
-        if (this.bootstrapData.config.redirecturl) {
-          window.location.href = this.bootstrapData.config.redirectUrl;
-        } else {
-          this.sessionService.loadData(this.bootstrapData, this.devicdService.deviceType);
-          this.updateHeaderTags();
+        this.sessionService.loadData(this.bootstrapData, this.devicdService.deviceType);
+        this.updateHeaderTags();
 
-          this.setRowItemsData();
-        }
+        this.setRowItemsData();
     }
 
     //Check for app data

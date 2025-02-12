@@ -396,7 +396,14 @@ export class WebService {
     const entries = Object.entries(reg);
     entries.forEach(([key, value]) => {
       if (key === "bdate" || key === "fbdate" || key === "fbdate" || key === "regdate") {
-        formData.append(key, this.persianNumberService.toEnglish(value));
+        try
+        {
+          formData.append(key, this.persianNumberService.toEnglish(value));
+        }
+        catch (ex)
+        {
+          formData.append(key, value);
+        }
       } else {
         formData.append(key, value);
       }
