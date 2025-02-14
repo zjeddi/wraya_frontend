@@ -250,8 +250,8 @@ export class SessionService {
           addItem = (this.data.config.schoolcounters.yexperience !== "" || this.data.config.schoolcounters.student !== ""
           || this.data.config.schoolcounters.alumni !== "" || this.data.config.schoolcounters.staff !== "" || this.data.config.schoolcounters.area !== "" 
           || this.data.config.schoolcounters.olympiad !== "" || this.data.config.schoolcounters.olympiadgold || this.data.config.schoolcounters.olympiadsilver``
-          || this.data.config.schoolcounters.university !== "" || this.data.config.schoolcounters.conquereonedigit !== ""|| this.data.config.schoolcounters.conqueretwodigit !== ""
-          || this.data.config.schoolcounters.conquerethreedigit !== "" ); 
+          || this.data.config.schoolcounters.university !== "" || this.data.config.schoolcounters.publicuniversity !== "" || this.data.config.schoolcounters.privateuniversity !== ""
+          || this.data.config.schoolcounters.conquereonedigit !== "" || this.data.config.schoolcounters.conqueretwodigit !== "" || this.data.config.schoolcounters.conquerethreedigit !== "" ); 
         } else {
           addItem = true;
         }

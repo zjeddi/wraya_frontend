@@ -1,4 +1,3 @@
-import { appConfig } from './../../app.config';
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { NgxAnimatedCounterModule } from '@bugsplat/ngx-animated-counter';
@@ -21,10 +20,14 @@ export class SchoolCounterComponent implements OnInit {
   oginterval: number = 1;
   osinterval: number = 1;
   uinterval: number = 1;
+  upbinterval: number = 1;
+  uprinterval: number = 1;
   u1interval: number = 1;
   u2interval: number = 1;
   u3interval: number = 1;
   uincrement: number = 1;
+  upbincrement: number = 1;
+  uprincrement: number = 1;
   arinterval: number = 1;
   arincrement: number = 1;
 
@@ -40,6 +43,10 @@ export class SchoolCounterComponent implements OnInit {
     this.osinterval = (this.counters.olympiadsilver > 5000) ? 1 : Math.round(5000 / this.counters.olympiadsilver);
     this.uinterval =  (this.counters.university > 5000) ? 1 : Math.round(5000 / this.counters.university);
     this.uincrement = (this.counters.university > 5000) ? Math.round(this.counters.university / 2500) : 1;
+    this.upbinterval =  (this.counters.publicuniversity > 5000) ? 1 : Math.round(5000 / this.counters.publicuniversity);
+    this.upbincrement = (this.counters.publicuniversity > 5000) ? Math.round(this.counters.publicuniversity / 2500) : 1;
+    this.uprinterval =  (this.counters.privateuniversity > 5000) ? 1 : Math.round(5000 / this.counters.privateuniversity);
+    this.uprincrement = (this.counters.privateuniversity > 5000) ? Math.round(this.counters.privateuniversity / 2500) : 1;
     this.u1interval =  (this.counters.conquereonedigit > 5000) ? 1 : Math.round(5000 / this.counters.conquereonedigit);
     this.u2interval =  (this.counters.conqueretwodigit > 5000) ? 1 : Math.round(5000 / this.counters.conqueretwodigit);
     this.u3interval =  (this.counters.conquerethreedigit > 5000) ? 1 : Math.round(5000 / this.counters.conquerethreedigit);

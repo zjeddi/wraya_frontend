@@ -65,6 +65,18 @@
         </p>
         <label>قبولی دانشگاه</label>
     </div>
+    <div *ngIf="counters.publicuniversity">
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.publicuniversity, interval:upbinterval, increment: upbincrement}"></ngx-animated-counter>
+        </p>
+        <label>قبولی دانشگاه دولتی</label>
+    </div>
+    <div *ngIf="counters.privateuniversity">
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.privateuniversity, interval:uprinterval, increment: uprincrement}"></ngx-animated-counter>
+        </p>
+        <label>قبولی دانشگاه آزاد</label>
+    </div>
     <div *ngIf="counters.area">
         <p>
             <ngx-animated-counter [params]="{start: 1, end: counters.area, interval: arinterval, increment: arincrement}"></ngx-animated-counter>
