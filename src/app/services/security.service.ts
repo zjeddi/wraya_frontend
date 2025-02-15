@@ -176,7 +176,7 @@ decode_utf8(utftext: string) {
       }
       return output;
   }
-  
+
   private getHex(val: number)
   {
       if (val==0) return '0';

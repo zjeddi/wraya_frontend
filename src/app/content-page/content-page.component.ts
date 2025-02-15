@@ -78,10 +78,11 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
         if (this.content.file) {
           if (this.tid) {
             let gid = this.sessionService.groupData.id;
-            if (!gid) {
-              //gid = this.securityService.decrypt(this.tid);
+            if (gid === null || gid === '') {
+              this.content.file = this.utilService.getFilePath("getFile.aspx?fprefix=" + this.tid + "&tfid=" + this.securityService.encrypt("/Content/" + this.content.file));
+            } else {
+              this.content.file = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(gid + "/Content/" + this.content.file));
             }
-            this.content.file = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(gid + "/Content/" + this.content.file));
           } else {
             this.content.file = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.file));
           }
@@ -90,10 +91,11 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
         if (this.content.img1) {
           if (this.tid) {
             let gid = this.sessionService.groupData.id;
-            if (!gid) {
-              //gid = this.securityService.decrypt(this.tid);
+            if (gid === null || gid === '') {
+              this.content.img1 = this.utilService.getFilePath("getFile.aspx?fprefix=" + this.tid + "&tfid=" + this.securityService.encrypt("/Content/" + this.content.img1));
+            } else {
+              this.content.img1 = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(gid + "/Content/" + this.content.img1));
             }
-            this.content.img1 = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(gid + "/Content/" + this.content.img1));
           } else {
             this.content.img1 = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.img1));
           }
@@ -102,36 +104,39 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
         if (this.content.img2) {
           if (this.tid) {
             let gid = this.sessionService.groupData.id;
-            if (!gid) {
-              //gid = this.securityService.decrypt(this.tid);
+            if (gid === null || gid === '') {
+              this.content.img2 = this.utilService.getFilePath("getFile.aspx?fprefix=" + this.tid + "&tfid=" + this.securityService.encrypt("/Content/" + this.content.img2));
+            } else {
+              this.content.img2 = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(gid + "/Content/" + this.content.img2));
             }
-            this.content.img2 = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(gid + "/Content/" + this.content.img2));
           } else {
-            this.content.img1 = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.img2));
+            this.content.img2 = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.img2));
           }
         }
         this.content.img3 = decodeURIComponent(cimg3!);
         if (this.content.img3) {
           if (this.tid) {
             let gid = this.sessionService.groupData.id;
-            if (!gid) {
-              //gid = this.securityService.decrypt(this.tid);
+            if (gid === null || gid === '') {
+              this.content.img3 = this.utilService.getFilePath("getFile.aspx?fprefix=" + this.tid + "&tfid=" + this.securityService.encrypt("/Content/" + this.content.img3));
+            } else {
+              this.content.img3 = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(gid + "/Content/" + this.content.img3));
             }
-            this.content.img3 = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(gid + "/Content/" + this.content.img3));
           } else {
-            this.content.img1 = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.img3));
+            this.content.img3 = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.img3));
           }
         }
         this.content.img4 = decodeURIComponent(cimg4!);
         if (this.content.img4) {
           if (this.tid) {
             let gid = this.sessionService.groupData.id;
-            if (!gid) {
-              //gid = this.securityService.decrypt(this.tid);
+            if (gid === null || gid === '') {
+              this.content.img4 = this.utilService.getFilePath("getFile.aspx?fprefix=" + this.tid + "&tfid=" + this.securityService.encrypt("/Content/" + this.content.img4));
+            } else {
+              this.content.img4 = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(gid + "/Content/" + this.content.img4));
             }
-            this.content.img4 = this.utilService.getFilePath("getFile.aspx?tfid=" + this.securityService.encrypt(gid + "/Content/" + this.content.img4));
           } else {
-            this.content.img1 = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.img4));
+            this.content.img4 = this.utilService.getFilePath("getFile.aspx?P=0&fid=" + this.securityService.encrypt(this.content.img4));
           }
         }
         this.content.hasImage = (this.content.img1 || this.content.img2 || this.content.img3 || this.content.img4);
