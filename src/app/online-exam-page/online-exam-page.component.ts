@@ -21,7 +21,8 @@ export class OnlineExamPageComponent implements OnChanges {
   exam: ExamInfo = new ExamInfo();
   qfileUrl!: SafeUrl;
 
-  @Input() penalty!: boolean;
+  @Input() penalty!: string;
+  @Input() emptynotallowed!: string;
   @Input() intro!: string;
   @Input() id!: string;
 
@@ -54,37 +55,51 @@ export class OnlineExamPageComponent implements OnChanges {
     ) {  }
 
   async submitAnswers() {
-    this.exam.examId = this.id;
-    this.warningBox = true;
-    this.disableOptionsPanel();
-    window.clearTimeout(this.timerobj);
-
-    this.warning = "لطفا منتظر بمانيد.";
-    this.warningType = "waiting";
-
-    let response = await this.webService.postExamAnswers(this.exam);
-    if (response.entity) {
-      try
-      {
-        const pdata = response.entity;
-        if (pdata.error) {
-            this.confirmBox = false;
-            this.warningBox = true;
-            this.warningType = "danger";
-            this.warning = pdata.error;
+    let answer: string = "";
+    for (let i = 1; i <= this.exam.questions.length; i++) {
+        if (this.exam.questions[i - 1].val) {
+            answer += this.exam.questions[i - 1].val;
         } else {
-            this.confirmBox = false;
-            this.warningBox = true;
-            this.getTExamSummary(pdata);
-            this.warningType = "success";
-            this.warning = this.constantService.messages.answerSubmitted;
+            answer += "0";
         }
-      }
-      catch {
-        this.utilService.alertError();
-      }
+    }
+
+    if ((this.emptynotallowed === '1') && (answer.indexOf('0') >= 0)) {
+      this.utilService.modalAlert("پاسخ تمام سوالات را بايد ارسال نماييد", "danger", false);
+      this.closeConfirmBox();
     } else {
-      this.utilService.modalAlert(response.message, "danger", false);
+      this.exam.examId = this.id;
+      this.warningBox = true;
+      this.disableOptionsPanel();
+      window.clearTimeout(this.timerobj);
+
+      this.warning = "لطفا منتظر بمانيد.";
+      this.warningType = "waiting";
+
+      let response = await this.webService.postExamAnswers(this.exam, answer);
+      if (response.entity) {
+        try
+        {
+          const pdata = response.entity;
+          if (pdata.error) {
+              this.confirmBox = false;
+              this.warningBox = true;
+              this.warningType = "danger";
+              this.warning = pdata.error;
+          } else {
+              this.confirmBox = false;
+              this.warningBox = true;
+              this.getTExamSummary(pdata);
+              this.warningType = "success";
+              this.warning = this.constantService.messages.answerSubmitted;
+          }
+        }
+        catch {
+          this.utilService.alertError();
+        }
+      } else {
+        this.utilService.modalAlert(response.message, "danger", false);
+      }
     }
   }
 

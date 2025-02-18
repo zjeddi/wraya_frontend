@@ -6,9 +6,14 @@
                     به هيچ وجه قبل از ارسال پاسخها صفحه را نبنديد.
                 </div>
             </div>
-            <div class="card" *ngIf="penalty">
+            <div class="card" *ngIf="penalty === '1'">
                 <div class="card-header bg-danger">
                     در نظر داشته باشيد که پاسخ نادرست نمره منفی دارد.
+                </div>
+            </div>
+            <div class="card" *ngIf="emptynotallowed === '1'">
+                <div class="card-header bg-danger">
+                    در نظر داشته باشيد که پاسخ به همه سوالات اجباری است.
                 </div>
             </div>
             <div class="card">

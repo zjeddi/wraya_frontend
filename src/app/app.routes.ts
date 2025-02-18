@@ -78,16 +78,16 @@ export const routes: Routes = [
         title: "آزمونهای برخط", 
         component: OnlineExamsPageComponent
     }, {
-        path: "exam/:intro/:id/:wp/:token",
-        title: "آزمون برخط چندگزينه ای", 
+        path: "exam/:intro/:id/:penalty/:emptynotallowed/:token",
+        title: "آزمون برخط چندگزينه ای",
         component: OnlineExamPageComponent
     }, {
-        path: "dexam/:intro/:id/:wp/:token",
-        title: "آزمون برخط تشريحی", 
+        path: "dexam/:intro/:id/:penalty/:token",
+        title: "آزمون برخط تشريحی",
         component: OnlineDexamPageComponent
     }, {
         path: "karbarg",
-        title: "کاربرگ", 
+        title: "کاربرگ",
         component: KarbargPageComponent
     }, {
         path: "noExercise",

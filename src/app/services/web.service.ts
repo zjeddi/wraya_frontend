@@ -275,19 +275,11 @@ export class WebService {
     return this.postData(op, "TID", tid, "", "", formData);
   }
 
-  async postExamAnswers(exam: ExamInfo) {
+  async postExamAnswers(exam: ExamInfo, answer: string) {
     let formData = new FormData();
     formData.append("examId", exam.examId);
     formData.append("startTime", exam.start);
 
-    let answer: string = "";
-    for (let i = 1; i <= exam.questions.length; i++) {
-        if (exam.questions[i - 1].val) {
-            answer += exam.questions[i - 1].val;
-        } else {
-            answer += "0";
-        }
-    }
     formData.append("answer", answer);
 
     return this.postData("SubmitExamAnswers", "", "", "", "", formData);
