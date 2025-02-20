@@ -11,7 +11,7 @@ import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
     selector: 'app-reg-page',
     imports: [CommonModule, HtmBoxComponent],
     templateUrl: './reg-page.component.html',
-    styles: ``
+    styleUrl: './reg-page.component.less'
 })
 export class RegPageComponent implements OnInit, AfterViewInit {
   link: string = "";

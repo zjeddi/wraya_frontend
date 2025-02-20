@@ -11,7 +11,7 @@ import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
     selector: 'app-japp-page',
     imports: [CommonModule, HtmBoxComponent],
     templateUrl: './japp-page.component.html',
-    styles: ``
+    styleUrl: './japp-page.component.less',
 })
 
 export class JappPageComponent implements OnInit, AfterViewInit {

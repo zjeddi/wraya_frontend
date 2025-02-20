@@ -27,7 +27,7 @@
             @for (item of info; track $index) {
                 <div>
                     @if (item.link) {
-                        <a href="item.link">
+                        <a [href]="item.link">
                             <img [src]="item.img" alt="{{item.title}}" />
                         </a>
                     } @else {

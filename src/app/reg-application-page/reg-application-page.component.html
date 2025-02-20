@@ -200,7 +200,7 @@
                         </div>
                         <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfphone > 0">
                             <label><app-star-tag *ngIf="(control.config.showfphone > 1) && !reg.fdied"></app-star-tag>تلفن محل کار</label>
-                            <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="-," maxLength="25" name="fphone" [(ngModel)]="reg.fphone" [required]="(control.config.showfphone > 1) && !reg.fdied" [disabled]="reg.fdied" />
+                            <input type="text" [showMaskTyped]="true" mask="00000000" class="form-control eobj" name="fphone" [(ngModel)]="reg.fphone" [required]="(control.config.showfphone > 1) && !reg.fdied" [disabled]="reg.fdied" />
                         </div>
                         <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfmobile > 0">
                             <label><app-star-tag *ngIf="(control.config.showfmobile > 1) && !reg.fdied"></app-star-tag>شماره همراه</label>
@@ -275,7 +275,7 @@
                         </div>
                         <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmphone > 0">
                             <label><app-star-tag *ngIf="(control.config.showmphone > 1) && !reg.mdied"></app-star-tag>تلفن محل کار</label>
-                            <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="-," maxLength="25" name="mphone" [(ngModel)]="reg.mphone" [required]="(control.config.showmphone > 1) && !reg.mdied" [disabled]="reg.mdied" />
+                            <input type="text" [showMaskTyped]="true" mask="00000000" class="form-control eobj" name="mphone" [(ngModel)]="reg.mphone" [required]="(control.config.showmphone > 1) && !reg.mdied" [disabled]="reg.mdied" />
                         </div>
                         <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showmmobile > 0">
                             <label><app-star-tag *ngIf="(control.config.showmmobile > 1) && !reg.mdied"></app-star-tag>شماره همراه</label>
@@ -343,11 +343,11 @@
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showzip > 0">
                         <label><app-star-tag *ngIf="control.config.showzip > 1"></app-star-tag>کد پستی</label>
-                        <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="15" name="zip" [(ngModel)]="reg.zip" [required]="control.config.showzip > 1" />
+                        <input type="text" [showMaskTyped]="true" mask="00000000" class="form-control eobj" name="zip" [(ngModel)]="reg.zip" [required]="control.config.showzip > 1" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showphone > 0">
                         <label><app-star-tag *ngIf="control.config.showphone > 1"></app-star-tag>شماره تلفن</label>
-                        <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="-," maxLength="25" name="phone" [(ngModel)]="reg.phone" [required]="control.config.showphone > 1" />
+                        <input type="text" [showMaskTyped]="true" mask="00000000" class="form-control eobj" name="phone" [(ngModel)]="reg.phone" [required]="control.config.showphone > 1" />
                     </div>
                 </div>
             </div>
