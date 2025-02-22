@@ -70,6 +70,13 @@
         </a>
     </div>
 }-->
+@if (socialLinks.shad) {
+    <div class="Shad">
+        <a title="shad channel" [href]="shadLink()" target="_blank">
+            <span [class]="getSocialIcon()"></span>
+        </a>
+    </div>
+}
 <div class="Phone">
     <a title="Phone" [href]="phoneLink()">
         <span [class]="getSocialIcon()"></span>

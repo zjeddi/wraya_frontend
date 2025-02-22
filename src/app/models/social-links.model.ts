@@ -1,4 +1,5 @@
 export class SocialLinks {
+    shad: string = "";
     soroush: string = "";
     eitaa: string = "";
     baleh: string = "";
@@ -13,6 +14,7 @@ export class SocialLinks {
 
     public get totalItems(): number {
       let ret: number = 1;
+      if (this.shad) ret++;
       if (this.soroush) ret++;
       if (this.eitaa) ret++;
       if (this.baleh) ret++;

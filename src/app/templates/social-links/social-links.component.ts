@@ -61,6 +61,10 @@ export class SocialLinksComponent {
     return "https://instagram.com/" + this.socialLinks.instagram;
   }
 
+  public shadLink(): string {
+    return "https://shad.ir/joinc/" + this.socialLinks.shad;
+  }
+
   public phoneLink(): string {
     let mainPhone: string = this.socialLinks.phone.split(',')[0];
     return "tel:" + mainPhone;
