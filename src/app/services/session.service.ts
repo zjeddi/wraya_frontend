@@ -235,7 +235,8 @@ export class SessionService {
         } else if (str === "سخني از بزرگان") {
           addItem = (this.data.quotation.sokhan !== ""); 
         } else if (str === "مشاهير") {
-          addItem = (this.data.mashahir.title !== ""); 
+          //addItem = (this.data.mashahir.title !== "");
+          addItem = false; 
         } else if (str === "جدول اختياري يک") {
           addItem = (this.data.config.arbitrarytables[1].length > 10); 
         } else if (str === "جدول اختياري دو") {
