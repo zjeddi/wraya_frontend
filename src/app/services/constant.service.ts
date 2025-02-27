@@ -28,7 +28,7 @@ export class ConstantService {
     resourceUri: this.resourceUrlBase + "/rayaSchool",
     iconUri: this.resourceUrlBase + "/rayaSchool/Icon_v1/",
     newsLogoUri: this.resourceUrlBase + "/rayaSchool/Icon_v1/newsLogo/",
-    themeUri: this.resourceUrlBase + "/rayaSchool/themes_v1_35/",
+    themeUri: this.resourceUrlBase + "/rayaSchool/themes_v1_36/",
     textToLogoUri: this.resourceUrlBase + "/services/TextToLogo.aspx",
     authenticationUri: this.webthinkerUri + "/wbutility/AuthenticateUser.aspx",
     webformUrl: this.webthinkerUri +"/wbutility/showForm.aspx",
