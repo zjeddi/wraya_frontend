@@ -136,29 +136,29 @@ export class SessionService {
       for (let i = 0; i < pstructures.length; i++) {
         let pstructure = pstructures[i];
         if (pstructure.label === "بالای صفحه") {
-          this.data.toporder = this.getRowItems(pstructure.items);
+          this.data.toporder = this.getRowItems(pstructure.items, deviceType);
         }
         else if (pstructure.label === "رديف اول") {
-          this.data.firstroworder = this.getRowItems(pstructure.items);
+          this.data.firstroworder = this.getRowItems(pstructure.items, deviceType);
         }
         else if (pstructure.label === "رديف آخر") {
-          this.data.lastroworder = this.getRowItems(pstructure.items);
+          this.data.lastroworder = this.getRowItems(pstructure.items, deviceType);
         }
         else if (pstructure.label === "انتهای صفحه") {
-          this.data.bottomorder = this.getRowItems(pstructure.items);
+          this.data.bottomorder = this.getRowItems(pstructure.items, deviceType);
         }
         else if (pstructure.label === "ستون وسط") {
-          this.data.pageorder = this.getRowItems(pstructure.items);
+          this.data.pageorder = this.getRowItems(pstructure.items, deviceType);
         }
         else if (pstructure.label === "ستون راست") {
           if (deviceType == DeviceType.MOBILE) {
-            this.data.rightorder =  this.data.rightorder.concat(this.getRowItems(pstructure.items));
+            this.data.rightorder =  this.data.rightorder.concat(this.getRowItems(pstructure.items, deviceType));
           } else {
-            this.data.leftorder = this.data.leftorder.concat(this.getRowItems(pstructure.items));
+            this.data.leftorder = this.data.leftorder.concat(this.getRowItems(pstructure.items, deviceType));
           }
         }
         else if (pstructure.label === "ستون چپ") {
-          this.data.rightorder = this.data.rightorder.concat(this.getRowItems(pstructure.items));
+          this.data.rightorder = this.data.rightorder.concat(this.getRowItems(pstructure.items, deviceType));
         }
       }
     } catch(ex) {
@@ -166,7 +166,7 @@ export class SessionService {
     }
   }
 
-  getRowItems(items: Array<any>): Array<string> {
+  getRowItems(items: Array<any>, deviceType: DeviceType): Array<string> {
     let ret: Array<string> = [];
     const appItems = ["ليست گروهها", "اخبار قرآنی", "اخبار سازمان سنجش", "پژوهشهای دانش آموزی", "اخبار پزشکي و سلامت",
       "اخبار تغذيه و آشپزی", "اخبار هنري", "اخبار دنياي فن آوري", "اخبار ورزشي", "نقشه سايت", "نمايش اوقات شرعي", "لطيفه روز",
@@ -237,6 +237,12 @@ export class SessionService {
         } else if (str === "مشاهير") {
           //addItem = (this.data.mashahir.title !== "");
           addItem = false; 
+        } else if (str === "ساعت و تاريخ") {
+          if (deviceType === DeviceType.MOBILE) {
+            addItem = (this.data.calendarItems.length > 0);
+          } else {
+            addItem = true;
+          }
         } else if (str === "جدول اختياري يک") {
           addItem = (this.data.config.arbitrarytables[1].length > 10); 
         } else if (str === "جدول اختياري دو") {
