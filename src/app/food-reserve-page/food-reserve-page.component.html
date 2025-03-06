@@ -44,41 +44,51 @@
     </div>
     <form #foodReserveForm="ngForm">
         <table class="table table-hover">
-            <tr *ngFor="let day of thisweek" [style]="day.style">
-                <td>{{day.detailedFormat}}</td>
-                <td>
-                    <div class="FoodItemWrapper" *ngFor="let food of day.foods">
-                        <span class="FoodItem">
-                            <span class="{{ food.id }}"></span>
-                        </span>
-                        <p>
-                            <label for="{{day.date1}}_{{food.code}}">{{ food.title }}<br /><span>{{ food.price | number}} ريال</span></label>
-                            <br />
-                            <input type="checkbox" id="{{day.date1}}_{{food.code}}" [name]="day.date1" [(ngModel)]="food.reserved" [disabled]="!day.active" (change)="changeReserve(0, day.date, food)" />
-                        </p>
-                    </div>
-                </td>
-            </tr>
+            @for (day of thisweek; track $index) {
+                <tr [style]="day.style">
+                    <td>{{day.detailedFormat}}</td>
+                    <td>
+                        @for (food of day.foods; track $index) {
+                            <div class="FoodItemWrapper">
+                                <span class="FoodItem">
+                                    <span class="{{ food.id }}"></span>
+                                </span>
+                                <p>
+                                    <label for="{{day.date1}}_{{food.code}}">{{ food.title }}<br /><span>{{ food.price | number}} ريال</span></label>
+                                    <br />
+                                    <input type="checkbox" id="{{day.date1}}_{{food.code}}" [name]="day.date1" [(ngModel)]="food.reserved" [disabled]="!day.active" (click)="changeReserve(0, day.date, food)" />
+                                </p>
+                            </div>
+                        }
+                    </td>
+                </tr>
+            }
         </table>
         <hr />
         <table class="table table-hover">
-            <tr *ngFor="let day of nextweek" [style]="day.style">
-                <td>{{day.detailedFormat}}</td>
-                <td>
-                    <div class="FoodItemWrapper" *ngFor="let food of day.foods">
-                        <span class="FoodItem">
-                            <span class="{{ food.id }}"></span>
-                        </span>
-                        <p>
-                            <label for="{{day.date1}}_{{food.code}}">{{ food.title }}<br /><span>{{ food.price | number}} ريال</span></label>
-                            <br />
-                            <input type="checkbox" id="{{day.date1}}_{{food.code}}" [name]="day.date1" [(ngModel)]="food.reserved" [disabled]="!day.active" (change)="changeReserve(1, day.date, food.code)" />
-                        </p>
-                    </div>
-                </td>
-            </tr>
+            @for (day of nextweek; track $index) {
+                <tr [style]="day.style">
+                    <td>{{day.detailedFormat}}</td>
+                    <td>
+                        @for (food of day.foods; track $index) {
+                            <div class="FoodItemWrapper">
+                                <span class="FoodItem">
+                                    <span class="{{ food.id }}"></span>
+                                </span>
+                                <p>
+                                    <label for="{{day.date1}}_{{food.code}}">{{ food.title }}<br /><span>{{ food.price | number}} ريال</span></label>
+                                    <br />
+                                    <input type="checkbox" id="{{day.date1}}_{{food.code}}" name="{{day.date1}}_{{food.code}}" [(ngModel)]="food.reserved" [disabled]="!day.active" (click)="changeReserve(1, day.date, food)" />
+                                </p>
+                            </div>
+                        }
+                    </td>
+                </tr>
+            }
         </table>
         <hr />
-        <button class="btn btn-primary btn-lg float-end" (click)="submitChanges()" [disabled]="control.submitted" style="width: 200px">ارسال تغييرات</button>
+        <div>
+            <button class="btn btn-primary btn-lg" (click)="submitChanges()" [disabled]="control.submitted" style="width: 200px">ارسال تغييرات</button>
+        </div>
     </form>
 </div>

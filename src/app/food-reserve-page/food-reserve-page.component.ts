@@ -37,20 +37,20 @@ export class FoodReservePageComponent implements OnInit{
   }
 
   changeReserve(option: number, day: string, food: any) {
-    const week = (option === 1) ? this.nextweek : this.thisweek;
+    if (!food.reserved) {
+        const week = (option === 1) ? this.nextweek : this.thisweek;
 
-    for (let i = 0; i < week.length; i++) {
-        let d = week[i];
-        if (d.date === day) {
-            if (food.reserved) {
+        for (let i = 0; i < week.length; i++) {
+            let d = week[i];
+            if (d.date === day) {
                 for (let j = 0; j < d.foods.length; j++) {
                     let f = d.foods[j];
                     if (f.code != food.code) {
                         f.reserved = false;
                     }
                 }
+                break;
             }
-            break;
         }
     }
   }
@@ -154,9 +154,8 @@ export class FoodReservePageComponent implements OnInit{
   async submitChanges() {
     let reserveList: any = {};
 
-    let week = this.thisweek;
-    for (let i1 = 0; i1 < week.length; i1++) {
-        let d = week[i1];
+    for (let i1 = 0; i1 < this.thisweek.length; i1++) {
+        let d = this.thisweek[i1];
         for (let j1 = 0; j1 < d.foods.length; j1++) {
             let f = d.foods[j1];
             if (f.reserved) {
@@ -165,9 +164,8 @@ export class FoodReservePageComponent implements OnInit{
             }
         }
     }
-    week = this.nextweek;
-    for (let i2 = 0; i2 < week.length; i2++) {
-        let d = week[i2];
+    for (let i2 = 0; i2 < this.nextweek.length; i2++) {
+        let d = this.nextweek[i2];
         for (let j2 = 0; j2 < d.foods.length; j2++) {
             let f = d.foods[j2];
             if (f.reserved) {
@@ -177,21 +175,21 @@ export class FoodReservePageComponent implements OnInit{
         }
     }
 
-    if (Object.keys(reserveList).length > 0) {
-        if (JSON.stringify(reserveList) !== JSON.stringify(this.sessionService.data.food.reserve)) {
-            let rsvList = JSON.stringify(reserveList);
-            let response = await this.webService.postFoodReserve(rsvList);
-            if (response.entity) {
-                this.sessionService.data.food.reserve = this.utilService.clone(reserveList);
-                this.utilService.modalAlert("تغييرات با موفقيت اعمال شدند", "success", false);
-                this.control.submitted = true;
-            } else {
-
-            }
-        } else {
+    let currentReserveList = JSON.stringify(this.sessionService.data.food.reserve);
+    let rsvList = JSON.stringify(reserveList);
+    if (rsvList !== currentReserveList) {
+        let response = await this.webService.postFoodReserve(rsvList);
+        if (response.entity) {
+            this.sessionService.data.food.reserve = this.utilService.clone(reserveList);
             this.utilService.modalAlert("تغييرات با موفقيت اعمال شدند", "success", false);
             this.control.submitted = true;
+        } else {
+
         }
+    } else {
+        this.utilService.modalAlert("تغييرات با موفقيت اعمال شدند", "success", false);
+        this.control.submitted = true;
     }
+    
   }
 }
