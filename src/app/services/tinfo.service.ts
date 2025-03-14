@@ -13,6 +13,7 @@ import { Counter } from '../models/counter.model';
 import { GroupItem } from '../models/group-item.model';
 import { VoteItem } from '../models/vote-item.model';
 import { ConstantService } from './constant.service';
+import { FaqItem } from '../models/faq-item.model';
 
 @Injectable({
   providedIn: 'root'

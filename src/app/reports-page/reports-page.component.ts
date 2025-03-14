@@ -47,7 +47,7 @@ export class ReportsPageComponent implements OnChanges, AfterViewInit {
     else if (this.type === "PT") this.control.msg = "ليست گزارشهای تجمعی دوره ای";
     else if (this.type === "D") this.control.msg = "ليست گزارشهای توصيفی ماهانه";
     else if (this.type === "PD") this.control.msg = "ليست گزارشهای توصيفی دوره ای";
-    this.control.msgtype = "text-info";
+    this.control.msgtype = "text-primary";
 
     let response = await this.webService.getReports(this.type);
     this.control.itemsreceived = true;

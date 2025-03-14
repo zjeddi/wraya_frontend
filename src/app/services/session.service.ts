@@ -253,7 +253,7 @@ export class SessionService {
           addItem = (this.data.config.arbitrarytables[7].length > 10); 
         } else if (str === "جدول اختياري پنج") {
           addItem = (this.data.config.arbitrarytables[9].length > 10); 
-        } else if (str === "شمارنده اطلاعات مدرسه") {
+        } else if (str === "شمارنده افتخارات مدرسه") {
           addItem = (this.data.config.schoolcounters.yexperience !== "" || this.data.config.schoolcounters.student !== ""
           || this.data.config.schoolcounters.alumni !== "" || this.data.config.schoolcounters.staff !== "" || this.data.config.schoolcounters.area !== "" 
           || this.data.config.schoolcounters.olympiad !== "" || this.data.config.schoolcounters.olympiadgold || this.data.config.schoolcounters.olympiadsilver``

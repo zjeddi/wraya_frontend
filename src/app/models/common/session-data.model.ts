@@ -23,6 +23,7 @@ import { VerboseItem } from "../verbose-item.model";
 import { VoteItem } from "../vote-item.model";
 import { Weather } from "../weather.model";
 import { RegisterationData } from '../bootstrap/registeration-data.model';
+import { FaqItem } from '../faq-item.model';
 
 export class SessionData {
     config: Config = new Config();

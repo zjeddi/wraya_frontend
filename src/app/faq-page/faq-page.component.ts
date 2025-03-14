@@ -1,0 +1,33 @@
+import { ConstantService } from './../services/constant.service';
+import { Component, OnInit } from '@angular/core';
+import { SessionService } from '../services/session.service';
+import { FaqItem } from '../models/faq-item.model';
+import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
+import { WebService } from '../services/web.service';
+import { UtilService } from '../services/util.service';
+
+@Component({
+  selector: 'app-faq-page',
+  imports: [HtmBoxComponent],
+  templateUrl: './faq-page.component.html',
+  styleUrl: './faq-page.component.less'
+})
+export class FaqPageComponent implements OnInit {
+  info: Array<FaqItem> = [];
+
+  constructor(private sessionService: SessionService,
+    private webService: WebService,
+    private utilService: UtilService,
+    private constantService: ConstantService) { }
+
+  async ngOnInit() {
+    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
+    let response = await this.webService.getIntroduce("Faq");
+    if (response.entity) {
+        let pdata = response.entity;
+        this.info = JSON.parse(pdata.context);
+    } else {
+      this.utilService.modalAlert(this.constantService.messages.error, "danger", false);
+    }
+  }
+}

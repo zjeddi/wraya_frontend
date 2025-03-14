@@ -37,7 +37,7 @@ export class KarbargPageComponent {
     this.wt = this.authService.user.token;
     this.screenmode = this.deviceService.screenMode;
     this.control.msg = "گزارش روزانه";
-    this.control.msgtype = "text-info";
+    this.control.msgtype = "text-primary";
 
     let response = await this.webService.getKarbargs();
     this.control.itemsreceived = true;

@@ -1,0 +1,11 @@
+<div class="Faqs">
+    <div class="Title text-primary">سوالات پرتکرار</div>
+    @for (entity of info; track $index) {
+        <div class="card">
+            <div class="Question">{{entity.question}}</div>
+            <div class="Answer">
+                <app-htm-box [context]="entity.answer"></app-htm-box>
+            </div>
+        </div>
+    }
+</div>

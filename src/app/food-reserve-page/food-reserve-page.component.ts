@@ -33,7 +33,7 @@ export class FoodReservePageComponent implements OnInit{
     private webService: WebService) { }
 
   paymentLink(ttype: string) {
-    throw new Error('Method not implemented.');
+    this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, 0);
   }
 
   changeReserve(option: number, day: string, food: any) {

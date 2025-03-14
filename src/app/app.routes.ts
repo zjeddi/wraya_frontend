@@ -1,3 +1,4 @@
+import { appConfig } from './app.config';
 import { RouterModule, Routes } from '@angular/router';
 import { FrontPageComponent } from './front-page/front-page.component';
 import { NgModule } from '@angular/core';
@@ -33,6 +34,7 @@ import { AppTodayPageComponent } from './application/app-today-page/app-today-pa
 import { AppGroupsPageComponent } from './application/app-groups-page/app-groups-page.component';
 import { AppContactPageComponent } from './application/app-contact-page/app-contact-page.component';
 import { AppUserPageComponent } from './application/app-user-page/app-user-page.component';
+import { FaqPageComponent } from './faq-page/faq-page.component';
 
 export const routes: Routes = [
     {
@@ -47,6 +49,9 @@ export const routes: Routes = [
     }, {
         path: "content/:id",
         component: ContentPageComponent 
+    }, {
+        path: "faq",
+        component: FaqPageComponent 
     }, {
         path: "news/:type/:page",
         component: NewsPageComponent 
