@@ -12,9 +12,12 @@ import { DeviceType } from '../../models/enums/DeviceType';
     styleUrl: './social-links.component.less'
 })
 export class SocialLinksComponent {
-  constructor(private deviceService: DeviceService, private sessionService: SessionService) { }
-
   @Input() socialLinks: SocialLinks = new SocialLinks();
+  showInstagram: boolean = false;
+
+  constructor(private deviceService: DeviceService, private sessionService: SessionService) {
+    this.showInstagram = this.sessionService.data.config.showInstagram;
+  }
 
   getSocialIcon() {
     if (this.deviceService.deviceType === DeviceType.MOBILE) {

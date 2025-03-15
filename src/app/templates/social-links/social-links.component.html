@@ -63,13 +63,13 @@
         </a>
     </div>
 }
-<!--*@if (socialLinks.instagram) {
+@if (socialLinks.instagram && showInstagram) {
     <div class="Instagram" >
         <a title="instagram channel" [href]="instagramLink()" target="_blank">
             <span [class]="getSocialIcon()"></span>
         </a>
     </div>
-}-->
+}
 @if (socialLinks.shad) {
     <div class="Shad">
         <a title="shad channel" [href]="shadLink()" target="_blank">

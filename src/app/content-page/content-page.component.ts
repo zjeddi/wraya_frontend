@@ -72,7 +72,11 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
         this.content.author = this.utilService.getXmlNodeValue(newsData, "author");
         this.content.date = this.utilService.getXmlNodeValue(newsData, "date");
         this.content.title = this.utilService.getXmlNodeValue(newsData, "title");
-        this.content.context = this.utilService.getXmlNodeValue(newsData, "ccontext");
+        this.content.context = this.utilService.getXmlNodeValue(newsData, "ccontext").trim();
+        if (!this.content.context) {
+          this.content.context = this.utilService.getXmlNodeValue(newsData, "abstract").trim();
+        }
+        
         this.content.file = decodeURIComponent(cfile!);
         this.content.attachmentIcon = this.utilService.getAttachmentIcon(this.content.file);
         if (this.content.file) {

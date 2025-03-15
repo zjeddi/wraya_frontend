@@ -15,6 +15,7 @@ export class Config {
     type: string = "";
     schooltype: string = "";
     gender: boolean = false;
+    showInstagram: boolean = false;
     usertitle: string = "";
     logintitle: string = "";
     egroup: string = "";
