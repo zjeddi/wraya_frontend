@@ -168,7 +168,7 @@ export class ConstantService {
     ayehIcon: {class: "Icon", url: "tadabbor_quran.png", title: "تدبر در قرآن"},
     farajPray: {class: "FarajPray", url: "doafaraj1.png", title: "دعای فرج"},
     hadisIcon: {class: "Icon", url: "hadis.png", title: "حديث روز"},
-    yearPoem: {class: "YearPoem", url: "yearpoem03.png", title: "شعار سال"},
+    yearPoem: {class: "YearPoem", url: "yearpoem04.png", title: "شعار سال"},
     jokeIcon: {class: "Icon", url: "joke.png", title: "لطيفه روز"},
     mashahirIcon: {class: "Icon", url: "mashahir.png", title: "مشاهير"},
     baloonIcon: {class: "Icon", url: "baloon.png", title: "تبريک تولد"},

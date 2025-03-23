@@ -178,6 +178,10 @@ export class SessionService {
         const str = items[i].trim();
         if (str === "نظرسنجی") {
           addItem = (this.data.vote.id !== "");
+        } else if (str === "شعار سال") {
+          addItem = (deviceType !== DeviceType.MOBILE);
+        } else if (str === "فال حافظ") {
+          addItem = (deviceType !== DeviceType.MOBILE);
         } else if (str === "تصاوير مناسبت روز") {
           addItem = (this.data.occasions.length > 0);
         } else if (str === "اخبار صفحه نخست") {

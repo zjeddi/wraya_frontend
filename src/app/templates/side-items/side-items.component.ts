@@ -51,7 +51,7 @@ export class SideItemsComponent implements OnInit {
     for (let i = 0; i < this.items.length; i++) {
       const item = this.items[i];
       let sitem = { title: item, type: item, content: "", visible: true};
-      if (item === "شعار سال") sitem.title = "سال ١٤٠٣";
+      if (item === "شعار سال") sitem.title = "سال ١٤٠٤";
       else if (item === "ساعت و تاريخ") sitem.title = this.data.date.today.detailedFormat;
       else if (item === "سخني از مولانا") sitem.title = "دمی با مولانا";
       else if (item === "سخني از حافظ") sitem.title = "بيتی از حافظ";
