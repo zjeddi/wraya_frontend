@@ -5,12 +5,14 @@ import { NewsItem } from '../../models/news/news-item.model';
 import { ConstantService } from '../../services/constant.service';
 import { RouterLink } from '@angular/router';
 import { DeviceService } from '../../services/device.service';
+import { bounceUpAnimation } from '../../services/animations';
 
 @Component({
     selector: 'app-front-page-news',
     imports: [CommonModule, RouterLink],
     templateUrl: './front-page-news.component.html',
-    styleUrl: './front-page-news.component.less'
+    styleUrl: './front-page-news.component.less',
+    animations: [bounceUpAnimation]
 })
 export class FrontPageNewsComponent implements OnInit {
   constructor(private constantService: ConstantService,
@@ -39,4 +41,11 @@ export class FrontPageNewsComponent implements OnInit {
     
     return this.constantService.links.fpNewsLink;
   }
+
+  mouseLeave(nitem: any) {
+    nitem.state = "inactive";
+  }
+  mouseOver(nitem: any) {
+    nitem.state = "active";
+  }  
 }

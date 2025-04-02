@@ -9,12 +9,14 @@ import { PaginationData } from '../models/pagination-data.model';
 import { RouterLink } from '@angular/router';
 import { SessionService } from '../services/session.service';
 import { DeviceService } from '../services/device.service';
+import { bounceUpAnimation } from '../services/animations';
 
 @Component({
     selector: 'app-news-page',
     templateUrl: './news-page.component.html',
     styleUrl: './news-page.component.less',
-    imports: [CommonModule, NoItemFoundComponent, PaginationComponent, RouterLink]
+    imports: [CommonModule, NoItemFoundComponent, PaginationComponent, RouterLink],
+    animations: [bounceUpAnimation]
 })
 export class NewsPageComponent implements OnChanges, AfterViewInit {
   @Input() type: string = "";
@@ -85,4 +87,11 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
   ngAfterViewInit() {
     this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true, this.tid);
   }
+
+  mouseLeave(nitem: any) {
+    nitem.state = "inactive";
+  }
+  mouseOver(nitem: any) {
+    nitem.state = "active";
+  }  
 }

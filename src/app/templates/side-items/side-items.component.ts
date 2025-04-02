@@ -21,11 +21,13 @@ import { VoteBoxComponent } from "../vote-box/vote-box.component"
 import { MashahirBoxComponent } from "../mashahir-box/mashahir-box.component";
 import { HtmBoxComponent } from "../htm-box/htm-box.component";
 import { SessionData } from '../../models/common/session-data.model';
+import { fadeInAnimation, bounceAnimation } from '../../services/animations';
 
 @Component({
     selector: 'app-side-items',
     templateUrl: './side-items.component.html',
     styles: ``,
+    animations: [fadeInAnimation, bounceAnimation],
     imports: [CommonModule, VoteBoxComponent, PoemBoxComponent, HadisBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, LigBartarComponent, ExternalNewsComponent, DateBoxComponent, BirthDatesComponent, GroupsBoxComponent, ComponentLinkComponent, ToolIconComponent, AdvBoxComponent, MashahirBoxComponent, HtmBoxComponent]
 })
 

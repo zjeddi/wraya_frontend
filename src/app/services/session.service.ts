@@ -177,7 +177,7 @@ export class SessionService {
         let addItem: boolean = true;
         const str = items[i].trim();
         if (str === "نظرسنجی") {
-          addItem = (this.data.vote.id !== "");
+          addItem = (this.data.vote.title !== "");
         } else if (str === "شعار سال") {
           addItem = (deviceType !== DeviceType.MOBILE);
         } else if (str === "فال حافظ") {

@@ -7,6 +7,7 @@ export class NewsItem {
     abstract: string = "";
     writeTime: number = 0;
     password: string = "";
+    state: string = "inactive";
 
     public get link(): string {
         if (this.tid) {

@@ -1,6 +1,6 @@
 @if (contents.length > 0) {
     <div [class.NewsBox]="screenMode !== 'xs'" [class.container]="screenMode === 'xs'">
-        <div [class.card]="screenMode !== 'xs'"  [class.row]="screenMode === 'xs'" *ngFor="let item of contents">
+        <div [class.card]="screenMode !== 'xs'"  [class.row]="screenMode === 'xs'" *ngFor="let item of contents" [@bounceup]="item.state" (mouseover)="mouseOver(item)" (mouseleave)="mouseLeave(item)">
             <div [class.LogoDiv]="screenMode !== 'xs'" [class.col-md-auto]="screenMode === 'xs'">
                 <a [routerLink]="item.link" hreflang="fa-ir">
                     <img [src]="item.thumbnail" alt="لوگوی مطلب" />
