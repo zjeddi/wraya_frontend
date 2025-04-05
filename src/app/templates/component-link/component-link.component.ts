@@ -20,6 +20,8 @@ export class ComponentLinkComponent {
         return {class: "AlbumLinkIcon", title: "برای مشاهده آلبوم عکسها کليک کنيد", url: "album.png"} 
     } else if (this.type === "Reg") { 
         return {class: "RegLinkIcon", title: "برای پيش ثبت نام کليک کنيد", url: "reg.png"} 
+    } else if (this.type === "Japp") { 
+        return {class: "JAppLinkIcon", title: "برای پر کردن فرم دعوت به همکاری کليک کنيد", url: "japp.png"} 
     } else if (this.type === "Contact") { 
       return {class: "ContactLinkIcon", title: "برای تماس با ما کليک کنيد", url: "contact.png"} 
     } else if (this.type === "Success") { 
@@ -36,6 +38,8 @@ export class ComponentLinkComponent {
       return this.constantService.links.albumLink;
     } else if (this.type === "Reg") { 
       return this.constantService.links.regLink;
+    } else if (this.type === "Japp") { 
+      return this.constantService.links.jappLink;
     } else if (this.type === "Contact") { 
       return this.constantService.links.contactLink;
     } else if (this.type === "Success") { 
@@ -52,6 +56,8 @@ export class ComponentLinkComponent {
       return "AlbumLink";
     } else if (this.type === "Reg") { 
       return "RegLink";
+    } else if (this.type === "Japp") { 
+      return "JappLink";
     } else if (this.type === "Contact") { 
       return "ContactLink";
     } else if (this.type === "Success") { 

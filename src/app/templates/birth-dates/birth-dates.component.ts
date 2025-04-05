@@ -3,12 +3,14 @@ import { ToolIcon } from '../../models/tool-icon.model';
 import { Component, Input, input } from '@angular/core';
 import { ToolIconComponent } from "../tool-icon/tool-icon.component";
 import { BirthDate } from '../../models/birth-date.model';
+import { bdatesAnimation } from '../../services/animations';
 
 @Component({
     selector: 'app-birth-dates',
     templateUrl: './birth-dates.component.html',
     styles: ``,
-    imports: [ToolIconComponent, CommonModule]
+    imports: [ToolIconComponent, CommonModule],
+    animations: [bdatesAnimation]
 })
 export class BirthDatesComponent {
 

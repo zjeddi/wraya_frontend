@@ -1,4 +1,4 @@
-import { trigger, style, transition, animate, state, keyframes, sequence } from '@angular/animations';
+import { trigger, style, transition, animate, query, stagger } from '@angular/animations';
 
 export const fadeInAnimation = trigger('fadeIn', [
   transition(':enter', [
@@ -27,11 +27,20 @@ export const bounceLeftAnimation = trigger('bounceleft', [
 
 export const bounceUpAnimation = trigger('bounceup', [
   transition('inactive => active', [
-    animate('0.1s ease-out', style({ transform: 'translateY(0)' })),
-    animate('0.2s ease-in', style({ transform: 'translateY(-4%)' })),
-    animate('0.2s ease-in', style({ transform: 'translateY(4%)' })),
-    animate('0.2s ease-in', style({ transform: 'translateY(0)' })),
-    animate('0.2s ease-in', style({ transform: 'translateY(4%)' })),
-    animate('0.1s ease-out', style({ transform: 'translateY(0)' }))
+    animate('220ms ease-in', style({ transform: 'translateY(-5%)' })),
+    animate('200ms ease-in', style({ transform: 'translateY(4%)' })),
+    animate('130ms ease-out', style({ transform: 'translateY(0)' })),
+    animate('120ms ease-in', style({ transform: 'translateY(-3%)' })),
+    animate('110ms ease-in', style({ transform: 'translateY(1%)' })),
+    animate('100ms ease-out', style({ transform: 'translateY(0)' })),
   ]),
+]);
+
+export const bdatesAnimation = trigger('bdatesanimation', [
+  transition('* => *', [
+    query('.BirtdateBox', style({ transform: 'scale(0.5)', opacity: 0.3 })),
+    query('.BirtdateBox', stagger('1000ms ease-in', [
+      animate('1500ms ease-out', style({ transform: 'scale(1)', opacity: 1 }))
+    ]))
+  ])
 ]);

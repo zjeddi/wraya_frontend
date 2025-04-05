@@ -12,6 +12,7 @@ export class ConstantService {
 
   public links = {
     regLink: "/reg",
+    jappLink: "/japp",
     albumLink: "/album/0",
     contactLink: "/contact/contact",
     successLink: "/news/Honour/0",
