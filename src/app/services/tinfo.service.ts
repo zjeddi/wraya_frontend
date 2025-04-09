@@ -37,11 +37,7 @@ export class TinfoService {
   }
 
   getManagerNote(mnotes: string): string {
-    if ((mnotes.startsWith("DECODE_"))) {
-      return  this.securityService.decode_b64(mnotes.substring(7));
-    } else {
-      return this.utilService.nextlinetoBR(mnotes);
-    }
+    return this.utilService.nextlinetoBR(mnotes);
   }
 
   getLibGroups(tinfo: any): LibGroup[] {

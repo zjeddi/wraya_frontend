@@ -12,13 +12,13 @@ import { JokeBoxComponent } from "../../templates/joke-box/joke-box.component";
 import { ToolIcon } from '../../models/tool-icon.model';
 import { CommonModule } from '@angular/common';
 import { PrayBoxComponent } from "../../templates/pray-box/pray-box.component";
-import { HtmBoxComponent } from "../../templates/htm-box/htm-box.component";
 import { QuotationBoxComponent } from "../../templates/quotation-box/quotation-box.component";
 import { WeatherBoxComponent } from "../../templates/weather-box/weather-box.component";
+import { TypingBoxComponent } from "../../templates/typing-box/typing-box.component";
 
 @Component({
   selector: 'app-app-today-page',
-  imports: [CommonModule, IconsModule, LigBartarComponent, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, VerboseBoxComponent, JokeBoxComponent, PrayBoxComponent, HtmBoxComponent, QuotationBoxComponent, WeatherBoxComponent],
+  imports: [CommonModule, IconsModule, LigBartarComponent, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, VerboseBoxComponent, JokeBoxComponent, PrayBoxComponent, QuotationBoxComponent, WeatherBoxComponent, TypingBoxComponent],
   templateUrl: './app-today-page.component.html',
   styleUrl: './app-today-page.component.less'
 })

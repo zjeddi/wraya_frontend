@@ -28,7 +28,7 @@ export class Config {
     menus: Array<MenuItemData> = [];
     arbitrarytables: Array<string> = [];
     theme: number = 0;
-    managernotes: string = "";
+    managernotes: Array<string> = [];
     redirecturl: string = "";
     smsactive: boolean = false;
     schoolcounters: any;

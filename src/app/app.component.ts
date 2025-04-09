@@ -1,4 +1,3 @@
-import { Config } from './models/common/config.model';
 import { UtilService } from './services/util.service';
 import { SocialLinks } from './models/social-links.model';
 import { SessionService } from './services/session.service';
@@ -9,7 +8,6 @@ import { ActivatedRoute, NavigationStart, Router, RouterOutlet } from '@angular/
 import { WebService } from './services/web.service';
 import { DeviceService } from './services/device.service';
 import { RowItemsComponent } from "./templates/row-items/row-items.component";
-import { DeviceType } from './models/enums/DeviceType';
 import { MenuBarComponent } from "./templates/menu-bar/menu-bar.component";
 import { LoginBarComponent } from "./templates/login-bar/login-bar.component";
 import { PageHeaderComponent } from "./templates/page-header/page-header.component";
@@ -108,12 +106,7 @@ export class AppComponent implements OnInit {
 
   private updateHeaderTags() {
     let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
-    if (this.devicdService.deviceType === DeviceType.MOBILE) {
-      themeLink.href = this.constantService.urls.themeUri + "Theme" + this.bootstrapData.config.theme + "/FStyle_Mobile_v2.css";
-    }
-    else {
-      themeLink.href = this.constantService.urls.themeUri + "Theme" + this.bootstrapData.config.theme + "/FStyle_v2.css";
-    }
+    themeLink.href = this.constantService.urls.themeUri + "Theme" + this.bootstrapData.config.theme + "/FStyle_v1.css";
   }
 
   private loadCacheData() {

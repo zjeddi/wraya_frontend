@@ -70,7 +70,7 @@
             <app-component-link type="Contact"></app-component-link>
         } @else if (pageorder === 'سخن مدير' && data.config.managernotes) {
             <div class="ManagerQouteBox">
-                <app-htm-box [context]="data.config.managernotes"></app-htm-box>
+                <app-typing-box [notes]="data.config.managernotes"></app-typing-box>
                 <div class="groupsRowSeperator"></div>
             </div>
         } @else if (pageorder === 'اخبار صفحه نخست') {

@@ -33,7 +33,7 @@
         }
         <hr/>
         <div class="ManagerQouteBox" *ngIf="showManagerNote">
-            <app-htm-box [context]="data.config.managernotes"></app-htm-box>
+            <app-typing-box [notes]="data.config.managernotes"></app-typing-box>
             <div class="groupsRowSeperator"></div>
         </div>
         <fieldset class="PrayBox" [class.float-start]="showPray && showWeather" *ngIf="showPray">
