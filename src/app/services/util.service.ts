@@ -9,6 +9,7 @@ import { AlertHtmComponent } from '../templates/alert-htm/alert-htm.component';
 import { AlertUrlComponent } from '../templates/alert-url/alert-url.component';
 import { OnlinePaymentComponent } from '../templates/online-payment/online-payment.component';
 import { Router } from '@angular/router';
+import { concat, concatMap, delay, from, ignoreElements, interval, map, of, repeat, take } from 'rxjs';
 
 declare global {
   interface Window { UtilService: UtilService; }
@@ -250,6 +251,26 @@ export class UtilService {
         }
       }
     }
+  }
+
+  private type({ word, speed, backwards = false }: any) {
+    return interval(speed).pipe(
+      map(x => backwards ? word.substring(0, word.length - x) : word.substring(0, x + 1)),
+      take(word.length)
+    );
+  }
+
+  typeEffect(word: string) {
+    return concat(
+      this.type({ word, speed: 200 }),
+      of('').pipe(delay(1200), ignoreElements())
+    );
+  }
+
+  getTypewriterEffect(titles: string[]) {
+    return from(titles).pipe(
+      concatMap((title) => this.typeEffect(title))
+    );
   }
 
   copySelectedElements(src: any, dest: any, keys: Array<string>) {
