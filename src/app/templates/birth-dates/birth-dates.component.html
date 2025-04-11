@@ -1,9 +1,9 @@
-<div class="BirtdatesBox" @bdatesanimation>
-    <div class="BirtdateIcon">
+<div class="BirthdatesBox" @bdatesanimation>
+    <div class="BirthdateIcon">
         <app-tool-icon [ticon]="icon"></app-tool-icon>
     </div>
     @for (bdate of bdates; track $index) {
-        <div class="BirtdateBox">
+        <div class="BirthdateBox">
             <div>
                 <img [src]="bdate.img" />
             </div>

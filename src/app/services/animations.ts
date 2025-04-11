@@ -38,8 +38,8 @@ export const bounceUpAnimation = trigger('bounceup', [
 
 export const bdatesAnimation = trigger('bdatesanimation', [
   transition('* => *', [
-    query('.BirtdateBox', style({ transform: 'scale(0.5)', opacity: 0.3 })),
-    query('.BirtdateBox', stagger('1000ms ease-in', [
+    query('.BirthdateBox', style({ transform: 'scale(0.5)', opacity: 0.3 })),
+    query('.BirthdateBox', stagger('1000ms ease-in', [
       animate('1500ms ease-out', style({ transform: 'scale(1)', opacity: 1 }))
     ]))
   ])

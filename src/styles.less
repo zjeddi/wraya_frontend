@@ -113,21 +113,21 @@
 }
 
 img {
-    @media only screen and (max-width :@very_small_screen) {
+    @media only screen and (max-width :@small_screen) {
         max-width: 100%;
         height: auto;
     }
 }
 
 div {
-    @media only screen and (max-width :@very_small_screen) {
+    @media only screen and (max-width :@small_screen) {
         max-width: 100%;
         height: auto;
     }
 }
 
 table {
-    @media only screen and (max-width :@very_small_screen) {
+    @media only screen and (max-width :@small_screen) {
         max-width: 100%;
         height: auto;
     }
@@ -646,11 +646,7 @@ select:invalid {
     margin: 0 auto;
 
     @media only screen and (max-width:@small_screen) {
-        max-width: @small_screen;
-    }
-
-    @media only screen and (max-width:@very_small_screen) {
-        max-width: @very_small_screen;
+        max-width: 100%;
     }
 }
 
@@ -659,11 +655,7 @@ select:invalid {
     width: 1000px;
 
     @media only screen and (max-width:@small_screen) {
-        max-width: @small_screen;
-    }
-
-    @media only screen and (max-width:@very_small_screen) {
-        max-width: @very_small_screen;
+        max-width: 100%;
     }
 }
 
@@ -812,7 +804,6 @@ header {
 }
 
 .ExternalNewsBox {
-
     .Icon {
         text-align: center;
         margin-bottom: 10px;
@@ -843,7 +834,6 @@ header {
 }
 
 .FrontPage {
-
     fieldset {
         margin: 30px 0;
         padding: 10px;
@@ -859,14 +849,14 @@ header {
         text-align: center;
     }
 
-    .BirtdatesBox {
+    .BirthdatesBox {
         text-align: center;
 
-        .BirtdateIcon {
+        .BirthdateIcon {
             display: none;
         }
 
-        .BirtdateBox {
+        .BirthdateBox {
             margin: 5px;
             display: inline-block;
             width: 140px;
@@ -893,6 +883,7 @@ header {
                 text-align: center;
             }
         }
+
     }
 
     .GroupsBox {
@@ -1606,13 +1597,13 @@ aside {
     padding: 5px;
     text-align: right;
 
-    .BirtdatesBox {
+    .BirthdatesBox {
 
-        .BirtdateIcon {
+        .BirthdateIcon {
             text-align: center;
         }
 
-        .BirtdateBox {
+        .BirthdateBox {
             margin: 10px 0;
 
             div:first-child {
@@ -2045,7 +2036,7 @@ time {
 }
 
 .buttonPanel {
-    margin: 40px 5px 10px;
+    margin: 40px 5px 10px 5px;
 
     div {
         width: 150px;

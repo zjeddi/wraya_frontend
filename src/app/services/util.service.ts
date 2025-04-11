@@ -252,11 +252,14 @@ export class UtilService {
     }
   }
 
-  private type({ word, speed, backwards = false }: any) {
-    return interval(speed).pipe(
-      map(x => backwards ? word.substring(0, word.length - x) : word.substring(0, x + 1)),
-      take(word.length)
-    );
+  copySelectedElements(src: any, dest: any, keys: Array<string>) {
+    keys.forEach(key => {
+          dest[key] = src[key];
+    });
+  }
+
+  clone(src: any): any {
+    return JSON.parse(JSON.stringify(src));
   }
 
   typeEffect(word: string) {
@@ -272,13 +275,10 @@ export class UtilService {
     );
   }
 
-  copySelectedElements(src: any, dest: any, keys: Array<string>) {
-    keys.forEach(key => {
-          dest[key] = src[key];
-    });
-  }
-
-  clone(src: any): any {
-    return JSON.parse(JSON.stringify(src));
+  private type({ word, speed, backwards = false }: any) {
+    return interval(speed).pipe(
+      map(x => backwards ? word.substring(0, word.length - x) : word.substring(0, x + 1)),
+      take(word.length)
+    );
   }
 }
