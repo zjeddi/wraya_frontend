@@ -207,7 +207,6 @@ export class UtilService {
     else if (param === "FPNews") return "خبرها";
     else if (param === "Honour") return "دستاوردها";
     else if (param === "FoghBarnaameh") return "فعاليتهای فوق برنامه";
-    else if (param === "PNews") return "خبـرهای انجمن اوليا مربيان";
 
     return "";
   };

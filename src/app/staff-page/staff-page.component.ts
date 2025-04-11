@@ -59,8 +59,13 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
   memberComments(member: StaffItem) {
     const comment = member.comment.trim();
     if (comment) {
-      const ptitle = member.name + " " + member.family;
-      this.utilService.modalHtm(ptitle, member.comment, true, "lg");
+      let commentTxt = comment.replace(/<[^>]+>/g, '');
+      if (commentTxt.startsWith("http")) {
+        window.open(commentTxt);
+      } else {
+        const ptitle = member.name + " " + member.family;
+        this.utilService.modalHtm(ptitle, member.comment, true, "lg");
+      }
     }
   }
 }
