@@ -67,7 +67,7 @@ export class JobApplicationPageComponent implements OnInit {
         }
 
         if (this.control.config.showeduinfo) {
-          if (!this.japp.diploma && !this.japp.ad && !this.japp.bs && !this.japp.ms && this.japp.phd) {
+          if (!this.japp.diploma && !this.japp.ad && !this.japp.bs && !this.japp.ms && !this.japp.phd) {
             errmsg = "لطفا ميزان تحصيلات خود را وارد نماييد.";
           }
         }
