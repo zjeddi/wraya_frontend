@@ -17,6 +17,11 @@
     100% { transform: translate(0, 0); }
 }
 
+@keyframes reveal {
+    from { transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+}
+
 @keyframes shake {
     0%, 100% { transform: translateX(0) scale(1.05); }
     25% { transform: translateX(-5px) scale(1.05); }
@@ -270,7 +275,47 @@ table {
     }
 }
 
-.FancyLink {
+.Shine {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    margin: auto;
+  
+    &:after {
+      content: "";
+      position: absolute;
+      top: -110%;
+      left: -210%;
+      width: 200%;
+      height: 200%;
+      opacity: 0;
+      transform: rotate(30deg);
+  
+      background: rgba(255, 255, 255, 0.13);
+      background: linear-gradient(
+       to right, 
+       rgba(255, 255, 255, 0.13) 0%,
+       rgba(255, 255, 255, 0.13) 77%,
+       rgba(255, 255, 255, 0.5) 92%,
+       rgba(255, 255, 255, 0.0) 100%
+      );
+    }
+  
+    &:hover:after {
+      opacity: 1;
+      top: -30%;
+      left: -30%;
+      transition-property: left, top, opacity;
+      transition-duration: 1s, 1s, 0.2s;
+      transition-timing-function: ease;
+    }
+  
+    &:active:after {
+      opacity: 0;
+    }
+  }
+  
+  .FancyLink {
     &::after, &::before {
       content: '';
       position: absolute;
@@ -985,7 +1030,9 @@ header {
             }
 
             &:hover {
-                animation: moveAround 1s ease-in-out;
+                img {
+                    animation: moveAround 1s ease-in-out;
+                }
             }
 
             @media only screen and (max-width :@very_small_screen) {
@@ -1126,6 +1173,31 @@ header {
 
         .Ayeh {
             margin: auto;
+
+            .Sooreh {
+                display: inline-block;
+                position: relative;
+                font-size:0.9em;
+                font-weight: bold;
+                margin: 15px 0;
+            }
+
+            .Tafsir{
+                margin-top: 25px;
+            }
+
+            .Audio {
+                margin: 10px 0;
+                font-size: 2em;
+            }
+
+            .Arabi {
+                margin-top: 8px;
+            }
+
+            .Farsi {
+                margin-top: 8px;
+            }
 
             &:hover {
                 animation: shine 2s linear;

@@ -1,15 +1,15 @@
 <div class="Ayeh">
-    <div style="font-size:smaller; font-weight: bold">
+    <div class="Sooreh FancyLink">
         <a [href]="getTadaborLink()" target="_blank" hreflang="fa-ir">سوره مبارکه {{ayeh.sooreh}}، آيه {{ayeh.ayeh}}</a>
     </div>
-    <a [href]="getTadaborLink()" target="_blank" hreflang="fa-ir">
+    <a class="Arabi" [href]="getTadaborLink()" target="_blank" hreflang="fa-ir">
         <app-htm-box style="margin-top: 8px" [context]="ayeh.arabi"></app-htm-box>
     </a>
-    <app-htm-box style="margin-top: 8px" [context]="ayeh.farsi"></app-htm-box>
-    <div style="margin-top: 8px">
+    <app-htm-box class="Farsi" [context]="ayeh.farsi"></app-htm-box>
+    <div class="Audio">
         <audio controls>
             <source [src]="getTafsirLink()" type="audio/mpeg">
         </audio>
     </div>
-    <app-htm-box style="margin-top: 25px" *ngIf="ayeh.tafsir" [context]="ayeh.tafsir"></app-htm-box>
+    <app-htm-box class="Tafsir Shine" *ngIf="ayeh.tafsir" [context]="ayeh.tafsir"></app-htm-box>
 </div>
