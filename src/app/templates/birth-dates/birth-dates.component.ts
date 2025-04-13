@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ToolIcon } from '../../models/tool-icon.model';
-import { Component, Input, input } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { ToolIconComponent } from "../tool-icon/tool-icon.component";
 import { BirthDate } from '../../models/birth-date.model';
 import { bdatesAnimation } from '../../services/animations';
@@ -8,7 +8,7 @@ import { bdatesAnimation } from '../../services/animations';
 @Component({
     selector: 'app-birth-dates',
     templateUrl: './birth-dates.component.html',
-    styles: ``,
+    styleUrl: './birth-dates.component.less',
     imports: [ToolIconComponent, CommonModule],
     animations: [bdatesAnimation]
 })

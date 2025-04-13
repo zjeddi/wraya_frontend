@@ -16,26 +16,6 @@ export const bounceAnimation = trigger('bounce', [
   ])
 ]);
 
-export const bounceLeftAnimation = trigger('bounceleft', [
-  transition('inactive => active', [
-    animate('0.1s ease-out', style({ transform: 'translateX(0)' })),
-    animate('0.2s ease-in', style({ transform: 'translateX(-7%)' })),
-    animate('0.2s ease-in', style({ transform: 'translateX(5%)' })),
-    animate('0.1s ease-out', style({ transform: 'translateX(0)' }))
-  ]),
-]);
-
-export const bounceUpAnimation = trigger('bounceup', [
-  transition('inactive => active', [
-    animate('220ms ease-in', style({ transform: 'translateY(-5%)' })),
-    animate('200ms ease-in', style({ transform: 'translateY(4%)' })),
-    animate('130ms ease-out', style({ transform: 'translateY(0)' })),
-    animate('120ms ease-in', style({ transform: 'translateY(-3%)' })),
-    animate('110ms ease-in', style({ transform: 'translateY(1%)' })),
-    animate('100ms ease-out', style({ transform: 'translateY(0)' })),
-  ]),
-]);
-
 export const bdatesAnimation = trigger('bdatesanimation', [
   transition('* => *', [
     query('.BirthdateBox', style({ transform: 'scale(0.5)', opacity: 0.3 })),

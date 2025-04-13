@@ -3,5 +3,4 @@ export class GroupItem {
     web: number = 0;
     icon: string = "";
     title: string = "";
-    state: string = "inactive";
   }

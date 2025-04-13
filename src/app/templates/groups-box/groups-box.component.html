@@ -1,13 +1,13 @@
 <div class="GroupsBox">
     @for (item of groups; track item) {
         @if (item.web > 0) {
-            <div class="GroupBox" [@bounceup]="item.state" (mouseover)="mouseOver(item)" (mouseleave)="mouseLeave(item)">
+            <div class="GroupBox">
                 <div *ngIf="item.web != 1 && !authService.authenticated" class="DisabledGroup">
-                    <img *ngIf="item.icon" align="middle" [src]="iconPath(item.icon)" [alt]="item.title" />
+                    <img *ngIf="item.icon" [src]="iconPath(item.icon)" [alt]="item.title" />
                     <span>{{item.title}}</span>
                 </div>
                 <div *ngIf="item.web == 1 || authService.authenticated" class="Group">
-                    <img [routerLink]="['/group/' + item.id]" *ngIf="item.icon" align="middle" [src]="iconPath(item.icon)" [alt]="item.title" />
+                    <img [routerLink]="['/group/' + item.id]" *ngIf="item.icon" [src]="iconPath(item.icon)" [alt]="item.title" />
                     <a [routerLink]="['/group/' + item.id]" hreflang="fa-ir">{{item.title}}</a>
                 </div>
             </div>

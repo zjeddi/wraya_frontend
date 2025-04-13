@@ -3,15 +3,13 @@ import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { GroupItem } from '../../models/group-item.model';
-import { RouterLink, RouterOutlet } from '@angular/router';
-import { bounceUpAnimation } from '../../services/animations';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'app-groups-box',
     imports: [CommonModule, RouterLink],
     templateUrl: './groups-box.component.html',
-    styles: ``,
-    animations: [bounceUpAnimation]
+    styles: ``
 })
 export class GroupsBoxComponent {
   constructor(public authService: AuthService, private constantService: ConstantService) { }
@@ -20,13 +18,5 @@ export class GroupsBoxComponent {
 
   iconPath(icon: string) {
     return this.constantService.urls.iconUri + icon + ".png";
-  }
-
-  mouseLeave(gitem: GroupItem) {
-    gitem.state = "inactive";
-  }
-
-  mouseOver(gitem: GroupItem) {
-    gitem.state = "active";
   }
 }

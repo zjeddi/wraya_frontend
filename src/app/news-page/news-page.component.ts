@@ -9,14 +9,13 @@ import { PaginationData } from '../models/pagination-data.model';
 import { RouterLink } from '@angular/router';
 import { SessionService } from '../services/session.service';
 import { DeviceService } from '../services/device.service';
-import { bounceUpAnimation } from '../services/animations';
+import { Info } from 'ng-bootstrap-icons/icons';
 
 @Component({
     selector: 'app-news-page',
     templateUrl: './news-page.component.html',
     styleUrl: './news-page.component.less',
-    imports: [CommonModule, NoItemFoundComponent, PaginationComponent, RouterLink],
-    animations: [bounceUpAnimation]
+    imports: [CommonModule, NoItemFoundComponent, PaginationComponent, RouterLink]
 })
 export class NewsPageComponent implements OnChanges, AfterViewInit {
   @Input() type: string = "";
@@ -27,6 +26,7 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
   paging: PaginationData = new PaginationData();
   contents: Array<any> = [];
   screenMode: string = "";
+  pagination: boolean = true;
 
   constructor(private webService: WebService, 
     private devicdService: DeviceService,
@@ -72,12 +72,19 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
           this.contents.push(item);
       }
 
-      this.paging.count = 100000000;
-      this.paging.current = this.page;
-      if (isGroup) {
-        this.paging.base = "/group/news/" + this.tid + "/" + this.tindex + "/" + this.type + "/";
-      } else {
-        this.paging.base = "/news/" + this.type + "/";
+      this.paging.count = 1000; 
+      this.pagination = ((pdata.length == 10) || (this.page != 0));
+      this.paging.showNext = (pdata.length == 10);
+      this.paging.showLast = false;
+
+      if (this.pagination)
+      {
+        this.paging.current = this.page;
+        if (isGroup) {
+          this.paging.base = "/group/news/" + this.tid + "/" + this.tindex + "/" + this.type + "/";
+        } else {
+          this.paging.base = "/news/" + this.type + "/";
+        }
       }
     } else {
       this.utilService.modalAlert(response.message, "danger", false);
@@ -87,11 +94,4 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
   ngAfterViewInit() {
     this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true, this.tid);
   }
-
-  mouseLeave(nitem: any) {
-    nitem.state = "inactive";
-  }
-  mouseOver(nitem: any) {
-    nitem.state = "active";
-  }  
 }

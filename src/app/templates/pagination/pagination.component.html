@@ -13,12 +13,15 @@
             <bi *ngIf="(info.prev < 0)" name="skip-start"></bi>
         </div>
         <div>
-            <a title="Next page" [routerLink]="info.nextPage" *ngIf="(info.next < info.count)">
-                <bi name="skip-end-fill"></bi>
-            </a>
-            <bi *ngIf="(info.next >= info.count)" name="skip-end"></bi>
+            @if (info.showNext && (info.next < info.count)) {
+                <a title="Next page" [routerLink]="info.nextPage">
+                    <bi name="skip-end-fill"></bi>
+                </a>
+            } @else {
+                <bi name="skip-end"></bi>
+            }
         </div>
-        <div *ngIf="info.count != 100000000">
+        <div *ngIf="info.showLast">
             <a title="Last page" [routerLink]="info.lastPage" *ngIf="(info.next < info.count)">
                 <bi name="skip-forward-fill"></bi>
             </a>

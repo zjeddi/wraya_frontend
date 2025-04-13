@@ -40,6 +40,7 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
   imgResultAfterCompression: string = "";
   imgResultBeforeCompression: string = '';
   sig!: SignaturePad;
+  file!: File;
 
   constructor(private imageCompress: NgxImageCompressService,
     private constantService: ConstantService,
@@ -66,7 +67,7 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
   async submit(form: NgForm) {
     if (form.valid) {
       if ((((this.setting & 16) === 16) || ((this.setting & 32) === 32)) && !this.reg.fmobile && !this.reg.mmobile) {
-        this.utilService.modalAlert("لطفا شماره همراه پدر يا مادر را وارد کنيد تا کد رهگيری به شما پيامک شود.", "warning", false);
+        this.utilService.modalAlert("لطفا شماره همراه پدر يا مادر را وارد کنيد تا کد رهگيری به شما پيامک شود.", "danger", false);
       } else if ((this.control.config.showpic === '2') && (this.imgResultAfterCompression.length < 100)) {
         this.utilService.modalAlert("تصوير پرسنلی را وارد نماييد", "danger", false);
       } else {
@@ -80,7 +81,7 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
 
         this.control.enabled = false;
         this.control.submitting = true;
-        let response = await this.webService.postRegisterApplication(this.reg, this.setting, this.op);
+        let response = await this.webService.postRegisterApplication(this.reg, this.file, this.setting, this.op);
         if (response.entity) {
           let pdata = response.entity;
           this.control.enabled = true;
@@ -168,4 +169,12 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
     this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
     this.sig = new SignaturePad(<HTMLCanvasElement>document.getElementById("canvas"));
   }
+
+  onChange(event: any) {
+    const file: File = event.target.files[0];
+
+    if (file) {
+      this.file = file;
+    }
+  }    
 }

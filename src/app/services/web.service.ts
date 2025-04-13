@@ -383,8 +383,11 @@ export class WebService {
     return this.postData("JobApplication", "JAppSetting", setting.toString(), "", "", formData);
   }
 
-  async postRegisterApplication(reg: RegisterApplication, setting: number, op: string) {
+  async postRegisterApplication(reg: RegisterApplication, file: File, setting: number, op: string) {
     let formData = new FormData();
+    if (file) {
+      formData.append("document", file);
+    }
     const entries = Object.entries(reg);
     entries.forEach(([key, value]) => {
       if (key === "bdate" || key === "fbdate" || key === "fbdate" || key === "regdate") {

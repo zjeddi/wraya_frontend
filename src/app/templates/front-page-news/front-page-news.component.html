@@ -2,7 +2,7 @@
     <div [class.NewsBox]="screenMode !== 'xs'" [class.container]="screenMode === 'xs'">
         @for (item of news; track $index) {
             @if ($index < count) {
-                <div [class.card]="screenMode !== 'xs'"  [class.row]="screenMode === 'xs'" [@bounceup]="item.state" (mouseover)="mouseOver(item)" (mouseleave)="mouseLeave(item)">
+                <div [class.card]="screenMode !== 'xs'"  [class.row]="screenMode === 'xs'">
                     <div [class.LogoDiv]="screenMode !== 'xs'" [class.col-md-auto]="screenMode === 'xs'">
                         <a [routerLink]="item.link" hreflang="fa-ir">
                             <img [src]="item.img" alt="لوگوی مطلب" />
@@ -17,8 +17,9 @@
                 </div>
             }
         }
-        <h3 style="display:block" *ngIf="(news.length >= pageSize)">
+        <br/>
+        <div class="FancyLink AllNewsLink" *ngIf="(news.length >= pageSize)">
             <a [routerLink]="getNewsLink()" hreflang="fa-ir">مشاهده تمام اخبار برگزيده</a>
-        </h3>
+        </div>
     </div>
 }

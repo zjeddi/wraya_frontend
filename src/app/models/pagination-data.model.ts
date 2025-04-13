@@ -4,6 +4,8 @@ export class PaginationData {
     current: number = 0;
     base: string = "";
     appendix: string = "";
+    showNext: boolean = true;
+    showLast: boolean = true;
 
     public get prev() {
         return parseInt(this.current.toString()) - 1;

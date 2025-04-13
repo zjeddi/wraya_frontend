@@ -382,6 +382,10 @@
                         <label><app-star-tag *ngIf="control.config.showcomment > 1"></app-star-tag>توضيحات</label>
                         <textarea class="form-control" name="comment" [(ngModel)]="reg.comment" rows="3" maxlength="200" [required]="control.config.showcomment > 1"></textarea>
                     </div>
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showdocumentfile > 0">
+                        <label><app-star-tag *ngIf="control.config.showdocumentfile > 1"></app-star-tag>{{control.config.documenttitle}}</label>
+                        <input type="file" accept=".zip,.jpg,.png,.pdf" class="file-input" (change)="onChange($event)" #fileUpload />
+                    </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showsignature > 0">
                         <label style="vertical-align: top"><app-star-tag *ngIf="control.config.showsignature > 1"></app-star-tag>امضا</label>
                         <canvas id="canvas" style="border-radius: 5px; border: 1px solid #ccc" width="200" height="120"></canvas>
