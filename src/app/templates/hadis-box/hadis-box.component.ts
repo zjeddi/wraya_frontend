@@ -13,5 +13,5 @@ export class HadisBoxComponent {
   constructor() { }
 
   @Input() hadis: HadisItem = new HadisItem();
-
+  @Input() icon: boolean = false;
 }

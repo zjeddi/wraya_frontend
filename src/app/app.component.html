@@ -26,7 +26,9 @@
                 @else if (sessionService.data.config.menus.length > 0) {
                     <app-menu-bar class="float-start" [info]="sessionService.data.config.menus" [mapLinks]="sessionService.data.config.maplinks"></app-menu-bar>
                 }
-                <app-login-bar class="float-end" [loginTitle]="sessionService.data.config.logintitle"></app-login-bar>
+                @if (sessionService.data.config.logintitle) {
+                    <app-login-bar class="float-end" [loginTitle]="sessionService.data.config.logintitle"></app-login-bar>
+                }
             </div>
         </div>
         @if (topRowItems.length > 0) {

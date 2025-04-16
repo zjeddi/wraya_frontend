@@ -14,7 +14,7 @@
         } @else if (pageorder === 'حديث روز') {
             <fieldset class="HadisBox">
                 <legend><app-tool-icon [ticon]="hadisIcon"></app-tool-icon> حديث روز</legend>
-                <app-hadis-box [hadis]="data.hadis"></app-hadis-box>
+                <app-hadis-box [hadis]="data.hadis" [icon]="false"></app-hadis-box>
             </fieldset>    
         } @else if (pageorder === 'مشاهير') {
             <fieldset class="MashahirBox">
