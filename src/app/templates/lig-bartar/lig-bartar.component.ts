@@ -7,10 +7,11 @@ import { ToolIcon } from '../../models/tool-icon.model';
     selector: 'app-lig-bartar',
     imports: [CommonModule],
     templateUrl: './lig-bartar.component.html',
-    styles: ``
+    styleUrl: './lig-bartar.component.less'
 })
 export class LigBartarComponent {
   constructor() { }
 
   @Input() teams: Array<LeagueTeam> = [];
+  @Input() className!: string;
 }

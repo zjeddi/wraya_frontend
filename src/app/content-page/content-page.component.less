@@ -39,3 +39,87 @@
         margin:10px;
     }
 }
+
+.rating {
+    float: left;
+    direction: ltr;
+
+    &:not(:checked) {
+        & > input {
+            position: absolute;
+            clip: rect(0,0,0,0);
+        }
+
+        & > label {
+            float: right;
+            width: 1em;
+            padding: 0 .06em;
+            overflow: hidden;
+            white-space: nowrap;
+            cursor: pointer;
+            font-size: 120%;
+            color: #ddd;
+            text-shadow: 1px 1px #bbb,2px 2px #666,.1em .1em .2em rgba(0,0,0,.5);
+
+            &:before {
+                content: '★ ';
+            }
+
+            &:hover {
+                color: gold;
+                text-shadow: 1px 1px #daa520,2px 2px #B57340,.1em .1em .2em rgba(0,0,0,.5);
+
+                & ~ label {
+                    color: gold;
+                    text-shadow: 1px 1px #daa520,2px 2px #B57340,.1em .1em .2em rgba(0,0,0,.5);
+                }
+            }
+        }
+    }
+
+    & > label {
+        &:active {
+            position: relative;
+            top: 2px;
+            left: 2px;
+        }
+
+        &:hover {
+            & ~ input:checked ~ label {
+                color: #ea0;
+                text-shadow: 1px 1px #daa520,2px 2px #B57340,.1em .1em .2em rgba(0,0,0,.5);
+            }
+        }
+    }
+
+    & > input {
+        &:checked {
+            & ~ label {
+                color: #f70;
+                text-shadow: 1px 1px #c60,2px 2px #940,.1em .1em .2em rgba(0,0,0,.5);
+
+                &:hover {
+                    color: #ea0;
+                    text-shadow: 1px 1px #daa520,2px 2px #B57340,.1em .1em .2em rgba(0,0,0,.5);
+
+                    & ~ label {
+                        color: #ea0;
+                        text-shadow: 1px 1px #daa520,2px 2px #B57340,.1em .1em .2em rgba(0,0,0,.5);
+                    }
+                }
+            }
+        }
+
+        & + label {
+            &:hover {
+                color: #ea0;
+                text-shadow: 1px 1px #daa520,2px 2px #B57340,.1em .1em .2em rgba(0,0,0,.5);
+
+                & ~ label {
+                    color: #ea0;
+                    text-shadow: 1px 1px #daa520,2px 2px #B57340,.1em .1em .2em rgba(0,0,0,.5);
+                }
+            }
+        }
+    }
+}

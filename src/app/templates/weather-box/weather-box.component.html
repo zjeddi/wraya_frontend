@@ -1,4 +1,4 @@
-<div class="Weather media">
+<div class="Weather">
     <div><img *ngIf="weather.icon.includes('.png')" class="WeatherIcon" [src]="weather.icon" /></div>
     <div><label>دما</label><label class="eobj">{{weather.temp}}</label></div>
     <div *ngIf="weather.minTemp !== weather.maxTemp"><label>بيشترين دما</label><label class="eobj">{{weather.maxTemp}}</label></div>

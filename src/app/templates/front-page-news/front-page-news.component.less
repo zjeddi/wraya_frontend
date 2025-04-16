@@ -1,6 +1,17 @@
+
+.container {
+    padding-top: 30px;
+}
+
 .row {
     margin-bottom: 30px;
     border-bottom: 1px dotted silver;
+
+    &:hover {
+        img {
+            animation: tilt-shaking 1s ease-in-out;
+        }
+    }
 }
 
 .col-md-auto {
@@ -26,8 +37,12 @@
 .AllNewsLink {
     position: relative;
     display: inline-block;
-    margin: 40px auto;
+    margin: 20px auto 30px auto;
     font-weight: bold;
-    font-size: 1.5em;
+    font-size: 1.8em;
     text-align: center;
+
+    a {
+        text-decoration: none;
+    }
 }

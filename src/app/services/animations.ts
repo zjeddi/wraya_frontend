@@ -7,15 +7,6 @@ export const fadeInAnimation = trigger('fadeIn', [
   ])
 ]);
 
-export const bounceAnimation = trigger('bounce', [
-  transition(':enter', [
-    style({ transform: 'translateY(-100%)' }),
-    animate('0.5s ease-out', style({ transform: 'translateY(0)' })),
-    animate('0.2s ease-in', style({ transform: 'translateY(-10%)' })),
-    animate('0.1s ease-out', style({ transform: 'translateY(0)' }))
-  ])
-]);
-
 export const bdatesAnimation = trigger('bdatesanimation', [
   transition('* => *', [
     query('.BirthdateBox', style({ transform: 'scale(0.5)', opacity: 0.3 })),

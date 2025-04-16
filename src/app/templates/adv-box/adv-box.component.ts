@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
     selector: 'app-adv-box',
     imports: [CommonModule, RouterLink],
     templateUrl: './adv-box.component.html',
-    styles: ``
+    styleUrl: './adv-box.component.less'
 })
 export class AdvBoxComponent {
   @Input() items: Array<AdvItem> = [];

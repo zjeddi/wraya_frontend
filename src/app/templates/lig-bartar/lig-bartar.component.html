@@ -7,7 +7,7 @@
             <td scope="col">
                 تيـم
             </td>
-            <td scope="col" class="Plays">
+            <td scope="col" [class]="className">
                 بازی
             </td>
             <td scope="col">
@@ -18,7 +18,7 @@
             <tr>
                 <td>{{($index + 1)}}</td>
                 <td>{{team.name}}</td>
-                <td class="Plays">{{team.plays}}</td>
+                <td [class]="className">{{team.plays}}</td>
                 <td>{{team.score}}</td>
             </tr>
         }

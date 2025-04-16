@@ -21,13 +21,11 @@ import { VoteBoxComponent } from "../vote-box/vote-box.component"
 import { MashahirBoxComponent } from "../mashahir-box/mashahir-box.component";
 import { HtmBoxComponent } from "../htm-box/htm-box.component";
 import { SessionData } from '../../models/common/session-data.model';
-import { fadeInAnimation } from '../../services/animations';
 
 @Component({
     selector: 'app-side-items',
     templateUrl: './side-items.component.html',
-    styles: ``,
-    animations: [fadeInAnimation],
+    styleUrl: './side-items.component.less',
     imports: [CommonModule, VoteBoxComponent, PoemBoxComponent, HadisBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, LigBartarComponent, ExternalNewsComponent, DateBoxComponent, BirthDatesComponent, GroupsBoxComponent, ComponentLinkComponent, ToolIconComponent, AdvBoxComponent, MashahirBoxComponent, HtmBoxComponent]
 })
 
@@ -58,6 +56,7 @@ export class SideItemsComponent implements OnInit {
       else if (item === "سخني از مولانا") sitem.title = "دمی با مولانا";
       else if (item === "سخني از حافظ") sitem.title = "بيتی از حافظ";
       else if (item === "لينک صفحه پيش ثبت نام") sitem.title = "پيش ثبت نام";
+      else if (item === "لينک صفحه دعوت به همکاری") sitem.title = "دعوت به همکاری";
       else if (item === "لينک صفحه دستاوردها") sitem.title = "دستاوردها";
       else if (item === "لينک صفحه آلبوم") sitem.title = "آلبوم";
       else if (item === "لينک صفحه تماس با ما") sitem.title = "تماس با ما";

@@ -6,11 +6,10 @@ import { ConstantService } from '../../services/constant.service';
     selector: 'app-tool-icon',
     imports: [],
     templateUrl: './tool-icon.component.html',
-    styles: ``
+    styleUrl: './tool-icon.component.less'
 })
 export class ToolIconComponent {
   constructor(private constantService: ConstantService) { 
-    
   }
 
   @Input() ticon!: ToolIcon;

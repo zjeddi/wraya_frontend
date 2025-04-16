@@ -1,3 +1,24 @@
+@very_small_screen: 576px;
+
+.ApplicationContent {
+    padding: 10px;
+
+    button {
+        margin: 15px;
+        min-width: 200px;
+        font-size: larger;
+    }
+
+    @media only screen and (max-width:@very_small_screen) {
+        padding: 5px;
+
+        button {
+            width: 90%;
+            margin: 15px auto;
+        }
+    }
+}
+
 .RegisterForm {
     margin: 10px 5px 60px 5px;
 

@@ -6,7 +6,7 @@ import { ToolIconComponent } from "../tool-icon/tool-icon.component";
 @Component({
     selector: 'app-hadis-box',
     templateUrl: './hadis-box.component.html',
-    styles: ``,
+    styleUrl: './hadis-box.component.less',
     imports: [CommonModule, ToolIconComponent]
 })
 export class HadisBoxComponent {

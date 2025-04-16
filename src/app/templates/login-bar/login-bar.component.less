@@ -1,19 +1,66 @@
-bi {
-    width: 32px;
-    height: 32px;
-    display: inline-block;
-}
+.LoginDiv {
+    padding: 5px;
+    width: 220px;
+    margin-top: 4px;
+    border-radius: 7px;
 
-.PassToggle {
-    width: 20px;
-    height: 20px;
-    position: relative;
-    top: -40px;
-    right: 5px;
-    display: inline-block;
-    filter: brightness(0.3) saturate(100%);
-}
+    bi {
+        width: 32px;
+        height: 32px;
+        display: inline-block;
+    }
 
-div .ng-invalid {
-    background-color: unset;
+    .PassToggle {
+        width: 20px;
+        height: 20px;
+        position: relative;
+        top: -40px;
+        right: 5px;
+        display: inline-block;
+        filter: brightness(0.3) saturate(100%);
+    }
+    
+    div:first-child {
+        cursor: pointer;
+    }
+
+    div .ng-invalid {
+        background-color: unset;
+    }
+
+    .LoginForm {
+        margin: 0 10px;
+
+        form {
+            padding: 8px 3px;
+        }
+
+        input {
+            margin: 5px auto;
+            width: 100%;
+            color: black;
+        }
+
+        button {
+            margin: 8px auto;
+            width: 100%;
+            color: black;
+        }
+
+        .UserInfo {
+            margin: 8px 0px;
+            padding: 8px 3px;
+
+            p {
+                text-align: center;
+            }
+
+            img {
+                display: block;
+                width: 160px;
+                margin: 5px auto;
+                border-radius: 5px;
+            }
+        }
+    }
 }

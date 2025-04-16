@@ -5,7 +5,7 @@ import { PageControl } from '../../models/common/page-control.model';
     selector: 'app-title-text',
     imports: [],
     templateUrl: './title-text.component.html',
-    styles: ``
+    styleUrl: './title-text.component.less'
 })
 export class TitleTextComponent {
   @Input() info!: PageControl;

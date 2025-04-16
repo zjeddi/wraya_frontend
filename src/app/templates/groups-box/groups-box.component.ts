@@ -9,12 +9,13 @@ import { RouterLink } from '@angular/router';
     selector: 'app-groups-box',
     imports: [CommonModule, RouterLink],
     templateUrl: './groups-box.component.html',
-    styles: ``
+    styleUrl: './groups-box.component.less'
 })
 export class GroupsBoxComponent {
-  constructor(public authService: AuthService, private constantService: ConstantService) { }
-
   @Input() groups: Array<GroupItem> = [];
+  @Input() className!: string;
+
+  constructor(public authService: AuthService, private constantService: ConstantService) { }
 
   iconPath(icon: string) {
     return this.constantService.urls.iconUri + icon + ".png";

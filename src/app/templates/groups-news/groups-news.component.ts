@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
     selector: 'app-groups-news',
     imports: [CommonModule, NgbModule, RouterLink],
     templateUrl: './groups-news.component.html',
-    styles: ``
+    styleUrl: './groups-news.component.less'
 })
 export class GroupsNewsComponent {
   @Input() info: Array<any> = [];

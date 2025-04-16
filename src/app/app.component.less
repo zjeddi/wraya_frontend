@@ -1,7 +1,48 @@
-@keyframes loading {
-    to {
-      transform: rotate(360deg);
-    }
+@very_small_screen: 576px;
+@small_screen: 767px;
+
+.MapPanel {
+  font-size: larger;
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+
+  a:hover {
+    text-decoration: none;
+  }
+}
+
+.table0 {
+  margin: auto;
+
+  @media only screen and (max-width:@small_screen) {
+      max-width: 100%;
+  }
+}
+
+.table1 {
+  margin: auto;
+
+  @media only screen and (max-width:@small_screen) {
+      max-width: 100%;
+  }
+}
+
+.PBtmDiv {
+  display: block;
+  text-align: center;
+}
+
+.btmMenuTD {
+  display: block;
+}
+
+.PUp {
+  background-size: 100% auto;
+}
+
+.PBtm {
+  background-size: 100% auto;
 }
 
 .AppPage {
@@ -15,7 +56,7 @@
     padding-bottom: 70px;
   }
 
-  .HeaderLogo {
+  .AppHeaderLogo {
     overflow: hidden;
     padding-top: 15px;
     height: 70px;
@@ -23,6 +64,41 @@
     width: 100%;
     top: 0;
     background-color: #FF7E00;
+  }
+}
+
+article {
+  -webkit-box-flex: 3;
+  -moz-flex: 3 1 58%;
+  -ms-flex: 3 1 58%;
+  -webkit-flex: 3 1 58%;
+  flex: 3 1 58%;
+  overflow: hidden;
+
+  @media only screen and (max-width:@very_small_screen) {
+      -webkit-box-flex: unset;
+      -moz-flex: unset;
+      -ms-flex: unset;
+      -webkit-flex: unset;
+      flex: unset;
+      display: block;
+  }
+}
+
+aside {
+  -webkit-box-flex: 1;
+  -moz-flex: 1 6 21%;
+  -ms-flex: 1 6 21%;
+  -webkit-flex: 1 6 21%;
+  flex: 1 6 21%;
+
+  @media only screen and (max-width:@very_small_screen) {
+      -webkit-box-flex: unset;
+      -moz-flex: unset;
+      -ms-flex: unset;
+      -webkit-flex: unset;
+      flex: unset;
+      display: block;
   }
 }
 
@@ -35,6 +111,56 @@
 
   &:empty {
       display: none;
+  }
+}
+
+.FirstRow {
+  -webkit-box-flex: 5;
+  -moz-flex: 5 1 100%;
+  -ms-flex: 5 1 100%;
+  -webkit-flex: 5 1 100%;
+  flex: 5 1 100%;
+
+  &:empty {
+      display: none;
+  }
+
+ .FirstRowItems {
+      display: inline-block;
+  }
+
+  @media only screen and (max-width:@very_small_screen) {
+      flex: unset;
+      display: block;
+
+      .FirstRowItems {
+        display: block;
+    }
+  }
+}
+
+.LastRow {
+  -webkit-box-flex: 5;
+  -moz-flex: 5 1 100%;
+  -ms-flex: 5 1 100%;
+  -webkit-flex: 5 1 100%;
+  flex: 5 1 100%;
+
+  &:empty {
+      display: none;
+  }
+
+  .LastRowItems {
+      display: inline-block;
+  }
+
+  @media only screen and (max-width:@very_small_screen) {
+      flex: unset;
+      display: block;
+
+      .LastRowItems {
+        display: block;
+    }
   }
 }
 
@@ -57,11 +183,5 @@
         border: 10px solid #ddd;
         border-top-color: orange;
         animation: loading 1s linear infinite;
-      }      
-}
-
-@media only screen and (max-width : 576px) {
-    .centerTD {
-        width: 100%;
-    }
+    }      
 }

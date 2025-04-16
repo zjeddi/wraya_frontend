@@ -6,7 +6,7 @@ import { ConstantService } from '../../services/constant.service';
 @Component({
     selector: 'app-page-header',
     templateUrl: './page-header.component.html',
-    styles: ``,
+    styleUrl: './page-header.component.less',
     imports: [CommonModule]
 })
 export class PageHeaderComponent implements AfterViewInit {

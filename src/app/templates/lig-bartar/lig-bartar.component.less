@@ -1,0 +1,13 @@
+@very_small_screen: 576px;
+
+.Ligbartar {
+    .Plays {
+        display: none;
+    }
+
+    @media only screen and (max-width:@very_small_screen) {
+        .Plays {
+            display: inherit;
+        }
+    }
+}

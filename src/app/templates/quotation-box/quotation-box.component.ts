@@ -5,7 +5,7 @@ import { QuotationItem } from '../../models/quotation-item.model';
     selector: 'app-quotation-box',
     imports: [],
     templateUrl: './quotation-box.component.html',
-    styles: ``
+    styleUrl: './quotation-box.component.less'
 })
 export class QuotationBoxComponent {
   constructor() { }

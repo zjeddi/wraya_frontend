@@ -30,7 +30,7 @@ import { TypingBoxComponent } from "../templates/typing-box/typing-box.component
 @Component({
     selector: 'app-first-page-items',
     templateUrl: './front-page.component.html',
-    styles: ``,
+    styleUrl: './front-page.component.less',
     imports: [CommonModule, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, MashahirBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, BirthDatesComponent, GroupsBoxComponent, LigBartarComponent, ComponentLinkComponent, FrontPageNewsComponent, ExternalNewsComponent, FacilitySlidesComponent, OccasionItemsComponent, HtmBoxComponent, PicSliderBoxComponent, SchoolCounterComponent, ApplicationDownloadComponent, TypingBoxComponent]
 })
 

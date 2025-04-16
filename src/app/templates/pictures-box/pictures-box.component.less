@@ -1,0 +1,54 @@
+@very_small_screen: 576px;
+@small_screen: 767px;
+
+.galleryWrapper {
+    width: 95%;
+    margin: 20px auto;
+    overflow: hidden;
+    text-align: center;
+    vertical-align: top;
+
+    .gallery {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+            display: inline-block;
+            width: 220px;
+            height: 220px;
+            margin: 0 10px;
+            position: relative;
+            box-shadow: 0 0 5px #999;
+
+            @media only screen and (max-width:@small_screen) {
+                width: 200px;
+                height: 200px;
+            }
+
+            @media only screen and (max-width:@very_small_screen) {
+                width: 150px;
+                height: 150px;
+            }
+
+            div {
+                overflow: hidden;
+                width: 100%;
+                height: 100%;
+
+                img {
+                    display: block;
+                    margin: auto;
+                    min-width: 100%;
+                    min-height: 100%;
+                    border: none;
+                    cursor: pointer;
+
+                    &:hover {
+                        filter: brightness(70%);
+                    }
+                }
+            }
+        }
+    }
+}

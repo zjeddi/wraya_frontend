@@ -1,0 +1,81 @@
+@very_small_screen: 576px;
+
+.FrontPage {
+    fieldset {
+        margin: 30px 0;
+        padding: 10px;
+
+        legend {
+            font-weight: bold;
+            text-align: right;
+            border-bottom: 1px solid silver;
+        }
+    }
+
+    .AyehBox {
+        img {
+            margin: inherit;
+            width: 100px;
+        }
+    }
+
+    .HadisBox {
+        img {
+            margin: inherit;
+            width: 100px;
+        }
+    }
+
+    .VerboseBox {
+        img {
+            margin: inherit;
+            width: 100px;
+        }
+    }
+
+    .ManagerQouteBox {
+        margin: 30px 0;
+        text-align: center;
+    }
+
+    .JokeBox {
+        .Icon {
+            width: 64px;
+        }
+    }
+
+    .MashahirBox {
+        .Icon {
+            width: 64px;
+        }
+    }
+
+    .ExternalNewsContainerBox {
+        fieldset {
+            legend {
+                img {
+                    width: 64px;
+                }
+            }
+
+            .ExternalNewsBox {
+                .Icon {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    @media only screen and (max-width:@very_small_screen) {
+        .GroupsBox {
+
+            .GroupBox {
+                margin: 15px 10px;
+            }
+        }
+
+        .ExternalNewsContainerBox {
+            padding: 10px;
+        }
+    }
+}

@@ -6,7 +6,7 @@ import { MashahirItem } from '../../models/mashahir-item.model';
     selector: 'app-mashahir-box',
     imports: [CommonModule],
     templateUrl: './mashahir-box.component.html',
-    styles: ``
+    styleUrl: './mashahir-box.component.less'
 })
 export class MashahirBoxComponent {
   @Input() mashahir: MashahirItem = new MashahirItem();

@@ -1,11 +1,11 @@
 <div>
-    <div style="width: 150px; height: 150px; margin: auto">
+    <div class="ClockDiv">
         <app-clock-box></app-clock-box>
     </div>
     @if (items.length > 0) {
-        <div style="margin-top: 10px">
+        <div class="CalendarItem">
             @for (item of items; track $index) {
-                <div style="border-top:1px solid #aaa">&bull; {{item}}</div>
+                <div>&bull; {{item}}</div>
             }
         </div>
     }

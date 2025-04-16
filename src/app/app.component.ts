@@ -106,7 +106,7 @@ export class AppComponent implements OnInit {
 
   private updateHeaderTags() {
     let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
-    themeLink.href = this.constantService.urls.themeUri + "Theme" + this.bootstrapData.config.theme + "/FStyle_v1.css";
+    themeLink.href = this.constantService.urls.themeUri + "Theme" + this.bootstrapData.config.theme + "/FStyle_v2.css";
   }
 
   private loadCacheData() {

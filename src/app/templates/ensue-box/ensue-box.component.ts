@@ -42,7 +42,7 @@ export class EnsueBoxComponent {
     newPage += "<meta http-equiv=\'Content-Type\' content=\'text/html; charset=utf-8\' />";
     newPage += "</head><body onload='window.print();'>";
     newPage += "<div><printer-warning></printer-warning>";
-    newPage += "<div class='table0'>";
+    newPage += "<div>";
     newPage += "<div class='Card'>";
     newPage += "<div class='cardHeader'>پيش ثبت نام<br/>" + this.schoolName + "</div>";
     newPage += "<div class='personelyPicWrapper'><img class='personelyPic' src='" + this.image + "' /></div>";

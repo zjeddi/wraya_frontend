@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
 @Component({
     selector: 'app-component-link',
     templateUrl: './component-link.component.html',
-    styles: ``,
+    styleUrl: './component-link.component.less',
     imports: [ToolIconComponent, RouterLink]
 })
 export class ComponentLinkComponent {
@@ -46,24 +46,6 @@ export class ComponentLinkComponent {
       return this.constantService.links.successLink; 
     } else if (this.type === "FalHafez") { 
       return this.constantService.urls.hafezOmenUri;
-    }
-  
-    return "";
-  }
-
-  getLinkClass(): string {
-    if (this.type === "Album") {
-      return "AlbumLink";
-    } else if (this.type === "Reg") { 
-      return "RegLink";
-    } else if (this.type === "Japp") { 
-      return "JappLink";
-    } else if (this.type === "Contact") { 
-      return "ContactLink";
-    } else if (this.type === "Success") { 
-      return "SuccessLink"; 
-    } else if (this.type === "FalHafez") { 
-      return "FalHafez";
     }
   
     return "";

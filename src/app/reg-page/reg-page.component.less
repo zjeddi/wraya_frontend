@@ -1,3 +1,5 @@
+@very_small_screen: 576px;
+
 .ApplicationContentControl
 {
     text-align: center;
@@ -6,5 +8,21 @@
     button {
         min-width: 200px;
         font-size: larger;
+        margin: 15px;
+    }
+
+    @media only screen and (max-width:@very_small_screen) {
+        padding: 5px;
+
+        button {
+            width: 90%;
+            margin: 15px auto;
+        }
+    }
+
+    .ApplicationContentControl
+    {
+        text-align: center;
+        padding: 10px;
     }
 }

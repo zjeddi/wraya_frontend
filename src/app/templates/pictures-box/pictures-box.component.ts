@@ -7,7 +7,7 @@ import { LightboxModule } from 'ng-gallery/lightbox';
     selector: 'app-pictures-box',
     imports: [CommonModule, LightboxModule, GalleryModule],
     templateUrl: './pictures-box.component.html',
-    styles: ``
+    styleUrl: './pictures-box.component.less'
 })
 export class PicturesBoxComponent {
   @Input() figures: Array<any> = [];

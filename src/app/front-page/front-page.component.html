@@ -46,12 +46,12 @@
         } @else if (pageorder === 'تبريک تولد' && data.bdates.length > 0) {
             <fieldset class="BdateBox">
                 <legend><app-tool-icon style="width:64px" [ticon]="baloonIcon"></app-tool-icon> تبريک تولد</legend>
-                <app-birth-dates [bdates]="data.bdates"></app-birth-dates>
+                <app-birth-dates [bdates]="data.bdates" className="BirthdatesBox"></app-birth-dates>
             </fieldset>
         } @else if (pageorder === 'ليست گروهها') {
             <fieldset class="GroupsBox">
                 <legend>گروههای آموزشی پژوهشی</legend>
-                <app-groups-box [groups]="data.groups"></app-groups-box>
+                <app-groups-box [groups]="data.groups" className="GroupsBox"></app-groups-box>
             </fieldset>
         } @else if (pageorder === 'جدول ليگ برتر') {
             <fieldset class="FootbalLigBox">
@@ -91,70 +91,70 @@
             <div class="ExternalNewsContainerBox">
                 <fieldset>
                     <legend><app-tool-icon [ticon]="quranNewsIcon"></app-tool-icon> اخبار قرآنی</legend>
-                    <app-external-news [news]="data.quranNews" [scroll]="false" type="quranNews"></app-external-news>
+                    <app-external-news [news]="data.quranNews" [icon]="false" type="quranNews"></app-external-news>
                 </fieldset>
             </div>    
         } @else if (pageorder === 'اخبار آموزش پرورش') {
             <div class="ExternalNewsContainerBox">
                 <fieldset>
                     <legend><app-tool-icon [ticon]="eduNewsIcon"></app-tool-icon> آموزش پرورش</legend>
-                    <app-external-news [news]="data.eduNews" [scroll]="false" type="eduNews"></app-external-news>
+                    <app-external-news [news]="data.eduNews" [icon]="false" type="eduNews"></app-external-news>
                 </fieldset>
             </div>
         } @else if (pageorder === 'اخبار سازمان سنجش') {
             <div class="ExternalNewsContainerBox">
                 <fieldset>
                     <legend><app-tool-icon [ticon]="quranNewsIcon"></app-tool-icon> سازمان سنجش</legend>
-                    <app-external-news [news]="data.sanjeshNews" [scroll]="false" type="sanjeshNews"></app-external-news>
+                    <app-external-news [news]="data.sanjeshNews" [icon]="false" type="sanjeshNews"></app-external-news>
                 </fieldset>
             </div>
         } @else if (pageorder === 'پژوهشهای دانش آموزی') {
             <div class="ExternalNewsContainerBox">
                 <fieldset>
                     <legend><app-tool-icon [ticon]="sresearchNewsIcon"></app-tool-icon> پژوهشهای دانش آموزی</legend>
-                    <app-external-news [news]="data.sresearchNews" [scroll]="false" type="studentresearchNews"></app-external-news>
+                    <app-external-news [news]="data.sresearchNews" [icon]="false" type="studentresearchNews"></app-external-news>
                 </fieldset>
             </div>
         } @else if (pageorder === 'اخبار کودک و نوجوان') {
             <div class="ExternalNewsContainerBox">
                 <fieldset>
                     <legend><app-tool-icon [ticon]="kidNewsIcon"></app-tool-icon> کودک و نوجوان</legend>
-                    <app-external-news [news]="data.tebyaanKidNews" [scroll]="false" type="tebyaanKidNews"></app-external-news>
+                    <app-external-news [news]="data.tebyaanKidNews" [icon]="false" type="tebyaanKidNews"></app-external-news>
                 </fieldset>
             </div>
         } @else if (pageorder === 'اخبار پزشکي و سلامت') {
             <div class="ExternalNewsContainerBox">
                 <fieldset>
                     <legend><app-tool-icon [ticon]="healthNewsIcon"></app-tool-icon> پزشکی و سلامت</legend>
-                    <app-external-news [news]="data.healthNews" [scroll]="false" type="healthNews"></app-external-news>
+                    <app-external-news [news]="data.healthNews" [icon]="false" type="healthNews"></app-external-news>
                 </fieldset>
             </div>
         } @else if (pageorder === 'اخبار تغذيه و آشپزی') {
             <div class="ExternalNewsContainerBox">
                 <fieldset>
                     <legend><app-tool-icon [ticon]="foodNewsIcon"></app-tool-icon> تغذيه و آشپزی</legend>
-                    <app-external-news [news]="data.foodNews" [scroll]="false" type="foodhNews"></app-external-news>
+                    <app-external-news [news]="data.foodNews" [icon]="false" type="foodhNews"></app-external-news>
                 </fieldset>
             </div>
         } @else if (pageorder === 'اخبار هنري') {
             <div class="ExternalNewsContainerBox">
                 <fieldset>
                     <legend><app-tool-icon [ticon]="artNewsIcon"></app-tool-icon> هنری</legend>
-                    <app-external-news [news]="data.artNews" [scroll]="false" type="arthNews"></app-external-news>
+                    <app-external-news [news]="data.artNews" [icon]="false" type="arthNews"></app-external-news>
                 </fieldset>
             </div>
         } @else if (pageorder === 'اخبار دنياي فن آوري') {
             <div class="ExternalNewsContainerBox">
                 <fieldset>
                     <legend><app-tool-icon [ticon]="itNewsIcon"></app-tool-icon> دنيای فن آوری</legend>
-                    <app-external-news [news]="data.itNews" [scroll]="false" type="itNews"></app-external-news>
+                    <app-external-news [news]="data.itNews" [icon]="false" type="itNews"></app-external-news>
                 </fieldset>
             </div>
         } @else if (pageorder === 'اخبار ورزشي') {
             <div class="ExternalNewsContainerBox">
                 <fieldset>
                     <legend><app-tool-icon [ticon]="sportNewsIcon"></app-tool-icon> ورزشی</legend>
-                    <app-external-news [news]="data.sportNews" [scroll]="false" type="sporthNews"></app-external-news>
+                    <app-external-news [news]="data.sportNews" [icon]="false" type="sporthNews"></app-external-news>
                 </fieldset>
             </div>
         }

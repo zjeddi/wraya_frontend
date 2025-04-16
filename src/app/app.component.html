@@ -1,7 +1,7 @@
 @if (this.sessionService.data.loaded) {
     @if (sessionService.data.app) {
         <div class="AppPage" app-disable-right-click>
-            <div class="HeaderLogo">
+            <div class="AppHeaderLogo">
                 <app-title-bar class="float-start" [maxWidth]="maxWidth" ></app-title-bar>
                 @if (sessionService.data.appFirstpage) {
                     <app-profile-bar class="float-end"></app-profile-bar>

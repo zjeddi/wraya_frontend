@@ -1,17 +1,47 @@
-<div class="BirthdatesBox" @bdatesanimation>
+<div [class]="className" @bdatesanimation>
     <div class="BirthdateIcon">
-        <div class="before"></div>
-        <div class="after"></div>
         <app-tool-icon [ticon]="icon"></app-tool-icon>
     </div>
-    @for (bdate of bdates; track $index) {
-        <div class="BirthdateBox">
-            <div>
-                <img [src]="bdate.img" />
+    <div class="hoverme">
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        @for (bdate of bdates; track $index) {
+            <div class="BirthdateBox">
+                <div>
+                    <img [src]="bdate.img" />
+                </div>
+                <div>
+                    {{bdate.name}} {{bdate.family}}
+                </div>
             </div>
-            <div>
-                {{bdate.name}} {{bdate.family}}
-            </div>
-        </div>
-    }
+        }
+    </div>
 </div>

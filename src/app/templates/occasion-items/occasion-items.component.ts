@@ -7,7 +7,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     selector: 'app-occasion-items',
     imports: [CommonModule, NgbModule],
     templateUrl: './occasion-items.component.html',
-    styles: `app-occasion { display: block }`
+    styleUrl: './occasion-items.component.less'
 })
 export class OccasionItemsComponent {
   @Input() info: Array<Occasion> = [];

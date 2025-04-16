@@ -3,7 +3,7 @@
     text-align: center;
 
     .card {
-        border-radius: 15px;
+        border-radius: 20px;
         border: 8px solid #f6f6f6;
         background-color: #f6f6f6;
         display: inline-block;
@@ -11,8 +11,14 @@
         width: 190px;
         height: 330px;
         max-height: 330px;
-        overflow: hidden
-    } 
+        overflow: hidden;
+
+        &:hover{
+            img {
+                animation: moveAround 1s ease-in-out;
+            }
+        }
+    }
 
     .img_div {
         overflow: hidden;
@@ -27,14 +33,10 @@
 
     .card-link {
         position: absolute;
-        top: 290px;
-        right: 85px;
+        text-decoration: none;
+        top: 280px;
+        right: 75px;
+        font-weight: bold;
         cursor: pointer;
-        border-radius: 7px;
-
-        &:hover {
-            background-color: #72a8f2;
-            color: white;
-        }
     }
 }
