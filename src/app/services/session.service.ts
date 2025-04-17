@@ -182,6 +182,12 @@ export class SessionService {
           addItem = (deviceType !== DeviceType.MOBILE);
         } else if (str === "فال حافظ") {
           addItem = (deviceType !== DeviceType.MOBILE);
+        } else if (str === "سخني از حافظ") {
+          addItem = (this.data.hafezPoem.poet !== "");
+        } else if (str === "سخني از سعدی") {
+          addItem = (this.data.sadiPoem.poet !== "");
+        } else if (str === "سخني از مولانا") {
+          addItem = (this.data.molaviPoem.poet !== "");
         } else if (str === "تصاوير مناسبت روز") {
           addItem = (this.data.occasions.length > 0);
         } else if (str === "اخبار صفحه نخست") {
