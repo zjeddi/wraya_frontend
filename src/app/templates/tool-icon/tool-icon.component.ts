@@ -1,5 +1,5 @@
 import { ToolIcon } from '../../models/tool-icon.model';
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { ConstantService } from '../../services/constant.service';
 
 @Component({
@@ -8,7 +8,7 @@ import { ConstantService } from '../../services/constant.service';
     templateUrl: './tool-icon.component.html',
     styleUrl: './tool-icon.component.less'
 })
-export class ToolIconComponent {
+export class ToolIconComponent implements OnChanges {
   constructor(private constantService: ConstantService) { 
   }
 

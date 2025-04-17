@@ -44,7 +44,6 @@ export const routes: Routes = [
         component: FrontPageComponent
     }, {
         path: "contact/:type",
-        title: "تماس", 
         component: ContactPageComponent 
     }, {
         path: "content/:id",
@@ -57,78 +56,60 @@ export const routes: Routes = [
         component: NewsPageComponent 
     }, {
         path: "reg",
-        title: "پيش ثبت نام", 
         component: RegPageComponent 
     }, {
         path: "reg/:op",
-        title: "فرم پيش ثبت نام", 
         component: RegApplicationPageComponent 
     }, {
         path: "japp",
-        title: "دعوت به همکاری", 
         component: JappPageComponent 
     }, {
         path: "japp/:op",
-        title: "فرم دعوت به همکاری", 
         component: JobApplicationPageComponent 
     }, {
         path: "introduce/:target",
         component: HtmPageComponent 
     }, {
         path: "album/:year",
-        title: "آلبوم تصاوير", 
         component: AlbumPageComponent
     }, {
         path: "testExams/:type",
-        title: "آزمونهای برخط", 
         component: OnlineExamsPageComponent
     }, {
         path: "exam/:intro/:id/:penalty/:emptynotallowed/:token",
-        title: "آزمون برخط چندگزينه ای",
         component: OnlineExamPageComponent
     }, {
         path: "dexam/:intro/:id/:penalty/:token",
-        title: "آزمون برخط تشريحی",
         component: OnlineDexamPageComponent
     }, {
         path: "karbarg",
-        title: "کاربرگ",
         component: KarbargPageComponent
     }, {
         path: "noExercise",
-        title: "گزارش عدم انجام تکاليف", 
         component: NoexercisePageComponent
     }, {
         path: "messages",
-        title: "پيامها", 
         component: MessagesPageComponent
     }, {
         path: "reports/:type",
-        title: "گزارشهای درسی", 
         component: ReportsPageComponent
     }, {
         path: "discipline/:type",
-        title: "گزارش انضباطی", 
         component: DisciplinePageComponent
     }, {
         path: "calendar",
-        title: "تقويم مدرسه", 
         component: CalendarPageComponent
     }, {
         path: "foodReserve/:tmp",
-        title: "رزرو غذا", 
         component: FoodReservePageComponent
     }, {
         path: "staff/:type",
-        title: "معرفی کادر مجموعه", 
         component: StaffPageComponent
     }, {
         path: "lib/:type/:cat/:search/:page",
-        title: "معرفی کتابها", 
         component: LibPageComponent
     }, {
         path: "payment/:tmp",
-        title: "پرداخت برخط", 
         component: FinancePageComponent
     }, {
         path: "group/:tid",
@@ -138,7 +119,6 @@ export const routes: Routes = [
         component: GroupAboutPageComponent
     }, {
         path: "group/contact/:tid",
-        title: "تماس با مدير گروه", 
         component: ContactPageComponent
     }, {
         path: "group/content/:tid/:id",
@@ -151,7 +131,6 @@ export const routes: Routes = [
         component: GroupLinksPageComponent
     }, {
         path: "group/album/:tid/:tindex/:group/:page",
-        title: "آلبوم تصاوير گروه", 
         component: GroupAlbumPageComponent
     }, {
         path: "frame/:type/:op/:id/:height",

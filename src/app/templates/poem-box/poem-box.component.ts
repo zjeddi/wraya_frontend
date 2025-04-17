@@ -12,7 +12,7 @@ import { ToolIcon } from '../../models/tool-icon.model';
 })
 export class PoemBoxComponent implements OnChanges {
   @Input() poem: PoemItem = new PoemItem();
-  icon!: ToolIcon;
+  icon: ToolIcon = {class:"Icon", url: "", title:"شاعر"};
 
   ngOnChanges() { 
     try {
