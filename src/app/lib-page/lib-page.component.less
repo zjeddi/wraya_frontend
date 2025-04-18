@@ -29,21 +29,39 @@
         display: inline-block;
         margin: 15px;
         width: 220px;
+        height: 240px;
         overflow: hidden;
-    }
-
-    .card-body {
-        height: 160px;
     }
 
     .card-header {
         font-size: smaller;
-        height: 40px;
+        height: 50px;
+    }
+
+    .card-body {
+        height: 190px;
     }
 
     .card-footer {
         font-size: smaller;
-        height: 40px;
+        height: 50px;
+        width: 100%;
+        opacity: 0;
+        transition: 1s ease-out;
+    }
+
+    .card:hover {
+        border-color: #008bf8;
+        box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .card:hover .card-footer {
+        opacity: 1;
+    }
+
+    .card:hover .card-body {
+        height: 140px;
+        overflow: hidden;
     }
 }
 

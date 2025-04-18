@@ -30,7 +30,7 @@
                 @for (book of library.items; track $index) {
                     <div class="card bg-light">
                         <div class="card-header wb-primary">
-                            <label class="float-start">کد : {{book.code}}</label>
+                            <label class="float-start">کد {{book.code}}</label>
                             <label class="float-end" *ngIf="(book.diooni && type === 'book')">رده بندی: {{book.diooni}}</label>
                         </div>
                         <div class="card-body">
@@ -45,11 +45,11 @@
                             {{book.author}}
                           </p>
                           <p class="card-text">
-                            <label *ngIf="book.translator">مترجم:</label><span>{{book.translator}}</span>
+                            <label *ngIf="book.translator">مترجم: {{book.translator}}</label>
                         </div>
                         @if (type === "book") {
                             <div class="card-footer">
-                                <label class="float-start" *ngIf="book.publisher">انتشارات: {{book.publisher}}</label>
+                                <label class="float-start" *ngIf="book.publisher">انتشارات {{book.publisher}}</label>
                                 &nbsp;
                                 <label class="float-end" *ngIf="(book.publishYear > 0)">{{book.publishYear}}</label>
                             </div>

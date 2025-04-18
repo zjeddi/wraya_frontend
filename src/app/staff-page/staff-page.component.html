@@ -6,8 +6,8 @@
             </div>
             <div class="card-body">
                 <h4 class="card-title text-center">{{member.name}} {{member.family}}</h4>
-                <a *ngIf="member.comment" (click)="memberComments(member)" class="card-link FancyLink">اطلاعات بيشتر</a>
             </div>
+            <button *ngIf="member.comment" (click)="memberComments(member)" class="card-link">اطلاعات بيشتر</button>
         </div>
     }
 </div>
