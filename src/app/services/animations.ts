@@ -3,7 +3,7 @@ import { trigger, style, transition, animate, query, stagger } from '@angular/an
 export const fadeInAnimation = trigger('fadeIn', [
   transition(':enter', [
     style({ opacity: 0 }),
-    animate('2s ease-in', style({ opacity: 1 }))
+    animate('3s ease-in', style({ opacity: 1 }))
   ])
 ]);
 

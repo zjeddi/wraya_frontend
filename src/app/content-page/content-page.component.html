@@ -6,22 +6,22 @@
             <div style="direction:ltr">{{content.date}}</div>
         </div>
         <hr />
-        <div>
+        <div class="Title">
             {{content.title}}
         </div>
     </div>
     <div *ngIf="content.context || content.file || content.hasImage">
-        <div class="groupsRowSeperator"></div>
-        <app-htm-box [context]="content.context"></app-htm-box>
-        <div *ngIf="(content.file)" class="AttachmentBox">
-            <hr />
-            <a target="_blank" [href]="content.file">
-                <img class="Icon" [src]="content.attachmentIcon" *ngIf="(content.attachmentIcon != '')" />
-                <label>برای دريافت فايل ضميمه تيک کنيد</label>
-            </a>
+        <app-htm-box [context]="content.context" @fadeIn></app-htm-box>
+        <div *ngIf="(content.file)" class="AttachmentBox" @fadeIn>
+            <div class="FancyLink">
+                <a target="_blank" [href]="content.file">
+                    <img class="Icon" [src]="content.attachmentIcon" *ngIf="(content.attachmentIcon != '')" />
+                    <label>دريافت فايل ضميمه</label>
+                    <img class="Icon" [src]="content.attachmentIcon" *ngIf="(content.attachmentIcon != '')" />
+                </a>
+            </div>
         </div>
-        <div id="imgDiv" *ngIf="content.hasImage" class="ImagesBox">
-            <hr />
+        <div *ngIf="content.hasImage" class="ImagesBox" @fadeIn>
             <img [src]="content.img1" *ngIf="(content.img1)" />
             <img [src]="content.img2" *ngIf="(content.img2)" />
             <img [src]="content.img3" *ngIf="(content.img3)" />

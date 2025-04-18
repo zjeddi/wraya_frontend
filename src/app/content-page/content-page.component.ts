@@ -7,12 +7,14 @@ import { UtilService } from '../services/util.service';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { IconsModule } from '../templates/icons/icons.module';
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
+import { fadeInAnimation } from '../services/animations';
 
 @Component({
     selector: 'app-content-page',
     imports: [CommonModule, NgbModule, IconsModule, HtmBoxComponent],
     templateUrl: './content-page.component.html',
-    styleUrl: './content-page.component.less'
+    styleUrl: './content-page.component.less',
+    animations: [fadeInAnimation]
 })
 
 export class ContentPageComponent implements OnChanges, AfterViewInit {
