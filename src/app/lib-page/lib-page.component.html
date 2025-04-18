@@ -21,7 +21,7 @@
                 <h5>
                     <bi *ngIf="type === 'book'" name="book-half"></bi>
                     <bi *ngIf="type === 'cd'" name="disc-fill"></bi>
-                    <a [routerLink]="link(group.etitle)">{{group.ftitle}}</a>
+                    <a class="" [routerLink]="link(group.etitle)">{{group.ftitle}}</a>
                 </h5>
             }
         </div>
@@ -29,31 +29,34 @@
             @if (library.items.length > 0) {
                 @for (book of library.items; track $index) {
                     <div class="card bg-light">
-                        <div class="card-header wb-primary">
-                            <label class="float-start">کد {{book.code}}</label>
-                            <label class="float-end" *ngIf="(book.diooni && type === 'book')">رده بندی: {{book.diooni}}</label>
-                        </div>
-                        <div class="card-body">
-                          <h5 class="card-title">
-                            @if (book.pdf) {
-                                <a class="BookPdf" [href]="book.pdf" *ngIf="book.pdf" target="_blank">{{book.title}}</a>
-                            } @else {
-                                <span>{{book.title}}</span>
-                            }
-                          </h5>
-                          <p class="card-text">
-                            {{book.author}}
-                          </p>
-                          <p class="card-text">
-                            <label *ngIf="book.translator">مترجم: {{book.translator}}</label>
-                        </div>
-                        @if (type === "book") {
-                            <div class="card-footer">
-                                <label class="float-start" *ngIf="book.publisher">انتشارات {{book.publisher}}</label>
-                                &nbsp;
-                                <label class="float-end" *ngIf="(book.publishYear > 0)">{{book.publishYear}}</label>
+                        <div class="card-inner">
+                            <div class="front">
+                                @if (book.pdf) {
+                                    <h5 class="card-title FancyLink">
+                                        <a class="BookPdf" [href]="book.pdf" *ngIf="book.pdf" target="_blank">{{book.title}}</a>
+                                    </h5>
+                                } @else {
+                                    <h5 class="card-title">
+                                        <span>{{book.title}}</span>
+                                    </h5>
+                                }
+                                <p class="card-text">
+                                    {{book.author}}
+                                </p>
+                                <p class="card-text">
+                                    <label *ngIf="book.translator">مترجم: {{book.translator}}</label>
+                                </p>
                             </div>
-                        }
+                            <div class="back wb-primary">
+                                <p><label>کد {{book.code}}</label></p>
+                                <p><label *ngIf="(book.diooni && type === 'book')">رده بندی: {{book.diooni}}</label></p>
+                                <p>&nbsp;</p>
+                                @if (type === "book") {
+                                    <p><label *ngIf="book.publisher">انتشارات {{book.publisher}}</label></p>
+                                    <p><label *ngIf="(book.publishYear > 0)">{{book.publishYear}}</label></p>
+                                }
+                            </div>
+                        </div>
                     </div>
                 }
             } @else if (itemsreceived) {
