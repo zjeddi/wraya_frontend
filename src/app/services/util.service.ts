@@ -264,14 +264,17 @@ export class UtilService {
 
   typeEffect(word: string) {
     return concat(
-      this.type({ word, speed: 200 }),
-      of('').pipe(delay(1200), ignoreElements())
+      this.type({ word, speed: 50 }),
+      of('').pipe(delay(1200), ignoreElements()),
+      this.type({ word, speed: 30, backwards: true }),
+      of('').pipe(delay(300), ignoreElements())
     );
   }
 
   getTypewriterEffect(titles: string[]) {
     return from(titles).pipe(
-      concatMap((title) => this.typeEffect(title))
+      concatMap(title => this.typeEffect(title)),
+      repeat()
     );
   }
 

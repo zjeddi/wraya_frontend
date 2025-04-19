@@ -11,20 +11,12 @@ import { AsyncPipe } from '@angular/common';
 })
 export class TypingBoxComponent implements OnChanges {
   @Input() notes!: Array<string>;
-  words!: Array<any>;
+  words!: any;
 
   constructor(private utilService: UtilService
   ) { }
 
   ngOnChanges() {
-    this.words = [];
-    for (let i = 0; i < this.notes.length; i++) {
-      let note = this.notes[i];
-      if (note) {
-        this.words.push(this.utilService
-        .getTypewriterEffect([note])
-        .pipe(map((text) => text)));
-      }
-    }
+    this.words = this.utilService.getTypewriterEffect(this.notes).pipe(map((text) => text));
   }
 }
