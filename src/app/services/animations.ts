@@ -19,10 +19,10 @@ export const bdatesAnimation = trigger('bdatesanimation', [
 export const slideInUpAnimation = trigger('slideInUp', [
   transition(':enter', [
     style({ transform: 'translateY(-100%)' }),
-    animate('1s ease-out', style({ transform: 'translateY(0)' })),
+    animate('1500ms ease-out', style({ transform: 'translateY(0)' })),
   ]),
   transition(":leave", [
-    animate('1s ease-out', style({ transform: 'translateY(-100%)' })),
+    animate('1500ms ease-out', style({ transform: 'translateY(-100%)' })),
   ])
 ]);
 
@@ -30,10 +30,10 @@ export const slideInUpAnimation = trigger('slideInUp', [
 export const slideInLeftAnimation = trigger('slideInLeft', [
   transition(':enter', [
     style({ transform: 'translateX(-100%)' }),
-    animate('1s ease-out', style({ transform: 'translateX(0)' })),
+    animate('1500ms ease-out', style({ transform: 'translateX(0)' })),
   ]),
   transition(":leave", [
-    animate('1s ease-out', style({ transform: 'translateX(-100%)' })),
+    animate('1500ms ease-out', style({ transform: 'translateX(-100%)' })),
   ])
 ]);
 

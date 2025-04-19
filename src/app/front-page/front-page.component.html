@@ -157,6 +157,8 @@
                     <app-external-news [news]="data.sportNews" [icon]="false" type="sporthNews"></app-external-news>
                 </fieldset>
             </div>
+        } @else if ((pageorder === 'جدول اختياري يک') && (arbitraryContext1 !== '')) {
+            <app-htm-box [context]="arbitraryContext1"></app-htm-box>
         }
     }
 </div>
