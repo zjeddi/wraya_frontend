@@ -11,6 +11,7 @@ import { PaginationComponent } from "../templates/pagination/pagination.componen
 import { Router, RouterLink } from '@angular/router';
 import { IconsModule } from '../templates/icons/icons.module';
 import { LibGroup } from '../models/lib-group.model';
+import { DeviceService } from '../services/device.service';
 
 @Component({
     selector: 'app-lib-page',
@@ -31,8 +32,10 @@ export class LibPageComponent implements AfterViewInit, OnChanges {
   itemsreceived: boolean = false;
   groups: Array<LibGroup> = [];
   typecode: number = 0;
+  screenMode: string = "";
 
   constructor(private router: Router, 
+    private deviceService: DeviceService,
     private webService: WebService,
     private sessionService: SessionService,
     private utilService: UtilService) { }
@@ -42,6 +45,8 @@ export class LibPageComponent implements AfterViewInit, OnChanges {
   }
 
   async ngOnChanges() {
+    this.screenMode = this.deviceService.screenMode;
+
     this.itemsreceived = false;
     this.typecode = (this.type === "book") ? 0 : 1;
     this.groups = this.sessionService.data.libGroups.filter((group) => group.type === this.typecode);

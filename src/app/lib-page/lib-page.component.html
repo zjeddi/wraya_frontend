@@ -1,4 +1,4 @@
-<div class="card">
+<div>
     <div class="SearchPanel card-header">
         <form #libForm="ngForm" (submit)="searchLibrary()" class="form-inline">
             <div class="row">
@@ -15,20 +15,20 @@
             </div>
         </form>
     </div>
-    <div class="card-body">
+    <div>
         <div class="CategoryPanel float-start">
             @for (group of groups; track $index) {
                 <h5>
                     <bi *ngIf="type === 'book'" name="book-half"></bi>
                     <bi *ngIf="type === 'cd'" name="disc-fill"></bi>
-                    <a class="" [routerLink]="link(group.etitle)">{{group.ftitle}}</a>
+                    <a [class.btn]="(screenMode === 'xs')" [class.btn-primary]="(screenMode === 'xs')" [routerLink]="link(group.etitle)">{{group.ftitle}}</a>
                 </h5>
             }
         </div>
         <div class="LibItemsPanel float-end container">
             @if (library.items.length > 0) {
                 @for (book of library.items; track $index) {
-                    <div class="card bg-light">
+                    <div class="card bg-light" [class.cd]="(type === 'cd')">
                         <div class="card-inner">
                             <div class="front">
                                 @if (book.pdf) {
@@ -47,7 +47,7 @@
                                     <label *ngIf="book.translator">مترجم: {{book.translator}}</label>
                                 </p>
                             </div>
-                            <div class="back wb-primary">
+                            <div class="back" [class.wb-primary]="(type === 'book')">
                                 <p><label>کد {{book.code}}</label></p>
                                 <p><label *ngIf="(book.diooni && type === 'book')">رده بندی: {{book.diooni}}</label></p>
                                 <p>&nbsp;</p>
@@ -64,7 +64,7 @@
             }
         </div>
     </div>
-    <div class="card-footer" *ngIf="(paging.count > 1)">
+    <div class="PagingPanel" *ngIf="(paging.count > 1)">
         <app-pagination [info]="paging"></app-pagination>
     </div>
 </div>
