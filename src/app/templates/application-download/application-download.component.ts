@@ -4,7 +4,7 @@ import { Component, Input } from '@angular/core';
   selector: 'app-application-download',
   imports: [],
   templateUrl: './application-download.component.html',
-  styleUrl: './application-download.component.less'
+  styleUrl: './application-download.component.less',
 })
 export class ApplicationDownloadComponent {
   @Input() sid: number = 0;

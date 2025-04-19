@@ -15,18 +15,18 @@ import { LivingWithOptionsComponent } from "../templates/living-with-options/liv
 import { AshnayeeOptionsComponent } from "../templates/ashnayee-options/ashnayee-options.component";
 import { FormsModule, NgForm } from '@angular/forms';
 import { IconsModule } from '../templates/icons/icons.module';
-import SignaturePad from "signature_pad";
 import { AllowInputDirective } from '../services/directives/allow-input.directive';
 import { SafePersianDirective } from '../services/directives/safe-persian.directive';
 import { NgxMaskDirective } from 'ngx-mask';
+import SignaturePad from "signature_pad";
 
 @Component({
     selector: 'app-reg-application-page',
     templateUrl: './reg-application-page.component.html',
     styleUrl: './reg-application-page.component.less',
     providers: [NgxImageCompressService],
-    imports: [NgxMaskDirective, FormsModule, IconsModule, CommonModule, StarTagComponent, ButtonPanelComponent, TitleTextComponent, LivingWithOptionsComponent, AshnayeeOptionsComponent, AllowInputDirective, SafePersianDirective]
-})
+    imports: [NgxMaskDirective, FormsModule, IconsModule, CommonModule, StarTagComponent, ButtonPanelComponent, TitleTextComponent, LivingWithOptionsComponent, AshnayeeOptionsComponent, AllowInputDirective, SafePersianDirective],
+  })
 export class RegApplicationPageComponent implements OnInit, AfterViewInit {
   @Input() op!: string;
   control: PageControl = new PageControl();

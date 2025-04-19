@@ -28,7 +28,7 @@
         <div class="LibItemsPanel float-end container">
             @if (library.items.length > 0) {
                 @for (book of library.items; track $index) {
-                    <div class="card bg-light" [class.cd]="(type === 'cd')">
+                    <div class="card bg-light" [class.cd]="(type === 'cd')" [class.book]="(type === 'book')">
                         <div class="card-inner">
                             <div class="front">
                                 @if (book.pdf) {
