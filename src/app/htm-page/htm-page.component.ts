@@ -3,12 +3,14 @@ import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 import { SessionService } from '../services/session.service';
+import { fadeInAnimation } from '../services/animations';
 
 @Component({
     selector: 'app-htm-page',
     imports: [HtmBoxComponent],
     templateUrl: './htm-page.component.html',
-    styles: ``
+    styles: ``,
+    animations: [fadeInAnimation]
 })
 export class HtmPageComponent implements OnChanges {
   @Input() target: string = "";

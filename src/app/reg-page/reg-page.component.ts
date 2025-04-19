@@ -6,12 +6,14 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EnsueBoxComponent } from '../templates/ensue-box/ensue-box.component';
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
+import { fadeInAnimation, slideInUpAnimation } from '../services/animations';
 
 @Component({
     selector: 'app-reg-page',
     imports: [CommonModule, HtmBoxComponent],
     templateUrl: './reg-page.component.html',
-    styleUrl: './reg-page.component.less'
+    styleUrl: './reg-page.component.less',
+    animations: [fadeInAnimation, slideInUpAnimation]
 })
 export class RegPageComponent implements OnInit, AfterViewInit {
   link: string = "";

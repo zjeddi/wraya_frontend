@@ -8,13 +8,14 @@ import { UtilService } from '../services/util.service';
 import { FormsModule, NgForm } from '@angular/forms';
 import { AllowInputDirective } from '../services/directives/allow-input.directive';
 import { NgxMaskDirective } from 'ngx-mask';
-
+import { slideInLeftAnimation } from '../services/animations';
 
 @Component({
     selector: 'app-contact-page',
     templateUrl: './contact-page.component.html',
     styleUrl: './contact-page.component.less',
-    imports: [CommonModule, FormsModule, AllowInputDirective, NgxMaskDirective]
+    imports: [CommonModule, FormsModule, AllowInputDirective, NgxMaskDirective],
+    animations: [slideInLeftAnimation]
 })
 
 export class ContactPageComponent implements OnChanges {

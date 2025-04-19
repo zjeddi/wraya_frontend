@@ -3,7 +3,7 @@ import { trigger, style, transition, animate, query, stagger } from '@angular/an
 export const fadeInAnimation = trigger('fadeIn', [
   transition(':enter', [
     style({ opacity: 0 }),
-    animate('3s ease-in', style({ opacity: 1 }))
+    animate('2s ease-in', style({ opacity: 1 }))
   ])
 ]);
 
@@ -15,3 +15,25 @@ export const bdatesAnimation = trigger('bdatesanimation', [
     ]))
   ])
 ]);
+
+export const slideInUpAnimation = trigger('slideInUp', [
+  transition(':enter', [
+    style({ transform: 'translateY(-100%)' }),
+    animate('1s ease-out', style({ transform: 'translateY(0)' })),
+  ]),
+  transition(":leave", [
+    animate('1s ease-out', style({ transform: 'translateY(-100%)' })),
+  ])
+]);
+
+
+export const slideInLeftAnimation = trigger('slideInLeft', [
+  transition(':enter', [
+    style({ transform: 'translateX(-100%)' }),
+    animate('1s ease-out', style({ transform: 'translateX(0)' })),
+  ]),
+  transition(":leave", [
+    animate('1s ease-out', style({ transform: 'translateX(-100%)' })),
+  ])
+]);
+
