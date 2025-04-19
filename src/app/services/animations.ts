@@ -16,6 +16,15 @@ export const bdatesAnimation = trigger('bdatesanimation', [
   ])
 ]);
 
+export const tableAnimation = trigger('tableanimation', [
+  transition('* => *', [
+    query('tr', style({ opacity: 0.1 })),
+    query('tr', stagger('1000ms ease-in', [
+      animate('1000ms ease-out', style({ opacity: 1 }))
+    ]))
+  ])
+]);
+
 export const slideInUpAnimation = trigger('slideInUp', [
   transition(':enter', [
     style({ transform: 'translateY(-100%)' }),

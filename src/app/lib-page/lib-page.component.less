@@ -15,6 +15,15 @@
         margin: 0 5px;
         width: 80px;
     }
+
+    @media only screen and (max-width:@very_small_screen) {
+        input {
+            width: 130px;
+        }
+        select {
+            width: 130px;
+        }
+    }
 }
 
 .CategoryPanel {
@@ -67,8 +76,8 @@
         display: inline-block;
         perspective: 1000px;
         background-color: transparent;
-        margin: 15px 10px;
-        width: 180px;
+        margin: 10px;
+        width: 178px;
         height: 240px;
         border-radius: 10px;
         border: none;
@@ -76,8 +85,8 @@
 
     .cd {
         border-radius: 100%;
-        width: 180px;
-        height: 180px;
+        width: 178px;
+        height: 178px;
         background: conic-gradient(white, white, white, grey, grey, deepskyblue, aqua, palegreen, yellow, orange, grey, grey, white, white, white, white, grey, deepskyblue, aqua, palegreen, yellow, orange, grey, grey, white);
     }
 
@@ -126,8 +135,8 @@
     }
 
     .cd .front, .cd .back{
-        width: 180px;
-        height: 180px;
+        width: 178px;
+        height: 178px;
         border-radius: 100%;
     }
       
@@ -166,5 +175,10 @@
         width: 100%;
         text-align: center;
         display: block;
+    
+        .card {
+            margin: 7px 5px;
+        }
+    
     }
 }
