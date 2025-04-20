@@ -1,5 +1,7 @@
+@very_small_screen: 576px;
+
 .NewsContentBox {
-    padding: 20px;
+    padding: 20px 10px;
 
     bi {
         width: 30px;
@@ -10,7 +12,7 @@
     
     .Title {
         font-size: 1.5em;
-        margin: 20px 10px;
+        margin: 20px 7px;
     }
 
     .AttachmentBox {
@@ -23,11 +25,12 @@
         }
 
         .Icon {
-            margin: 0 10px;
+            margin: 0 7px;
             cursor: pointer;
         }
+        
         .FancyLink {
-            font-size: 1.5em;
+            font-size: 1.4em;
             position: relative;
             display: inline-block;
         }
@@ -46,6 +49,16 @@
         div {
             display:inline-block;
             width:33%;
+        }
+    }
+
+    @media only screen and (max-width:@very_small_screen) {
+        padding: 20px 5px;
+    
+        .ImagesBox {
+            img {
+                max-width: 100%;
+            }
         }
     }
 }

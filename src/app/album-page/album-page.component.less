@@ -1,10 +1,22 @@
+@very_small_screen: 576px;
+
 .UserAlbum {
     margin: 40px 10px 60px 10px;
+
+    @media only screen and (max-width:@very_small_screen) {
+        margin: 40px 0;
+
+        .accordion-body {
+            padding: 5px;
+        }
+    
+    }
 }
 
 .AlbumsBox {
     padding-top: 10px;
     text-align: center;
+    width: 100%;
 
     .AlbumBox {
         margin: 5px;

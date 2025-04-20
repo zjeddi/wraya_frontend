@@ -18,10 +18,16 @@
 
     @media only screen and (max-width:@very_small_screen) {
         input {
+            margin: 0 4px;
             width: 130px;
         }
         select {
+            margin: 0 4px;
             width: 130px;
+        }
+        button {
+            margin: 0 4px;
+            width: 65px;
         }
     }
 }
@@ -77,7 +83,7 @@
         perspective: 1000px;
         background-color: transparent;
         margin: 10px;
-        width: 178px;
+        width: 180px;
         height: 240px;
         border-radius: 10px;
         border: none;
@@ -85,8 +91,8 @@
 
     .cd {
         border-radius: 100%;
-        width: 178px;
-        height: 178px;
+        width: 180px;
+        height: 180px;
         background: conic-gradient(white, white, white, grey, grey, deepskyblue, aqua, palegreen, yellow, orange, grey, grey, white, white, white, white, grey, deepskyblue, aqua, palegreen, yellow, orange, grey, grey, white);
     }
 
@@ -135,8 +141,8 @@
     }
 
     .cd .front, .cd .back{
-        width: 178px;
-        height: 178px;
+        width: 180px;
+        height: 180px;
         border-radius: 100%;
     }
       
@@ -177,8 +183,21 @@
         display: block;
     
         .card {
-            margin: 7px 5px;
+            font-size: smaller;
+            margin: 7px 4px;
+            width: 155px;
         }
-    
+
+
+        .cd {
+            font-size: smaller;
+            width: 155px;
+            height: 155px;
+        }
+
+        .cd .front, .cd .back{
+            width: 155px;
+            height: 155px;
+        }
     }
 }
