@@ -6,18 +6,21 @@ import { AuthService } from '../services/auth.service';
 import { UtilService } from '../services/util.service';
 import { StaffItem } from '../models/staff-item.model';
 import { SessionService } from '../services/session.service';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
     selector: 'app-staff-page',
-    imports: [CommonModule],
+    imports: [CommonModule, RouterLink],
     templateUrl: './staff-page.component.html',
     styleUrl: './staff-page.component.less'
 })
 export class StaffPageComponent implements OnChanges, AfterViewInit {
   members: Array<StaffItem> = [];
   @Input() type: string = "";
+  memberLink: boolean = false;
 
-  constructor(public authService: AuthService, 
+  constructor(private router: Router, 
+    public authService: AuthService, 
     private webService: WebService,
     private utilService: UtilService,
     private sessionService: SessionService,
@@ -25,6 +28,7 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
   };
 
   async ngOnChanges() {
+    this.memberLink = this.sessionService.data.config.teacherSiteActive;
     this.members = [];
     let members = [];
     let response = await this.webService.getStaffList(this.type);
@@ -54,6 +58,10 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
 
   ngAfterViewInit() {
     this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
+  }
+
+  memberClick(member: StaffItem) {
+    this.router.navigate(["/group/" + member.id]);
   }
 
   memberComments(member: StaffItem) {

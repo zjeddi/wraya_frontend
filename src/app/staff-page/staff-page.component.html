@@ -2,12 +2,22 @@
     @for (member of members; track $index) {
         <div class="card">
             <div class="img_div">
-                <img [src]="member.image" [alt]="member.title" />
+                <img [ngStyle]="{'cursor': memberLink ? 'pointer' : 'default'}"  [src]="member.image" [alt]="member.title" (click)="memberClick(member)" />
             </div>
             <div class="card-body">
-                <h4 class="card-title text-center">{{member.name}} {{member.family}}</h4>
+                <h4 class="card-title text-center">
+                    @if (memberLink) {
+                        <div class="FancyLink">
+                            <a [routerLink]="['/group/' + member.id]" hreflang="fa-ir">{{member.name}} {{member.family}}</a>
+                        </div>
+                    } @else {
+                        {{member.name}} {{member.family}}
+                    }
+                </h4>
             </div>
-            <button *ngIf="member.comment" (click)="memberComments(member)" class="card-link">اطلاعات بيشتر</button>
+            @if (!memberLink) {
+                <button *ngIf="member.comment" (click)="memberComments(member)" class="card-link">اطلاعات بيشتر</button>
+            }
         </div>
     }
 </div>

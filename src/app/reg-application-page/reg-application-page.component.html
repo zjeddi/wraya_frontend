@@ -343,7 +343,7 @@
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showzip > 0">
                         <label><app-star-tag *ngIf="control.config.showzip > 1"></app-star-tag>کد پستی</label>
-                        <input type="text" [showMaskTyped]="true" mask="00000000" class="form-control eobj" name="zip" [(ngModel)]="reg.zip" [required]="control.config.showzip > 1" />
+                        <input type="text" [showMaskTyped]="true" mask="0000000000" class="form-control eobj" name="zip" [(ngModel)]="reg.zip" [required]="control.config.showzip > 1" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showphone > 0">
                         <label><app-star-tag *ngIf="control.config.showphone > 1"></app-star-tag>شماره تلفن</label>
