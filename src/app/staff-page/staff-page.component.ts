@@ -61,7 +61,9 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
   }
 
   memberClick(member: StaffItem) {
-    this.router.navigate(["/group/" + member.id]);
+    if (this.memberLink) {
+      this.router.navigate(["/group/" + member.id]);
+    }
   }
 
   memberComments(member: StaffItem) {
