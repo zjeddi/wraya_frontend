@@ -1,67 +1,69 @@
 <div>
-    <div class="SearchPanel card-header">
-        <form #libForm="ngForm" (submit)="searchLibrary()" class="form-inline">
-            <div class="row">
-                <select class="form-control form-select" name="subject" [(ngModel)]="subject">
-                    <option value='Title'>عنوان</option>
-                    <option value='Keyword'>کلمات کليدی</option>
-                    <option value='Author'>{{(type === 'book' ? 'نويسنده' : 'پديد آورنده')}}</option>
-                    <option *ngIf="(type === 'book')" value='Translator'>مترجم</option>
-                    <option *ngIf="(type === 'book')" value='Publisher'>انتشارات</option>
-                    <option value='All'>همه موارد</option>
-                </select>
-                <input class="form-control" placeholder="عبارت جستجو" type="text" required name="text" [(ngModel)]="text" />
-                <button type="submit" class="btn btn-info">جستجو</button>
-            </div>
-        </form>
-    </div>
-    <div>
-        <div class="CategoryPanel float-start">
-            @for (group of groups; track $index) {
-                <h5>
-                    <bi *ngIf="type === 'book'" name="book-half"></bi>
-                    <bi *ngIf="type === 'cd'" name="disc-fill"></bi>
-                    <a [class.btn]="(screenMode === 'xs')" [class.btn-primary]="(screenMode === 'xs')" [routerLink]="link(group.etitle)">{{group.ftitle}}</a>
-                </h5>
-            }
+    <div class="Library">
+        <div class="SearchPanel card-header">
+            <form #libForm="ngForm" (submit)="searchLibrary()" class="form-inline">
+                <div class="row">
+                    <select class="form-control form-select" name="subject" [(ngModel)]="subject">
+                        <option value='Title'>عنوان</option>
+                        <option value='Keyword'>کلمات کليدی</option>
+                        <option value='Author'>{{(type === 'book' ? 'نويسنده' : 'پديد آورنده')}}</option>
+                        <option *ngIf="(type === 'book')" value='Translator'>مترجم</option>
+                        <option *ngIf="(type === 'book')" value='Publisher'>انتشارات</option>
+                        <option value='All'>همه موارد</option>
+                    </select>
+                    <input class="form-control" placeholder="عبارت جستجو" type="text" required name="text" [(ngModel)]="text" />
+                    <button type="submit" class="btn btn-info">جستجو</button>
+                </div>
+            </form>
         </div>
-        <div class="LibItemsPanel float-end container">
-            @if (library.items.length > 0) {
-                @for (book of library.items; track $index) {
-                    <div class="card bg-light" [class.cd]="(type === 'cd')" [class.book]="(type === 'book')">
-                        <div class="card-inner">
-                            <div class="front">
-                                @if (book.pdf) {
-                                    <h5 class="card-title FancyLink">
-                                        <a class="BookPdf" [href]="book.pdf" *ngIf="book.pdf" target="_blank">{{book.title}}</a>
-                                    </h5>
-                                } @else {
-                                    <h5 class="card-title">
-                                        <span>{{book.title}}</span>
-                                    </h5>
-                                }
-                                <p class="card-text">
-                                    {{book.author}}
-                                </p>
-                                <p class="card-text">
-                                    <label *ngIf="book.translator">مترجم: {{book.translator}}</label>
-                                </p>
-                            </div>
-                            <div class="back" [class.wb-primary]="(type === 'book')">
-                                <p><label>کد {{book.code}}</label></p>
-                                <p><label *ngIf="(book.diooni && type === 'book')">رده بندی: {{book.diooni}}</label></p>
-                                <p>&nbsp;</p>
-                                @if (type === "book") {
-                                    <p><label *ngIf="book.publisher">انتشارات {{book.publisher}}</label></p>
-                                    <p><label *ngIf="(book.publishYear > 0)">{{book.publishYear}}</label></p>
-                                }
+        <div>
+            <div class="CategoryPanel float-start">
+                @for (group of groups; track $index) {
+                    <h5>
+                        <bi *ngIf="type === 'book'" name="book-half"></bi>
+                        <bi *ngIf="type === 'cd'" name="disc-fill"></bi>
+                        <a [class.btn]="(screenMode === 'xs')" [class.btn-primary]="(screenMode === 'xs')" [routerLink]="link(group.etitle)">{{group.ftitle}}</a>
+                    </h5>
+                }
+            </div>
+            <div class="LibItemsPanel float-end container">
+                @if (library.items.length > 0) {
+                    @for (book of library.items; track $index) {
+                        <div class="card bg-light" [class.cd]="(type === 'cd')" [class.book]="(type === 'book')">
+                            <div class="card-inner">
+                                <div class="front">
+                                    @if (book.pdf) {
+                                        <h5 class="card-title FancyLink">
+                                            <a class="BookPdf" [href]="book.pdf" *ngIf="book.pdf" target="_blank">{{book.title}}</a>
+                                        </h5>
+                                    } @else {
+                                        <h5 class="card-title">
+                                            <span>{{book.title}}</span>
+                                        </h5>
+                                    }
+                                    <p class="card-text">
+                                        {{book.author}}
+                                    </p>
+                                    <p class="card-text">
+                                        <label *ngIf="book.translator">مترجم: {{book.translator}}</label>
+                                    </p>
+                                </div>
+                                <div class="back" [class.wb-primary]="(type === 'book')">
+                                    <p><label>کد {{book.code}}</label></p>
+                                    <p><label *ngIf="(book.diooni && type === 'book')">رده بندی: {{book.diooni}}</label></p>
+                                    <p>&nbsp;</p>
+                                    @if (type === "book") {
+                                        <p><label *ngIf="book.publisher">انتشارات {{book.publisher}}</label></p>
+                                        <p><label *ngIf="(book.publishYear > 0)">{{book.publishYear}}</label></p>
+                                    }
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    }
+                } @else if (itemsreceived) {
+                    <app-no-item-found></app-no-item-found>
                 }
-            } @else if (itemsreceived) {
-                <app-no-item-found></app-no-item-found>
-            }
+            </div>
         </div>
     </div>
     <div class="PagingPanel" *ngIf="(paging.count > 1)">
