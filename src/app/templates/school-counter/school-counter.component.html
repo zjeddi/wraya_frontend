@@ -77,6 +77,30 @@
         </p>
         <label>قبولی دانشگاه آزاد</label>
     </div>
+    <div *ngIf="counters.kharazmi">
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.kharazmi, interval: khinterval, increment: 1}"></ngx-animated-counter>
+        </p>
+        <label>جشنواره خوارزمی</label>
+    </div>
+    <div *ngIf="counters.qurancompetition">
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.qurancompetition, interval: qcinterval, increment: 1}"></ngx-animated-counter>
+        </p>
+        <label>مسابقات قرانی</label>
+    </div>
+    <div *ngIf="counters.mehrchallenge">
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.mehrchallenge, interval: mccinterval, increment: 1}"></ngx-animated-counter>
+        </p>
+        <label>پويش مهر</label>
+    </div>
+    <div *ngIf="counters.researchcompetition">
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.researchcompetition, interval: rccinterval, increment: 1}"></ngx-animated-counter>
+        </p>
+        <label>مسابقات پژوهش سرا</label>
+    </div>
     <div *ngIf="counters.area">
         <p>
             <ngx-animated-counter [params]="{start: 1, end: counters.area, interval: arinterval, increment: arincrement}"></ngx-animated-counter>

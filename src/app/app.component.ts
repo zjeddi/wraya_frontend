@@ -82,7 +82,7 @@ export class AppComponent implements OnInit {
 
       if (uinfo) {
         let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
-        themeLink.href = this.constantService.urls.themeUri + "Theme1000/FStyle_Mobile_v2.css";
+        themeLink.href = this.constantService.urls.themeUri + "Theme1000/FStyle_v2.css";
         this.maxHeight = (this.devicdService.screenHeight - 70).toString() + "px";
         this.maxWidth = (this.devicdService.screenWidth - 60).toString() + "px";
 

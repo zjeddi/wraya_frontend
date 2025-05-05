@@ -147,25 +147,25 @@ export class ConstantService {
         quality: 60 
       },
       maxHtmlSize: 512000,
-      emptyImage: this.urls.resourceUri + "/images/Nophoto.png",
+      emptyImage: this.urls.resourceUri + "/images/nophoto.svg",
       noThumbnail: this.urls.resourceUri + "/images/nothumbnail.png",
       imageGalleryIcon: this.urls.resourceUri + "/images/imageGallery.png",
       balloon: this.urls.resourceUri + "/tools/balloon.png",
-      pdfIcon: this.urls.iconUri + "/FileIcons/pdf.png",
+      pdfIcon: this.urls.iconUri + "/FileIcons/pdf.svg",
       docIcon: this.urls.iconUri + "/FileIcons/doc.png",
-      zipIcon: this.urls.iconUri + "/FileIcons/zip.png",
-      xlsIcon: this.urls.iconUri + "/FileIcons/xls.png",
+      zipIcon: this.urls.iconUri + "/FileIcons/zip.svg",
+      xlsIcon: this.urls.iconUri + "/FileIcons/xls.svg",
       swfIcon: this.urls.iconUri + "/FileIcons/swf.png",
-      mp3Icon: this.urls.iconUri + "/FileIcons/mp3.png",
+      mp3Icon: this.urls.iconUri + "/FileIcons/mp3.svg",
       aviIcon: this.urls.iconUri + "/FileIcons/avi.png",
       atSign: "<img align='middle' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAB+ElEQVR42t3UTUjUQRjH8d2sjQpWEoIMifDUzWIr2EMHI9AwhF4QljC2Q7BkBy9LRWIZdInqFIHEbipBVFJipwgSRXvTLIQgg9CIoKwgqDSEsu/E7/Dsn9l2F28NfA4z8/yf/7yHQoVLBfbhAq4jgzS2hRZRYujAS/zCgnzFXezF8lISbkCvkkyiG0exB804j2HTHy8maR2+YwI7C8RuxlP8Rv2/AuMKcqNdUeTsVuEFPmGtL2A13uERlpr2/XiID+p3GxjFATxAJTZqWU74Ep9SZ7Vpu6S2Z0jikEbnpj+Kz2bzBrR8OSWqdc2YtiNKmvUMYkB9faYtrdOSU7YrcJc5uzN4j5WexK2KP2PaDuNnMPA05rFG9YQ+vJxnw06q3x6zFGaDgf14bert+nB3nsQ3MKcltIObCQYOYszUzylxzJN0nUbmbmPYtLvvR4LBd/DGc0IaPYmz6rtm2mrUlgoGp3Ux1qveoMB7JmYZLmJcl6HLnH93zKYCS/O3bFKipOpuijfV5qbYiWm8QhXuq69LP/mILb7NcDftCd6aq7wETejRTw4iYh6ps7iNFnOavGWrRtFb4tNaXkxQQmv9HDvyPEQRvQ1t+IIhlBWT3O3wY43+hx6aq1pPdyy/qc8lvaJlCZcyRfeDY/rYLc8tbeJx1OqU/EflD+jMgRm/Z0miAAAAAElFTkSuQmCC' border='0'/>",
       dotSign: "<img align='middle' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAFCAYAAACJmvbYAAAAEklEQVR42mNgIBL8R8JUlMQAAH0wCPgithDlAAAAAElFTkSuQmCC' border='0'/>"
   };
 
   public icons = {
-    besmArabi: {class: "BesmArabic", url: "besm1.png", title: "به نام خدا"},
-    besmFarsi: {class: "BesmFarsi", url: "besm2.png", title: "به نام خدا"},
-    salavat: {class: "Salavat", url: "salavat1.png", title: "عبارت صلوات"},
+    besmArabi: {class: "BesmArabic", url: "besm1.svg", title: "به نام خدا"},
+    besmFarsi: {class: "BesmFarsi", url: "besm2.svg", title: "به نام خدا"},
+    salavat: {class: "Salavat", url: "salavat1.svg", title: "عبارت صلوات"},
     ayehIcon: {class: "Icon", url: "tadabbor_quran.png", title: "تدبر در قرآن"},
     farajPray: {class: "FarajPray", url: "doafaraj1.png", title: "دعای فرج"},
     hadisIcon: {class: "Icon", url: "hadis.png", title: "حديث روز"},

@@ -264,11 +264,12 @@ export class SessionService {
         } else if (str === "جدول اختياري پنج") {
           addItem = (this.data.config.arbitrarytables[9].length > 10); 
         } else if (str === "شمارنده افتخارات مدرسه") {
-          addItem = (this.data.config.schoolcounters.yexperience !== "" || this.data.config.schoolcounters.student !== ""
-          || this.data.config.schoolcounters.alumni !== "" || this.data.config.schoolcounters.staff !== "" || this.data.config.schoolcounters.area !== "" 
-          || this.data.config.schoolcounters.olympiad !== "" || this.data.config.schoolcounters.olympiadgold || this.data.config.schoolcounters.olympiadsilver``
-          || this.data.config.schoolcounters.university !== "" || this.data.config.schoolcounters.publicuniversity !== "" || this.data.config.schoolcounters.privateuniversity !== ""
-          || this.data.config.schoolcounters.conquereonedigit !== "" || this.data.config.schoolcounters.conqueretwodigit !== "" || this.data.config.schoolcounters.conquerethreedigit !== "" ); 
+          addItem = (this.data.config.schoolcounters.yexperience || this.data.config.schoolcounters.student
+          || this.data.config.schoolcounters.alumni || this.data.config.schoolcounters.staff || this.data.config.schoolcounters.area 
+          || this.data.config.schoolcounters.olympiad || this.data.config.schoolcounters.olympiadgold || this.data.config.schoolcounters.olympiadsilver
+          || this.data.config.schoolcounters.university || this.data.config.schoolcounters.publicuniversity || this.data.config.schoolcounters.privateuniversity
+          || this.data.config.schoolcounters.conquereonedigit || this.data.config.schoolcounters.conqueretwodigit || this.data.config.schoolcounters.conquerethreedigit 
+          || this.data.config.schoolcounters.kharazmi || this.data.config.schoolcounters.qurancompetition || this.data.config.schoolcounters.mehrchallenge || this.data.config.schoolcounters.researchcompetition); 
         } else {
           addItem = true;
         }
