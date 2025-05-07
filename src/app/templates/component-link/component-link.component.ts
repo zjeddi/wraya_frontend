@@ -11,21 +11,26 @@ import { RouterLink } from '@angular/router';
     imports: [ToolIconComponent, RouterLink]
 })
 export class ComponentLinkComponent {
-  constructor(private constantService: ConstantService) { }
-
+  @Input() className: string = "";
   @Input() type: string = "";
+  title!: string;
+  constructor(private constantService: ConstantService) { }
 
   getIcon(): ToolIcon {
     if (this.type === "Album") {
-        return {class: "AlbumLinkIcon", title: "برای مشاهده آلبوم عکسها کليک کنيد", url: "album.png"} 
+      this.title = "آلبوم عکس";
+      return {class: "AlbumLinkIcon", title: "برای مشاهده آلبوم عکسها کليک کنيد", url: "album.svg"} 
     } else if (this.type === "Reg") { 
-        return {class: "RegLinkIcon", title: "برای پيش ثبت نام کليک کنيد", url: "reg.png"} 
+      return {class: "RegLinkIcon", title: "برای پيش ثبت نام کليک کنيد", url: "reg.svg"} 
     } else if (this.type === "Japp") { 
-        return {class: "JAppLinkIcon", title: "برای پر کردن فرم دعوت به همکاری کليک کنيد", url: "japp.png"} 
+      this.title = "دعوت به همکاری";
+      return {class: "JAppLinkIcon", title: "برای پر کردن فرم دعوت به همکاری کليک کنيد", url: "japp.svg"} 
     } else if (this.type === "Contact") { 
-      return {class: "ContactLinkIcon", title: "برای تماس با ما کليک کنيد", url: "contact.png"} 
+      this.title = "صفحه تماس";
+      return {class: "ContactLinkIcon", title: "برای تماس با ما کليک کنيد", url: "contact.svg"} 
     } else if (this.type === "Success") { 
-      return {class: "SuccessLinkIcon", title: "برای مشاهده دستاوردها کليک کنيد", url: "success.png"} 
+      this.title = "دستاوردها";
+      return {class: "SuccessLinkIcon", title: "برای مشاهده دستاوردها کليک کنيد", url: "achievement.svg"} 
     } else if (this.type === "FalHafez") { 
       return {class: "FalHafez", title: "فال حافظ", url: "falhafez.png"} 
     }

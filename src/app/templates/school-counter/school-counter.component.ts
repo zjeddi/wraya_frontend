@@ -34,6 +34,8 @@ export class SchoolCounterComponent implements OnInit {
   qcinterval: number = 1;
   mccinterval: number = 1;
   rccinterval: number = 1;
+  acinterval: number = 1;
+  spinterval: number = 1;
 
   ngOnInit() {
     this.yinterval = 5000 / this.counters.yexperience;
@@ -60,5 +62,7 @@ export class SchoolCounterComponent implements OnInit {
     this.qcinterval = (this.counters.qurancompetition > 5000) ? 1 : Math.round(10000 / this.counters.qurancompetition);
     this.mccinterval = (this.counters.mehrchallenge > 5000) ? 1 : Math.round(10000 / this.counters.mehrchallenge);
     this.rccinterval = (this.counters.researchcompetition > 5000) ? 1 : Math.round(10000 / this.counters.researchcompetition);
+    this.acinterval = (this.counters.culturecompetition > 5000) ? 1 : Math.round(10000 / this.counters.culturecompetition);
+    this.spinterval = (this.counters.sportcompetition > 5000) ? 1 : Math.round(10000 / this.counters.sportcompetition);
   }
 }

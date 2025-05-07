@@ -269,7 +269,8 @@ export class SessionService {
           || this.data.config.schoolcounters.olympiad || this.data.config.schoolcounters.olympiadgold || this.data.config.schoolcounters.olympiadsilver
           || this.data.config.schoolcounters.university || this.data.config.schoolcounters.publicuniversity || this.data.config.schoolcounters.privateuniversity
           || this.data.config.schoolcounters.conquereonedigit || this.data.config.schoolcounters.conqueretwodigit || this.data.config.schoolcounters.conquerethreedigit 
-          || this.data.config.schoolcounters.kharazmi || this.data.config.schoolcounters.qurancompetition || this.data.config.schoolcounters.mehrchallenge || this.data.config.schoolcounters.researchcompetition); 
+          || this.data.config.schoolcounters.kharazmi || this.data.config.schoolcounters.qurancompetition || this.data.config.schoolcounters.mehrchallenge
+          || this.data.config.schoolcounters.researchcompetition || this.data.config.schoolcounters.culturecompetition || this.data.config.schoolcounters.sportcompetition); 
         } else {
           addItem = true;
         }

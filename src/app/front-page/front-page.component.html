@@ -59,15 +59,15 @@
                 <app-lig-bartar [teams]="data.teams"></app-lig-bartar>
             </fieldset>
         } @else if (pageorder === 'لينک صفحه پيش ثبت نام') {
-            <app-component-link type="Reg"></app-component-link>
+            <app-component-link type="Reg" className="ImageLink"></app-component-link>
         } @else if (pageorder === 'لينک صفحه دعوت به همکاری') {
-            <app-component-link type="Japp"></app-component-link>
+            <app-component-link type="Japp" className="ImageLink"></app-component-link>
         } @else if (pageorder === 'لينک صفحه آلبوم') {
-            <app-component-link type="Album"></app-component-link>
+            <app-component-link type="Album" className="ImageLink"></app-component-link>
         } @else if (pageorder === 'لينک صفحه دستاوردها') {
-            <app-component-link type="Success"></app-component-link>
+            <app-component-link type="Success" className="ImageLink"></app-component-link>
         } @else if (pageorder === 'لينک صفحه تماس با ما') {
-            <app-component-link type="Contact"></app-component-link>
+            <app-component-link type="Contact" className="ImageLink"></app-component-link>
         } @else if (pageorder === 'سخن مدير' && data.config.managernotes) {
             <div class="ManagerQouteBox">
                 <app-typing-box [notes]="data.config.managernotes"></app-typing-box>

@@ -101,6 +101,18 @@
         </p>
         <label>مسابقات پژوهش سرا</label>
     </div>
+    <div *ngIf="counters.culturecompetition">
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.culturecompetition, interval: acinterval, increment: 1}"></ngx-animated-counter>
+        </p>
+        <label>مسابقات فرهنگی هنری</label>
+    </div>
+    <div *ngIf="counters.sportcompetition">
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.sportcompetition, interval: spinterval, increment: 1}"></ngx-animated-counter>
+        </p>
+        <label>مسابقات ورزشی</label>
+    </div>
     <div *ngIf="counters.area">
         <p>
             <ngx-animated-counter [params]="{start: 1, end: counters.area, interval: arinterval, increment: arincrement}"></ngx-animated-counter>
