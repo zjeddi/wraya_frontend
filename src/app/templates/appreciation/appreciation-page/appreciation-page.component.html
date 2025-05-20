@@ -1,0 +1,16 @@
+<div class="AppreciationBody">
+    <div class="AppreciationContainer">
+        <div class="AppreciationTitle">
+            {{title}}
+        </div>
+        <div class="AppreciationContext">
+            {{context}}
+        </div>
+        <div class="AppreciationSignature">
+            {{signature}}
+            @if (stamp) {
+                <img class="SchoolStamp" [src]="stamp" />
+            }
+        </div>
+    </div>
+</div>

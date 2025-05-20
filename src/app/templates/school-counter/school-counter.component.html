@@ -23,6 +23,12 @@
         </p>
         <label>پرسنل</label>
     </div>
+    <div *ngIf="counters.tizhooshan">
+        <p>
+            <ngx-animated-counter [params]="{start: 1, end: counters.tizhooshan, interval: tzinterval, increment: 1}"></ngx-animated-counter>
+        </p>
+        <label>قبولی تيزهوشان</label>
+    </div>
     <div *ngIf="counters.olympiad">
         <p>
             <ngx-animated-counter [params]="{start: 1, end: counters.olympiad, interval: ointerval, increment: 1}"></ngx-animated-counter>

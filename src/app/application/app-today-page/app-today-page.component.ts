@@ -14,11 +14,10 @@ import { CommonModule } from '@angular/common';
 import { PrayBoxComponent } from "../../templates/pray-box/pray-box.component";
 import { QuotationBoxComponent } from "../../templates/quotation-box/quotation-box.component";
 import { WeatherBoxComponent } from "../../templates/weather-box/weather-box.component";
-import { TypingBoxComponent } from "../../templates/typing-box/typing-box.component";
 
 @Component({
   selector: 'app-app-today-page',
-  imports: [CommonModule, IconsModule, LigBartarComponent, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, VerboseBoxComponent, JokeBoxComponent, PrayBoxComponent, QuotationBoxComponent, WeatherBoxComponent, TypingBoxComponent],
+  imports: [CommonModule, IconsModule, LigBartarComponent, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, VerboseBoxComponent, JokeBoxComponent, PrayBoxComponent, QuotationBoxComponent, WeatherBoxComponent],
   templateUrl: './app-today-page.component.html',
   styleUrl: './app-today-page.component.less'
 })

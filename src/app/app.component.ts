@@ -22,12 +22,13 @@ import { FooterMenuComponent } from "./templates/application/footer-menu/footer-
 import { TitleBarComponent } from "./templates/application/title-bar/title-bar.component";
 import { BakBarComponent } from "./templates/application/bak-bar/bak-bar.component";
 import { ProfileBarComponent } from "./templates/application/profile-bar/profile-bar.component";
+import { AppreciationLinkComponent } from "./templates/appreciation/appreciation-link/appreciation-link.component";
 
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrl: './app.component.less',
-    imports: [CommonModule, FormsModule, RouterOutlet, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent, SocialLinksComponent, FooterMenuComponent, TitleBarComponent, BakBarComponent, ProfileBarComponent]
+    imports: [CommonModule, FormsModule, RouterOutlet, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent, SocialLinksComponent, FooterMenuComponent, TitleBarComponent, BakBarComponent, ProfileBarComponent, AppreciationLinkComponent]
 })
 export class AppComponent implements OnInit {
   @HostBinding('attr.app-version') appVersionAttr = environment.appVersion;
@@ -82,7 +83,7 @@ export class AppComponent implements OnInit {
 
       if (uinfo) {
         let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
-        themeLink.href = this.constantService.urls.themeUri + "Theme1000/FStyle_v2.css";
+        themeLink.href = this.constantService.urls.themeUri + "Theme1000/FStyle_app.css";
         this.maxHeight = (this.devicdService.screenHeight - 70).toString() + "px";
         this.maxWidth = (this.devicdService.screenWidth - 60).toString() + "px";
 

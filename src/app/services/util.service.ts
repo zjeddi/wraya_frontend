@@ -28,6 +28,23 @@ export class UtilService {
       window.UtilService = this;
     }
 
+  public checkIfImageExists(url: string, callback: any) {
+      const img = new Image();
+      img.src = url;
+  
+      if (img.complete) {
+        callback(true);
+      } else {
+        img.onload = () => {
+          callback(true);
+        };
+        
+        img.onerror = () => {
+          callback(false);
+        };
+      }
+  }
+  
   public handleError(error: HttpErrorResponse) {
     return;
       //return throwError(() => this.alertError());

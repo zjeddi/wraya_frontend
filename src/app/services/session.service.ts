@@ -98,6 +98,7 @@ export class SessionService {
     this.data.htm = this.tinfoService.getPageData(bootstrapData, "htm");
     this.data.sregdata.context = this.tinfoService.getPageData(bootstrapData, "reg");
     this.data.jappdata.context = this.tinfoService.getPageData(bootstrapData, "japp");
+    this.data.appreciations.items = bootstrapData.appreciation;
     this.setItems(deviceType);
 
     this.data.loaded = true;
@@ -264,7 +265,7 @@ export class SessionService {
         } else if (str === "جدول اختياري پنج") {
           addItem = (this.data.config.arbitrarytables[9].length > 10); 
         } else if (str === "شمارنده افتخارات مدرسه") {
-          addItem = (this.data.config.schoolcounters.yexperience || this.data.config.schoolcounters.student
+          addItem = (this.data.config.schoolcounters.yexperience || this.data.config.schoolcounters.student || this.data.config.schoolcounters.tizhooshan
           || this.data.config.schoolcounters.alumni || this.data.config.schoolcounters.staff || this.data.config.schoolcounters.area 
           || this.data.config.schoolcounters.olympiad || this.data.config.schoolcounters.olympiadgold || this.data.config.schoolcounters.olympiadsilver
           || this.data.config.schoolcounters.university || this.data.config.schoolcounters.publicuniversity || this.data.config.schoolcounters.privateuniversity

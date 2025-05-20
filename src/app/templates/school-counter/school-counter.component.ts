@@ -16,6 +16,7 @@ export class SchoolCounterComponent implements OnInit {
   ainterval: number = 1;
   aincrement: number = 1;
   pinterval: number = 1;
+  tzinterval: number = 1;
   ointerval: number = 1;
   oginterval: number = 1;
   osinterval: number = 1;
@@ -44,6 +45,7 @@ export class SchoolCounterComponent implements OnInit {
     this.ainterval = (this.counters.alumni > 5000) ? 1 : Math.round(10000 / this.counters.alumni);
     this.aincrement = (this.counters.alumni > 5000) ? Math.round(this.counters.alumni / 2500) : 1;
     this.pinterval = (this.counters.staff > 5000) ? 1 : Math.round(10000 / this.counters.staff);
+    this.tzinterval = (this.counters.tizhooshan > 5000) ? 1 : Math.round(10000 / this.counters.tizhooshan);
     this.ointerval = (this.counters.olympiad > 5000) ? 1 : Math.round(10000 / this.counters.olympiad);
     this.oginterval = (this.counters.olympiadgold > 5000) ? 1 : Math.round(10000 / this.counters.olympiadgold);
     this.osinterval = (this.counters.olympiadsilver > 5000) ? 1 : Math.round(10000 / this.counters.olympiadsilver);

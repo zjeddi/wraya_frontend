@@ -29,6 +29,7 @@ export class Config {
     menus: Array<MenuItemData> = [];
     arbitrarytables: Array<string> = [];
     theme: number = 0;
+    appreciationTheme: number = 0;
     managernotes: Array<string> = [];
     redirecturl: string = "";
     smsactive: boolean = false;

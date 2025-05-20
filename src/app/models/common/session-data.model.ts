@@ -23,7 +23,7 @@ import { VerboseItem } from "../verbose-item.model";
 import { VoteItem } from "../vote-item.model";
 import { Weather } from "../weather.model";
 import { RegisterationData } from '../bootstrap/registeration-data.model';
-import { FaqItem } from '../faq-item.model';
+import { AppreciationItems } from '../appreciation/appreciation-items.model';
 
 export class SessionData {
     config: Config = new Config();
@@ -84,6 +84,7 @@ export class SessionData {
     sregdata: RegisterationData = new RegisterationData();
     jappdata: RegisterationData = new RegisterationData();
     food: any;
+    appreciations: AppreciationItems = new AppreciationItems();
 
     removeFromRows(item: string) {
         if (this.toporder.indexOf(item) >= 0) {

@@ -32,10 +32,6 @@
         </div>
         }
         <hr/>
-        <div class="ManagerQouteBox" *ngIf="showManagerNote">
-            <app-typing-box [notes]="data.config.managernotes"></app-typing-box>
-            <div class="groupsRowSeperator"></div>
-        </div>
         <fieldset class="PrayBox" [class.float-start]="showPray && showWeather" *ngIf="showPray">
             <legend>اوقات شرعي</legend>
             <app-pray-box [pray]="data.pray"></app-pray-box>

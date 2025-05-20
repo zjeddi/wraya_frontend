@@ -1,0 +1,27 @@
+<link type="text/css" href="https://resource.webthinker.net/RayaSchool/appreciationThemes/Theme0/FStyle38.css" rel="stylesheet" />
+<div class="modal-body AppreciationsModal">
+    <button type="button" class="btn-close AppreciationCloseBtn" aria-label="Close" (click)="activeModal.dismiss('Cross click')"></button>
+    <div class="AppreciationsContainer">
+        @if (appreciations.length > 1)
+        {
+            <div ngbAccordion [closeOthers]="true">
+            @for (appreciation of appreciations; track $index) {
+                <div ngbAccordionItem [collapsed]="($index > 0)">
+                    <h2 ngbAccordionHeader>
+                        <button ngbAccordionButton>{{appreciation.name}}</button>
+                    </h2>
+                    <div ngbAccordionCollapse>
+                        <div ngbAccordionBody>
+                            <ng-template>
+                                <app-appreciation-page [title]="appreciation.title" [context]="appreciation.context" [signature]="signature"></app-appreciation-page>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+            }
+            </div>
+        } @else {
+            <app-appreciation-page [title]="appreciations[0].title" [context]="appreciations[0].context" [signature]="signature"></app-appreciation-page>
+        }
+    </div>
+</div>
