@@ -1,4 +1,8 @@
-<link type="text/css" href="https://resource.webthinker.net/RayaSchool/appreciationThemes/Theme0/FStyle38.css" rel="stylesheet" />
+@if (appreciationsTheme === 0) {
+    <link type="text/css" rel="stylesheet" href="https://resource.webthinker.net/RayaSchool/appreciationThemes/Theme0/Fstyle.css" />
+} @else if (appreciationsTheme === 1) {
+    <link type="text/css" rel="stylesheet" href="https://resource.webthinker.net/RayaSchool/appreciationThemes/Theme1/Fstyle.css" />
+}
 <div class="modal-body AppreciationsModal">
     <button type="button" class="btn-close AppreciationCloseBtn" aria-label="Close" (click)="activeModal.dismiss('Cross click')"></button>
     <div class="AppreciationsContainer">

@@ -12,7 +12,7 @@ import { AppreciationPageComponent } from "../appreciation-page/appreciation-pag
 export class AppreciationsPageComponent implements OnInit {
   appreciations: any;
   signature: any;
-  appreciationsTheme: number = 0;
+  appreciationsTheme!: number;
   activeModal = inject(NgbActiveModal);
 
   constructor(private sessionService: SessionService) { }
@@ -21,9 +21,5 @@ export class AppreciationsPageComponent implements OnInit {
     this.appreciations = this.sessionService.data.appreciations.items;
     this.signature = this.sessionService.data.config.maplinks.item1.title;
     this.appreciationsTheme = this.sessionService.data.config.appreciationTheme;
-  }
-
-  close(arg0: string) {
-    throw new Error('Method not implemented.');
   }
 }
