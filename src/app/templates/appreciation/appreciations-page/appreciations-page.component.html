@@ -12,10 +12,10 @@
             @for (appreciation of appreciations; track $index) {
                 <div ngbAccordionItem [collapsed]="($index > 0)">
                     <h2 ngbAccordionHeader>
-                        <button ngbAccordionButton>{{appreciation.name}}</button>
+                        <button ngbAccordionButton>{{appreciation.person}}</button>
                     </h2>
                     <div ngbAccordionCollapse>
-                        <div ngbAccordionBody>
+                        <div ngbAccordionBody class="AppreciationsModal">
                             <ng-template>
                                 <app-appreciation-page [title]="appreciation.title" [context]="appreciation.context" [signature]="signature"></app-appreciation-page>
                             </ng-template>
