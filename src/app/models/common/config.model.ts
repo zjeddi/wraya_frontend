@@ -31,6 +31,7 @@ export class Config {
     theme: number = 0;
     appreciationTheme: number = 0;
     managernotes: Array<string> = [];
+    slogan: string = "";
     redirecturl: string = "";
     smsactive: boolean = false;
     schoolcounters: any;

@@ -13,10 +13,12 @@ import { DeviceType } from '../../models/enums/DeviceType';
 })
 export class SocialLinksComponent {
   @Input() socialLinks: SocialLinks = new SocialLinks();
+  slogan: string = "";
   showInstagram: boolean = false;
 
   constructor(private deviceService: DeviceService, private sessionService: SessionService) {
     this.showInstagram = this.sessionService.data.config.showInstagram;
+    this.slogan = this.sessionService.data.config.slogan;
   }
 
   getSocialIcon() {

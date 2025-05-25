@@ -294,6 +294,7 @@ export class SessionService {
     try {
       this.utilService.copyElements(bootstrapData.config, this.data.config);
       this.data.config.managernotes = bootstrapData.config.managernotes.split(/\n/g); // this.tinfoService.getManagerNote(bootstrapData.config.managernotes);
+      this.data.config.slogan = bootstrapData.config.slogan;
       this.data.config.regitems = bootstrapData.config.regitems;
       this.data.config.jappitems = bootstrapData.config.jappitems;
       this.data.config.schoolcounters = bootstrapData.config.schoolcounters;

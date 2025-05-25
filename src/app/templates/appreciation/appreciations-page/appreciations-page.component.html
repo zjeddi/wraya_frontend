@@ -1,7 +1,11 @@
 @if (appreciationsTheme === 0) {
-    <link type="text/css" rel="stylesheet" href="https://resource.webthinker.net/RayaSchool/appreciationThemes/Theme0/Fstyle.css" />
+    <link type="text/css" rel="stylesheet" href="https://resource.webthinker.net/RayaSchool/appreciationThemes/Theme0/FStyle.css" />
 } @else if (appreciationsTheme === 1) {
-    <link type="text/css" rel="stylesheet" href="https://resource.webthinker.net/RayaSchool/appreciationThemes/Theme1/Fstyle.css" />
+    <link type="text/css" rel="stylesheet" href="https://resource.webthinker.net/RayaSchool/appreciationThemes/Theme1/FStyle.css" />
+} @else if (appreciationsTheme === 2) {
+    <link type="text/css" rel="stylesheet" href="https://resource.webthinker.net/RayaSchool/appreciationThemes/Theme2/FStyle.css" />
+} @else if (appreciationsTheme === 3) {
+    <link type="text/css" rel="stylesheet" href="https://resource.webthinker.net/RayaSchool/appreciationThemes/Theme3/FStyle.css" />
 }
 <div class="modal-body AppreciationsModal">
     <button type="button" class="btn-close AppreciationCloseBtn" aria-label="Close" (click)="activeModal.dismiss('Cross click')"></button>
@@ -10,7 +14,7 @@
         {
             <div ngbAccordion [closeOthers]="true">
             @for (appreciation of appreciations; track $index) {
-                <div ngbAccordionItem [collapsed]="($index > 0)">
+                <div ngbAccordionItem [collapsed]="true">
                     <h2 ngbAccordionHeader>
                         <button ngbAccordionButton>{{appreciation.person}}</button>
                     </h2>
