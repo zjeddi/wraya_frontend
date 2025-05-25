@@ -17,6 +17,7 @@ import { WeatherBoxComponent } from "../weather-box/weather-box.component";
 import { ContactInfoComponent } from "../contact-info/contact-info.component";
 import { FriendsBoxComponent } from "../friends-box/friends-box.component";
 import { SchoolCounterComponent } from "../school-counter/school-counter.component";
+import { DeviceType } from '../../models/enums/DeviceType';
 
 @Component({
     selector: 'app-row-items',
@@ -76,6 +77,15 @@ export class RowItemsComponent {
 
     } else if (this.className === "LastRow") {
 
+    }
+  }
+
+  public mapLink(): string {
+    let geo = this.contactInfo.longitude + "," + this.contactInfo.latitude;
+    if (this.deviceService.deviceType === DeviceType.MOBILE) {
+      return "geo:" + geo;
+    } else {
+      return "http://www.google.com/maps/place/" + geo;
     }
   }
 }

@@ -1,7 +1,9 @@
 <div [className]="className">
     @for (pageItem of pageItems; track $index) {
         @if (pageItem === 'نقشه سايت') {
-            <div style="height: 350px; width:100%" leaflet [leafletOptions]="mapOptions"></div>
+            <a [href]="mapLink()" target="_blank">
+                <span style="display: block; height: 350px; width:100%" leaflet [leafletOptions]="mapOptions"></span>
+            </a>
         }
         @else if (pageItem === 'اسلايد امکانات مدرسه') {
             <app-facility-slides [info]="islides"></app-facility-slides>
