@@ -4,21 +4,31 @@ import { SocialLinks } from '../../models/social-links.model';
 import { SessionService } from '../../services/session.service';
 import { DeviceService } from '../../services/device.service';
 import { DeviceType } from '../../models/enums/DeviceType';
+import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
     selector: 'app-social-links',
-    imports: [CommonModule],
+    imports: [CommonModule, NgbTooltip],
     templateUrl: './social-links.component.html',
     styleUrl: './social-links.component.less'
 })
 export class SocialLinksComponent {
   @Input() socialLinks: SocialLinks = new SocialLinks();
-  slogan: string = "";
+  address: string = "";
+  geo: string = "";
   showInstagram: boolean = false;
 
   constructor(private deviceService: DeviceService, private sessionService: SessionService) {
     this.showInstagram = this.sessionService.data.config.showInstagram;
-    this.slogan = this.sessionService.data.config.slogan;
+    if (this.sessionService.data.config.contact.faddress) {
+      this.address = this.sessionService.data.config.contact.faddress;
+      if (this.sessionService.data.config.contact.zip) {
+        this.address += "   کد پستی : " + this.sessionService.data.config.contact.zip;
+      }
+    }
+    if (this.sessionService.data.config.contact.longitude) {
+      this.geo = this.sessionService.data.config.contact.longitude + "," + this.sessionService.data.config.contact.latitude;
+    }
   }
 
   getSocialIcon() {
@@ -73,6 +83,14 @@ export class SocialLinksComponent {
   public phoneLink(): string {
     let mainPhone: string = this.socialLinks.phone.split(',')[0];
     return "tel:" + mainPhone;
+  }
+
+  public mapLink(): string {
+    if (this.deviceService.deviceType === DeviceType.MOBILE) {
+      return "geo:" + this.geo;
+    } else {
+      return "http://www.google.com/maps/place/" + this.geo;
+    }
   }
 
   public enamadLink(): any {

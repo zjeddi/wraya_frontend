@@ -122,6 +122,11 @@
         @if (btmRowItems.length > 0) {
             <app-row-items [pageItems]="btmRowItems" className="PageFooter" id="btmRow"></app-row-items>
         }
+        @if (sessionService.data.config.slogan) {
+            <div class="Slogan">
+                {{sessionService.data.config.slogan}}
+            </div>
+        }
         <div class="SocialPanel">
             <app-social-links [socialLinks]="socialLinks"></app-social-links>
         </div>
