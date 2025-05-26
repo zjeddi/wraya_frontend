@@ -73,8 +73,8 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
       }
 
       this.paging.count = 1000; 
-      this.pagination = ((pdata.length == 10) || (this.page != 0));
-      this.paging.showNext = (pdata.length == 10);
+      this.pagination = ((pdata.length >= 10) || (this.page != 0));
+      this.paging.showNext = (pdata.length >= 10);
       this.paging.showLast = false;
 
       if (this.pagination)

@@ -25,7 +25,8 @@ export class AppreciationPageComponent implements OnChanges {
     let stampUrl = this.utilService.getFilePath("../T/" + tp + "/stamp.gif");
     this.utilService.checkIfImageExists(stampUrl, (exists: any) => {
       if (exists) {
-        this.stamp = stampUrl;
+        let rand = Math.floor(Math.random() * 100) % 100;
+        this.stamp = stampUrl + "?id=" + rand;
       }
     });
   }

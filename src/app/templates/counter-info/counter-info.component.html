@@ -9,6 +9,9 @@
     @if ((counter.month + counter.today) > counterThreshold) {
         <div><label>اين ماه</label><label>{{counter.month + counter.today}}</label></div>
     }
+    @if (counter.lastmonth > counterThreshold) {
+        <div><label>ماه گذشته</label><label>{{counter.lastmonth}}</label></div>
+    }
     @if ((counter.year + counter.today) > counterThreshold) {
         <div><label>امسال</label><label>{{counter.year + counter.today}}</label></div>
     }
