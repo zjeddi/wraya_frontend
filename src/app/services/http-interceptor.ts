@@ -6,7 +6,7 @@ import { tap } from 'rxjs';
 export const HttpLoadStatusInterceptor: HttpInterceptorFn = (req, next) => {
   let spinnerService = inject(SpinnerService);
   spinnerService.show();
-  console.log(req);
+  //console.log(req);
   return next(req).pipe(tap((event: HttpEvent<any>) => {
         if (event instanceof HttpResponse) {
             spinnerService.hide();

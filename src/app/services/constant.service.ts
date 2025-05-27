@@ -181,7 +181,7 @@ export class ConstantService {
     artNewsIcon: {class: "Icon", url: "artnews.png", title: "اخبار هنری"},
     sanjeshNewsIcon: {class: "Icon", url: "sanjeshnews.png", title: "اخبار سازمان سنجش"},
     sresearchNewsIcon: {class: "Icon", url: "studentresearchnews.png", title: "پژوهشهای دانش آموزی"},
-    kidNewsIcon: {class: "Icon", url: "tebyankidnews.png", title: "اخبار کودک و نوجوان"},
+    kidNewsIcon: {class: "Icon", url: "tebyaankidnews.png", title: "اخبار کودک و نوجوان"},
     healthNewsIcon: {class: "Icon", url: "healthnews.png", title: "اخبار پزشکی و سلامت"}
   };
 

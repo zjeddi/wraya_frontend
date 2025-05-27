@@ -41,7 +41,7 @@ export class JobApplicationPageComponent implements OnInit {
   compressFile() {
     this.imageCompress.uploadFile().then(({image, orientation}) => {
         this.imgResultBeforeCompression = image;
-        console.log("Size in bytes of the uploaded image was:", this.imageCompress.byteCount(image));
+        //console.log("Size in bytes of the uploaded image was:", this.imageCompress.byteCount(image));
         const iqlty = this.constantService.images.personely.quality;
         const maxw = this.constantService.images.personely.maxwidth;
         const maxh = this.constantService.images.personely.maxheight;

@@ -163,7 +163,7 @@ export class SessionService {
         }
       }
     } catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
   }
 
@@ -284,7 +284,7 @@ export class SessionService {
         }
       }
     } catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
 
     return ret;
@@ -320,7 +320,7 @@ export class SessionService {
       this.data.jappdata.ensue = ((this.data.jappdata.setting & 4) === 4);
       this.data.jappdata.print = ((this.data.jappdata.setting & 8) === 8);
     } catch(ex) {
-      console.log((ex as Error).message);     
+      //console.log((ex as Error).message);     
     }
   }
 
@@ -380,7 +380,7 @@ export class SessionService {
       }
       return ret;
     } catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
       return [];
     }
   }

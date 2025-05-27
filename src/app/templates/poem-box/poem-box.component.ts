@@ -18,7 +18,7 @@ export class PoemBoxComponent implements OnChanges {
     try {
       this.icon.url = this.poem.poet + ".png";
     } catch (ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
   }  
 }

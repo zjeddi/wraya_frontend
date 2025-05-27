@@ -33,7 +33,7 @@ export class ExternalItemService {
       }
     }
     catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
     return ret;
   }
@@ -86,7 +86,7 @@ export class ExternalItemService {
         }
       }
       catch(ex) {
-        console.log((ex as Error).message);
+        //console.log((ex as Error).message);
       }
   
     return ret;
@@ -104,7 +104,7 @@ export class ExternalItemService {
       }
     }
     catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
 
     return teams;
@@ -124,7 +124,7 @@ export class ExternalItemService {
         return poem;
       }
       catch(ex) {
-        console.log((ex as Error).message);
+        //console.log((ex as Error).message);
         }
     }
     return new PoemItem();
@@ -143,7 +143,7 @@ export class ExternalItemService {
       }
     }
     catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
 
     return ret;
@@ -159,7 +159,7 @@ export class ExternalItemService {
       }
     }
     catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
 
     return ret;
@@ -174,7 +174,7 @@ export class ExternalItemService {
       }
     }
     catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
     return ret;
   }
@@ -188,7 +188,7 @@ export class ExternalItemService {
       }
     }
     catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
   
     return ret;
@@ -205,7 +205,7 @@ export class ExternalItemService {
       }
     }
     catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
   
     return ret;
@@ -223,7 +223,7 @@ export class ExternalItemService {
       }
     }
     catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
     return ret;
   }
@@ -241,7 +241,7 @@ export class ExternalItemService {
       }
     }
     catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
 
     return ret;
@@ -256,7 +256,7 @@ export class ExternalItemService {
       }
     }
     catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
     return ret;
   }
@@ -269,7 +269,7 @@ export class ExternalItemService {
       }
     }
     catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
     return ret;
   }

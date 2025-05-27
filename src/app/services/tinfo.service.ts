@@ -74,7 +74,7 @@ export class TinfoService {
         return [];
       }
     } catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
       return [];
     }
   }
@@ -89,7 +89,7 @@ export class TinfoService {
         }
       }
     } catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
 
     return ret;
@@ -110,7 +110,7 @@ export class TinfoService {
         this.utilService.copyElements(tinfo.config.contact, ret);
       }
     } catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
     return ret;
   }
@@ -198,7 +198,7 @@ export class TinfoService {
         }
       }
     } catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
     return ret;
   }
@@ -224,7 +224,7 @@ export class TinfoService {
         }
       } 
     } catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
     return ret;
   }
@@ -249,7 +249,7 @@ export class TinfoService {
         }
       }
     } catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
     }
 
     return vote;

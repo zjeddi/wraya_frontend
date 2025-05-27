@@ -150,7 +150,7 @@ export class UtilService {
     try {
       ret = xml.getElementsByTagName(node)[0].childNodes[0].nodeValue!;
     } catch(ex) {
-      console.log((ex as Error).message);
+      //console.log((ex as Error).message);
       ret = "";
     }
     return ret;

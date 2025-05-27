@@ -1,6 +1,6 @@
 <div class="ExternalNewsBox">
     <div class="Icon" *ngIf="icon">
-        <img [src]="getLogoUrl()" />
+        <img alt="لوگوی اخبار" [src]="getLogoUrl()" />
     </div>
     <ul>
         <li *ngFor="let item of news; index as i" [class]="'item' + i">

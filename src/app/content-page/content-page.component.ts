@@ -47,7 +47,7 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
         }
         catch (ex)
         {
-            console.log((ex as Error).message);
+            //console.log((ex as Error).message);
         }
         let newsDataStr = this.securityService.decode_b64(jsonData.content);
 
