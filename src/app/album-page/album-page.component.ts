@@ -34,6 +34,7 @@ export class AlbumPageComponent implements OnChanges {
 
   async loadAlbum() {
     this.album.galleryicon = this.constantService.images.imageGalleryIcon;
+    let ftitle = this.sessionService.data.config.imgalt;
 
     if (this.year == '0') {
       this.album.years = [];
@@ -46,6 +47,7 @@ export class AlbumPageComponent implements OnChanges {
         for (let j = 0; j < pdata.years[i].categories.length; j++) {
           let cat = pdata.years[i].categories[j];
           cat.link = "album/" + cat.id;
+          cat.alt = ftitle + " : " + cat.title;
           cat.children = [];
           year.children.push(cat);
         }

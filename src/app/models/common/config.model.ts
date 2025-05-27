@@ -57,6 +57,10 @@ export class Config {
         return (this.schooltype === "H");
     }
 
+    public get imgalt(): string {
+        return "رايامدرسه, " + this.ftitle;
+    }
+
     constructor() {
         this.finance = {
             terminalInfos: {}

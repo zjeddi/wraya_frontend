@@ -1,3 +1,4 @@
+import { SessionService } from './../../services/session.service';
 import { Component, Input, OnChanges } from '@angular/core';
 import { GalleryModule, GalleryItem, ImageItem } from 'ng-gallery';
 import { PicItem } from '../../models/pic-item.model';

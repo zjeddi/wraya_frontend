@@ -5,7 +5,7 @@
                 <div [class.card]="screenMode !== 'xs'"  [class.row]="screenMode === 'xs'">
                     <div [class.LogoDiv]="screenMode !== 'xs'" [class.col-md-auto]="screenMode === 'xs'">
                         <a [routerLink]="item.link" hreflang="fa-ir">
-                            <img [src]="item.img" alt="لوگوی مطلب" />
+                            <img [src]="item.img" [alt]="item.alt" />
                         </a>
                     </div>
                     <div [class.card-body]="screenMode !== 'xs'" [class.col]="screenMode === 'xs'">

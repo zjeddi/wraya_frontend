@@ -2,7 +2,7 @@
     <ul class="gallery">
         <li *ngFor="let image of figures" style="background-color:black">
             <div>
-                <img [src]="image.data.thumb" [attr.imageSrc]="image.data.src" [attr.thumbSrc]="image.data.thumb" />
+                <img [src]="image.data.thumb" [alt]="ftitle" [attr.imageSrc]="image.data.src" [attr.thumbSrc]="image.data.thumb" />
             </div>
         </li>
     </ul>

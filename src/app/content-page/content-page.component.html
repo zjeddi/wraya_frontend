@@ -15,17 +15,17 @@
         <div *ngIf="(content.file)" class="AttachmentBox" @fadeIn>
             <div class="FancyLink">
                 <a target="_blank" [href]="content.file">
-                    <img class="Icon" [src]="content.attachmentIcon" *ngIf="(content.attachmentIcon != '')" />
+                    <img class="Icon" [src]="content.attachmentIcon" *ngIf="(content.attachmentIcon != '')" alt="دريافت فايل ضميمه : {{imgalt}}" />
                     <label>دريافت فايل ضميمه</label>
-                    <img class="Icon" [src]="content.attachmentIcon" *ngIf="(content.attachmentIcon != '')" />
+                    <img class="Icon" [src]="content.attachmentIcon" *ngIf="(content.attachmentIcon != '')" alt="دريافت فايل ضميمه : {{imgalt}}" />
                 </a>
             </div>
         </div>
         <div *ngIf="content.hasImage" class="ImagesBox" @fadeIn>
-            <img [src]="content.img1" *ngIf="(content.img1)" />
-            <img [src]="content.img2" *ngIf="(content.img2)" />
-            <img [src]="content.img3" *ngIf="(content.img3)" />
-            <img [src]="content.img4" *ngIf="(content.img4)" />
+            <img [src]="content.img1" *ngIf="(content.img1)" alt="تصوير ضميمه : {{imgalt}}" />
+            <img [src]="content.img2" *ngIf="(content.img2)" alt="تصوير ضميمه : {{imgalt}}" />
+            <img [src]="content.img3" *ngIf="(content.img3)" alt="تصوير ضميمه : {{imgalt}}" />
+            <img [src]="content.img4" *ngIf="(content.img4)" alt="تصوير ضميمه : {{imgalt}}" />
         </div>
     </div>
 </div>

@@ -3,11 +3,11 @@
         @if (item.web > 0) {
             <div class="GroupBox">
                 <div *ngIf="item.web != 1 && !authService.authenticated" class="DisabledGroup">
-                    <img *ngIf="item.icon" [src]="iconPath(item.icon)" [alt]="item.title" />
+                    <img *ngIf="item.icon" [src]="iconPath(item.icon)" [alt]="item.alt" />
                     <span>{{item.title}}</span>
                 </div>
                 <div *ngIf="item.web == 1 || authService.authenticated" class="Group">
-                    <img [routerLink]="['/group/' + item.id]" *ngIf="item.icon" [src]="iconPath(item.icon)" [alt]="item.title" />
+                    <img [routerLink]="['/group/' + item.id]" *ngIf="item.icon" [src]="iconPath(item.icon)" [alt]="item.alt" />
                     <a [routerLink]="['/group/' + item.id]" hreflang="fa-ir">{{item.title}}</a>
                 </div>
             </div>

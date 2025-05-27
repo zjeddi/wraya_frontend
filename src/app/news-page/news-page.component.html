@@ -3,7 +3,7 @@
         <div [class.card]="screenMode !== 'xs'" [class.row]="screenMode === 'xs'" *ngFor="let item of contents">
             <div [class.LogoDiv]="screenMode !== 'xs'" [class.col-md-auto]="screenMode === 'xs'">
                 <a [routerLink]="item.link" hreflang="fa-ir">
-                    <img [src]="item.thumbnail" alt="لوگوی مطلب" />
+                    <img [src]="item.thumbnail" [alt]="item.alt" />
                 </a>
             </div>
             @if (screenMode !== 'xs') {

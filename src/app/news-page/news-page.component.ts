@@ -39,6 +39,7 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
   }
 
   async ngOnChanges() {
+    let ftitle = this.sessionService.data.config.imgalt;
     let isGroup = false;
     if (this.tid) {
       isGroup = true;
@@ -60,6 +61,7 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
           } else {
             item.link = "/content/" + item.id;
           }
+          item.alt = ftitle + " : " + item.title; 
           item.detaildate = (isGroup) ? "" : this.dateService.detailDate(item.date);
           item.hasattachment = false;
           item.thumbnail = this.utilService.getThumbnail(item.thumbnail, !isGroup);

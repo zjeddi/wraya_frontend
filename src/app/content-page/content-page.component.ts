@@ -23,6 +23,7 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
   @Input() id: string = "";
   @Input() tid: string = "-";
   TCRate: object = { CID: "", CType: "", CRate: 0, beenRated: false };
+  imgalt: string = "";
 
   constructor(private webService: WebService, 
     private sessionService: SessionService,
@@ -161,7 +162,9 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
                 }
             }
         }
-      } else {
+
+        this.imgalt = this.sessionService.data.config.imgalt + " : " + this.content.title;
+    } else {
         this.utilService.modalAlert(response.message, "danger", false);
       }
   }

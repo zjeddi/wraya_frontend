@@ -46,7 +46,6 @@ export class SideItemsComponent implements OnInit {
   ngOnInit() {
     this.sitems = [];
     this.data = this.sessionService.data;
-    //this.arh.push(this.data)
 
     for (let i = 0; i < this.items.length; i++) {
       const item = this.items[i];

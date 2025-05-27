@@ -1,7 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GalleryModule } from 'ng-gallery';
 import { LightboxModule } from 'ng-gallery/lightbox';
+import { SessionService } from '../../services/session.service';
 
 @Component({
     selector: 'app-pictures-box',
@@ -11,4 +12,9 @@ import { LightboxModule } from 'ng-gallery/lightbox';
 })
 export class PicturesBoxComponent {
   @Input() figures: Array<any> = [];
+  ftitle: string = "رايامدرسه";
+
+  constructor(private sessionService: SessionService) {
+    this.ftitle = this.sessionService.data.config.imgalt;
+  }
 }

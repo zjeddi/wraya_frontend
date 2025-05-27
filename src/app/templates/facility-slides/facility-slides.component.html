@@ -7,10 +7,10 @@
                         <div class="picsum-img-wrapper">
                             @if (item.link) {
                                 <a [href]="item.link">
-                                    <img [src]="item.img" [alt]="item.title" />
+                                    <img [src]="item.img" [alt]="item.alt" />
                                 </a>
                             } @else {
-                                <img [src]="item.img" [alt]="item.title" />
+                                <img [src]="item.img" [alt]="item.alt" />
                             }
                         </div>
                         @if (item.title) {
@@ -28,11 +28,11 @@
                 <div>
                     @if (item.link) {
                         <a [href]="item.link">
-                            <img [src]="item.img" alt="{{item.title}}" />
+                            <img [src]="item.img" [alt]="item.alt" />
                         </a>
                     } @else {
                         <div class="picsum-img-wrapper">
-                            <img [src]="item.img" alt="{{item.title}}" />
+                            <img [src]="item.img" [alt]="item.alt" />
                         </div>
                     }
                 </div>

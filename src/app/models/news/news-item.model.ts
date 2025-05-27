@@ -16,4 +16,8 @@ export class NewsItem {
         }
         return "/content/" + this.id;
     }
+
+    public get alt(): string {
+        return "رايامدرسه : " + this.title;
+    }
 }

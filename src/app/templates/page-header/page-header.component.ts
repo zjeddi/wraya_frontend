@@ -13,11 +13,14 @@ export class PageHeaderComponent implements AfterViewInit {
   @Input() headerText!: string;
   @Input() group!: boolean;
   headerTextLogo!: string;
+  ftitle: string = "رايامدرسه";
 
   constructor(private constantService: ConstantService,
     private sessionService: SessionService) {}
 
   ngAfterViewInit() {
+    this.ftitle = this.sessionService.data.config.ftitle + ", رايامدرسه";
+
     if (this.headerText) {
       let imgSrc = this.constantService.urls.textToLogoUri + "?Lang=F";
       const theme = this.group ? this.sessionService.groupData.theme : this.sessionService.data.config.theme;

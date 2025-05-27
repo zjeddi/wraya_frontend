@@ -1,3 +1,4 @@
+import { SessionService } from './../../services/session.service';
 import { Component, Input } from '@angular/core';
 import { ToolIconComponent } from "../tool-icon/tool-icon.component";
 import { ToolIcon } from '../../models/tool-icon.model';
@@ -14,25 +15,29 @@ export class ComponentLinkComponent {
   @Input() className: string = "";
   @Input() type: string = "";
   title!: string;
-  constructor(private constantService: ConstantService) { }
+
+  constructor(private constantService: ConstantService,
+    private sessionService: SessionService) { }
 
   getIcon(): ToolIcon {
+    let ftitle = this.sessionService.data.config.imgalt;
+
     if (this.type === "Album") {
       this.title = "آلبوم عکس";
-      return {class: "AlbumLinkIcon", title: "برای مشاهده آلبوم عکسها کليک کنيد", url: "album.svg"} 
+      return {class: "AlbumLinkIcon", title: ftitle + ", برای مشاهده آلبوم عکسها کليک کنيد", url: "album.svg"} 
     } else if (this.type === "Reg") { 
-      return {class: "RegLinkIcon", title: "برای پيش ثبت نام کليک کنيد", url: "reg.svg"} 
+      return {class: "RegLinkIcon", title: ftitle + ", برای پيش ثبت نام کليک کنيد", url: "reg.svg"} 
     } else if (this.type === "Japp") { 
       this.title = "دعوت به همکاری";
-      return {class: "JAppLinkIcon", title: "برای پر کردن فرم دعوت به همکاری کليک کنيد", url: "japp.svg"} 
+      return {class: "JAppLinkIcon", title: ftitle + ", برای پر کردن فرم دعوت به همکاری کليک کنيد", url: "japp.svg"} 
     } else if (this.type === "Contact") { 
       this.title = "صفحه تماس";
-      return {class: "ContactLinkIcon", title: "برای تماس با ما کليک کنيد", url: "contact.svg"} 
+      return {class: "ContactLinkIcon", title: ftitle + ", برای تماس با ما کليک کنيد", url: "contact.svg"} 
     } else if (this.type === "Success") { 
       this.title = "دستاوردها";
-      return {class: "SuccessLinkIcon", title: "برای مشاهده دستاوردها کليک کنيد", url: "achievement.svg"} 
+      return {class: "SuccessLinkIcon", title: ftitle + ", برای مشاهده دستاوردها کليک کنيد", url: "achievement.svg"} 
     } else if (this.type === "FalHafez") { 
-      return {class: "FalHafez", title: "فال حافظ", url: "falhafez.png"} 
+      return {class: "FalHafez", title: ftitle + ", فال حافظ", url: "falhafez.png"} 
     }
     
     return new ToolIcon();

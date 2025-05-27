@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { SlideItem } from '../../models/bootstrap/slide-item.model';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { SessionService } from '../../services/session.service';
 
 @Component({
     selector: 'app-facility-slides',
@@ -9,7 +10,20 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     templateUrl: './facility-slides.component.html',
     styleUrl: './facility-slides.component.less'
 })
-export class FacilitySlidesComponent {
+export class FacilitySlidesComponent implements OnChanges{
   @Input() info: Array<SlideItem> = [];
   @Input() multislide: number = 0;
+
+  constructor(private sessionService: SessionService) { }
+
+  ngOnChanges() {
+    let ftitle = this.sessionService.data.config.imgalt;
+    for (let i = 0; i < this.info.length; i++) {
+      if (this.info[i].title) {
+        this.info[i].alt = ftitle + " --- " + this.info[i].title; 
+      } else {
+        this.info[i].alt = ftitle; 
+      }
+    }
+  }
 }
