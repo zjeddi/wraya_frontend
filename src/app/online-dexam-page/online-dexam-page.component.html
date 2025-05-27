@@ -16,7 +16,7 @@
                     در مدت پاسخگويی هرگز از کليد <span dir="ltr" lang="en">F5</span> يا refresh که صفحه را دوباره بارگذاری می کنند استفاده نکنيد.
                 </div>
             </div>
-            <button (click)="startExam()" class="StartBtn btn btn-lg btn-primary float-end"> شروع </button>
+            <button aria-label="شروع آزمون" (click)="startExam()" class="StartBtn btn btn-lg btn-primary float-end"> شروع </button>
         </div>
     } @else {
         <div>
@@ -24,15 +24,15 @@
                 <div class="WarningPanel card-body">
                     <div *ngIf="warningType === 'waiting'" class="Loading">&nbsp;</div>
                     <div class="WarningText text-{{warningType}}">{{warning}}</div>
-                    <button [hidden]="warningType !== 'warning'" class="WarningBtn btn btn-{{warningType}}" (click)="closeWarningBox()">تاييد</button>
+                    <button aria-label="ارسال آزمون" [hidden]="warningType !== 'warning'" class="WarningBtn btn btn-{{warningType}}" (click)="closeWarningBox()">تاييد</button>
                 </div>
             </div>
             <div [hidden]="!confirmBox || warningBox">
                 <div class="ConfirmPanel card-body">
                     <div class="ConfirmText text-info">آيا ميخواهيد پاسخها را ارسال کنيد؟</div>
                     <div>
-                        <button class="ConfirmOkBtn btn btn-lg btn-success" (click)="submitAnswers()">بله</button>
-                        <button class="ConfirmCancelBtn btn btn-lg btn-warning" (click)="closeConfirmBox()">خير</button>
+                        <button aria-label="ارسال آزمون" class="ConfirmOkBtn btn btn-lg btn-success" (click)="submitAnswers()">بله</button>
+                        <button aria-label="عدم ارسال آزمون" class="ConfirmCancelBtn btn btn-lg btn-warning" (click)="closeConfirmBox()">خير</button>
                     </div>
                 </div>
             </div>
@@ -55,8 +55,8 @@
                                     <label> مدت پاسخ : {{answerTime}}</label>
                                 </div>
                                 <div class="card-body" *ngIf="exam.sanswers ||  exam.answerFile">
-                                    <button *ngIf="exam.sanswers && exam.feedback === 2" class="ShowAnswersBtn btn btn-info" (click)="showAnswers('user')">پاسخهای شما</button>
-                                    <button *ngIf="exam.sanswers" class="ShowQuestionsBtn btn btn-primary" (click)="showQuestions()">سوالها</button>
+                                    <button aria-label="نمايش پاسخها" *ngIf="exam.sanswers && exam.feedback === 2" class="ShowAnswersBtn btn btn-info" (click)="showAnswers('user')">پاسخهای شما</button>
+                                    <button aria-label="نمايش سوالها" *ngIf="exam.sanswers" class="ShowQuestionsBtn btn btn-primary" (click)="showQuestions()">سوالها</button>
                                     <a *ngIf="exam.answerFile" class="ShowTrueAnswersBtn btn btn-success" role="button" [href]="exam.answerFile" target="_blank">پاسخنـامه</a>
                                 </div>
                             </div>
@@ -70,62 +70,62 @@
                                 </div>
                                 <div class="card-body">
                                     <div class="form-group form-inline">
-                                        <button class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(1)">تصوير يک پاسخ</button>
-                                        <button class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('1')" *ngIf="img1AfterCompression">حذف تصوير</button>
+                                        <button aria-label="انتخاب تصوير پاسخ" class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(1)">تصوير يک پاسخ</button>
+                                        <button aria-label="حذف تصوير پاسخ" class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('1')" *ngIf="img1AfterCompression">حذف تصوير</button>
                                         <div class="AnswerImageContaier" *ngIf="img1AfterCompression">
                                             <img [src]="img1AfterCompression" id="uploadedimage1" />
                                         </div>
                                     </div>
                                     <div class="form-group form-inline">
-                                        <button class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(2)">تصوير دو پاسخ</button>
-                                        <button class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('2')" *ngIf="img2AfterCompression">حذف تصوير</button>
+                                        <button aria-label="انتخاب تصوير پاسخ" class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(2)">تصوير دو پاسخ</button>
+                                        <button aria-label="حذف تصوير پاسخ" class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('2')" *ngIf="img2AfterCompression">حذف تصوير</button>
                                         <div class="AnswerImageContaier" *ngIf="img2AfterCompression">
                                             <img [src]="img2AfterCompression" id="uploadedimage2" />
                                         </div>
                                     </div>
                                     <div class="form-group form-inline">
-                                        <button class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(3)">تصوير سه پاسخ</button>
-                                        <button class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('3')" *ngIf="img3AfterCompression">حذف تصوير</button>
+                                        <button aria-label="انتخاب تصوير پاسخ" class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(3)">تصوير سه پاسخ</button>
+                                        <button aria-label="حذف تصوير پاسخ" class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('3')" *ngIf="img3AfterCompression">حذف تصوير</button>
                                         <div class="AnswerImageContaier" *ngIf="img3AfterCompression">
                                             <img [src]="img3AfterCompression" id="uploadedimage3" />
                                         </div>
                                     </div>
                                     <div class="form-group form-inline">
-                                        <button class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(4)">تصوير چهار پاسخ</button>
-                                        <button class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('4')" *ngIf="img4AfterCompression">حذف تصوير</button>
+                                        <button aria-label="انتخاب تصوير پاسخ" class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(4)">تصوير چهار پاسخ</button>
+                                        <button aria-label="حذف تصوير پاسخ" class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('4')" *ngIf="img4AfterCompression">حذف تصوير</button>
                                         <div class="AnswerImageContaier" *ngIf="img4AfterCompression">
                                             <img [src]="img4AfterCompression" id="uploadedimage4" />
                                         </div>
                                     </div>
                                     <div class="form-group form-inline">
-                                        <button class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(5)">تصوير پنج پاسخ</button>
-                                        <button class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('5')" *ngIf="img5AfterCompression">حذف تصوير</button>
+                                        <button aria-label="انتخاب تصوير پاسخ" class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(5)">تصوير پنج پاسخ</button>
+                                        <button aria-label="حذف تصوير پاسخ" class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('5')" *ngIf="img5AfterCompression">حذف تصوير</button>
                                         <div class="AnswerImageContaier" *ngIf="img5AfterCompression">
                                             <img [src]="img5AfterCompression" id="uploadedimage5" />
                                         </div>
                                     </div>
                                     <div class="form-group form-inline">
-                                        <button class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(6)">تصوير شش پاسخ</button>
-                                        <button class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('6')" *ngIf="img6AfterCompression">حذف تصوير</button>
+                                        <button aria-label="انتخاب تصوير پاسخ" class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(6)">تصوير شش پاسخ</button>
+                                        <button aria-label="حذف تصوير پاسخ" class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('6')" *ngIf="img6AfterCompression">حذف تصوير</button>
                                         <div class="AnswerImageContaier" *ngIf="img6AfterCompression">
                                             <img [src]="img6AfterCompression" id="uploadedimage6" />
                                         </div>
                                     </div>
                                     <div class="form-group form-inline">
-                                        <button class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(7)">تصوير هفت پاسخ</button>
-                                        <button class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('7')" *ngIf="img7AfterCompression">حذف تصوير</button>
+                                        <button aria-label="انتخاب تصوير پاسخ" class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(7)">تصوير هفت پاسخ</button>
+                                        <button aria-label="حذف تصوير پاسخ" class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('7')" *ngIf="img7AfterCompression">حذف تصوير</button>
                                         <div class="AnswerImageContaier" *ngIf="img7AfterCompression">
                                             <img [src]="img7AfterCompression" id="uploadedimage7" />
                                         </div>
                                     </div>
                                     <div class="form-group form-inline">
-                                        <button class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(8)">تصوير هشت پاسخ</button>
-                                        <button class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('8')" *ngIf="img8AfterCompression">حذف تصوير</button>
+                                        <button aria-label="انتخاب تصوير پاسخ" class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(8)">تصوير هشت پاسخ</button>
+                                        <button aria-label="حذف تصوير پاسخ" class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('8')" *ngIf="img8AfterCompression">حذف تصوير</button>
                                         <div class="AnswerImageContaier" *ngIf="img8AfterCompression">
                                             <img [src]="img8AfterCompression" id="uploadedimage8" />
                                         </div>
                                     </div>
-                                    <button class="SubmitAnswerBtn btn btn-primary btn-lg float-end" *ngIf="(exam.status === 'Active')" [disabled]="disableSubmit" (click)="openConfirmBox()">ارسال تصوير پاسخها</button>
+                                    <button aria-label="ارسال تصوير پاسخها" class="SubmitAnswerBtn btn btn-primary btn-lg float-end" *ngIf="(exam.status === 'Active')" [disabled]="disableSubmit" (click)="openConfirmBox()">ارسال تصوير پاسخها</button>
                                 </div>
                             </div>
                         </div>

@@ -26,7 +26,7 @@
                     در مدت پاسخگويی هرگز از کليد F5 يا refresh که صفحه را دوباره بارگذاری می کنند استفاده نکنيد.
                 </div>
             </div>
-            <button (click)="startExam()" class="StartBtn btn btn-lg btn-primary float-end"> شروع </button>
+            <button aria-label="شروع آزمون" (click)="startExam()" class="StartBtn btn btn-lg btn-primary float-end"> شروع </button>
         </div>
     } @else {
         <div>
@@ -34,15 +34,15 @@
                 <div class="WarningPanel card-body">
                     <div *ngIf="warningType === 'waiting'" class="Loading">&nbsp;</div>
                     <div class="WarningText text-{{warningType}}">{{warning}}</div>
-                    <button [hidden]="warningType !== 'warning' && warningType !== 'success'" class="WarningBtn btn btn-{{warningType}}" (click)="closeWarningBox()">تاييد</button>
+                    <button aria-label="ارسال پاسخها" [hidden]="warningType !== 'warning' && warningType !== 'success'" class="WarningBtn btn btn-{{warningType}}" (click)="closeWarningBox()">تاييد</button>
                 </div>
             </div>
             <div [hidden]="!confirmBox || warningBox" class="card">
                 <div class="ConfirmPanel card-body">
                     <div class="ConfirmText text-info">آيا ميخواهيد پاسخها را ارسال کنيد؟</div>
                     <div>
-                        <button class="ConfirmOkBtn btn btn-lg btn-success" (click)="submitAnswers()">بله</button>
-                        <button class="ConfirmCancelBtn btn-lg btn btn-warning" (click)="closeConfirmBox()">خير</button>
+                        <button aria-label="ارسال پاسخها" class="ConfirmOkBtn btn btn-lg btn-success" (click)="submitAnswers()">بله</button>
+                        <button aria-label="عدم ارسال پاسخها" class="ConfirmCancelBtn btn-lg btn btn-warning" (click)="closeConfirmBox()">خير</button>
                     </div>
                 </div>
             </div>
@@ -81,7 +81,7 @@
                                     </td>
                                 </tr>
                             </table>
-                            <button class="SubmitAnswerBtn btn btn-primary float-end" *ngIf="(exam.status === 'Active')" [disabled]="disableSubmit" (click)="openConfirmBox()">ارسال پاسخها</button>
+                            <button aria-label="ارسال پاسخها" class="SubmitAnswerBtn btn btn-primary float-end" *ngIf="(exam.status === 'Active')" [disabled]="disableSubmit" (click)="openConfirmBox()">ارسال پاسخها</button>
                         </div>
                         <div id="questionDiv" *ngIf="showQuestionPanel">
                             <div class="ExamTitle">{{exam.title}}</div>
@@ -97,7 +97,7 @@
                                 </div>
                             </div>
                             <div *ngIf="(exam.status !== 'Active')">
-                                <button class="ShowQuestionsBtn btn btn-primary" (click)="showQuestions()">دريافت سوالها</button>
+                                <button aria-label="نمايش پاسخها" class="ShowQuestionsBtn btn btn-primary" (click)="showQuestions()">دريافت سوالها</button>
                                 <a *ngIf="exam.answerFile" class="ShowTrueAnswersBtn btn btn-success" role="button" [href]="exam.answerFile" target="_blank">پاسخنـامه</a>
                             </div>
                             <div class="QuestionContainer" *ngIf="showQuestionsPanel">

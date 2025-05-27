@@ -1,7 +1,7 @@
 <div class="ApplicationContent">
     <div class="ApplicationContentControl" @slideInUp>
-        <button *ngIf="link" class="btn btn-lg btn-primary" (click)="regFormPage()"> فرم پيش ثبت نام </button>
-        <button *ngIf="ensueType" class="btn btn-lg btn-primary" (click)="regEnsue()"> پيگيری با کد رهگيری </button>
+        <button aria-label="فرم پيش ثبت نام" *ngIf="link" class="btn btn-lg btn-primary" (click)="regFormPage()"> فرم پيش ثبت نام </button>
+        <button aria-label="پيگيری وضعيت پيش ثبت نام" *ngIf="ensueType" class="btn btn-lg btn-primary" (click)="regEnsue()"> پيگيری با کد رهگيری </button>
     </div>
     <div *ngIf="ensueType" class="groupsRowSeperator"></div>
     <app-htm-box [context]="context" @fadeIn></app-htm-box>

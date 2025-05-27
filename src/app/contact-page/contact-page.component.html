@@ -7,7 +7,7 @@
             <textarea class="form-control" placeholder="پيام" required name="umessage" [(ngModel)]="umessage" rows="5" maxlength="200"></textarea>
         </div>
         <div [class.d-grid]="(screenMode === 'xs')" [class.gap-2]="(screenMode === 'xs')" @slideInLeft>
-            <button class="btn btn-primary" type="submit" id="sendBtn">      ارسال      </button>
+            <button aria-label="ارسال پيام" class="btn btn-primary" type="submit" id="sendBtn">      ارسال      </button>
         </div>
     </form>
 </div>

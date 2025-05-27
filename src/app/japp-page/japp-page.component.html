@@ -1,7 +1,7 @@
 <div class="ApplicationContent">
     <div class="ApplicationContentControl" @slideInUp>
-        <button *ngIf="link" class="btn btn-lg btn-primary" (click)="jappFormPage()"> فرم دعوت به همکاری </button>
-        <button *ngIf="ensueType" class="btn btn-lg btn-primary" (click)="jappEnsue()"> پيگيری با کد رهگيری </button>
+        <button aria-label="فرم دعوت به همکاری" *ngIf="link" class="btn btn-lg btn-primary" (click)="jappFormPage()"> فرم دعوت به همکاری </button>
+        <button aria-label="پيگيری وضعيت دعوت به همکاری" *ngIf="ensueType" class="btn btn-lg btn-primary" (click)="jappEnsue()"> پيگيری با کد رهگيری </button>
     </div>
     <div *ngIf="ensueType" class="groupsRowSeperator"></div>
     <app-htm-box [context]="context" @fadeIn></app-htm-box>

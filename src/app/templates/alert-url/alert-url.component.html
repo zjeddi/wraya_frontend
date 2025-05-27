@@ -2,7 +2,7 @@
     @if (title) {
         <span>{{title}}</span>
     }
-    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('close')"></button>
+    <button aria-label="بستن" type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('close')"></button>
 </div>
 <div class="modal-body" style="min-height: 400px; padding: 0; margin: 0">
     <iframe frameborder="0" [src]="url" style="width:100%; min-height:380px"></iframe>

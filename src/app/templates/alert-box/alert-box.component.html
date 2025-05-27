@@ -15,11 +15,11 @@
 </div>
 @if (confirm) {
     <div class='modal-footer'>
-        <button type='button' class='btn btn-danger' (click)="activeModal.close('Ok click')">تاييد</button>
-        <button type='button' class='btn btn-{{type}}' (click)="activeModal.close('Cross click')">انصراف</button>
+        <button aria-label="تاييد" type='button' class='btn btn-danger' (click)="activeModal.close('Ok click')">تاييد</button>
+        <button aria-label="انصراف" type='button' class='btn btn-{{type}}' (click)="activeModal.close('Cross click')">انصراف</button>
     </div>
 } @else {
     <div class='modal-footer'>
-        <button type='button' class='btn btn-{{type}}' (click)="activeModal.close('Cross click')">تاييد</button>
+        <button aria-label="تاييد" type='button' class='btn btn-{{type}}' (click)="activeModal.close('Cross click')">تاييد</button>
     </div>
 }

@@ -10,7 +10,7 @@
                         اعتبار: {{credit | number}} ريال
                         <br />
                         @if (activeMealPayment) {
-                            <button (click)="paymentLink('meal')" class="btn btn-success PaymentLink">افزايش اعتبار</button>
+                            <button aria-label="افزايش اعتبار" (click)="paymentLink('meal')" class="btn btn-success PaymentLink">افزايش اعتبار</button>
                         }
                     </ng-template>
                 </div>
@@ -88,7 +88,7 @@
         </table>
         <hr />
         <div>
-            <button class="btn btn-primary btn-lg" (click)="submitChanges()" [disabled]="control.submitted" style="width: 200px">ارسال تغييرات</button>
+            <button aria-label="ارسال تغييرات رزرو غذا" class="btn btn-primary btn-lg" (click)="submitChanges()" [disabled]="control.submitted" style="width: 200px">ارسال تغييرات</button>
         </div>
     </form>
 </div>

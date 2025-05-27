@@ -2,7 +2,7 @@
     @if (title) {
         <span>{{title}}</span>
     }
-    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('close')"></button>
+    <button aria-label="بستن" type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('close')"></button>
 </div>
 <div class="modal-body">
     <app-htm-box style="margin:10px" [context]="htm"></app-htm-box>

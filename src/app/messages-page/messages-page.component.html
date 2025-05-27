@@ -5,7 +5,7 @@
                 <div clas="card-header" style="padding: 5px 8px 0 8px">
                     <label style="width: 150px"> از طرف : {{msg.sender}}</label>
                     <label> {{msg.date}}</label>
-                    <button type="button" class="btn btn-danger btn-sm float-end" *ngIf="msg.deletable" (click)="deleteMessage(msg.id, i)">حذف پيام</button>
+                    <button aria-label="پاک کردن پيام" type="button" class="btn btn-danger btn-sm float-end" *ngIf="msg.deletable" (click)="deleteMessage(msg.id, i)">حذف پيام</button>
                 </div>
                 <div class="card-body">
                     <app-htm-box [class]="msg.class" [context]="msg.content"></app-htm-box>

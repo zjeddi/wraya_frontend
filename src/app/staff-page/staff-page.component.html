@@ -16,7 +16,7 @@
                 </h4>
             </div>
             @if (!memberLink) {
-                <button *ngIf="member.comment" (click)="memberComments(member)" class="card-link">اطلاعات بيشتر</button>
+                <button aria-label="اطلاعات بيشتر کادر مجموعه" *ngIf="member.comment" (click)="memberComments(member)" class="card-link">اطلاعات بيشتر</button>
             }
         </div>
     }

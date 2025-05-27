@@ -8,7 +8,7 @@
         <form #paymentForm="ngForm">
             <label style="margin-left: 15px">مقدار پرداخت (ريال)</label>
             <input type="text" [(ngModel)]="amount" maxlength="10" (change)="amountChange()" />
-            <button type="button" class="btn btn-primary PayBtn" (click)="payOnline()"> پرداخت </button>
+            <button aria-label="پرداخت" type="button" class="btn btn-primary PayBtn" (click)="payOnline()"> پرداخت </button>
         </form>
     </div>
 </div>

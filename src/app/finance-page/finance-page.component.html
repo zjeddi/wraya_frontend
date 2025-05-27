@@ -1,12 +1,12 @@
 <div class="card text-danger TuitionPaymentDiv">
     مقدار بدهی شهريه: {{debt.tuition | number}} ريال
     <br />
-    <button *ngIf="debt.tuition > 0" [disabled]="!activeTuitionPayment" (click)="paymentLink('tuition', debt.tuition)" class="btn btn-success">پرداخت شهريه</button>
+    <button aria-label="پرداخت شهريه" *ngIf="debt.tuition > 0" [disabled]="!activeTuitionPayment" (click)="paymentLink('tuition', debt.tuition)" class="btn btn-success">پرداخت شهريه</button>
 </div>
 <div class="card text-danger TransportPaymentDiv">
     مقدار بدهی سرويس: {{debt.transport | number}} ريال
     <br />
-    <button *ngIf="debt.transport > 0" [disabled]="!activeTransportPayment" (click)="paymentLink('transport', debt.transport)" class="btn btn-primary">پرداخت حق سرويس</button>
+    <button aria-label="پرداخت حق سرويس" *ngIf="debt.transport > 0" [disabled]="!activeTransportPayment" (click)="paymentLink('transport', debt.transport)" class="btn btn-primary">پرداخت حق سرويس</button>
 </div>
 <hr />
 <div ngbAccordion [closeOthers]="true">

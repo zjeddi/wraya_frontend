@@ -1,12 +1,12 @@
 <div class="modal-header bg-{{msgType}}" [hidden]="entered">
     <h5 *ngIf="message">{{message}}</h5>
-    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('close')"></button>
+    <button aria-label="بستن" type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('close')"></button>
 </div>
 <div class="modal-body">
     @if (entered) {
         <div class="card">
             <div class="card-header" *ngIf="showPrint">
-                <button class="btn btn-primary float-end" *ngIf="showPrint" (click)="printCart()">چاپ کارت آزمون</button>
+                <button aria-label="چاپ کارت آزمون" class="btn btn-primary float-end" *ngIf="showPrint" (click)="printCart()">چاپ کارت آزمون</button>
             </div>
             <div class="card-body">
                 <table class="table">
@@ -46,7 +46,7 @@
                     <input type="text" appAllowInput [allowNumber]="true" [allowLetter]="true" maxlength="20"  class="form-control eobj" required name="ecode" [(ngModel)]="ecode" autocomplete="off" />
                 </div>
                 <br />
-                <button class="btn btn-primary" type="submit" (disabled)="errortries > 4">  ارسال  </button>
+                <button aria-label="ارسال" class="btn btn-primary" type="submit" (disabled)="errortries > 4">  ارسال  </button>
             </form>
         </div>
     }
