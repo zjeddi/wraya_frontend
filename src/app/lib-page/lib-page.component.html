@@ -22,7 +22,7 @@
                     <h5>
                         <bi *ngIf="type === 'book'" name="book-half"></bi>
                         <bi *ngIf="type === 'cd'" name="disc-fill"></bi>
-                        <a [class.btn]="(screenMode === 'xs')" [class.btn-primary]="(screenMode === 'xs')" [routerLink]="link(group.etitle)">{{group.ftitle}}</a>
+                        <a aria-label="مشاهده موضوعات" [class.btn]="(screenMode === 'xs')" [class.btn-primary]="(screenMode === 'xs')" [routerLink]="link(group.etitle)">{{group.ftitle}}</a>
                     </h5>
                 }
             </div>
@@ -34,7 +34,7 @@
                                 <div class="front">
                                     @if (book.pdf) {
                                         <h5 class="card-title FancyLink">
-                                            <a class="BookPdf" [href]="book.pdf" *ngIf="book.pdf" target="_blank">{{book.title}}</a>
+                                            <a aria-label="دريافت فايل کتاب" class="BookPdf" [href]="book.pdf" *ngIf="book.pdf" target="_blank">{{book.title}}</a>
                                         </h5>
                                     } @else {
                                         <h5 class="card-title">

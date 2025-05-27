@@ -1,8 +1,8 @@
 <div class="Ayeh">
     <div class="Sooreh FancyLink">
-        <a [href]="getTadaborLink()" target="_blank" hreflang="fa-ir">سوره مبارکه {{ayeh.sooreh}}، آيه {{ayeh.ayeh}}</a>
+        <a aria-label="مشاهده کامل اطلاعات آيه روز" [href]="getTadaborLink()" target="_blank" hreflang="fa-ir">سوره مبارکه {{ayeh.sooreh}}، آيه {{ayeh.ayeh}}</a>
     </div>
-    <a class="Arabi" [href]="getTadaborLink()" target="_blank" hreflang="fa-ir">
+    <a aria-label="مشاهده کامل اطلاعات آيه روز" class="Arabi" [href]="getTadaborLink()" target="_blank" hreflang="fa-ir">
         <app-htm-box style="margin-top: 8px" [context]="ayeh.arabi"></app-htm-box>
     </a>
     <app-htm-box class="Farsi" [context]="ayeh.farsi"></app-htm-box>

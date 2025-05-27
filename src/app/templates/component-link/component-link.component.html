@@ -1,10 +1,10 @@
 <div [class]="className">
     @if (type === "FalHafez") {
-        <a [href]="getLink()" target="_blank" hreflang='fa-ir'>
+        <a aria-label="مشاهده کامل فال حافظ" [href]="getLink()" target="_blank" hreflang='fa-ir'>
             <app-tool-icon [ticon]="getIcon()"></app-tool-icon>
         </a>
     } @else {
-        <a [routerLink]="getLink()"  hreflang='fa-ir'>
+        <a aria-label="هدايت به صفحه" [routerLink]="getLink()"  hreflang='fa-ir'>
             <app-tool-icon [ticon]="getIcon()"></app-tool-icon>
             @if (className === "ImageLink") {
                 @if (title) {

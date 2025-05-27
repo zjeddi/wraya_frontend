@@ -4,13 +4,13 @@
             @if ($index < count) {
                 <div [class.card]="screenMode !== 'xs'"  [class.row]="screenMode === 'xs'">
                     <div [class.LogoDiv]="screenMode !== 'xs'" [class.col-md-auto]="screenMode === 'xs'">
-                        <a [routerLink]="item.link" hreflang="fa-ir">
+                        <a aria-label="مشاهده مطلب" [routerLink]="item.link" hreflang="fa-ir">
                             <img [src]="item.img" [alt]="item.alt" />
                         </a>
                     </div>
                     <div [class.card-body]="screenMode !== 'xs'" [class.col]="screenMode === 'xs'">
                         <h4 class="card-title">
-                            <a [routerLink]="item.link" hreflang="fa-ir">{{item.title}}</a>
+                            <a aria-label="مشاهده مطلب" [routerLink]="item.link" hreflang="fa-ir">{{item.title}}</a>
                         </h4>
                         <div class="card-text">{{item.abstract}}</div>
                     </div>
@@ -19,7 +19,7 @@
         }
         <br/>
         <div class="FancyLink AllNewsLink" *ngIf="(news.length >= pageSize)">
-            <a [routerLink]="getNewsLink()" hreflang="fa-ir">مشاهده تمام اخبار برگزيده</a>
+            <a aria-label="مشاهده تمام اخبار برگزيده" [routerLink]="getNewsLink()" hreflang="fa-ir">مشاهده تمام اخبار برگزيده</a>
         </div>
     </div>
 }

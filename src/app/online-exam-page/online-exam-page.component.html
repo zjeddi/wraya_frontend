@@ -98,7 +98,7 @@
                             </div>
                             <div *ngIf="(exam.status !== 'Active')">
                                 <button aria-label="نمايش پاسخها" class="ShowQuestionsBtn btn btn-primary" (click)="showQuestions()">دريافت سوالها</button>
-                                <a *ngIf="exam.answerFile" class="ShowTrueAnswersBtn btn btn-success" role="button" [href]="exam.answerFile" target="_blank">پاسخنـامه</a>
+                                <a aria-label="مشاهده پاسخنامه" *ngIf="exam.answerFile" class="ShowTrueAnswersBtn btn btn-success" role="button" [href]="exam.answerFile" target="_blank">پاسخنـامه</a>
                             </div>
                             <div class="QuestionContainer" *ngIf="showQuestionsPanel">
                                 <div class="AudioQuestionContainer" *ngIf="(exam.questionFileType === 'mp3')">

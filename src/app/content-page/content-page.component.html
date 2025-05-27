@@ -14,7 +14,7 @@
         <app-htm-box [context]="content.context" @fadeIn></app-htm-box>
         <div *ngIf="(content.file)" class="AttachmentBox" @fadeIn>
             <div class="FancyLink">
-                <a target="_blank" [href]="content.file">
+                <a aria-label="دريافت فايل ضميمه مطلب" target="_blank" [href]="content.file">
                     <img class="Icon" [src]="content.attachmentIcon" *ngIf="(content.attachmentIcon != '')" alt="دريافت فايل ضميمه : {{imgalt}}" />
                     <label>دريافت فايل ضميمه</label>
                     <img class="Icon" [src]="content.attachmentIcon" *ngIf="(content.attachmentIcon != '')" alt="دريافت فايل ضميمه : {{imgalt}}" />

@@ -1,6 +1,6 @@
 @if (socialLinks.enamad) {
     <div class="Enamad" *ngIf="socialLinks.enamad.id">
-        <a referrerpolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id={{socialLinks.enamad.id}}&Code={{socialLinks.enamad.code}}">
+        <a aria-label="اينماد" referrerpolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id={{socialLinks.enamad.id}}&Code={{socialLinks.enamad.code}}">
             <span [class]="getSocialIcon()">
                 <img referrerpolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id={{socialLinks.enamad.id}}&Code={{socialLinks.enamad.code}}" alt="">
             </span>
@@ -9,83 +9,83 @@
 }
 @if (socialLinks.soroush) {
     <div class="Soroush">
-        <a title="کانال سروش" [href]="soroushLink()" target="_blank">
+        <a aria-label="کانال سروش" title="کانال سروش" [href]="soroushLink()" target="_blank">
             <span [class]="getSocialIcon()"></span>
         </a>
     </div>
 }
 @if (socialLinks.eitaa) {
     <div class="Eitaa">
-        <a title="کانال ايتا" [href]="eitaaLink()" target="_blank">
+        <a aria-label="کانال ايتا" title="کانال ايتا" [href]="eitaaLink()" target="_blank">
             <span [class]="getSocialIcon()"></span>
         </a>
     </div>
 }
 @if (socialLinks.baleh) {
     <div class="Baleh">
-        <a title="کانال بله" [href]="balehLink()" target="_blank">
+        <a aria-label="کانال بله" title="کانال بله" [href]="balehLink()" target="_blank">
             <span [class]="getSocialIcon()"></span>
         </a>
     </div>
 }
 @if (socialLinks.gap) {
     <div class="Gap">
-        <a title="کانال گپ" [href]="gapLink()" target="_blank">
+        <a aria-label="کانال گپ" title="کانال گپ" [href]="gapLink()" target="_blank">
             <span [class]="getSocialIcon()"></span>
         </a>
     </div>
 }
 @if (socialLinks.igap) {
     <div class="Igap">
-        <a title="کانال آی گپ" [href]="igapLink()" target="_blank">
+        <a aria-label="کانال آی گپ" title="کانال آی گپ" [href]="igapLink()" target="_blank">
             <span [class]="getSocialIcon()"></span>
         </a>
     </div>
 }
 @if (socialLinks.rubika) {
     <div class="Rubika">
-        <a title="کانال روبيکا" [href]="rubikaLink()" target="_blank">
+        <a aria-label="کانال روبيکا" title="کانال روبيکا" [href]="rubikaLink()" target="_blank">
             <span [class]="getSocialIcon()"></span>
         </a>
     </div>
 }
 @if (socialLinks.aparat) {
     <div class="Aparat">
-        <a title="کانال آپارات" [href]="aparatLink()" target="_blank">
+        <a aria-label="کانال آپارات" title="کانال آپارات" [href]="aparatLink()" target="_blank">
             <span [class]="getSocialIcon()"></span>
         </a>
     </div>
 }
 @if (socialLinks.telegram) {
     <div class="Telegram">
-        <a title="کانال تلگرام" [href]="telegramLink()" target="_blank">
+        <a aria-label="کانال تلگرام" title="کانال تلگرام" [href]="telegramLink()" target="_blank">
             <span [class]="getSocialIcon()"></span>
         </a>
     </div>
 }
 @if (socialLinks.instagram && showInstagram) {
     <div class="Instagram" >
-        <a title="کانال اينستاگرام" [href]="instagramLink()" target="_blank">
+        <a aria-label="کانال اينستاگرام" title="کانال اينستاگرام" [href]="instagramLink()" target="_blank">
             <span [class]="getSocialIcon()"></span>
         </a>
     </div>
 }
 @if (socialLinks.shad) {
     <div class="Shad">
-        <a title="کانال شاد" [href]="shadLink()" target="_blank">
+        <a aria-label="کانال شاد" title="کانال شاد" [href]="shadLink()" target="_blank">
             <span [class]="getSocialIcon()"></span>
         </a>
     </div>
 }
 <div class="Phone">
-    <a title="تلفن" [href]="phoneLink()">
+    <a aria-label="تلفن تماس" title="تلفن" [href]="phoneLink()">
         <span [class]="getSocialIcon()"></span>
     </a>
 </div>
 @if (address) {
     <div class="Zip" [ngbTooltip]="address">
         @if (geo) {
-            <a target="_blank" [href]="mapLink()">
+            <a aria-label="مسيريابی" target="_blank" [href]="mapLink()">
                 <span [class]="getSocialIcon()"></span>
             </a>
         } @else {

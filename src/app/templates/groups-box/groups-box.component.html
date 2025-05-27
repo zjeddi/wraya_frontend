@@ -8,7 +8,7 @@
                 </div>
                 <div *ngIf="item.web == 1 || authService.authenticated" class="Group">
                     <img [routerLink]="['/group/' + item.id]" *ngIf="item.icon" [src]="iconPath(item.icon)" [alt]="item.alt" />
-                    <a [routerLink]="['/group/' + item.id]" hreflang="fa-ir">{{item.title}}</a>
+                    <a aria-label="صفحه گروه" [routerLink]="['/group/' + item.id]" hreflang="fa-ir">{{item.title}}</a>
                 </div>
             </div>
         }

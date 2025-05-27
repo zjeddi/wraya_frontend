@@ -14,7 +14,7 @@
                                 @if (app) {
                                     <label (click)="openReport(report)">{{report.title}}</label>
                                 } @else {
-                                    <a [href]="report.file" target="_blank">{{report.title}}</a>
+                                    <a aria-label="دريافت گزارش" [href]="report.file" target="_blank">{{report.title}}</a>
                                 }
                             </p>
                         </ng-template>

@@ -8,7 +8,7 @@
                 <h4 class="card-title text-center">
                     @if (memberLink) {
                         <div class="FancyLink">
-                            <a [routerLink]="['/group/' + member.id]" hreflang="fa-ir">{{member.name}} {{member.family}}</a>
+                            <a aria-label="هدايت به صفحه کادر مجموعه" [routerLink]="['/group/' + member.id]" hreflang="fa-ir">{{member.name}} {{member.family}}</a>
                         </div>
                     } @else {
                         {{member.name}} {{member.family}}

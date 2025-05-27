@@ -4,7 +4,7 @@
     </div>
     <ul>
         <li *ngFor="let item of news; index as i" [class]="'item' + i">
-            <a [href]="item.link" hreflang="fa-ir" target="_blank">{{item.title}}</a>
+            <a aria-label="مشاهده کامل خبر" [href]="item.link" hreflang="fa-ir" target="_blank">{{item.title}}</a>
         </li>
     </ul>
 </div>

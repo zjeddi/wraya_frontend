@@ -8,7 +8,7 @@
         <div class="Title">{{contactInfo.zip}}</div>
     </div>
     <div class="Phone" *ngIf="(contactInfo.phone)">
-        <a href="tel:{{contactInfo.mainPhone}}">
+        <a aria-label="تماس" href="tel:{{contactInfo.mainPhone}}">
             <span class="Icon"></span>
             <div class="Title">{{contactInfo.phone}}</div>
         </a>
@@ -18,13 +18,13 @@
         <div class="Title">{{contactInfo.fax}}</div>
     </div>
     <div class="Sms" *ngIf="(contactInfo.sms)">
-        <a href="sms:{{contactInfo.sms}}">
+        <a aria-label="ارسال پيامک" href="sms:{{contactInfo.sms}}">
             <span class="Icon"></span>
             <div class="Title">{{contactInfo.sms}}</div>
         </a>
     </div>
     <div class="Email" *ngIf="(contactInfo.email)">
-        <a href="mailto:{{contactInfo.email}}">
+        <a aria-label="ارسال پست الکترونيکی" href="mailto:{{contactInfo.email}}">
             <span class="Icon"></span>
             <div class="Title">{{ contactInfo.email }}</div>
         </a>
