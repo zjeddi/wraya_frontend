@@ -15,14 +15,17 @@ export class PicSliderBoxComponent implements OnChanges {
   @Input() pics: Array<PicItem> = [];
   images!: GalleryItem[];
 
-  constructor(private utilService: UtilService) { }
+  constructor(private utilService: UtilService,
+    private sessionService: SessionService
+  ) { }
 
   ngOnChanges() {
+    let ftitle = this.sessionService.data.config.imgalt;
     this.images = [];
     for (let i = 0; i < this.pics.length; i++) {
       let img = this.utilService.getFilePath("../T/" + this.tp + "/Album/" + this.pics[i].album + "/" + this.pics[i].img);
       let simg = this.utilService.getFilePath("../T/" + this.tp + "/Album/" + this.pics[i].album + "/" + this.pics[i].simg);
-      this.images.push(new ImageItem({ src: img, thumb: simg }));      
+      this.images.push(new ImageItem({ src: img, thumb: simg, alt: ftitle + " : جديدترين عکس " + (i + 1) }));      
     }
   }
 }
