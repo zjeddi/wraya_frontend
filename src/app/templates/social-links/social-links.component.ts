@@ -17,9 +17,11 @@ export class SocialLinksComponent {
   address: string = "";
   geo: string = "";
   showInstagram: boolean = false;
+  screenMode!: string;
 
   constructor(private deviceService: DeviceService, private sessionService: SessionService) {
     this.showInstagram = this.sessionService.data.config.showInstagram;
+    this.screenMode = this.deviceService.screenMode;
     if (this.sessionService.data.config.contact.faddress) {
       this.address = this.sessionService.data.config.contact.faddress;
       if (this.sessionService.data.config.contact.zip) {

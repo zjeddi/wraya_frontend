@@ -1,7 +1,7 @@
 <div [className]="className">
     @for (pageItem of pageItems; track $index) {
         @if (pageItem === 'نقشه سايت') {
-            <a aria-label="مسيريابی" [href]="mapLink()" target="_blank">
+            <a aria-label="مسيريابی" [href]="mapLink()" [target]="screenMode === 'xs' ? '' : '_blank'">
                 <span style="display: block; height: 350px; width:100%" leaflet [leafletOptions]="mapOptions"></span>
             </a>
         }
