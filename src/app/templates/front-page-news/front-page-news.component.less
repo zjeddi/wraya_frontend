@@ -4,7 +4,8 @@
 }
 
 .row {
-    margin-bottom: 30px;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
     border-bottom: 1px dotted silver;
 
     &:hover {
@@ -28,21 +29,28 @@
 
 .card-title {
     width: 100%;
+    a {
+        text-decoration: none;
+    }
 }
 
 .card-text {
     width: 100%;
 }
 
-.AllNewsLink {
-    position: relative;
-    display: inline-block;
-    margin: 20px auto 30px auto;
-    font-weight: bold;
-    font-size: 1.8em;
+.FancyLinkContainer {
     text-align: center;
 
-    a {
-        text-decoration: none;
+    .AllNewsLink {
+        position: relative;
+        display: inline-block;
+        margin: 10px auto 60px auto;
+        font-weight: bold;
+        font-size: 1.8em;
+        text-align: center;
+
+        a {
+            text-decoration: none;
+        }
     }
 }
