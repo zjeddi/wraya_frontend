@@ -1,3 +1,5 @@
+@very_small_screen: 576px;
+
 .Ayeh {
     margin: auto;
 
@@ -33,5 +35,11 @@
     &:hover {
         animation: shine 2s linear;
         animation-iteration-count: 1;
+    }
+
+    @media only screen and (max-width:@very_small_screen) {
+        .Audio {
+            width: 100%;
+        }
     }
 }
