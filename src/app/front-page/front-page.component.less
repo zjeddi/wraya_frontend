@@ -1,4 +1,5 @@
 @very_small_screen: 576px;
+@small_screen: 768px;
 
 .FrontPage {
     align-items: center;
@@ -39,7 +40,8 @@
     .ManagerQouteBox {
         margin: 30px 0;
         text-align: center;
-        min-height: 60px;
+        min-height: 100px;
+        line-height: 1.35;
     }
 
     .JokeBox {
@@ -67,6 +69,13 @@
                     display: none;
                 }
             }
+        }
+    }
+
+    @media only screen and (max-width:@small_screen) {
+        .ManagerQouteBox {
+            margin: 20px 0;
+            min-height: 110px;
         }
     }
 
