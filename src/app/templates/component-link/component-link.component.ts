@@ -15,6 +15,7 @@ export class ComponentLinkComponent {
   @Input() className: string = "";
   @Input() type: string = "";
   title!: string;
+  spanClass: string = "Span";;
 
   constructor(private constantService: ConstantService,
     private sessionService: SessionService) { }
@@ -25,14 +26,16 @@ export class ComponentLinkComponent {
     if (this.type === "Album") {
       this.title = "آلبوم عکس";
       return {class: "AlbumLinkIcon", title: ftitle + ", برای مشاهده آلبوم عکسها کليک کنيد", url: "album.svg"} 
-    } else if (this.type === "Reg") { 
-      return {class: "RegLinkIcon", title: ftitle + ", برای پيش ثبت نام کليک کنيد", url: "reg.svg"} 
+    } else if (this.type === "Reg") {
+      this.spanClass = "RegLinkSpan";
+      this.title = "پيش ثبت نام";
+      return {class: "RegLinkIcon", title: ftitle + ", برای پيش ثبت نام کليک کنيد", url: "reg_v1.svg"} 
     } else if (this.type === "Japp") { 
       this.title = "دعوت به همکاری";
       return {class: "JAppLinkIcon", title: ftitle + ", برای پر کردن فرم دعوت به همکاری کليک کنيد", url: "japp.svg"} 
     } else if (this.type === "Contact") { 
       this.title = "صفحه تماس";
-      return {class: "ContactLinkIcon", title: ftitle + ", برای تماس با ما کليک کنيد", url: "contact.svg"} 
+      return {class: "ContactLinkIcon", title: ftitle + ", برای تماس با ما کليک کنيد", url: "contact_v1.svg"} 
     } else if (this.type === "Success") { 
       this.title = "دستاوردها";
       return {class: "SuccessLinkIcon", title: ftitle + ", برای مشاهده دستاوردها کليک کنيد", url: "achievement.svg"} 

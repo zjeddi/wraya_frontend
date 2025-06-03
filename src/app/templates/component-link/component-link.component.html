@@ -8,7 +8,7 @@
             <app-tool-icon [ticon]="getIcon()"></app-tool-icon>
             @if (className === "ImageLink") {
                 @if (title) {
-                    <span>{{title}}</span>
+                    <span [class]="spanClass">{{title}}</span>
                 }
             }
         </a>

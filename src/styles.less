@@ -1,5 +1,5 @@
 @very_small_screen: 576px;
-@small_screen: 767px;
+@small_screen: 768px;
 @medium_screen: 1024px;
 @large_screen: 1200px;
 @very_large_screen: 3000px;
@@ -352,7 +352,7 @@ audio {
         display: inline-block;
         position: relative;
         overflow: visible;
-        box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+        box-shadow: rgba(17, 17, 26, 0.1) 0px 0px 16px;
         text-align: center;
         width: 280px;
         height: 220px;
@@ -425,7 +425,21 @@ audio {
 
         &:hover {
             animation: tilt-shaking 0.5s ease-in-out;
-            animation-iteration-count: 2;
+            animation-iteration-count: 1;
+        }
+    }
+
+    @media only screen and (max-width:@small_screen) {
+        padding-top: 20px;
+
+        .card {
+            margin: 40px 6px;
+            width: 244px;
+            font-size: 0.9em;
+
+            .Date {
+                right: 110px;
+            }
         }
     }
 

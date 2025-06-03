@@ -150,6 +150,9 @@ export class SessionService {
         }
         else if (pstructure.label === "ستون وسط") {
           this.data.pageorder = this.getRowItems(pstructure.items, deviceType);
+          if (deviceType != DeviceType.MOBILE) {
+            this.data.pageorder =  this.alignCenterItems(this.data.pageorder);
+          }
         }
         else if (pstructure.label === "ستون راست") {
           if (deviceType == DeviceType.MOBILE) {
@@ -165,6 +168,29 @@ export class SessionService {
     } catch(ex) {
       //console.log((ex as Error).message);
     }
+  }
+  alignCenterItems(pageorder: string[]): string[] {
+    let links = ["لينک صفحه پيش ثبت نام", "لينک صفحه دعوت به همکاری", "لينک صفحه تماس با ما", "لينک صفحه آلبوم", "لينک صفحه دستاوردها"];
+    let ret: string[] = [];
+    let findex = -1;
+    let plinks = [];
+    for (let i = 0; i < pageorder.length; i++) {
+      let item = pageorder[i];
+      if (links.indexOf(item) >= 0) {
+        plinks.push(item);
+        if (findex < 0) {
+          findex = i;
+          ret.push(item);
+        } else {
+          findex++;
+          ret.splice(findex, 0, item);
+        }
+      } else {
+        ret.push(item);
+      }
+    }
+
+    return ret;
   }
 
   getRowItems(items: Array<any>, deviceType: DeviceType): Array<string> {

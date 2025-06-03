@@ -1,11 +1,23 @@
+@medium_screen: 1024px;
+@very_small_screen: 576px;
+
 .ImageLink {
     text-align: center;
-    margin: 20px auto;
+    margin: 20px 10px;
     transition: all 1s;
+    display: inline-block;
+    width: 280px;
+    padding: 5px;
+    border-radius: 5px;
+    box-shadow: rgba(17, 17, 26, 0.1) 0px 0px 16px;
 
     &:hover {
-        animation: swing 1s ease;
-        animation-iteration-count: 1;
+        opacity: 0.8;
+        box-shadow: rgba(14, 30, 37, 0.12) 0px 2px 4px 0px, rgba(14, 30, 37, 0.32) 0px 2px 16px 0px;
+    }
+
+    a {
+        text-decoration: none;
     }
 
     span {
@@ -14,6 +26,27 @@
         font-size: 1.4em;
         font-weight: bold;
         margin: 10px auto 25px auto;
+    }
+
+    @media only screen and (max-width:@medium_screen) {
+        margin: 15px 8px;
+        width: 240px;
+    }
+
+    @media only screen and (max-width:@very_small_screen) {
+        width: 380px;
+        max-width: 100%;
+        box-shadow: unset;
+
+        .RegLinkSpan {
+            display: none;
+        }
+
+        &:hover {
+            box-shadow: unset;
+            animation: swing 1s ease;
+            animation-iteration-count: 1;
+        }
     }
 }
 
