@@ -18,10 +18,8 @@
             }
         }
         <br/>
-        <div  class="FancyLinkContainer">
-            <div class="FancyLink AllNewsLink" *ngIf="(news.length >= pageSize)">
-                <a aria-label="مشاهده تمام اخبار برگزيده" [routerLink]="getNewsLink()" hreflang="fa-ir">مشاهده تمام اخبار برگزيده</a>
-            </div>
+        <div class="FancyLink AllNewsLink" *ngIf="(news.length >= pageSize)">
+            <a aria-label="مشاهده تمام اخبار برگزيده" [routerLink]="getNewsLink()" hreflang="fa-ir">مشاهده تمام اخبار برگزيده</a>
         </div>
     </div>
 }
