@@ -18,7 +18,7 @@ export class ExternalNewsComponent implements OnChanges {
   constructor(private constantService: ConstantService) { }
 
   getLogoUrl(): string {  
-    return this.constantService.urls.resourceUri + "/Tools/" + this.type + ".png";
+    return this.constantService.urls.resourceUri + "/Tools/" + this.type + ".webp";
   }  
 
   ngOnChanges() {

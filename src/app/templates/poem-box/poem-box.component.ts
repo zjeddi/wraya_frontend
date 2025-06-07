@@ -16,7 +16,7 @@ export class PoemBoxComponent implements OnChanges {
 
   ngOnChanges() { 
     try {
-      this.icon.url = this.poem.poet + ".png";
+      this.icon.url = this.poem.poet + ".webp";
     } catch (ex) {
       //console.log((ex as Error).message);
     }

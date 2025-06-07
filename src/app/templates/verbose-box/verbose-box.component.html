@@ -1,4 +1,7 @@
 <div class="Verbose">
+    <div class="VerboseIcon" *ngIf="icon">
+        <app-tool-icon [ticon]="verbose.icon"></app-tool-icon>
+    </div>
     <div class="VerboseContent">{{verbose.verbose}}</div>
     <div class="VerboseMeaning">{{verbose.meaning}}</div>
 </div>

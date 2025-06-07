@@ -111,7 +111,7 @@ export class SessionService {
     this.data.healthNews = this.externalItemService.getNews(tinfo.healthnews);
     this.data.sportNews = this.externalItemService.getNews(tinfo.sportnews);
     this.data.itNews = this.externalItemService.getNews(tinfo.itnews);
-    this.data.tebyaanKidNews = this.externalItemService.getNews(tinfo.tebyankidnews);
+    this.data.kidNews = this.externalItemService.getNews(tinfo.tebyankidnews);
     this.data.foodNews = this.externalItemService.getNews(tinfo.foodnews);
     this.data.sanjeshNews = this.externalItemService.getNews(tinfo.sanjeshnews);
     this.data.eduNews = this.externalItemService.getNews(tinfo.edunews);
@@ -242,7 +242,7 @@ export class SessionService {
         } else if (str === "پژوهشهای دانش آموزی") {
           addItem = (this.data.sresearchNews.length > 0);
         } else if (str === "اخبار کودک و نوجوان") {
-          addItem = (this.data.tebyaanKidNews.length > 0);
+          addItem = (this.data.kidNews.length > 0);
         } else if (str === "اخبار پزشکي و سلامت") {
           addItem = (this.data.healthNews.length > 0);
         } else if (str === "اخبار تغذيه و آشپزی") {

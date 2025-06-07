@@ -1,9 +1,16 @@
+@very_small_screen: 576px;
+
 .LoginDiv {
     padding: 5px;
     width: 220px;
     margin-top: 4px;
+    margin-left: 6px;
     border-radius: 7px;
     box-shadow: rgba(0, 0, 0, 0.45) 0px 25px 20px -20px;
+
+    .Greeting {
+        text-align: left;
+    }
 
     bi {
         width: 32px;
@@ -63,5 +70,9 @@
                 border-radius: 5px;
             }
         }
+    }
+
+    @media only screen and (max-width:@very_small_screen) {
+        margin-left: unset;
     }
 }

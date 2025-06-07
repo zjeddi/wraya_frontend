@@ -40,7 +40,7 @@ export class ComponentLinkComponent {
       this.title = "دستاوردها";
       return {class: "SuccessLinkIcon", title: ftitle + ", برای مشاهده دستاوردها کليک کنيد", url: "achievement.svg"} 
     } else if (this.type === "FalHafez") { 
-      return {class: "FalHafez", title: ftitle + ", فال حافظ", url: "falhafez.png"} 
+      return {class: "FalHafez", title: ftitle + ", فال حافظ", url: "falhafez.webp"} 
     }
     
     return new ToolIcon();

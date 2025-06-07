@@ -26,7 +26,7 @@
                 } @else if (item.type === 'اخبار ورزشي') {
                     <app-external-news [news]="data.sportNews" [icon]="true" type="sportNews"></app-external-news>
                 } @else if (item.type === 'اخبار کودک و نوجوان') {
-                    <app-external-news [news]="data.tebyaanKidNews" [icon]="true" type="tebyaanKidNews"></app-external-news>
+                    <app-external-news [news]="data.kidNews" [icon]="true" type="tebyaanKidNews"></app-external-news>
                 } @else if (item.type === 'اخبار تغذيه و آشپزی') {
                     <app-external-news [news]="data.foodNews" [icon]="true" type="foodNews"></app-external-news>
                 } @else if (item.type === 'اخبار دنياي فن آوري') {
@@ -44,9 +44,9 @@
                 } @else if (item.type === 'مشاهير') {
                     <app-mashahir-box [mashahir]="data.mashahir"></app-mashahir-box>
                 } @else if (item.type === 'حديث روز') {
-                    <app-hadis-box [hadis]="data.hadis" [icon]="false"></app-hadis-box>
+                    <app-hadis-box [hadis]="data.hadis" [icon]="true"></app-hadis-box>
                 } @else if (item.type === 'ضرب المثل روز') {
-                    <app-verbose-box [verbose]="data.verbose"></app-verbose-box>
+                    <app-verbose-box [verbose]="data.verbose" [icon]="true"></app-verbose-box>
                 } @else if (item.type === 'لطيفه روز') {
                     <app-joke-box [joke]="data.joke" [icon]="true"></app-joke-box>
                 } @else if (item.type === 'سخني از بزرگان') {

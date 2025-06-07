@@ -67,7 +67,7 @@ export class SessionData {
     foodNews: Array<ExternalNewsItem> = [];
     artNews: Array<ExternalNewsItem> = [];
     sresearchNews: Array<ExternalNewsItem> = [];
-    tebyaanKidNews: Array<ExternalNewsItem> = [];
+    kidNews: Array<ExternalNewsItem> = [];
     sanjeshNews: Array<ExternalNewsItem> = [];
     healthNews: Array<ExternalNewsItem> = [];
     sportNews: Array<ExternalNewsItem> = [];

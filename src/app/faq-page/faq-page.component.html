@@ -1,11 +1,19 @@
 <div class="Faqs">
     <div class="Title text-primary">سوالات پرتکرار</div>
-    @for (entity of info; track $index) {
-        <div class="card">
-            <div class="Question">{{entity.question}}</div>
-            <div class="Answer">
-                <app-htm-box [context]="entity.answer"></app-htm-box>
+    <div ngbAccordion [closeOthers]="true">
+        @for (entity of info; track $index) {
+            <div ngbAccordionItem [collapsed]="true">
+                <h2 ngbAccordionHeader>
+                    <button ngbAccordionButton>{{entity.question}}</button>
+                </h2>
+                <div ngbAccordionCollapse>
+                    <div ngbAccordionBody>
+                        <ng-template>
+                            <app-htm-box [context]="entity.answer"></app-htm-box>
+                        </ng-template>
+                    </div>
+                </div>
             </div>
-        </div>
-    }
+        }
+    </div>
 </div>

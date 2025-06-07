@@ -1,14 +1,15 @@
 import { Component, Input } from '@angular/core';
 import { VerboseItem } from '../../models/verbose-item.model';
+import { ToolIconComponent } from "../tool-icon/tool-icon.component";
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'app-verbose-box',
-    imports: [],
+    imports: [CommonModule, ToolIconComponent],
     templateUrl: './verbose-box.component.html',
     styleUrl: './verbose-box.component.less'
 })
 export class VerboseBoxComponent {
-  constructor() { }
-
   @Input() verbose: VerboseItem = new VerboseItem();
+  @Input() icon: boolean = false;
 }

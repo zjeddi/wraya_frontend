@@ -5,10 +5,11 @@ import { FaqItem } from '../models/faq-item.model';
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-faq-page',
-  imports: [HtmBoxComponent],
+  imports: [NgbModule, HtmBoxComponent],
   templateUrl: './faq-page.component.html',
   styleUrl: './faq-page.component.less'
 })

@@ -28,7 +28,7 @@
             </fieldset>    
         } @else if (pageorder === 'ضرب المثل روز') {
             <fieldset class="VerboseBox">
-                <legend>ضرب المثل روز</legend>
+                <legend><app-tool-icon [ticon]="verboseIcon"></app-tool-icon> ضرب المثل روز</legend>
                 <app-verbose-box [verbose]="data.verbose"></app-verbose-box>
             </fieldset>
         } @else if (pageorder === 'لطيفه روز') {
@@ -119,7 +119,7 @@
             <div class="ExternalNewsContainerBox">
                 <fieldset>
                     <legend><app-tool-icon [ticon]="kidNewsIcon"></app-tool-icon> کودک و نوجوان</legend>
-                    <app-external-news [news]="data.tebyaanKidNews" [icon]="false" type="tebyaanKidNews"></app-external-news>
+                    <app-external-news [news]="data.kidNews" [icon]="false" type="kidNews"></app-external-news>
                 </fieldset>
             </div>
         } @else if (pageorder === 'اخبار پزشکي و سلامت') {

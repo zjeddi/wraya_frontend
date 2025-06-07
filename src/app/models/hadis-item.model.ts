@@ -5,5 +5,5 @@ export class HadisItem {
     hadis: string = "";
     manba: string = "";
 
-    icon: ToolIcon = {class:"Icon", url:"hadis.png",   title:"حديث روز"};
+    icon: ToolIcon = {class:"Icon", url:"hadis.webp",   title:"حديث روز"};
   }

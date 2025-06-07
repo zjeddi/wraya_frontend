@@ -14,7 +14,7 @@ import { bdatesAnimation } from '../../services/animations';
 })
 export class BirthDatesComponent implements OnInit {
 
-  icon : ToolIcon = {class: "Icon", title: "تبريک تولد", url: "balloon.png"};
+  icon : ToolIcon = {class: "Icon", title: "تبريک تولد", url: "baloon.webp"};
   @Input() bdates: Array<BirthDate> = [];
   @Input() className!: string;
 
