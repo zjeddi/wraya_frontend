@@ -12,9 +12,9 @@
                                 <div class="AlbumsBox">
                                     <div *ngFor="let cat of year.children" class="AlbumBox" [style.opacity]="(cat.setting == 1 || authService.authenticated) ? 1 : 0.4" title="{{(cat.setting == 1 || authService.authenticated) ? '' : 'برای مشاهده ابتدا بايد وارد سايت شويد'}}">
                                         <a aria-label="نمايش آلبوم" [routerLink]="(cat.setting == 1 || authService.authenticated) ? ('/' + cat.link) : ''">
-                                            <img [src]="album.galleryicon" [alt]="cat.alt" />
+                                            <img [src]="cat.logo" [alt]="cat.alt" />
                                         </a>
-                                        <div class="caption" style="font-size:smaller">
+                                        <div class="caption">
                                             <a aria-label="نمايش آلبوم" [routerLink]="(cat.setting == 1 || authService.authenticated) ? ('/' + cat.link) : ''">{{cat.title}}</a>
                                         </div>
                                     </div>

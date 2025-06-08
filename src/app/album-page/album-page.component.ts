@@ -18,7 +18,7 @@ import { PicturesBoxComponent } from "../templates/pictures-box/pictures-box.com
 })
 export class AlbumPageComponent implements OnChanges {
   @Input() year!: string;
-  album: any = { years: [], children: [], galleryicon: "" };
+  album: any = { years: [], children: [] };
   figures: Array<any> = [];
 
   constructor(public authService: AuthService,
@@ -33,13 +33,12 @@ export class AlbumPageComponent implements OnChanges {
   }
 
   async loadAlbum() {
-    this.album.galleryicon = this.constantService.images.imageGalleryIcon;
     let ftitle = this.sessionService.data.config.imgalt;
 
     if (this.year == '0') {
       this.album.years = [];
       this.album.children = [];
-      let pdata = this.sessionService.data.fpalbums;
+      let pdata = { ...this.sessionService.data.fpalbums };
 
       var yeartitle = this.sessionService.data.config.school ? "سال تحصيلی " : "سال ";
       for (let i = 0; i < pdata.years.length; i++) {
@@ -48,6 +47,14 @@ export class AlbumPageComponent implements OnChanges {
           let cat = pdata.years[i].categories[j];
           cat.link = "album/" + cat.id;
           cat.alt = ftitle + " : " + cat.title;
+          if (cat.logo) {
+            if (!cat.logo.endsWith(".jpg")) {
+              let logo = "../T/" + this.sessionService.data.config.tp + "/Album/" + cat.id + "/" + cat.logo + ".jpg";
+              cat.logo = this.utilService.getFilePath(logo);
+            }
+          } else {
+            cat.logo = this.constantService.images.imageGalleryIcon;
+          }
           cat.children = [];
           year.children.push(cat);
         }
