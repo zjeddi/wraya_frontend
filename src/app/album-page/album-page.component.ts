@@ -47,16 +47,14 @@ export class AlbumPageComponent implements OnChanges {
           let cat = pdata.years[i].categories[j];
           cat.link = "album/" + cat.id;
           cat.alt = ftitle + " : " + cat.title;
+          cat.children = [];
           if (cat.logo) {
-            if (!cat.logo.endsWith(".jpg")) {
+            if (!cat.logo.endsWith(".jpg") && !cat.logo.endsWith(".png")) {
               let logo = "../T/" + this.sessionService.data.config.tp + "/Album/" + cat.id + "/" + cat.logo + ".jpg";
               cat.logo = this.utilService.getFilePath(logo);
             }
-          } else {
-            cat.logo = this.constantService.images.imageGalleryIcon;
+            year.children.push(cat);
           }
-          cat.children = [];
-          year.children.push(cat);
         }
         this.album.years.push(year);
       }

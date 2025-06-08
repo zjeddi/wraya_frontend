@@ -50,8 +50,8 @@
         <app-hadis-box [hadis]="data.hadis" [icon]="false"></app-hadis-box>
     </fieldset>    
     <fieldset class="VerboseBox" *ngIf="verbose">
-        <legend>ضرب المثل روز</legend>
-        <app-verbose-box [verbose]="data.verbose"></app-verbose-box>
+        <legend><app-tool-icon [ticon]="verboseIcon"></app-tool-icon> ضرب المثل روز</legend>
+        <app-verbose-box [verbose]="data.verbose" [icon]="false"></app-verbose-box>
     </fieldset>
     <fieldset class="JokeBox" *ngIf="joke">
         <legend><app-tool-icon [ticon]="jokeIcon"></app-tool-icon> لطيفه روز</legend>
