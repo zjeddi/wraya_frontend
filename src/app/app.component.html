@@ -130,5 +130,8 @@
         <div class="SocialPanel">
             <app-social-links [socialLinks]="socialLinks"></app-social-links>
         </div>
+        @if (!sessionService.data.homepage && screenMode !== 'xs') {
+            <app-home-link></app-home-link>
+        }
     }
 }

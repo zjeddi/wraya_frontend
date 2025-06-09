@@ -23,12 +23,13 @@ import { TitleBarComponent } from "./templates/application/title-bar/title-bar.c
 import { BakBarComponent } from "./templates/application/bak-bar/bak-bar.component";
 import { ProfileBarComponent } from "./templates/application/profile-bar/profile-bar.component";
 import { AppreciationLinkComponent } from "./templates/appreciation/appreciation-link/appreciation-link.component";
+import { HomeLinkComponent } from "./templates/home-link/home-link.component";
 
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrl: './app.component.less',
-    imports: [CommonModule, FormsModule, RouterOutlet, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent, SocialLinksComponent, FooterMenuComponent, TitleBarComponent, BakBarComponent, ProfileBarComponent, AppreciationLinkComponent]
+    imports: [CommonModule, FormsModule, RouterOutlet, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent, SocialLinksComponent, FooterMenuComponent, TitleBarComponent, BakBarComponent, ProfileBarComponent, AppreciationLinkComponent, HomeLinkComponent]
 })
 export class AppComponent implements OnInit {
   @HostBinding('attr.app-version') appVersionAttr = environment.appVersion;

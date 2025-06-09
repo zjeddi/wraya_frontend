@@ -1,51 +1,77 @@
-@medium_screen: 1024px;
+@small_screen: 768px;
 @very_small_screen: 576px;
 
 .ImageLink {
     text-align: center;
-    margin: 20px 10px;
+    margin: 30px 20px;
     transition: all 1s;
     display: inline-block;
-    width: 280px;
-    padding: 5px;
-    border-radius: 5px;
-    box-shadow: rgba(17, 17, 26, 0.1) 0px 0px 16px;
+    width: 250px;
+    border-radius: 2px;
+    box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.9) 0px 0px 0px 1px;
 
     &:hover {
-        opacity: 0.8;
-        box-shadow: rgba(14, 30, 37, 0.12) 0px 2px 4px 0px, rgba(14, 30, 37, 0.32) 0px 2px 16px 0px;
+        .Title{
+            animation: swing 1s ease;    
+        }
     }
 
     a {
-        text-decoration: none;
-    }
-
-    span {
         display: block;
-        text-align: center;
-        font-size: 1.4em;
-        font-weight: bold;
-        margin: 10px auto 25px auto;
+        text-decoration: none;
+
+        img {
+            width: 100%;
+        }
+
+        div {
+
+            .Icon {
+                display: inline-block;
+                width: 45px;
+                height: 100%;
+                background-color: #444;
+
+                bi {
+                    display: inline-block;
+                    color: white;
+                    width: 70%;
+                }
+            }
+
+            span {
+                color: #061d3a;
+                display: inline-block;
+                width: 205px;
+                font-size: 1.1em;
+                font-weight: bold;
+                padding: 5px;
+            }
+        }
     }
 
-    @media only screen and (max-width:@medium_screen) {
-        margin: 15px 8px;
-        width: 240px;
+    @media only screen and (max-width:@small_screen) {
+        margin: 30px 12px;
+        width: 235px;
+
+        a {
+           div {
+                span {
+                    width: 190px;
+                }
+            }
+        }
     }
 
     @media only screen and (max-width:@very_small_screen) {
-        width: 380px;
-        max-width: 100%;
-        box-shadow: unset;
+        width: 300px;
 
-        .RegLinkSpan {
-            display: none;
-        }
-
-        &:hover {
-            box-shadow: unset;
-            animation: swing 1s ease;
-            animation-iteration-count: 1;
+        a {
+            div {
+                span {
+                    width: 255px;
+                }
+            }
         }
     }
 }

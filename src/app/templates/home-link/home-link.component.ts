@@ -1,0 +1,17 @@
+import { Component } from '@angular/core';
+import { IconsModule } from './../icons/icons.module';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-home-link',
+  imports: [IconsModule],
+  templateUrl: './home-link.component.html',
+  styleUrl: './home-link.component.less'
+})
+export class HomeLinkComponent {
+  constructor(private router: Router) { }
+
+  goHome() {
+    this.router.navigate(['/firstpage']);
+  }
+}

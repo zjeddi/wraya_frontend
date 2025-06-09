@@ -27,6 +27,7 @@ export class SessionService {
       let rightRow = document.getElementById("rightRow");
       let lastRow = document.getElementById("lastRow");
       let btmRow = document.getElementById("btmRow");
+      this.data.homepage = top && first && left && center && right && last && btm;
       if (topRow) {
         topRow.style.display = top ? "inline" : "none";
       }

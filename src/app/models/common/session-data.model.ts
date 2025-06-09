@@ -26,6 +26,7 @@ import { RegisterationData } from '../bootstrap/registeration-data.model';
 import { AppreciationItems } from '../appreciation/appreciation-items.model';
 
 export class SessionData {
+    homepage: boolean = true;
     config: Config = new Config();
     app: boolean = false;
     appFirstpage: boolean = false;
