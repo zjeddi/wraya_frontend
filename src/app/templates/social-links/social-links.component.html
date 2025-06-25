@@ -82,7 +82,7 @@
         <span [class]="getSocialIcon()"></span>
     </a>
 </div>
-@if (address) {
+@if (address || geo) {
     <div class="Zip" [ngbTooltip]="address">
         @if (geo) {
             <a aria-label="مسيريابی" [target]="screenMode === 'xs' ? '' : '_blank'" [href]="mapLink()">

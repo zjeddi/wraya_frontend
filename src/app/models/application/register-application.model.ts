@@ -47,7 +47,9 @@ export class RegisterApplication {
     memail: string = "";
     familyuniversity: string = "";
     homestatus: string = "";
+    rentalcode: string = "";
     familystatus: string = "";
+    parentsdivorced: boolean = false;
     livingwith: string = "";
     birthseq: string = "0";
     address: string = "";

@@ -299,13 +299,19 @@
                         <label><app-star-tag *ngIf="control.config.showfamilyhome > 1"></app-star-tag>وضعيت مسکن خانواده</label>
                         <select class="form-control form-select" name="homestatus" [(ngModel)]="reg.homestatus">
                             <option></option>
-                            <option value="اجاره">اجاره</option>
                             <option value="شخصي">شخصي</option>
+                            <option value="اجاره">اجاره</option>
                             <option value="رهني">رهني</option>
                             <option value="سازماني">سازماني</option>
                             <option value="هيچکدام">هيچکدام</option>
                         </select>
                     </div>
+                    @if (reg.homestatus === "اجاره") {
+                        <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showrentalcode > 0">
+                            <label><app-star-tag *ngIf="control.config.showrentalcode > 1"></app-star-tag>کد رهگيری اجاره</label>
+                            <input type="text" appSafePersian maxlength="50" class="form-control eobj" name="rentalcode" [(ngModel)]="reg.rentalcode" [required]="control.config.showrentalcode > 1" />
+                        </div>
+                    }
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showfamilystatus > 0">
                         <label><app-star-tag *ngIf="control.config.showfamilystatus > 1"></app-star-tag>وضعيت خانواده</label>
                         <select class="form-control form-select" name="familystatus" [(ngModel)]="reg.familystatus">
@@ -317,6 +323,10 @@
                             <option value="فرهنگی">فرهنگی</option>
                             <option value="هيچکدام">هيچکدام</option>
                         </select>
+                    </div>
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showparentsdivorced > 0">
+                        <label><app-star-tag *ngIf="control.config.showparentsdivorced > 1"></app-star-tag>پدر و مادر طلاق گرفته اند؟</label>
+                        <input type="checkbox" name="parentsdivorced" [(ngModel)]="reg.parentsdivorced" />
                     </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showlivingwith > 0">
                         <label><app-star-tag *ngIf="control.config.showlivingwith > 1"></app-star-tag>دانش آموز با چه کسی زندگی ميکند؟</label>
@@ -352,7 +362,7 @@
                 </div>
             </div>
             <div class="card OtherInfoDiv" *ngIf="control.config.showotherinfo">
-                <div class="card-header wb-primary">ديگر تنظيمات</div>
+                <div class="card-header wb-primary">موارد ديگر</div>
                 <div class="card-body" id="otherifodiv">
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showlefthanded > 0">
                         <label for="lefthanded">چپ دست</label>
