@@ -23,6 +23,7 @@ export class KarbargPageComponent {
   wt: string = "";
   screenmode: string = "";
   control: PageControl = new PageControl();
+  setReportView: boolean = false;
 
   constructor(private deviceService: DeviceService, 
     private authService: AuthService,
@@ -38,6 +39,7 @@ export class KarbargPageComponent {
     this.screenmode = this.deviceService.screenMode;
     this.control.msg = "گزارش روزانه";
     this.control.msgtype = "text-primary";
+    this.setReportView = this.sessionService.data.config.setReportView;
 
     let response = await this.webService.getKarbargs();
     this.control.itemsreceived = true;

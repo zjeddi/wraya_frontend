@@ -9,7 +9,7 @@
                     <p>&nbsp;</p>
                     @for (report of month.reports; track $index) {
                         <p style="margin:10px;" class="Info">
-                            <a aria-label="دريافت گزارش کاربرگ" [href]="report.link(wt, screenmode)" target="_blank">{{report.title(month.month)}}</a>
+                            <a aria-label="دريافت گزارش کاربرگ" [href]="report.link(wt, screenmode, setReportView)" target="_blank">{{report.title(month.month)}}</a>
                         </p>
                     }
                 </ng-template>

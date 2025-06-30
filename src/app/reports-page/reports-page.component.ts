@@ -25,6 +25,7 @@ export class ReportsPageComponent implements OnChanges, AfterViewInit {
   control: PageControl = new PageControl();
   @Input() type!: string;
   app!: boolean;
+  setReportView: boolean = false;
   
   constructor(private deviceService: DeviceService, 
     private authService: AuthService,
@@ -38,6 +39,7 @@ export class ReportsPageComponent implements OnChanges, AfterViewInit {
     this.screenmode = this.deviceService.screenMode;
     this.app = this.sessionService.data.app;
     this.reports = [];
+    this.setReportView = this.sessionService.data.config.setReportView;
 
     this.control.itemsreceived = false;
     if (this.type === "R") this.control.msg = "ليست گزارشهای سالانه";
@@ -55,10 +57,10 @@ export class ReportsPageComponent implements OnChanges, AfterViewInit {
       let pdata = response.entity;
 
       for (let i = 0; i < pdata.length; i++) {
-        var year = pdata[i];
+        let year = pdata[i];
         for (let j = 0; j < year.reports.length; j++)
         {
-            year.reports[j].file = this.utilService.getFilePath("Api.aspx?Function=GetReportFile&wt=" + this.wt + "&screen=" + this.screenmode + "&RID=" + this.type + "___" + year.reports[j].file + "___" + year.reports[j].all);
+            year.reports[j].file = this.utilService.getFilePath("Api.aspx?Function=GetReportFile&wt=" + this.wt + "&screen=" + this.screenmode + "&setReportView=" + (this.setReportView ? "1" : "0") + "&RID=" + this.type + "___" + year.reports[j].file + "___" + year.reports[j].all);
         }
         this.reports.push(year);
       }

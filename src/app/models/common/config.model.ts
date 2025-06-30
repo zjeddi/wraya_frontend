@@ -16,6 +16,7 @@ export class Config {
     schooltype: string = "";
     gender: boolean = false;
     showInstagram: boolean = false;
+    setReportView: boolean = false;
     teacherSiteActive: boolean = false;
     usertitle: string = "";
     logintitle: string = "";
