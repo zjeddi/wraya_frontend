@@ -31,13 +31,13 @@ export class DisciplinePageComponent implements OnChanges, AfterViewInit {
   async ngOnChanges() {
     this.disipline = [];
     this.control.itemsreceived = false;
-    if (this.type === "0") this.control.msg = "ليست غيبت ها";
-    else if (this.type === "1") this.control.msg = "ليست تاخير ها";
-    else if (this.type === "2") this.control.msg = "موارد بی نظمی در کلاس";
-    else if (this.type === "3") this.control.msg = "موارد اخراج از کلاس";
-    else if (this.type === "4") this.control.msg = "تشويقهای انضباطی";
-    else if (this.type === "5") this.control.msg = "ديگر موارد انضباطی";
-    else if (this.type === "6") this.control.msg = "موارد انضباطی خاص";
+    if (this.type === "0") this.control.msg = "ليست " + this.sessionService.data.config.prtitles[0] + " ها";
+    else if (this.type === "1") this.control.msg = "ليست " + this.sessionService.data.config.prtitles[1] + "ها";
+    else if (this.type === "2") this.control.msg = "موارد " + this.sessionService.data.config.prtitles[2];
+    else if (this.type === "3") this.control.msg = "موارد " + this.sessionService.data.config.prtitles[3];
+    else if (this.type === "4") this.control.msg = "موارد " + this.sessionService.data.config.prtitles[4];
+    else if (this.type === "5") this.control.msg = this.sessionService.data.config.prtitles[5];
+    else if (this.type === "6") this.control.msg = this.sessionService.data.config.prtitles[6];
     this.control.msgtype = "text-primary";
 
     let response = await this.webService.getDisiplineReports(this.type);

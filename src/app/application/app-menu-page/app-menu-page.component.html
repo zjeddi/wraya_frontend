@@ -65,22 +65,22 @@
             </div>
             <div class="AppMenu" (click)="absenceClick()">
                 <div class="Icon Absence"></div>
-                <label>غيبتها</label>
+                <label>{{this.sessionService.data.config.prtitles[0]}} ها</label>
                 <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.absence"></div>
             </div>
             <div class="AppMenu" (click)="latenessClick()">
                 <div class="Icon Lateness"></div>
-                <label>تاخيرها</label>
+                <label>{{this.sessionService.data.config.prtitles[1]}} ها</label>
                 <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.lateness"></div>
             </div>
             <div class="AppMenu" (click)="diciplinaryClick()">
                 <div class="Icon Absence"></div>
-                <label>بی نظمی در کلاس</label>
+                <label>{{this.sessionService.data.config.prtitles[2]}}</label>
                 <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.diciplinary"></div>
             </div>
             <div class="AppMenu" (click)="outestClick()">
                 <div class="Icon Outest"></div>
-                <label>اخراج از کلاس</label>
+                <label>{{this.sessionService.data.config.prtitles[3]}}</label>
                 <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.outest"></div>
             </div>
         } @else if (item === 'آزمون چندگزينه ای' && texam) {
