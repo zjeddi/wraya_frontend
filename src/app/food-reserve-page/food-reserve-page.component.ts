@@ -19,13 +19,15 @@ export class FoodReservePageComponent implements OnInit{
   control: PageControl = new PageControl();
   activeMealPayment: boolean = false;
   credit: number = 0;
-  thisweek: Array<any> = [];
-  nextweek: Array<any> = [];
+  brkfstweek: Array<any> = [];
+  lnchweek: Array<any> = [];
   reserve: any = {};
   schoolFoodPrices = new Map<number, number>();
   changeReserveDayLimit: number = 0;
   originalReserve: any = {};
   purchasedFood: Array<any> = [];
+  showbrkfstweek: boolean = false;
+  showlnchweek: boolean = false;
 
   constructor(private constantService: ConstantService,
     private utilService: UtilService,
@@ -38,7 +40,7 @@ export class FoodReservePageComponent implements OnInit{
 
   changeReserve(option: number, day: string, food: any) {
     if (!food.reserved) {
-        const week = (option === 1) ? this.nextweek : this.thisweek;
+        const week = (option === 1) ? this.lnchweek : this.brkfstweek;
 
         for (let i = 0; i < week.length; i++) {
             let d = week[i];
@@ -55,7 +57,7 @@ export class FoodReservePageComponent implements OnInit{
     }
   }
 
-  updateWeekData(week: any) {
+  updateWeekData(week: any, breakfast: boolean) {
     let rsvdata = this.originalReserve;
     for (let i = 0; i < week.length; i++) {
         let day = week[i];
@@ -77,14 +79,14 @@ export class FoodReservePageComponent implements OnInit{
             day.active = (differenceInDays >= this.changeReserveDayLimit);
         }
         day.foods = [];
-        let foods = this.sessionService.data.config.food.foodSetting.daysFoods[dayName];
+        let foods = breakfast ? this.sessionService.data.config.food.foodSetting.daysFoods[dayName].Item1 : this.sessionService.data.config.food.foodSetting.daysFoods[dayName].Item2;
         if (foods.length > 0) {
             for (let fi = 0; fi < foods.length; fi++) {
-                let fcode: number = foods[fi];
-                var freserved = false;
+                let fcode = foods[fi];
+                let freserved = false;
                 if (day.date in rsvdata) {
-                    let rfcode = rsvdata[day.date].split(',')[0];
-                    freserved = (rfcode == fcode);
+                    let rfcode = breakfast ? rsvdata[day.date].breakfast : rsvdata[day.date].lunch;
+                    freserved = (rfcode.includes(fcode));
                 }
                 day.foods.push({
                     code: fcode,
@@ -104,8 +106,11 @@ export class FoodReservePageComponent implements OnInit{
     this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
     this.control.submitted = false;
     this.control.msg = "";
-    this.thisweek = this.sessionService.data.date.thisWeek.slice(0, 6);
-    this.nextweek = this.sessionService.data.date.nextWeek.slice(0, 6);
+    this.brkfstweek = this.sessionService.data.date.thisWeek.slice(0, 6);
+    this.lnchweek = this.sessionService.data.date.thisWeek.slice(0, 6);
+    let dfoods = this.sessionService.data.config.food.foodSetting.daysFoods;
+    this.showbrkfstweek = (dfoods["شنبه"].Item1.length > 0) || (dfoods["يکشنبه"].Item1.length > 0) || (dfoods["دوشنبه"].Item1.length > 0) || (dfoods["سه شنبه"].Item1.length > 0) || (dfoods["چهارشنبه"].Item1.length > 0);
+    this.showlnchweek = (dfoods["شنبه"].Item2.length > 0) || (dfoods["يکشنبه"].Item2.length > 0) || (dfoods["دوشنبه"].Item2.length > 0) || (dfoods["سه شنبه"].Item2.length > 0) || (dfoods["چهارشنبه"].Item2.length > 0);
     this.changeReserveDayLimit = parseInt(this.sessionService.data.config.food.foodSetting.changeReserveDayLimit);
     this.activeMealPayment = this.sessionService.data.config.finance.terminalInfos.activeMealPayment;
 
@@ -117,20 +122,24 @@ export class FoodReservePageComponent implements OnInit{
     }
     if (this.sessionService.data.food.loaded) {
         this.originalReserve = this.utilService.clone(this.sessionService.data.food.reserve);
-        this.updateWeekData(this.thisweek);
-        this.updateWeekData(this.nextweek);
+        if (this.showbrkfstweek) {
+            this.updateWeekData(this.brkfstweek, true);
+        }
+        if (this.showlnchweek) {
+            this.updateWeekData(this.lnchweek, false);
+        }
         this.credit = this.sessionService.data.food.credit;
         this.purchasedFood = this.sessionService.data.food.purchasedFood;
     } else {
         let response = await this.webService.getFoodReserve();
         if (response.entity) {
             let pdata = response.entity;
-            this.originalReserve = JSON.parse(pdata.reserveList);
+            this.originalReserve = this.utilService.clone(pdata.reserveList);
             this.credit = parseInt(pdata.credit);
 
-            let purchasedFood = pdata.purchasedFood.split('^');
+            let purchasedFood = pdata.purchasedFood;
             if (purchasedFood.length > 0) {
-                for (let i = 1; i < purchasedFood.length; i++) {
+                for (let i = 0; i < purchasedFood.length; i++) {
                     let pfitems = purchasedFood[i].split(',');
                     let pfdate = pfitems[0].substring(0, 2) + "/" + pfitems[0].substring(2, 4);
                     let pfcode = parseInt(pfitems[1]);
@@ -140,11 +149,15 @@ export class FoodReservePageComponent implements OnInit{
                 }
             }
             this.sessionService.data.food.purchasedFood = this.purchasedFood;
-            this.sessionService.data.food.loaded = true;
             this.sessionService.data.food.reserve = this.utilService.clone(this.originalReserve);
             this.sessionService.data.food.credit = parseInt(pdata.credit);
-            this.updateWeekData(this.thisweek);
-            this.updateWeekData(this.nextweek);
+            if (this.showbrkfstweek) {
+                this.updateWeekData(this.brkfstweek, true);
+            }
+            if (this.showlnchweek) {
+                this.updateWeekData(this.lnchweek, false);
+            }
+            this.sessionService.data.food.loaded = true;
         } else {
             this.utilService.modalAlert(response.message, "danger", false);
         }
@@ -154,8 +167,8 @@ export class FoodReservePageComponent implements OnInit{
   async submitChanges() {
     let reserveList: any = {};
 
-    for (let i1 = 0; i1 < this.thisweek.length; i1++) {
-        let d = this.thisweek[i1];
+    for (let i1 = 0; i1 < this.brkfstweek.length; i1++) {
+        let d = this.brkfstweek[i1];
         for (let j1 = 0; j1 < d.foods.length; j1++) {
             let f = d.foods[j1];
             if (f.reserved) {
@@ -164,8 +177,8 @@ export class FoodReservePageComponent implements OnInit{
             }
         }
     }
-    for (let i2 = 0; i2 < this.nextweek.length; i2++) {
-        let d = this.nextweek[i2];
+    for (let i2 = 0; i2 < this.lnchweek.length; i2++) {
+        let d = this.lnchweek[i2];
         for (let j2 = 0; j2 < d.foods.length; j2++) {
             let f = d.foods[j2];
             if (f.reserved) {
