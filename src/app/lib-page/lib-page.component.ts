@@ -68,7 +68,7 @@ export class LibPageComponent implements AfterViewInit, OnChanges {
           this.paging.base = "/lib/" + this.type + "/" + this.cat + "/" + this.search + "/";
 
       } else {
-        this.utilService.modalAlert(response.message, "danger", false);
+        this.utilService.modalError(response.message, "danger", false);
       }
     }
   }

@@ -58,7 +58,7 @@ export class ChangePasswordComponent {
                   this.utilService.modalAlert(this.constantService.messages.success, "success", false);
                   this.activeModal.close();
                 } else {
-                  this.utilService.modalAlert(response.message, "danger", false);
+                  this.utilService.modalError(response.message, "danger", false);
                 }
               }
             } else {

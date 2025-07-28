@@ -81,7 +81,7 @@ export class AlbumPageComponent implements OnChanges {
           }
           this.figures = this.utilService.clone(figures);
         } else {
-          this.utilService.modalAlert(response.message, "danger", false);
+          this.utilService.modalError(response.message, "danger", false);
         }
     }
   }

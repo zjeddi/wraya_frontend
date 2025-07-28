@@ -105,6 +105,14 @@ export class UtilService {
 		modalRef.componentInstance.Confirm = confirm;
   };
 
+  async modalError(message: string, type: string, confirm: boolean) {
+    if (message) {
+		  this.modalAlert(message, type, confirm);
+    } else {
+		  this.modalAlert(this.constantService.messages.error, type, confirm);
+    }
+  };
+
   async modalHtm(title: string, htm: string, _scrollable: boolean, _size: string) {
 		const modalRef = await this.modalService.open(AlertHtmComponent, { scrollable: _scrollable,  size: _size });
 		modalRef.componentInstance.title = title;

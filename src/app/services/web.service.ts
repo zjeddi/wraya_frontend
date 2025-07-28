@@ -418,9 +418,10 @@ export class WebService {
     return this.postData("ChangePass", "", "", "", "", formData);
   }
 
-  async postFoodReserve(rsvList: string) {
+  async postFoodReserve(rsvList: string, foodSetting: string) {
     let formData = new FormData();
     formData.append("reserveList", rsvList);
+    formData.append("foodSetting", foodSetting);
     return this.postData("SubmitFoodReserve", "", "", "", "", formData);
   }
 }

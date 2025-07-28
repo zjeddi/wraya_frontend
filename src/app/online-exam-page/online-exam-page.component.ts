@@ -86,7 +86,7 @@ export class OnlineExamPageComponent implements OnChanges {
         this.utilService.alertError();
       }
     } else {
-      this.utilService.modalAlert(response.message, "danger", false);
+      this.utilService.modalError(response.message, "danger", false);
     }
   }
 
@@ -157,7 +157,7 @@ export class OnlineExamPageComponent implements OnChanges {
         }
       }
     } else {
-      this.utilService.modalAlert(response.message, "danger", false);
+      this.utilService.modalError(response.message, "danger", false);
     }
   }
 

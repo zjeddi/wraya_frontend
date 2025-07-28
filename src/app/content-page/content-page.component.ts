@@ -165,7 +165,7 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
 
         this.imgalt = this.sessionService.data.config.imgalt + " : " + this.content.title;
     } else {
-        this.utilService.modalAlert(response.message, "danger", false);
+        this.utilService.modalError(response.message, "danger", false);
       }
   }
   

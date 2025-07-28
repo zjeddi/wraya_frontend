@@ -95,7 +95,7 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
             this.control.msgtype = "text-danger";
           }
         } else {
-            this.utilService.modalAlert(response.message, "danger", false);
+            this.utilService.modalError(response.message, "danger", false);
         }
       }
     } else {

@@ -94,7 +94,7 @@ export class JobApplicationPageComponent implements OnInit {
           this.control.submitted = true;
           this.control.msgtype = (pdata.Status > 0) ? "text-success" : "text-danger";
         } else {
-            this.utilService.modalAlert(response.message, "danger", false);
+            this.utilService.modalError(response.message, "danger", false);
             return;
         }
       }

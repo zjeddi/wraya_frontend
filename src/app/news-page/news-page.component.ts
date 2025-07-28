@@ -89,7 +89,7 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
         }
       }
     } else {
-      this.utilService.modalAlert(response.message, "danger", false);
+      this.utilService.modalError(response.message, "danger", false);
     }
   }
 

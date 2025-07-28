@@ -59,7 +59,7 @@ export class SocialLinksComponent {
   }
 
   public igapLink(): string {
-    return "https://profile.igap.net/join/" + this.socialLinks.igap;
+    return "https://profile.igap.net/" + this.socialLinks.igap;
   }
 
   public rubikaLink(): string {

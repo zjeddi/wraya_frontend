@@ -52,7 +52,7 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
         }
         this.members = this.utilService.clone(members);
     } else {
-      this.utilService.modalAlert(response.message, "danger", false);
+      this.utilService.modalError(response.message, "danger", false);
     }
   }
 

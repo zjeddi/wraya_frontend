@@ -86,7 +86,7 @@ export class VoteBoxComponent {
       this.utilService.modalHtm(this.vote.title, htm, true, "lg");
     }
     else {
-      this.utilService.modalAlert(response.message, "danger", false);
+      this.utilService.modalError(response.message, "danger", false);
     }
   }
 }

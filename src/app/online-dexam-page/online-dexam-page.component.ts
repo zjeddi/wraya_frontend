@@ -153,7 +153,7 @@ export class OnlineDexamPageComponent implements OnChanges {
           }
         }
       } else {
-        this.utilService.modalAlert(response.message, "danger", false);
+        this.utilService.modalError(response.message, "danger", false);
       }
   }  
 
@@ -198,7 +198,7 @@ export class OnlineDexamPageComponent implements OnChanges {
                 this.warningType = "success";
             }
     } else {
-      this.utilService.modalAlert(response.message, "danger", false);
+      this.utilService.modalError(response.message, "danger", false);
     }
   }
 

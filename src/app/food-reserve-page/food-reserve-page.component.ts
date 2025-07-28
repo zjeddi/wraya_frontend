@@ -7,6 +7,7 @@ import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
 import { ConstantService } from '../services/constant.service';
 import { WebService } from '../services/web.service';
+import { FoodReserve } from '../models/food/food-reserve';
 
 @Component({
     selector: 'app-food-reserve-page',
@@ -40,13 +41,14 @@ export class FoodReservePageComponent implements OnInit{
 
   changeReserve(option: number, day: string, food: any) {
     if (!food.reserved) {
-        const week = (option === 1) ? this.lnchweek : this.brkfstweek;
+        const week = (option === 0) ? this.brkfstweek : this.lnchweek;
 
         for (let i = 0; i < week.length; i++) {
             let d = week[i];
             if (d.date === day) {
-                for (let j = 0; j < d.foods.length; j++) {
-                    let f = d.foods[j];
+                let farray = (option === 0) ? d.bfoods : d.lfoods;
+                for (let j = 0; j < farray.length; j++) {
+                    let f = farray[j];
                     if (f.code != food.code) {
                         f.reserved = false;
                     }
@@ -78,7 +80,11 @@ export class FoodReservePageComponent implements OnInit{
             let differenceInDays = Math.round(differenceInTime / (1000 * 3600 * 24));
             day.active = (differenceInDays >= this.changeReserveDayLimit);
         }
-        day.foods = [];
+        if (breakfast) {
+            day.bfoods = [];
+        } else {
+            day.lfoods = [];
+        }
         let foods = breakfast ? this.sessionService.data.config.food.foodSetting.daysFoods[dayName].Item1 : this.sessionService.data.config.food.foodSetting.daysFoods[dayName].Item2;
         if (foods.length > 0) {
             for (let fi = 0; fi < foods.length; fi++) {
@@ -88,13 +94,23 @@ export class FoodReservePageComponent implements OnInit{
                     let rfcode = breakfast ? rsvdata[day.date].breakfast : rsvdata[day.date].lunch;
                     freserved = (rfcode.includes(fcode));
                 }
-                day.foods.push({
-                    code: fcode,
-                    id: this.constantService.foods[fcode].id,
-                    title: this.constantService.foods[fcode].title,
-                    price: this.schoolFoodPrices.get(fcode),
-                    reserved: freserved
-                });
+                if (breakfast) {
+                    day.bfoods.push({
+                        code: fcode,
+                        id: this.constantService.foods[fcode].id,
+                        title: this.constantService.foods[fcode].title,
+                        price: this.schoolFoodPrices.get(fcode),
+                        reserved: freserved
+                    });
+                } else {
+                    day.lfoods.push({
+                        code: fcode,
+                        id: this.constantService.foods[fcode].id,
+                        title: this.constantService.foods[fcode].title,
+                        price: this.schoolFoodPrices.get(fcode),
+                        reserved: freserved
+                    });
+                }
             }
         } else {
             day.style += "display: none;";
@@ -106,8 +122,13 @@ export class FoodReservePageComponent implements OnInit{
     this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
     this.control.submitted = false;
     this.control.msg = "";
-    this.brkfstweek = this.sessionService.data.date.thisWeek.slice(0, 6);
-    this.lnchweek = this.sessionService.data.date.thisWeek.slice(0, 6);
+    let tdf = this.sessionService.data.date.today.detailedFormat;
+    let week = this.sessionService.data.date.thisWeek;
+    if (tdf.startsWith('پنجشنبه') || tdf.startsWith('جمعه')) {
+        week = this.sessionService.data.date.nextWeek;
+    }
+    this.brkfstweek = week.slice(0, 6);
+    this.lnchweek = week.slice(0, 6);
     let dfoods = this.sessionService.data.config.food.foodSetting.daysFoods;
     this.showbrkfstweek = (dfoods["شنبه"].Item1.length > 0) || (dfoods["يکشنبه"].Item1.length > 0) || (dfoods["دوشنبه"].Item1.length > 0) || (dfoods["سه شنبه"].Item1.length > 0) || (dfoods["چهارشنبه"].Item1.length > 0);
     this.showlnchweek = (dfoods["شنبه"].Item2.length > 0) || (dfoods["يکشنبه"].Item2.length > 0) || (dfoods["دوشنبه"].Item2.length > 0) || (dfoods["سه شنبه"].Item2.length > 0) || (dfoods["چهارشنبه"].Item2.length > 0);
@@ -148,7 +169,7 @@ export class FoodReservePageComponent implements OnInit{
                     this.purchasedFood.push({ date: pfdate, title: pftitle, price: pfprice });
                 }
             }
-            this.sessionService.data.food.purchasedFood = this.purchasedFood;
+            this.sessionService.data.food.purchasedFood = this.utilService.clone(this.purchasedFood);
             this.sessionService.data.food.reserve = this.utilService.clone(this.originalReserve);
             this.sessionService.data.food.credit = parseInt(pdata.credit);
             if (this.showbrkfstweek) {
@@ -159,7 +180,7 @@ export class FoodReservePageComponent implements OnInit{
             }
             this.sessionService.data.food.loaded = true;
         } else {
-            this.utilService.modalAlert(response.message, "danger", false);
+            this.utilService.modalError(response.message, "danger", false);
         }
     }
   }
@@ -169,20 +190,21 @@ export class FoodReservePageComponent implements OnInit{
 
     for (let i1 = 0; i1 < this.brkfstweek.length; i1++) {
         let d = this.brkfstweek[i1];
-        for (let j1 = 0; j1 < d.foods.length; j1++) {
-            let f = d.foods[j1];
+        reserveList[d.date] = {'breakfast': [], 'lunch': []};
+        for (let j1 = 0; j1 < d.bfoods.length; j1++) {
+            let f = d.bfoods[j1];
             if (f.reserved) {
-                reserveList[d.date] = f.code + "," + f.price;
+                reserveList[d.date].breakfast.push(f.code);
                 break;
             }
         }
     }
     for (let i2 = 0; i2 < this.lnchweek.length; i2++) {
         let d = this.lnchweek[i2];
-        for (let j2 = 0; j2 < d.foods.length; j2++) {
-            let f = d.foods[j2];
+        for (let j2 = 0; j2 < d.lfoods.length; j2++) {
+            let f = d.lfoods[j2];
             if (f.reserved) {
-                reserveList[d.date] = f.code + "," + f.price;
+                reserveList[d.date].lunch.push(f.code);
                 break;
             }
         }
@@ -191,13 +213,13 @@ export class FoodReservePageComponent implements OnInit{
     let currentReserveList = JSON.stringify(this.sessionService.data.food.reserve);
     let rsvList = JSON.stringify(reserveList);
     if (rsvList !== currentReserveList) {
-        let response = await this.webService.postFoodReserve(rsvList);
+        let response = await this.webService.postFoodReserve(rsvList, JSON.stringify(this.sessionService.data.config.food.foodSetting));
         if (response.entity) {
             this.sessionService.data.food.reserve = this.utilService.clone(reserveList);
             this.utilService.modalAlert("تغييرات با موفقيت اعمال شدند", "success", false);
             this.control.submitted = true;
         } else {
-
+          this.utilService.modalError(response.message, "danger", false);
         }
     } else {
         this.utilService.modalAlert("تغييرات با موفقيت اعمال شدند", "success", false);
