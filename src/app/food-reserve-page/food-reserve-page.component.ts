@@ -7,7 +7,6 @@ import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
 import { ConstantService } from '../services/constant.service';
 import { WebService } from '../services/web.service';
-import { FoodReserve } from '../models/food/food-reserve';
 
 @Component({
     selector: 'app-food-reserve-page',

@@ -65,7 +65,7 @@
                                                         <p>
                                                             <label for="b_{{day.date1}}_{{food.code}}">{{ food.title }}<br /><span>{{ food.price | number}} ريال</span></label>
                                                             <br />
-                                                            <input type="checkbox" id="b_{{day.date1}}_{{food.code}}" [name]="day.date1" [(ngModel)]="food.reserved" [disabled]="!day.active" (click)="changeReserve(0, day.date, food)" />
+                                                            <input type="checkbox" id="b_{{day.date1}}_{{food.code}}" name="{{day.date1}}_{{food.code}}" [(ngModel)]="food.reserved" [disabled]="!day.active" (click)="changeReserve(0, day.date, food)" />
                                                         </p>
                                                     </div>
                                                 }
