@@ -83,6 +83,7 @@ export class SessionService {
     this.setExternalData(bootstrapData);
     this.data.config.islides = this.setSlides(bootstrapData, "islides");
     this.data.config.dimages = this.setSlides(bootstrapData, "dimages");
+    this.data.config.prtitles = this.setPrTitles(bootstrapData);
     this.data.date = this.tinfoService.getDates(bootstrapData);
     this.data.vote = this.tinfoService.getVote(bootstrapData);
     this.data.advs = this.tinfoService.getAdvs(bootstrapData, this.data.config.tp);
@@ -103,6 +104,14 @@ export class SessionService {
     this.setItems(deviceType);
 
     this.data.loaded = true;
+  }
+
+  setPrTitles(bootstrapData: any): string[] {
+    let ret = [];
+    for (let i = 0; i < bootstrapData.config.prtitles.length; i++) {
+      ret.push(bootstrapData.config.prtitles[i].split(':')[0]);
+    }
+    return ret;
   }
 
   private setExternalData(tinfo: any) {
