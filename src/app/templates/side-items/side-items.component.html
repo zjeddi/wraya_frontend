@@ -35,12 +35,6 @@
                     <app-external-news [news]="data.artNews" [icon]="true" type="artNews"></app-external-news>
                 } @else if (item.type === 'اخبار پزشکي و سلامت') {
                     <app-external-news [news]="data.healthNews" [icon]="true" type="healthNews"></app-external-news>
-                } @else if (item.type === 'سخني از مولانا') {
-                    <app-poem-box [poem]="data.molaviPoem"></app-poem-box>
-                } @else if (item.type === 'سخني از سعدی') {
-                    <app-poem-box [poem]="data.sadiPoem"></app-poem-box>
-                } @else if (item.type === 'سخني از حافظ') {
-                    <app-poem-box [poem]="data.hafezPoem"></app-poem-box>
                 } @else if (item.type === 'مشاهير') {
                     <app-mashahir-box [mashahir]="data.mashahir"></app-mashahir-box>
                 } @else if (item.type === 'حديث روز') {

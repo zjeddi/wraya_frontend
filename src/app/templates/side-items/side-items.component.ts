@@ -3,7 +3,6 @@ import { SessionService } from './../../services/session.service';
 import { ConstantService } from '../../services/constant.service';
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { PoemBoxComponent } from "../poem-box/poem-box.component";
 import { HadisBoxComponent } from "../hadis-box/hadis-box.component";
 import { QuotationBoxComponent } from "../quotation-box/quotation-box.component";
 import { VerboseBoxComponent } from "../verbose-box/verbose-box.component";
@@ -26,7 +25,7 @@ import { SessionData } from '../../models/common/session-data.model';
     selector: 'app-side-items',
     templateUrl: './side-items.component.html',
     styleUrl: './side-items.component.less',
-    imports: [CommonModule, VoteBoxComponent, PoemBoxComponent, HadisBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, LigBartarComponent, ExternalNewsComponent, DateBoxComponent, BirthDatesComponent, GroupsBoxComponent, ComponentLinkComponent, ToolIconComponent, AdvBoxComponent, MashahirBoxComponent, HtmBoxComponent]
+    imports: [CommonModule, VoteBoxComponent, HadisBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, LigBartarComponent, ExternalNewsComponent, DateBoxComponent, BirthDatesComponent, GroupsBoxComponent, ComponentLinkComponent, ToolIconComponent, AdvBoxComponent, MashahirBoxComponent, HtmBoxComponent]
 })
 
 export class SideItemsComponent implements OnInit {
@@ -52,8 +51,6 @@ export class SideItemsComponent implements OnInit {
       let sitem = { title: item, type: item, content: "", visible: true};
       if (item === "شعار سال") sitem.title = "سال ١٤٠٤";
       else if (item === "ساعت و تاريخ") sitem.title = this.data.date.today.detailedFormat;
-      else if (item === "سخني از مولانا") sitem.title = "دمی با مولانا";
-      else if (item === "سخني از حافظ") sitem.title = "بيتی از حافظ";
       else if (item === "لينک صفحه پيش ثبت نام") sitem.title = "پيش ثبت نام";
       else if (item === "لينک صفحه دعوت به همکاری") sitem.title = "دعوت به همکاری";
       else if (item === "لينک صفحه دستاوردها") sitem.title = "دستاوردها";

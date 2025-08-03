@@ -11,7 +11,6 @@ import { VerboseItem } from '../models/verbose-item.model';
 import { SecurityService } from './security.service';
 import { Injectable } from '@angular/core';
 import { Weather } from '../models/weather.model';
-import { PoemItem } from '../models/poem-item.model';
 
 @Injectable({
   providedIn: 'root'
@@ -108,26 +107,6 @@ export class ExternalItemService {
     }
 
     return teams;
-  }
-
-  getPoem(poems: any, poet: string) {
-    if (poems) {
-      try {
-        let n = poems.length;
-        let rand = Math.floor(Math.random() * n) % n;
-        let poem = poems[rand];
-        poem.poet = poet;
-        poem.m1 = poem.m1;
-        poem.m2 = poem.m2;
-        poem.link = poem.link;
-
-        return poem;
-      }
-      catch(ex) {
-        //console.log((ex as Error).message);
-        }
-    }
-    return new PoemItem();
   }
 
   getAyeh(ayeh: any) {

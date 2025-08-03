@@ -127,9 +127,6 @@ export class SessionService {
     this.data.eduNews = this.externalItemService.getNews(tinfo.edunews);
     this.data.sresearchNews = this.externalItemService.getNews(tinfo.studentresearchnews);
     this.data.teams = this.externalItemService.getLigbartarData(tinfo.ligbartar);
-    this.data.molaviPoem = this.externalItemService.getPoem(tinfo.molavipoems, "molavi");
-    this.data.sadiPoem = this.externalItemService.getPoem(tinfo.sadipoems, "sadi");
-    this.data.hafezPoem = this.externalItemService.getPoem(tinfo.hafezpoems, "hafez");
     this.data.ayeh = this.externalItemService.getAyeh(tinfo.ayeh);
     this.data.hadis = this.externalItemService.getHadis(tinfo.hadis);
     this.data.verbose = this.externalItemService.getVerbose(tinfo.verbose);
@@ -219,12 +216,6 @@ export class SessionService {
           addItem = (deviceType !== DeviceType.MOBILE);
         } else if (str === "فال حافظ") {
           addItem = (deviceType !== DeviceType.MOBILE);
-        } else if (str === "سخني از حافظ") {
-          addItem = (this.data.hafezPoem.poet !== "");
-        } else if (str === "سخني از سعدی") {
-          addItem = (this.data.sadiPoem.poet !== "");
-        } else if (str === "سخني از مولانا") {
-          addItem = (this.data.molaviPoem.poet !== "");
         } else if (str === "تصاوير مناسبت روز") {
           addItem = (this.data.occasions.length > 0);
         } else if (str === "اخبار صفحه نخست") {
@@ -308,6 +299,8 @@ export class SessionService {
           || this.data.config.schoolcounters.conquereonedigit || this.data.config.schoolcounters.conqueretwodigit || this.data.config.schoolcounters.conquerethreedigit 
           || this.data.config.schoolcounters.kharazmi || this.data.config.schoolcounters.qurancompetition || this.data.config.schoolcounters.mehrchallenge
           || this.data.config.schoolcounters.researchcompetition || this.data.config.schoolcounters.culturecompetition || this.data.config.schoolcounters.sportcompetition); 
+        } else if (str.startsWith("سخنی از")) {
+          addItem = false;
         } else {
           addItem = true;
         }

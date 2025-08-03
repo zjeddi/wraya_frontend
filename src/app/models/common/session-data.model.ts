@@ -15,7 +15,6 @@ import { MashahirItem } from "../mashahir-item.model";
 import { ExternalNewsItem } from "../news/external-news-item.model";
 import { NewsItem } from "../news/news-item.model";
 import { PicItem } from "../pic-item.model";
-import { PoemItem } from "../poem-item.model";
 import { PrayInfo } from "../pray-info.model";
 import { QuotationItem } from "../quotation-item.model";
 import { SocialLinks } from "../social-links.model";
@@ -61,9 +60,6 @@ export class SessionData {
     socialLinks: SocialLinks = new SocialLinks();
     occasions: Array<Occasion> = [];
     vote: VoteItem = new VoteItem();
-    molaviPoem: PoemItem = new PoemItem();
-    sadiPoem: PoemItem = new PoemItem();
-    hafezPoem: PoemItem = new PoemItem();
     itNews: Array<ExternalNewsItem> = [];
     foodNews: Array<ExternalNewsItem> = [];
     artNews: Array<ExternalNewsItem> = [];
