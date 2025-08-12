@@ -20,6 +20,7 @@ export class UserNotifications {
     lateness: boolean = false;
     diciplinary: boolean = false;
     outest: boolean = false;
+    fight: boolean = false;
     exam: boolean = false;
     dexam: boolean = false;
     vote: boolean = false;
@@ -44,6 +45,7 @@ export class UserNotifications {
         this.absence = this.absence || ((notifications & 32768) === 32768);
         this.lateness = this.lateness || ((notifications & 65536) === 65536);
         this.diciplinary = this.diciplinary || ((notifications & 131072) === 131072);
+        this.fight = this.fight || ((notifications & 131072) === 131072);
         this.outest = this.outest || ((notifications & 262144) === 262144);
         this.exam = this.exam || ((notifications & 524288) === 524288);
         this.dexam = this.dexam || ((notifications & 1048576) === 1048576);
@@ -69,6 +71,7 @@ export class UserNotifications {
         this.absence = notifications.absence;
         this.lateness = notifications.lateness;
         this.diciplinary = notifications.diciplinary;
+        this.fight = notifications.fight;
         this.outest = notifications.outest;
         this.exam = notifications.exam;
         this.dexam = notifications.dexam;
@@ -112,6 +115,8 @@ export class UserNotifications {
             this.lateness = false;
         } else if (item === "diciplinary") {
             this.diciplinary = false;
+        } else if (item === "fight") {
+            this.fight = false;
         } else if (item === "outest") {
             this.outest = false;
         } else if (item === "exam") {

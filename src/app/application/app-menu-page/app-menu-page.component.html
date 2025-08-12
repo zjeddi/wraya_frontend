@@ -83,6 +83,11 @@
                 <label>{{this.sessionService.data.config.prtitles[3]}}</label>
                 <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.outest"></div>
             </div>
+            <div class="AppMenu" (click)="fightClick()">
+                <div class="Icon Absence"></div>
+                <label>{{this.sessionService.data.config.prtitles[7]}}</label>
+                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.fight"></div>
+            </div>
         } @else if (item === 'آزمون چندگزينه ای' && texam) {
             <div class="AppMenu" (click)="examClick()">
                 <div class="Icon Exam"></div>

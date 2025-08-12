@@ -299,7 +299,7 @@ export class SessionService {
           || this.data.config.schoolcounters.conquereonedigit || this.data.config.schoolcounters.conqueretwodigit || this.data.config.schoolcounters.conquerethreedigit 
           || this.data.config.schoolcounters.kharazmi || this.data.config.schoolcounters.qurancompetition || this.data.config.schoolcounters.mehrchallenge
           || this.data.config.schoolcounters.researchcompetition || this.data.config.schoolcounters.culturecompetition || this.data.config.schoolcounters.sportcompetition); 
-        } else if (str.startsWith("سخنی از")) {
+        } else if (str.startsWith("سخني از")) {
           addItem = false;
         } else {
           addItem = true;

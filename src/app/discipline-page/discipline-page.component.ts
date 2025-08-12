@@ -38,6 +38,7 @@ export class DisciplinePageComponent implements OnChanges, AfterViewInit {
     else if (this.type === "4") this.control.msg = "موارد " + this.sessionService.data.config.prtitles[4];
     else if (this.type === "5") this.control.msg = this.sessionService.data.config.prtitles[5];
     else if (this.type === "6") this.control.msg = this.sessionService.data.config.prtitles[6];
+    else if (this.type === "7") this.control.msg = this.sessionService.data.config.prtitles[7];
     this.control.msgtype = "text-primary";
 
     let response = await this.webService.getDisiplineReports(this.type);

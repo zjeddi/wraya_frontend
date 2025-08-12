@@ -102,6 +102,11 @@ export class AppMenuPageComponent implements OnInit {
     this.sessionService.resetNotification("outest");
   }
 
+  fightClick() {
+    this.router.navigate(['discipline/7']);
+    this.sessionService.resetNotification("fight");
+  }
+
   diciplinaryClick() {
     this.router.navigate(['discipline/2']);
     this.sessionService.resetNotification("diciplinary");
