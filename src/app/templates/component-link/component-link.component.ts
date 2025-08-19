@@ -28,11 +28,11 @@ export class ComponentLinkComponent {
     if (this.type === "Album") {
       this.title = "آلبوم عکس";
       this.icon = "card-image";
-      return {class: "AlbumLinkIcon", title: ftitle + ", برای مشاهده آلبوم عکسها کليک کنيد", url: "album.webp"} 
+      return {class: "AlbumLinkIcon", title: ftitle + ", برای مشاهده آلبوم عکسها کليک کنيد", url: "album_v1.webp"} 
     } else if (this.type === "Reg") {
       this.title = "پيش ثبت نام";
       this.icon = "pencil-square";
-      return {class: "RegLinkIcon", title: ftitle + ", برای پيش ثبت نام کليک کنيد", url: "reg.webp"} 
+      return {class: "RegLinkIcon", title: ftitle + ", برای پيش ثبت نام کليک کنيد", url: "reg_v1.webp"} 
     } else if (this.type === "Japp") { 
       this.title = "دعوت به همکاری";
       this.icon = "people";
@@ -40,7 +40,7 @@ export class ComponentLinkComponent {
     } else if (this.type === "Contact") { 
       this.title = "صفحه تماس";
       this.icon = "chat-text";
-      return {class: "ContactLinkIcon", title: ftitle + ", برای تماس با ما کليک کنيد", url: "contact.webp"} 
+      return {class: "ContactLinkIcon", title: ftitle + ", برای تماس با ما کليک کنيد", url: "contact_v1.webp"} 
     } else if (this.type === "Success") { 
       this.title = "دستاوردها";
       this.icon = "award";

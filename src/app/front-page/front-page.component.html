@@ -45,7 +45,7 @@
             <app-htm-box [context]="data.htm"></app-htm-box>
         } @else if (pageorder === 'تبريک تولد' && data.bdates.length > 0) {
             <fieldset class="BdateBox">
-                <legend><app-tool-icon style="width:64px" [ticon]="baloonIcon"></app-tool-icon> تبريک تولد</legend>
+                <legend><app-tool-icon style="width:64px" [ticon]="baloonIcon"></app-tool-icon>{{data.config.bdatemessage}}</legend>
                 <app-birth-dates [bdates]="data.bdates" className="BirthdatesBox"></app-birth-dates>
             </fieldset>
         } @else if (pageorder === 'ليست گروهها') {

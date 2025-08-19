@@ -18,8 +18,7 @@ export class BirthDatesComponent implements OnInit {
   @Input() bdates: Array<BirthDate> = [];
   @Input() className!: string;
 
+ 
   ngOnInit() {
-
-    
   }
 }
