@@ -3,6 +3,7 @@ import { RegisterApplication } from './../models/application/register-applicatio
 import { UtilService } from './../services/util.service';
 import { DeviceService } from './../services/device.service';
 import { SessionService } from './../services/session.service';
+import { Router } from '@angular/router';
 import { ConstantService } from './../services/constant.service';
 import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
 import { PageControl } from '../models/common/page-control.model';
@@ -42,7 +43,8 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
   sig!: SignaturePad;
   file!: File;
 
-  constructor(private imageCompress: NgxImageCompressService,
+  constructor(private router: Router,
+    private imageCompress: NgxImageCompressService,
     private constantService: ConstantService,
     private deviceService: DeviceService,
     private utilService: UtilService,
@@ -71,31 +73,39 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
       } else if ((this.control.config.showpic === '2') && (this.imgResultAfterCompression.length < 100)) {
         this.utilService.modalAlert("تصوير پرسنلی را وارد نماييد", "danger", false);
       } else {
+        let progress = true;
         if (this.sig) {
           this.reg.signature = this.sig.toDataURL();
-        }
-        this.reg.image = this.imgResultAfterCompression;
-        if (this.reg.image.length > 23) {
-          this.reg.image = this.reg.image.substring(23);
+          if (this.reg.signature.length > 8000) {
+            progress = false;
+            this.utilService.modalAlert("لطفا امضای کوچکتری انتخاب کنيد", "danger", false);
+          }
         }
 
-        this.control.enabled = false;
-        this.control.submitting = true;
-        let response = await this.webService.postRegisterApplication(this.reg, this.file, this.setting, this.op);
-        if (response.entity) {
-          let pdata = response.entity;
-          this.control.enabled = true;
-          this.control.submitting = false;
-          this.control.submitted = true;
-          if (pdata.success == 1) {
-            this.control.msg = "کد رهگيری : " + pdata.regId + "<br/>" + pdata.msg;
-            this.control.msgtype = "text-success";
-          } else {
-            this.control.msg = pdata.msg;
-            this.control.msgtype = "text-danger";
+        if (progress) {
+          this.reg.image = this.imgResultAfterCompression;
+          if (this.reg.image.length > 23) {
+            this.reg.image = this.reg.image.substring(23);
           }
-        } else {
-            this.utilService.modalError(response.message, "danger", false);
+
+          this.control.enabled = false;
+          this.control.submitting = true;
+          let response = await this.webService.postRegisterApplication(this.reg, this.file, this.setting, this.op);
+          if (response.entity) {
+            let pdata = response.entity;
+            this.control.enabled = true;
+            this.control.submitting = false;
+            this.control.submitted = true;
+            if (pdata.success == 1) {
+              this.control.msg = "کد رهگيری : " + pdata.regId + "<br/>" + pdata.msg;
+              this.control.msgtype = "text-success";
+            } else {
+              this.control.msg = pdata.msg;
+              this.control.msgtype = "text-danger";
+            }
+          } else {
+              this.utilService.modalError(response.message, "danger", false);
+          }
         }
       }
     } else {
@@ -106,6 +116,10 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
   ngOnInit() {
     this.screenMode = this.deviceService.screenMode;
     this.setting = this.sessionService.data.sregdata.setting;
+    if (!this.sessionService.data.sregdata.link) {
+      this.router.navigate(['/firstpage']);
+    }
+
     this.control.config = this.sessionService.data.config.regitems;
     this.control.op = "submit";
     this.control.enabled = false;
