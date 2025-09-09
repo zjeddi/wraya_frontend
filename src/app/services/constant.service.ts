@@ -33,6 +33,7 @@ export class ConstantService {
     textToLogoUri: this.resourceUrlBase + "/services/TextToLogo.aspx",
     authenticationUri: this.webthinkerUri + "/wbutility/AuthenticateUser.aspx",
     webformUrl: this.webthinkerUri +"/wbutility/showForm.aspx",
+    manaUrl: this.webthinkerUri +"/wbutility/showForm.aspx",
     hafezOmenUri: "https://hafez.taktemp.com/fal.htm",
     openWeatherMapUri: "https://openweathermap.org/img/w/",
     googleApiUri: "https://maps.googleapis.com/maps/api/js",

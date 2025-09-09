@@ -35,6 +35,7 @@ import { AppGroupsPageComponent } from './application/app-groups-page/app-groups
 import { AppContactPageComponent } from './application/app-contact-page/app-contact-page.component';
 import { AppUserPageComponent } from './application/app-user-page/app-user-page.component';
 import { FaqPageComponent } from './faq-page/faq-page.component';
+import { ManaPageComponent } from './mana-page/mana-page.component';
 
 export const routes: Routes = [
     {
@@ -108,6 +109,9 @@ export const routes: Routes = [
     }, {
         path: "lib/:type/:cat/:search/:page",
         component: LibPageComponent
+    }, {
+        path: "mana/:page",
+        component: ManaPageComponent
     }, {
         path: "payment/:tmp",
         component: FinancePageComponent
