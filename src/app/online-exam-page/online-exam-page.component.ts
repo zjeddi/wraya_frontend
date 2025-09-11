@@ -296,7 +296,7 @@ export class OnlineExamPageComponent implements OnChanges {
       this.questionFileFrameHeight = "900px";
     }
 
-    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
+    this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
 
     this.app = this.sessionService.data.app;
     if (this.intro === "0") {

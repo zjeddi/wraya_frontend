@@ -106,7 +106,7 @@ export class JobApplicationPageComponent implements OnInit {
 
   ngOnInit() {
     this.screenMode = this.deviceService.screenMode;
-    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
+    this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
     this.setting = this.sessionService.data.jappdata.setting;
     this.control.config = this.sessionService.data.config.jappitems;
     this.control.op = "submit";

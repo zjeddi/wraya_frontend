@@ -21,7 +21,7 @@ export class HtmPageComponent implements OnChanges {
     private sessionService: SessionService) {  }
 
   async ngOnChanges() {
-    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
+    this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
     let response = await this.webService.getIntroduce(this.target);
     if (response.entity) {
         let pdata = response.entity;

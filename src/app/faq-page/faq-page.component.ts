@@ -22,7 +22,7 @@ export class FaqPageComponent implements OnInit {
     private constantService: ConstantService) { }
 
   async ngOnInit() {
-    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
+    this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
     let response = await this.webService.getIntroduce("Faq");
     if (response.entity) {
         let pdata = response.entity;

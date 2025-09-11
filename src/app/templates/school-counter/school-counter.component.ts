@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { NgxAnimatedCounterModule } from '@bugsplat/ngx-animated-counter';
+import { IconsModule } from '../icons/icons.module'
 
 @Component({
   selector: 'app-school-counter',
-  imports: [CommonModule, NgxAnimatedCounterModule],
+  imports: [CommonModule, NgxAnimatedCounterModule, IconsModule],
   templateUrl: './school-counter.component.html',
   styleUrl: './school-counter.component.less'
 })

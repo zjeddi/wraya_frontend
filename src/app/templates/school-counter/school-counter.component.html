@@ -1,126 +1,147 @@
 <div class="SchoolCounter">
     <div *ngIf="counters.yexperience">
         <p>
+            <bi name='clock-history'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.yexperience, interval: yinterval, increment: 1}"></ngx-animated-counter>
         </p>
         <label>سال سابقه</label>
     </div>
     <div *ngIf="counters.student">
         <p>
+            <bi name='people'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.student, interval: sinterval, increment: sincrement}"></ngx-animated-counter>
         </p>
         <label>دانش آموز</label>
     </div>
     <div *ngIf="counters.alumni">
         <p>
+            <bi name='mortarboard'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.alumni, interval: ainterval, increment: aincrement}"></ngx-animated-counter>
         </p>
         <label>فارغ التحصيل</label>
     </div>
     <div *ngIf="counters.staff">
         <p>
+            <bi name='person-video3'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.staff, interval: pinterval, increment: 1}"></ngx-animated-counter>
         </p>
         <label>پرسنل</label>
     </div>
     <div *ngIf="counters.tizhooshan">
         <p>
+            <bi name='stars'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.tizhooshan, interval: tzinterval, increment: 1}"></ngx-animated-counter>
         </p>
         <label>قبولی تيزهوشان</label>
     </div>
     <div *ngIf="counters.olympiad">
         <p>
+            <bi name='stars'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.olympiad, interval: ointerval, increment: 1}"></ngx-animated-counter>
         </p>
         <label>قبولی المپياد</label>
     </div>
     <div *ngIf="counters.olympiadgold">
         <p>
+            <bi name='award-fill'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.olympiadgold, interval: oginterval, increment: 1}"></ngx-animated-counter>
         </p>
         <label>طلای المپياد</label>
     </div>
     <div *ngIf="counters.olympiadsilver">
         <p>
+            <bi name='award'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.olympiadsilver, interval: osinterval, increment: 1}"></ngx-animated-counter>
         </p>
         <label>نقره و برنز المپياد</label>
     </div>
     <div *ngIf="counters.conquereonedigit">
         <p>
+            <bi name='stars'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.conquereonedigit, interval: u1interval, increment: 1}"></ngx-animated-counter>
         </p>
         <label>رتبه تک رقمی کنکور</label>
     </div>
     <div *ngIf="counters.conqueretwodigit">
         <p>
+            <bi name='star-fill'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.conqueretwodigit, interval: u2interval, increment: 1}"></ngx-animated-counter>
         </p>
         <label>رتبه دو رقمی کنکور</label>
     </div>
     <div *ngIf="counters.conquerethreedigit">
         <p>
+            <bi name='star'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.conquerethreedigit, interval: u3interval, increment: 1}"></ngx-animated-counter>
         </p>
-        <label>رتبه دو رقمی کنکور</label>
+        <label>رتبه سه رقمی کنکور</label>
     </div>
     <div *ngIf="counters.university">
         <p>
+            <bi name='bank'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.university, interval:uinterval, increment: uincrement}"></ngx-animated-counter>
         </p>
         <label>قبولی دانشگاه</label>
     </div>
     <div *ngIf="counters.publicuniversity">
         <p>
+            <bi name='bank'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.publicuniversity, interval:upbinterval, increment: upbincrement}"></ngx-animated-counter>
         </p>
         <label>قبولی دانشگاه دولتی</label>
     </div>
     <div *ngIf="counters.privateuniversity">
         <p>
+            <span class="AzadUniversity"></span>
             <ngx-animated-counter [params]="{start: 1, end: counters.privateuniversity, interval:uprinterval, increment: uprincrement}"></ngx-animated-counter>
         </p>
         <label>قبولی دانشگاه آزاد</label>
     </div>
     <div *ngIf="counters.kharazmi">
         <p>
+            <bi name='star'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.kharazmi, interval: khinterval, increment: 1}"></ngx-animated-counter>
         </p>
         <label>جشنواره خوارزمی</label>
     </div>
     <div *ngIf="counters.qurancompetition">
         <p>
+            <span class="Quran"></span>
             <ngx-animated-counter [params]="{start: 1, end: counters.qurancompetition, interval: qcinterval, increment: 1}"></ngx-animated-counter>
         </p>
         <label>مسابقات قرانی</label>
     </div>
     <div *ngIf="counters.mehrchallenge">
         <p>
+            <bi name='star'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.mehrchallenge, interval: mccinterval, increment: 1}"></ngx-animated-counter>
         </p>
         <label>پويش مهر</label>
     </div>
     <div *ngIf="counters.researchcompetition">
         <p>
+            <bi name='star'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.researchcompetition, interval: rccinterval, increment: 1}"></ngx-animated-counter>
         </p>
         <label>مسابقات پژوهش سرا</label>
     </div>
     <div *ngIf="counters.culturecompetition">
         <p>
+            <bi name='star'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.culturecompetition, interval: acinterval, increment: 1}"></ngx-animated-counter>
         </p>
         <label>مسابقات فرهنگی هنری</label>
     </div>
     <div *ngIf="counters.sportcompetition">
         <p>
+            <span class="Sport"></span>
             <ngx-animated-counter [params]="{start: 1, end: counters.sportcompetition, interval: spinterval, increment: 1}"></ngx-animated-counter>
         </p>
         <label>مسابقات ورزشی</label>
     </div>
     <div *ngIf="counters.area">
         <p>
+            <bi name='fullscreen'></bi>
             <ngx-animated-counter [params]="{start: 1, end: counters.area, interval: arinterval, increment: arincrement}"></ngx-animated-counter>
         </p>
         <label>متر مربع زيربنا</label>

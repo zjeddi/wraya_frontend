@@ -19,17 +19,27 @@ export class SessionService {
     private externalItemService: ExternalItemService,
     private tinfoService: TinfoService) { }
 
-  setPageVisibleColumns(top: boolean, first: boolean, left: boolean, center: boolean, right: boolean, last: boolean, btm: boolean, groupId: string = "") {
+  setPageVisibleColumns(top: boolean, header: boolean, first: boolean, left: boolean, center: boolean, right: boolean, last: boolean, btm: boolean, slogan: boolean, social: boolean, groupId: string = "") {
+      let pageBody = document.getElementById("pageBody");
       let topRow = document.getElementById("topRow");
+      let headerRow = document.getElementById("headerRow");
       let firstRow = document.getElementById("firstRow");
       let leftRow = document.getElementById("leftRow");
       let centerRow = document.getElementById("centerRow");
       let rightRow = document.getElementById("rightRow");
       let lastRow = document.getElementById("lastRow");
       let btmRow = document.getElementById("btmRow");
-      this.data.homepage = top && first && left && center && right && last && btm;
+      let sloganRow = document.getElementById("sloganRow");
+      let socialRow = document.getElementById("socialRow");
+
+      this.data.homepage = top && header && first && left && center && right && last && btm && slogan && social;
+      let fullscreen = !top && !header && !first && !left && center && !right && !last && !btm && !slogan && !social;
+
       if (topRow) {
         topRow.style.display = top ? "inline" : "none";
+      }
+      if (headerRow) {
+        headerRow.style.display = header ? "inherit" : "none";
       }
       if (firstRow) {
         firstRow.style.display = first ? "inline" : "none";
@@ -49,7 +59,21 @@ export class SessionService {
       if (btmRow) {
         btmRow.style.display = btm ? "inline" : "none";
       }
+      if (sloganRow) {
+        sloganRow.style.display = slogan ? "block" : "none";
+      }
+      if (socialRow) {
+        socialRow.style.display = social ? "block" : "none";
+      }
   
+      if (pageBody) {
+        if (fullscreen) {
+          pageBody.className = "FullscreenBody";
+        } else {
+          pageBody.className = "pageBody";
+        }
+      }
+
       groupId = (groupId === "-") ? "" : groupId;
       if (groupId) {
         this.groupData.encId = groupId;
@@ -412,5 +436,19 @@ export class SessionService {
       //console.log((ex as Error).message);
       return [];
     }
+  }
+
+  private setElementDimensions(element: any, fullscreen: boolean, height: string = "100%") {
+      if (fullscreen && element) {
+        element.style.width = "100%";
+        element.style.height = height;
+        element.style.margin = "0";
+        element.style.padding = "0";
+      } else if (element) {
+        element.style.removeProperty("width");
+        element.style.removeProperty("height");
+        element.style.removeProperty("margin");
+        element.style.removeProperty("padding");
+      }
   }
 }

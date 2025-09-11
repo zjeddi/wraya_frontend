@@ -118,7 +118,7 @@ export class FoodReservePageComponent implements OnInit{
   }
 
   async ngOnInit() {
-    this.sessionService.setPageVisibleColumns(true, false, false, true, false, false, true);
+    this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
     this.control.submitted = false;
     this.control.msg = "";
     let tdf = this.sessionService.data.date.today.detailedFormat;

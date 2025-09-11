@@ -58,7 +58,7 @@ export class GroupPageComponent implements AfterViewInit {
 
   async ngAfterViewInit() {
     this.screenMode = this.deviceService.screenMode;
-    this.sessionService.setPageVisibleColumns(false, false, false, true, false, false, true, this.tid);
+    this.sessionService.setPageVisibleColumns(false, true, false, false, true, false, false, true, true, true, this.tid);
 
     
     let response = await this.webService.getGroupData(this.tid);

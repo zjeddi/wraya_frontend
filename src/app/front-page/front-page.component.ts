@@ -75,6 +75,6 @@ export class FrontPageComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.sessionService.setPageVisibleColumns(true, true, true, true, true, true, true);
+    this.sessionService.setPageVisibleColumns(true,  true, true, true, true, true, true, true, true, true);
   }
 }

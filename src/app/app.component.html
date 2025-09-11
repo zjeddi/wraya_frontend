@@ -34,11 +34,10 @@
         @if (topRowItems.length > 0) {
             <app-row-items [pageItems]="topRowItems" className="PageHeader" id="topRow"></app-row-items>
         }
-        <div class="bakTable">
+        <div class="bakTable" id="bakTable">
             <div class="bakTable2">
                 <div class="bakTable3">
                     <div class="bakTable4">
-                        <div class="bakTable5">
                             <app-appreciation-link *ngIf="sessionService.data.appreciations.display"></app-appreciation-link>
                             <div class="MapPanelSeperator"></div>
                             <div class="table0">
@@ -46,9 +45,9 @@
                                 <div class="PBody">
                                     <div class="table1">
                                         @if (sessionService.groupData.id.length > 1) {
-                                            <app-page-header [headerText]="sessionService.groupData.ftitle" [group]="true"></app-page-header>
+                                            <app-page-header [headerText]="sessionService.groupData.ftitle" [group]="true" id="headerRow"></app-page-header>
                                         } @else {
-                                            <app-page-header [headerText]="sessionService.data.config.ftitle" [group]="false"></app-page-header>
+                                            <app-page-header [headerText]="sessionService.data.config.ftitle" [group]="false" id="headerRow"></app-page-header>
                                         } 
                                         <div class="MapPanelSeperator" *ngIf="screenMode === 'xs'"></div>
                                         <div class="defaultMainBody">
@@ -114,7 +113,6 @@
                             <div class="PBtmDiv">
                                 <!-- -->
                             </div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -123,11 +121,11 @@
             <app-row-items [pageItems]="btmRowItems" className="PageFooter" id="btmRow"></app-row-items>
         }
         @if (sessionService.data.config.slogan) {
-            <div class="Slogan">
+            <div class="Slogan" id="sloganRow">
                 {{sessionService.data.config.slogan}}
             </div>
         }
-        <div class="SocialPanel">
+        <div class="SocialPanel" id="socialRow">
             <app-social-links [socialLinks]="socialLinks"></app-social-links>
         </div>
         @if (!sessionService.data.homepage && screenMode !== 'xs') {
