@@ -17,7 +17,8 @@ import { House, HouseFill, Newspaper, Telephone, Check, CheckCircle, Exclamation
   Star,
   StarFill,
   Bank,
-  Fullscreen} from 'ng-bootstrap-icons/icons';
+  Fullscreen,
+  Dribbble} from 'ng-bootstrap-icons/icons';
 
 // Select some icons (use an object, not an array)
 const icons = {
@@ -76,7 +77,8 @@ const icons = {
   Star,
   StarFill,
   Bank,
-  Fullscreen
+  Fullscreen,
+  Dribbble
 };
 
 @NgModule({
