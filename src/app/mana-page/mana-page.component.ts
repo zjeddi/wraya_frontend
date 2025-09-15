@@ -27,18 +27,18 @@ export class ManaPageComponent implements OnChanges {
   }
 
   async getKidaUrl() {
-    const encryptedData = this.makeEncryptedLoginData(this.authService.user.ncode, this.constantService.mana.KIDA_APP_KEY, this.constantService.mana.KIDA_PUBLIC_KEY);
+    const encryptedData = await this.makeEncryptedLoginData(this.authService.user.ncode, this.constantService.mana.KIDA_APP_KEY, this.constantService.mana.KIDA_PUBLIC_KEY);
     const encryptedParam = encodeURIComponent(encryptedData);
     const loginUrl = `${this.constantService.mana.SERVER_URL}/api/user/remote/login/?data=${encryptedParam}`;
     return loginUrl;
   }
 
-  makeEncryptedLoginData(username: string, appKey: string, publicKey: string): string {
+  async makeEncryptedLoginData(username: string, appKey: string, publicKey: string) {
     const payload = {
       username: username,
       app_key: appKey,
     };
-    const jsonData = JSON.stringify(payload);
-    return this.securityService.sha256Encrypt(jsonData, publicKey);
+    // const jsonData = JSON.stringify(payload);
+    return await this.securityService.sha256Encrypt(payload, publicKey);
   }
 }

@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { DomSanitizer, SafeHtml, SafeUrl } from '@angular/platform-browser';
-import { Buffer } from 'buffer';
 
 @Injectable({
   providedIn: 'root'
@@ -178,6 +177,28 @@ decode_utf8(utftext: string) {
       return output;
   }
 
+  async sha256Encrypt(payload: any, publicKeySpkiPem: string): Promise<string> {
+    const jsonBytes = new TextEncoder().encode(JSON.stringify(payload));
+
+    const spkiDer = this._pemToArrayBuffer(publicKeySpkiPem);
+
+    const key = await crypto.subtle.importKey(
+      'spki',
+      spkiDer,
+      { name: 'RSA-OAEP', hash: 'SHA-256' },
+      false,
+      ['encrypt']
+    );
+
+    const encrypted = await crypto.subtle.encrypt(
+      { name: 'RSA-OAEP' },
+      key,
+      jsonBytes
+    );
+
+    return btoa(String.fromCharCode(...new Uint8Array(encrypted)));
+  }
+
   private getHex(val: number)
   {
       if (val==0) return '0';
@@ -200,24 +221,16 @@ decode_utf8(utftext: string) {
       return '';
   }
 
-  sha256Encrypt(data: string, publicKey: string): string {
-    const dataToEncrypt = Buffer.from(data, "utf-8");
+  private _pemToArrayBuffer(pem: string): ArrayBuffer {
+    const b64 = pem
+      .replace(/-----[^-]+-----/g, '')
+      .replace(/\s/g, '');
 
-    try {
-        /*const encrypted = crypto.publicEncrypt(
-            {
-                key: publicKey,
-                padding: crypto.constants.RSA_PKCS1_OAEP_PADDING,
-                oaepHash: "sha256"
-            },
-            dataToEncrypt
-        );
-
-        return encrypted.toString("base64");*/
-        return "";
-    } catch (error: any) {
-        console.error("RSA encryption failed:", error.message);
-        throw new Error(`Failed to encrypt data with RSA OAEP: ${error.message}`);
+    const byteStr = atob(b64);
+    const bytes = new Uint8Array(byteStr.length);
+    for (let i = 0; i < byteStr.length; i++) {
+        bytes[i] = byteStr.charCodeAt(i);
     }
+    return bytes.buffer;
   }
 }
