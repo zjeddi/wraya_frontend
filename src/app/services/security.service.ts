@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { DomSanitizer, SafeHtml, SafeUrl } from '@angular/platform-browser';
+import { Buffer } from 'buffer';
 
 @Injectable({
   providedIn: 'root'
@@ -198,5 +199,25 @@ decode_utf8(utftext: string) {
 
       return '';
   }
-  
+
+  sha256Encrypt(data: string, publicKey: string): string {
+    const dataToEncrypt = Buffer.from(data, "utf-8");
+
+    try {
+        /*const encrypted = crypto.publicEncrypt(
+            {
+                key: publicKey,
+                padding: crypto.constants.RSA_PKCS1_OAEP_PADDING,
+                oaepHash: "sha256"
+            },
+            dataToEncrypt
+        );
+
+        return encrypted.toString("base64");*/
+        return "";
+    } catch (error: any) {
+        console.error("RSA encryption failed:", error.message);
+        throw new Error(`Failed to encrypt data with RSA OAEP: ${error.message}`);
+    }
+  }
 }

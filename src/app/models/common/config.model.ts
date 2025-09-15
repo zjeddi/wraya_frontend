@@ -40,6 +40,9 @@ export class Config {
     schoolcounters: any;
     foodsetting: any;
     terminalinfos: any;
+    hideHomeLink: boolean = true;
+    kidaActive: boolean = false;
+    kavoshkadeActive: boolean = false;
     contact: ContactInfo = new ContactInfo();
     pagestructure: Array<any> = [];
     islides: Array<SlideItem> = [];

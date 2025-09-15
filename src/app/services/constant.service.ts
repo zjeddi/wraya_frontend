@@ -10,6 +10,20 @@ export class ConstantService {
   private resourceUrlBase : string = "https://resource.webthinker.net";
   public webthinkerUri: string = "https://www.webthinker.net";
 
+  public mana = {
+    SERVER_URL: "https://kidacode.com",
+    KIDA_APP_KEY: "@d5syi8hd&!ll4@x$%2j&!w",
+    KIDA_PUBLIC_KEY: `-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAs6MW9vZ5Lvpe5HF2SJ4s
+L2R2Amcdwk8wHTYWv7PanyTR9CZedEO32S1BS9PnF6Z2lhQjN/nntAKNhZyS2ens
+tP65uemcb6AXdSwFqy1GK5CqI/U2rdZE31HhbNUOgq8bVO5vRRWP+9kcBbHU9L9j
+2+7XZm3APKgW6ByLdk96150FuOFieLqL//7nl3hHbjYu079sIaWIuIny7b4N+xtd
+5WXtTcZhc03ASZs6p+0L5vwF6xYSBr+zn5E9+6EVqXdH9c/FCbEfiJHELbwdPj6c
+AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
+5QIDAQAB
+-----END PUBLIC KEY-----`
+  };
+
   public links = {
     regLink: "/reg",
     jappLink: "/japp",
