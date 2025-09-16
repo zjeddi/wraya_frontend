@@ -199,27 +199,6 @@ decode_utf8(utftext: string) {
       return '';
   }
 
-  /*sha256Encrypt(data: string, publicKey: string): string {
-    const dataToEncrypt = Buffer.from(data, "utf-8");
-    const crypto = require('crypto');
-
-    try {
-        const encrypted = crypto.publicEncrypt(
-            {
-                key: publicKey,
-                padding: crypto.constants.RSA_PKCS1_OAEP_PADDING,
-                oaepHash: "sha256"
-            },
-            dataToEncrypt
-        );
-
-        return encrypted.toString("base64");
-    } catch (error: any) {
-        console.error("RSA encryption failed:", error.message);
-        throw new Error(`Failed to encrypt data with RSA OAEP: ${error.message}`);
-    }
-  }*/
-
   async sha256Encrypt(payload: any, publicKeySpkiPem: string): Promise<string> {
     const jsonBytes = new TextEncoder().encode(JSON.stringify(payload));
 
