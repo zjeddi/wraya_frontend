@@ -9,6 +9,7 @@ export class Config {
     tp: string = "";
     eduid: string = "";
     ftitle: string = "";
+    shortTitle: string = "";
     headlines: number = 0;
     schoolname: string = "";
     url: string = "";

@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, Input } from '@angular/core';
 import { ConstantService } from '../../services/constant.service';
 import { DeviceService } from '../../services/device.service';
+import { ScreenMode } from '../../models/enums/ScreenMode';
 
 @Component({
     selector: 'app-page-header',
@@ -26,6 +27,10 @@ export class PageHeaderComponent implements AfterViewInit {
     this.screenmode = this.deviceService.screenMode;
 
     if (this.headerText) {
+      if (this.deviceService.screenMode === ScreenMode.EXTRA_SMALL) {
+        this.headerText = this.sessionService.data.config.shortTitle;
+      }
+
       let imgSrc = this.constantService.urls.textToLogoUri + "?Lang=F";
       const theme = this.group ? this.sessionService.groupData.theme : this.sessionService.data.config.theme;
 
