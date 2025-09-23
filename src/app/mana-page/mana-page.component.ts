@@ -21,9 +21,11 @@ export class ManaPageComponent implements OnChanges {
     private sessionService: SessionService) { }
 
   async ngOnChanges() {
-    this.sessionService.setPageVisibleColumns(false, false, false, false, true, false, false, false, false, false);
+    //this.sessionService.setPageVisibleColumns(false, false, false, false, true, false, false, false, false, false);
+    this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
     let url = await this.getKidaUrl();
-    this.safeUrl = this.securityService.getSafeUrl(url);
+    window.open(url, "_blank");
+    //this.safeUrl = this.securityService.getSafeUrl(url);
   }
 
   async getKidaUrl() {

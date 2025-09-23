@@ -11,7 +11,7 @@ export class ConstantService {
   public webthinkerUri: string = "https://www.webthinker.net";
 
   public mana = {
-    SERVER_URL: "https://kidacode.com",
+    SERVER_URL: "https://my.kidacode.com",
     KIDA_APP_KEY: "@d5syi8hd&!ll4@x$%2j&!w",
     KIDA_PUBLIC_KEY: `-----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAs6MW9vZ5Lvpe5HF2SJ4s
@@ -137,10 +137,78 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
       307: { id: "SALAD_ANDONEZI", title: "سالاد اندونزی", cat: 20 },
   };
 
-  public holidays = ["1403/09/15", "1403/10/15", "1403/11/09", "1403/11/22", "1403/12/25", "1403/12/26", "1403/12/27", "1403/12/28", "1403/12/29", "1403/12/30",
-      "1404/01/01", "1404/01/02", "1404/01/03", "1404/01/04", "1404/01/05", "1404/01/06", "1404/01/07", "1404/01/08", "1404/01/09", "1404/01/10", "1404/01/11", "1404/01/12",
-      "1404/01/13", "1404/01/14", "1404/02/04", "1403/03/14", "1403/03/15", "1403/03/17", "1403/03/25", "1403/04/14", "1403/04/15"
-  ];
+  public holidays = ["1404/07/04",
+                "1404/07/11",
+                "1404/07/18",
+                "1404/07/25",
+                "1404/08/02",
+                "1404/08/09",
+                "1404/08/16",
+                "1404/08/23",
+                "1404/08/30",
+                "1404/09/03",
+                "1404/09/07",
+                "1404/09/14",
+                "1404/09/21",
+                "1404/09/28",
+                "1404/10/05",
+                "1404/10/12",
+                "1404/10/13",
+                "1404/10/19",
+                "1404/10/26",
+                "1404/10/27",
+                "1404/11/03",
+                "1404/11/10",
+                "1404/11/15",
+                "1404/11/17",
+                "1404/11/22",
+                "1404/11/24",
+                "1404/12/01",
+                "1404/12/08",
+                "1404/12/15",
+                "1404/12/20",
+                "1404/12/22",
+                "1404/12/29",
+                "1405/01/01",
+                "1405/01/02",
+                "1405/01/03",
+                "1405/01/04",
+                "1405/01/07",
+                "1405/01/12",
+                "1405/01/13",
+                "1405/01/14",
+                "1405/01/21",
+                "1405/01/25",
+                "1405/01/28",
+                "1405/02/04",
+                "1405/02/11",
+                "1405/02/18",
+                "1405/02/25",
+                "1405/03/01",
+                "1405/03/07",
+                "1405/03/08",
+                "1405/03/14",
+                "1405/03/15",
+                "1405/03/22",
+                "1405/03/29",
+                "1405/04/04",
+                "1405/04/05",
+                "1405/04/12",
+                "1405/04/19",
+                "1405/04/26",
+                "1405/05/02",
+                "1405/05/09",
+                "1405/05/13",
+                "1405/05/16",
+                "1405/05/21",
+                "1405/05/23",
+                "1405/05/30",
+                "1405/05/31",
+                "1405/06/06",
+                "1405/06/09",
+                "1405/06/13",
+                "1405/06/20",
+                "1405/06/27"];
 
   public messages = {
       success: "تغييرات با موفقيت اِعمال شد",
@@ -187,9 +255,7 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
       xlsIcon: this.urls.iconUri + "/FileIcons/xls.svg",
       swfIcon: this.urls.iconUri + "/FileIcons/swf.png",
       mp3Icon: this.urls.iconUri + "/FileIcons/mp3.svg",
-      aviIcon: this.urls.iconUri + "/FileIcons/avi.png",
-      atSign: "<img align='middle' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAB+ElEQVR42t3UTUjUQRjH8d2sjQpWEoIMifDUzWIr2EMHI9AwhF4QljC2Q7BkBy9LRWIZdInqFIHEbipBVFJipwgSRXvTLIQgg9CIoKwgqDSEsu/E7/Dsn9l2F28NfA4z8/yf/7yHQoVLBfbhAq4jgzS2hRZRYujAS/zCgnzFXezF8lISbkCvkkyiG0exB804j2HTHy8maR2+YwI7C8RuxlP8Rv2/AuMKcqNdUeTsVuEFPmGtL2A13uERlpr2/XiID+p3GxjFATxAJTZqWU74Ep9SZ7Vpu6S2Z0jikEbnpj+Kz2bzBrR8OSWqdc2YtiNKmvUMYkB9faYtrdOSU7YrcJc5uzN4j5WexK2KP2PaDuNnMPA05rFG9YQ+vJxnw06q3x6zFGaDgf14bert+nB3nsQ3MKcltIObCQYOYszUzylxzJN0nUbmbmPYtLvvR4LBd/DGc0IaPYmz6rtm2mrUlgoGp3Ux1qveoMB7JmYZLmJcl6HLnH93zKYCS/O3bFKipOpuijfV5qbYiWm8QhXuq69LP/mILb7NcDftCd6aq7wETejRTw4iYh6ps7iNFnOavGWrRtFb4tNaXkxQQmv9HDvyPEQRvQ1t+IIhlBWT3O3wY43+hx6aq1pPdyy/qc8lvaJlCZcyRfeDY/rYLc8tbeJx1OqU/EflD+jMgRm/Z0miAAAAAElFTkSuQmCC' border='0'/>",
-      dotSign: "<img align='middle' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAFCAYAAACJmvbYAAAAEklEQVR42mNgIBL8R8JUlMQAAH0wCPgithDlAAAAAElFTkSuQmCC' border='0'/>"
+      aviIcon: this.urls.iconUri + "/FileIcons/avi.png"
   };
 
   public icons = {

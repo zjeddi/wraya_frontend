@@ -10,6 +10,7 @@ import { AlertUrlComponent } from '../templates/alert-url/alert-url.component';
 import { OnlinePaymentComponent } from '../templates/online-payment/online-payment.component';
 import { Router } from '@angular/router';
 import { concat, concatMap, delay, from, ignoreElements, interval, map, of, repeat, take } from 'rxjs';
+import { TransactionType } from '../models/enums/transaction-type';
 
 declare global {
   interface Window { UtilService: UtilService; }
@@ -74,17 +75,17 @@ export class UtilService {
   async paymentLink(terminalInfos: any, ttype: string, tdebt: number) {
     let minPayment = 0;
     let bankName = terminalInfos.terminals.OTHER.bankName;
-    if (ttype === "tuition") {
+    if (ttype === TransactionType.TUITION) {
         if (terminalInfos.terminals.TUITION) {
             bankName = terminalInfos.terminals.TUITION.bankName;
         }
         minPayment = terminalInfos.minTuitionPayment;
-    } else if (ttype === "transport") {
+    } else if (ttype === TransactionType.TRANSPORT) {
         if (terminalInfos.terminals.TRANSPORT) {
             bankName = terminalInfos.terminals.TRANSPORT.bankName;
         }
         minPayment = terminalInfos.minTransportPayment;
-    } else if (ttype === "meal") {
+    } else if (ttype === TransactionType.MEAL) {
         if (terminalInfos.terminals.MEAL) {
             bankName = terminalInfos.terminals.MEAL.bankName;
         }
