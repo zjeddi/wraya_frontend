@@ -1,0 +1,67 @@
+@very_small_screen: 576px;
+
+.btn {
+    margin: 35px 0 10px 0;
+    min-width: 250px;
+    font-size: larger;
+}
+
+.form-group {
+    min-width: 350px;
+    width: 49%;
+    display: inline-block;
+    padding: 1px;
+
+    * {
+        vertical-align: middle;
+    }
+
+    .error {
+        color: red;
+        font-weight: bold;
+        font-size: larger;
+        margin-right: 10px;
+    }
+
+    .form-label {
+        display: block;
+        margin: 10px 0 3px 0;
+        font-size: 1.05em;
+    }
+
+    .slabel {
+        font-style: italic;
+        font-size: .95em;
+    }
+
+    input, select, textarea {
+        width: 250px;
+    }
+    
+    input[type="checkbox"] {
+        width: 20px;
+        margin: 10px;
+    }
+
+    input[type="radio"] {
+        width: 20px;
+        margin: 0 5px;
+    }
+
+    bi {
+        width: 40px;
+        height: 40px;
+        display: inline-block;
+        cursor: pointer;
+    }
+}
+
+@media only screen and (max-width : @very_small_screen) {
+    .form-group {
+        display: block;
+    }
+
+    input, select, textarea {
+        max-width: 350px;
+    }
+}

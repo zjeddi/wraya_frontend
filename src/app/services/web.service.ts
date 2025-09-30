@@ -424,4 +424,27 @@ export class WebService {
     formData.append("foodSetting", foodSetting);
     return this.postData("SubmitFoodReserve", "", "", "", "", formData);
   }
+
+  async showForm(formId: string) {
+    let httpData = this.httpData("showForm", "formId", formId, "", "");
+    return this.getData(httpData);
+  }
+
+  async postFormData(formId: string, formXml: string, mobileNums: string[], smsConfirmMessage: string, files: any[], uniqFieldIndex: number, uniqFieldValue: string) {
+    let formData = new FormData();
+    let filenames = [];
+    if (files.length > 0) {
+      for (let i = 0; i < files.length; i++) {
+        formData.append(files[i].name, files[i].file);
+        filenames.push(files[i].name);
+      }
+    }
+    formData.append("filenames", JSON.stringify(filenames));
+    formData.append("formXml", formXml);
+    formData.append("smsConfirmMessage", smsConfirmMessage);
+    formData.append("uniqIndex", uniqFieldIndex.toString());
+    formData.append("uniqVal", uniqFieldValue);
+    formData.append("mobileNums", JSON.stringify(mobileNums));
+    return this.postData("submitForm", "formId", formId, "", "", formData);
+  }
 }

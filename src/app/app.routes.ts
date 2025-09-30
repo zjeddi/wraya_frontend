@@ -36,6 +36,7 @@ import { AppContactPageComponent } from './application/app-contact-page/app-cont
 import { AppUserPageComponent } from './application/app-user-page/app-user-page.component';
 import { FaqPageComponent } from './faq-page/faq-page.component';
 import { ManaPageComponent } from './mana-page/mana-page.component';
+import { FormPageComponent } from './form-page/form-page.component';
 
 export const routes: Routes = [
     {
@@ -124,6 +125,9 @@ export const routes: Routes = [
     }, {
         path: "group/contact/:tid",
         component: ContactPageComponent
+    }, {
+        path: "form/:op/:id",
+        component: FormPageComponent
     }, {
         path: "group/content/:tid/:id",
         component: ContentPageComponent

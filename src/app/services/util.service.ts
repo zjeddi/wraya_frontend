@@ -52,8 +52,9 @@ export class UtilService {
   }
   
   addFormF(formId: string) {
-    const src = "/frame/form/add/" + formId + "/6000";
-    this.router.navigate([src]);
+    this.router.navigate(["/form/add/" + formId]);
+    //const src = "/frame/form/add/" + formId + "/6000";
+    //this.router.navigate([src]);
   }
 
   editFormF(formId: string) {
@@ -155,14 +156,19 @@ export class UtilService {
   };
 
   getXmlNodeValue(xml: XMLDocument, node: string) {
-    var ret: string = "";
     try {
-      ret = xml.getElementsByTagName(node)[0].childNodes[0].nodeValue!;
+      return this.getXmlNodeData(xml, node)!.nodeValue!;
     } catch(ex) {
-      //console.log((ex as Error).message);
-      ret = "";
+      return "";
     }
-    return ret;
+  };
+
+  getXmlNodeData(xml: XMLDocument, node: string) {
+    try {
+      return xml.getElementsByTagName(node)[0].childNodes[0];
+    } catch(ex) {
+      return null;
+    }
   };
 
   getFilePath(fpath: string) {

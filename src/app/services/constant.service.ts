@@ -9,6 +9,7 @@ export class ConstantService {
 
   private resourceUrlBase : string = "https://resource.webthinker.net";
   public webthinkerUri: string = "https://www.webthinker.net";
+  public FORM_MAX_FILE_UPLOAD_SIZE: number = 2097152;
 
   public mana = {
     SERVER_URL: "https://my.kidacode.com",
@@ -34,8 +35,8 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
   };
   
   public timeouts = {
-    generalGet: 2000000,
-    generalPost: 20000,
+    generalGet: 200000,
+    generalPost: 200000,
     authentication: 10000
   };
 
@@ -93,6 +94,7 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
       103: { id: "NOODEL", title: "نودل", cat: 6 },
       104: { id: "MAC_CHIZ", title: "ماکارانی و پنير", cat: 6 },
       105: { id: "PASTA_RAVIOLI", title: "پاستا راويولی", cat: 6 },
+      106: { id: "MAKARANI_GHARCH", title: "ماکارانی با قارچ", cat: 6 },
       120: { id: "SOUP", title: "سوپ", cat: 7 },
       121: { id: "SOUP_JO", title: "سوپ جو", cat: 7 },
       122: { id: "SOUP_SHIR", title: "سوپ شير", cat: 7 },
@@ -111,6 +113,8 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
       143: { id: "BAGHALA_GHATOGH", title: "باقلا قاتق", cat: 8 },
       160: { id: "SHINSEL", title: "شينسل مرغ", cat: 9 },
       161: { id: "NUGHET_MORGH", title: "ناگت مرغ", cat: 9 },
+      162: { id: "FILEH_SOKHARI", title: "فيله سوخاری", cat: 9 },
+      163: { id: "MORGH_SIBZAMINI_SOKHARI", title: "مرغ سوخاری با سیب زمینی", cat: 9 },
       180: { id: "EGG_OMLET", title: "املت", cat: 10 },
       181: { id: "OMLET_CHEESE", title: "املت و پنير", cat: 10 },
       182: { id: "EGG_NIMROO", title: "تخم مرغ نيمرو", cat: 10 },
@@ -122,10 +126,14 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
       202: { id: "KOOKOO_SABZI_SANDWICH", title: "ساندويچ کوکوسبزی", cat: 11 },
       203: { id: "KOOKOO_SIBZAMINI_SANDWICH", title: "ساندويچ کوکو سيب زمينی", cat: 11 },
       204: { id: "SHAVERMA_MORGH", title: "شاورما مرغ", cat: 11 },
+      205: { id: "MORGH_GHARCH_SANDWICH", title: "ساندويچ مرغ و قارچ", cat: 11 },
+      206: { id: "HAMBERGER_SANDWICH", title: "ساندويچ همبرگر", cat: 11 },
+      220: { id: "GOOSHT_GARCH_SIBZAMINI_KHORAK", title: "خوراک گوشت و قارچ و سیب زمینی", cat: 12 },
+      240: { id: "PIZZA", title: "پيتزا", cat: 13 },
       260: { id: "SAMBOOSEH", title: "سمبوسه", cat: 18 },
       261: { id: "BURK", title: "بورک", cat: 18 },
       262: { id: "KAMPIR", title: "کمپير", cat: 18 },
-      280: { id: "BAGHLAVA", title: "باقلوا", cat: 19 },
+      280: { id: "BAGHLAVA", title: "باقلوا", cat: 18 },
       281: { id: "KNAFEH", title: "کنافه", cat: 18 },
       300: { id: "SALAD", title: "سالاد", cat: 20 },
       301: { id: "SALAD_FASL", title: "سالاد فصل", cat: 20 },
@@ -230,7 +238,8 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
       inactiveExam: "آزمون فعال نيست",
       invalidExam: "چنين آزمونی وجود ندارد",
       answerTimePassed: "زمان شما به اتمام رسيده است. لطفا پاسخها را ارسال کنيد",
-      answerSubmitted: "پاسخهای شما با موفقيت ارسال شدند"
+      answerSubmitted: "پاسخهای شما با موفقيت ارسال شدند",
+      largeFormFileSelected: "سايز فايل ارسالی نمی تواند بيشتر از دو مگابايت باشد"
   };
   
   public images = {
