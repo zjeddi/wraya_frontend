@@ -38,10 +38,10 @@ export class FormPageComponent implements AfterViewInit {
   smsConfirmMessage!: string;
 
   constructor (private formBuilder: FormBuilder,
-      private constantService: ConstantService,
-      private sessionService: SessionService,
-      private utilService: UtilService,
-      private webService: WebService
+    private constantService: ConstantService,
+    private sessionService: SessionService,
+    private utilService: UtilService,
+    private webService: WebService
   ) {}
   
   async ngAfterViewInit() {
@@ -65,6 +65,7 @@ export class FormPageComponent implements AfterViewInit {
         }
     } else {
       this.utilService.modalError(response.message, "danger", false);
+      window.history.back();
     }
   }
   clear() {
@@ -99,7 +100,7 @@ export class FormPageComponent implements AfterViewInit {
     for (let i = 0; i < this.formConfig.length; i++) {
       const element = this.formConfig[i];
 
-      if (element.type !== "html" && element.type !== "span") {
+      if (element.type !== "span" && element.type !== "hr") {
         if (element.type === "signature") {
           let signature = (this.sig) ? this.sig.toDataURL() : "";
           formXml += "<Field><Type>Signature</Type><fieldName>" + element.label + "</fieldName><Data>" + signature  +"</Data></Field>";    
@@ -207,7 +208,7 @@ export class FormPageComponent implements AfterViewInit {
         case "Pic":
         case "PersonelyPic":
         case "File":
-          this.formConfig.push({ otype: fieldType, type: ctype, name: cname, label: clabel, required: creq, value: cval, maxLength: cmax });
+          this.formConfig.push({ otype: fieldType, type: ctype, name: cname, label: clabel, required: creq, value: cval, maxLength: (cmax ? cmax : "500") });
           break;
         case "Check":
           this.formConfig.push({ otype: fieldType, type: ctype, name: cname, label: clabel, required: creq });

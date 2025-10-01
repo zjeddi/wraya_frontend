@@ -20,7 +20,7 @@
                   {{ control.label }}
                 </label>
                 <input *ngIf="['text', 'number'].includes(control.type)" [formControlName]="control.name" [type]="control.type" class="form-control" [required]="control.required" [maxLength]="control.maxLength" [id]="control.name" [name]="control.name" />
-                <textarea *ngIf="control.type === 'textarea'" class="form-control" [formControlName]="control.name" [id]="control.name" [name]="control.name" [required]="control.required" [maxLength]="control.maxLength"></textarea>
+                <textarea *ngIf="control.type === 'textarea'" class="form-control" [formControlName]="control.name" rows="3" [id]="control.name" [name]="control.name" [required]="control.required" [maxLength]="control.maxLength"></textarea>
                 <input *ngIf="control.type === 'nationalcode'" [formControlName]="control.name" [showMaskTyped]="true" mask="0000000000" class="form-control eobj" [required]="control.required" [id]="control.name" [name]="control.name" />
                 <input *ngIf="control.type === 'mobilephone'" [formControlName]="control.name" [showMaskTyped]="true" prefix="09" mask="000000000" [dropSpecialCharacters]="false" class="form-control eobj" [required]="control.required" [id]="control.name" [name]="control.name" />
                 <input *ngIf="control.type === 'email'" [formControlName]="control.name" appAllowInput [allowNumber]="true" [allowLetter]="true" allowSpecialCharacter="@_." maxLength="60" class="form-control eobj" [id]="control.name" [name]="control.name" [required]="control.required" />
