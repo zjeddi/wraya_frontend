@@ -1,7 +1,7 @@
 import { IFormStructure } from './../models/common/iform-structure';
 import { UtilService } from './../services/util.service';
 import { WebService } from './../services/web.service';
-import { AfterViewInit, Component, Input } from '@angular/core';
+import { AfterViewChecked, AfterViewInit, Component, Input } from '@angular/core';
 import { SessionService } from '../services/session.service';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -24,7 +24,7 @@ import SignaturePad from "signature_pad";
   styleUrl: './form-page.component.less'
 })
 
-export class FormPageComponent implements AfterViewInit {
+export class FormPageComponent implements AfterViewInit, AfterViewChecked {
   control: PageControl = new PageControl();
   @Input() op!: string;
   @Input() id!: string;
@@ -59,15 +59,21 @@ export class FormPageComponent implements AfterViewInit {
         this.processFormXml(formData);
         this.fillFormGroup(formGroup);
         this.dynamicForm = this.formBuilder.group(formGroup);
-        try {
-          this.sig = new SignaturePad(<HTMLCanvasElement>document.getElementById("canvas"));
-        } catch {
-        }
     } else {
       this.utilService.modalError(response.message, "danger", false);
       window.history.back();
     }
   }
+
+  ngAfterViewChecked() {
+    if (!this.sig) {
+      try {
+        this.sig = new SignaturePad(<HTMLCanvasElement>document.getElementById("canvas"));
+      } catch {
+      }
+    }
+  }
+ 
   clear() {
     this.sig.clear();
   }
@@ -105,8 +111,14 @@ export class FormPageComponent implements AfterViewInit {
           let signature = (this.sig) ? this.sig.toDataURL() : "";
           formXml += "<Field><Type>Signature</Type><fieldName>" + element.label + "</fieldName><Data>" + signature  +"</Data></Field>";    
         } else if (element.type === "signature") {
-          let simage = this.sig.toDataURL();
-          formXml += "<Field><Type>Signature</Type><fieldName>" + element.label + "</fieldName><Data>" + simage  +"</Data></Field>";    
+          let simg = "";
+          if (this.sig) {
+            simg = this.sig.toDataURL();
+            if (simg.length > 8000) {
+              simg = "";
+            }
+          }
+          formXml += "<Field><Type>Signature</Type><fieldName>" + element.label + "</fieldName><Data>" + simg  +"</Data></Field>";    
         } else if (element.type === "pic" || element.type === "personelypic" || element.type === "file") {
           let evalue = this.files.some(file => file.name === (element.name + '^' + element.label)) ? "Yes" : "";
           formXml += "<Field><Type>" + element.otype + "</Type><fieldName>" + element.label + "</fieldName><Data>" + evalue +"</Data></Field>";    
@@ -209,6 +221,9 @@ export class FormPageComponent implements AfterViewInit {
         case "PersonelyPic":
         case "File":
           this.formConfig.push({ otype: fieldType, type: ctype, name: cname, label: clabel, required: creq, value: cval, maxLength: (cmax ? cmax : "500") });
+          break;
+        case "Signature":
+          this.formConfig.push({ otype: fieldType, type: ctype, name: cname, label: clabel, required: false });
           break;
         case "Check":
           this.formConfig.push({ otype: fieldType, type: ctype, name: cname, label: clabel, required: creq });
