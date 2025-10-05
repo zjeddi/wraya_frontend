@@ -126,7 +126,7 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
           let otype = element.otype;
           let elabel = element.label;
           let evalue = "";
-          if (element.type === 'radio') {
+          if (element.type === "radio") {
             let relements = document.getElementsByName(element.name);
             for (let rindex = 0; rindex <relements.length; rindex++) {
               const elementBox = <HTMLInputElement>(relements[rindex]);
@@ -135,7 +135,7 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
                 break;
               }
             }
-          } else if (element.type === 'groupselect') {
+          } else if (element.type === "groupselect") {
             let relements = document.getElementsByName(element.name);
             for (let rindex = 0; rindex <relements.length; rindex++) {
               const elementBox = <HTMLInputElement>(relements[rindex]);
@@ -197,7 +197,8 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
       const creq = field.querySelector("Required")?.textContent === "1";
       const clabel = field.querySelector("fieldName")?.textContent || "";
       const cmax = field.querySelector("maxLength")?.textContent || "";
-      const cval = field.querySelector("Default")?.textContent || "";
+      const cval = field.querySelector("Value")?.textContent || "";
+      const dval = field.querySelector("Default")?.textContent || "";
       const cname = fieldType.toLocaleLowerCase() + "_" + index;
       const cuniq = field.querySelector("Uniq")?.textContent === "1";
       if (cuniq) {
@@ -206,21 +207,21 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
 
       switch (fieldType) {
         case "Span":
-          this.formConfig.push({ required: false, type: "html", otype: fieldType, name: cname });
+          this.formConfig.push({ required: false, type: ctype, otype: fieldType, name: cval });
           break;
         case "HR":
           this.formConfig.push({ required: false, type: "hr", otype: fieldType, name: "hr" });
           break;
         case "Int":
         case "Float":
-          this.formConfig.push({ otype: fieldType, type: "number", name: "text_" + index, label: clabel, required: creq, maxLength: cmax, value: cval });
+          this.formConfig.push({ otype: fieldType, type: "number", name: "text_" + index, label: clabel, required: creq, maxLength: cmax, value: dval });
           break;
         case "Text":
         case "TextArea":
         case "Pic":
         case "PersonelyPic":
         case "File":
-          this.formConfig.push({ otype: fieldType, type: ctype, name: cname, label: clabel, required: creq, value: cval, maxLength: (cmax ? cmax : "500") });
+          this.formConfig.push({ otype: fieldType, type: ctype, name: cname, label: clabel, required: creq, maxLength: (cmax ? cmax : "500") });
           break;
         case "Signature":
           this.formConfig.push({ otype: fieldType, type: ctype, name: cname, label: clabel, required: false });
@@ -261,7 +262,7 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
       if (control.required) {
         controlValidators.push(Validators.required);
       }
-      if (control.type === 'email') {
+      if (control.type === "email") {
         controlValidators.push(Validators.email);
       }
       formGroup[control.name] = [control.value|| '', controlValidators];

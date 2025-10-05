@@ -5,7 +5,7 @@
       <form [formGroup]="dynamicForm" (ngSubmit)="onSubmit()">
         <div>
           @for (control of formConfig; track $index) {
-            @if (control.type === 'htm') {
+            @if (control.type === 'span') {
               <app-htm-box [context]="control.name"></app-htm-box>
             } @else if (control.type === 'hr') {
               <hr />
@@ -50,7 +50,7 @@
                 <input *ngIf="control.type === 'fdate'" [formControlName]="control.name" [showMaskTyped]="true" [leadZeroDateTime]="true" [dropSpecialCharacters]="false" mask="0000/M0/d0" class="form-control eobj" [id]="control.name" [name]="control.name" [required]="control.required" />
                 <input type="file" class="file-input" [formControlName]="control.name" accept=".zip" *ngIf="control.type === 'file'" [id]="control.name" [name]="control.name" (change)="onChange($event)" [title]="control.label" [required]="control.required" #fileUpload />
                 <input type="file" class="file-input" [formControlName]="control.name" accept=".jpg,.jpeg,.png" *ngIf="(control.type === 'personelypic' || control.type === 'pic')" [id]="control.name" [name]="control.name" (change)="onChange($event)" [title]="control.label" [required]="control.required" #fileUpload />
-                <canvas *ngIf="control.type === 'signature'" id="canvas" name="canvas" style="border-radius: 5px; border: 1px solid #ccc" width="200" height="110"></canvas>
+                <canvas *ngIf="control.type === 'signature'" id="canvas" name="canvas" style="border-radius: 5px; border: 1px solid #ccc" width="250" height="110"></canvas>
                 <bi *ngIf="control.type === 'signature'" name="x-lg" (click)="clear()"></bi>
               </div>
             }
