@@ -20,14 +20,13 @@ export class SecurityService {
   }
 
   strength(passwd: string) {
-    let intScore : number = 0;
+    let intScore = 0;
 
-    if (passwd.length < 5) intScore += 2;
-    else if (passwd.length > 4 && passwd.length < 8) intScore += 4;
+    if (passwd.length > 4 && passwd.length < 8) intScore += 4;
     else if (passwd.length > 7 && passwd.length < 16) intScore += 8;
 
     if (passwd.match(/[a-z]/)) intScore += 3;
-    if (passwd.match(/[A-Z]/)) intScore = 5;
+    if (passwd.match(/[A-Z]/)) intScore += 5;
     if (passwd.match(/\d+/)) intScore += 4;
     if (passwd.match(/(.*[0-9].*[0-9].*[0-9])/)) intScore += 3;
 
@@ -49,7 +48,7 @@ export class SecurityService {
     }
     else {
         return 3;
-    }
+    }  
   }
 
   encode_b64(str: string) {
