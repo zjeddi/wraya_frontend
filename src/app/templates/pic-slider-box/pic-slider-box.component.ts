@@ -8,19 +8,21 @@ import { UtilService } from '../../services/util.service';
   selector: 'app-pic-slider-box',
   imports: [GalleryModule],
   templateUrl: './pic-slider-box.component.html',
-  styles: ``
+  styleUrl: './pic-slider-box.component.less'
 })
 export class PicSliderBoxComponent implements OnChanges {
   @Input() tp: string = "";
   @Input() pics: Array<PicItem> = [];
   images!: GalleryItem[];
+  autoHeight: boolean = false;
 
   constructor(private utilService: UtilService,
     private sessionService: SessionService
-  ) { }
+  ) {  }
 
   ngOnChanges() {
     let ftitle = this.sessionService.data.config.imgalt;
+    this.autoHeight = this.sessionService.data.config.sameSizeImages;
     this.images = [];
     for (let i = 0; i < this.pics.length; i++) {
       let img = this.utilService.getFilePath("../T/" + this.tp + "/Album/" + this.pics[i].album + "/" + this.pics[i].img);

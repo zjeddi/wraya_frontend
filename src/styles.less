@@ -10,6 +10,15 @@
     }
 }
 
+@keyframes flash {
+	0% {
+		opacity: .4;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
 @keyframes loading {
     to {
       transform: rotate(360deg);
@@ -66,32 +75,26 @@
   
 @keyframes swing {
     15% {
-        -webkit-transform: translateX(5px);
         transform: translateX(5px);
     }
 
     30% {
-        -webkit-transform: translateX(-5px);
         transform: translateX(-5px);
     }
 
     50% {
-        -webkit-transform: translateX(3px);
         transform: translateX(3px);
     }
 
     65% {
-        -webkit-transform: translateX(-3px);
         transform: translateX(-3px);
     }
 
     80% {
-        -webkit-transform: translateX(2px);
         transform: translateX(2px);
     }
 
     100% {
-        -webkit-transform: translateX(0);
         transform: translateX(0);
     }
 }
@@ -108,12 +111,10 @@
 
 @keyframes buzz {
     50% {
-        -webkit-transform: translateX(3px) rotate(2deg);
         transform: translateX(3px) rotate(2deg);
     }
 
     100% {
-        -webkit-transform: translateX(-3px) rotate(-2deg);
         transform: translateX(-3px) rotate(-2deg);
     }
 }
@@ -158,7 +159,6 @@
     }
 
     100% {
-        -webkit-transform: scale(1);
         transform: scale(1);
         opacity: 1;
     }
@@ -173,13 +173,11 @@
 
 @keyframes rotate-center {
     0% {
-      -webkit-transform: rotate(0);
-              transform: rotate(0);
+        transform: rotate(0);
     }
     100% {
-      -webkit-transform: rotate(360deg);
-              transform: rotate(360deg);
-    }
+        transform: rotate(360deg);
+}
 }
   
 img {

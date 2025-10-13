@@ -49,6 +49,7 @@ export class Config {
     islides: Array<SlideItem> = [];
     dimages: Array<SlideItem> = [];
     maplinks: MapLinks = new MapLinks();
+    sameSizeImages: boolean = false;
 
     schoolurl: string = "";
     semesters: Array<any> = [];
