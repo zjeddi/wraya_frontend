@@ -1,6 +1,90 @@
 @very_small_screen: 576px;
 @small_screen: 768px;
 
+.modal-header {
+
+    background-color: #444;
+    color: white;
+
+    .counter {
+        color: #ddd;
+    }
+
+    .caption {
+        margin-right: 15px;
+        font-weight: bolder;
+    }
+
+    .controls {
+        width: 68px;
+        display: block;
+        position: absolute;
+        left: 10px;
+        height: 34px;
+        text-align: left;
+
+        .download {
+            display: none;
+        }
+
+        bi {
+            display: inline-block;
+            width: 34px;
+            height: 34px;
+            padding: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            &:hover {
+                color: #aaa;
+            }
+            filter: drop-shadow(0px 0px 2px white);
+        }
+    }
+}
+
+.modal-body {
+    display: flex;
+    align-items: center;
+
+    img {
+        max-width: 100%;
+        max-height: 100%;
+        margin: center;
+        display: block;
+        margin: auto;
+        border-radius: 6px;
+    }
+
+    bi {
+        width: 36px;
+        height: 36px;
+        position: fixed;
+        top: 50%;
+        z-index: 100;
+        cursor: pointer;
+        filter: drop-shadow(0px 0px 2px white) drop-shadow(0px 0px 2px white) drop-shadow(0px 0px 2px white) drop-shadow(0px 0px 2px white);
+
+        color: #7f7f7f;
+        &:hover {
+            color: black;
+        }
+    }
+
+    .right {
+        right: 50px;
+        @media only screen and (max-width:@small_screen) {
+            right: 20px;
+        }
+    }
+
+    .left {
+        left: 50px;
+        @media only screen and (max-width:@small_screen) {
+            left: 20px;
+        }
+    }
+}
+
 .galleryWrapper {
     width: 95%;
     margin: 20px auto;
@@ -27,15 +111,19 @@
             }
 
             @media only screen and (max-width:@very_small_screen) {
-                width: 150px;
-                height: 150px;
-                margin: 7px;
+                width: 160px;
+                height: 160px;
+                margin: 5px;
             }
 
             div {
                 overflow: hidden;
                 width: 100%;
                 height: 100%;
+                text-align: center;
+                align-items: center;
+                display: grid;
+                gap: 5px;
 
                 img {
                     display: block;
@@ -46,7 +134,8 @@
                     cursor: pointer;
 
                     &:hover {
-                        filter: brightness(70%);
+                        opacity: 1;
+            	        animation: flash 1.5s;
                     }
                 }
             }

@@ -15,6 +15,7 @@ export class PicSliderBoxComponent implements OnChanges {
   @Input() pics: Array<PicItem> = [];
   images!: GalleryItem[];
   autoHeight: boolean = false;
+  imagesize!: "cover"|"contain";
 
   constructor(private utilService: UtilService,
     private sessionService: SessionService
@@ -23,6 +24,7 @@ export class PicSliderBoxComponent implements OnChanges {
   ngOnChanges() {
     let ftitle = this.sessionService.data.config.imgalt;
     this.autoHeight = this.sessionService.data.config.sameSizeImages;
+    this.imagesize = this.autoHeight ? "cover" : "contain";
     this.images = [];
     for (let i = 0; i < this.pics.length; i++) {
       let img = this.utilService.getFilePath("../T/" + this.tp + "/Album/" + this.pics[i].album + "/" + this.pics[i].img);

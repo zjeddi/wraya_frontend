@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
-import { ImageItem } from 'ng-gallery';
 import { PicturesBoxComponent } from "../templates/pictures-box/pictures-box.component";
 
 @Component({
@@ -43,8 +42,7 @@ export class GroupAlbumPageComponent implements OnChanges {
           else if (pic.comment) {
             pcaption = pcaption + " : " + pic.comment;
           }
-          const figure = new ImageItem({ src: psrc, thumb: pthumb });
-          figures.push(figure);
+          figures.push({ src: psrc, thumb: pthumb, caption: pcaption });
         }
 
         this.figures = this.utilService.clone(figures);

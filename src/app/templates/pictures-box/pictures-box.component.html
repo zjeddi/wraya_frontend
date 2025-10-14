@@ -1,9 +1,29 @@
-<div class="galleryWrapper" gallerize>
+<ng-template class="modal" #content let-modal>
+	<div class="modal-header">
+		<label class="counter">تصوير {{index + 1}} از {{figures.length}}</label>
+        @if (figures[index].caption) {
+            <label class="caption">{{figures[index].caption}}</label>
+        }
+        <div class="controls">
+		    <bi class="close" name="x-lg" (click)="modal.dismiss('cross clicked')"></bi>
+            <bi class="download" name="download"></bi>
+        </div>
+	</div>
+	<div class="modal-body">
+        <bi name="arrow-right-circle" class="right" (click)="right()" [hidden]="index >= (figures.length - 1)"></bi>
+        <img [src]="figures[index].src" />
+        <bi name="arrow-left-circle" class="left" (click)="left()" [hidden]="index <= 0"></bi>
+	</div>
+</ng-template>
+
+<div class="galleryWrapper">
     <ul class="gallery">
-        <li *ngFor="let image of figures" style="background-color:black">
+    @for (figure of figures; track $index) {
+        <li>
             <div>
-                <img [src]="image.data.thumb" [alt]="ftitle" [attr.imageSrc]="image.data.src" [attr.thumbSrc]="image.data.thumb" />
+                <img [src]="figure.thumb" (click)="openFullscreen(content, $index)" />
             </div>
         </li>
+    }
     </ul>
 </div>

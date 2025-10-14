@@ -1,13 +1,11 @@
 import { UtilService } from './../services/util.service';
 import { WebService } from './../services/web.service';
-import { ConstantService } from './../services/constant.service';
 import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../services/auth.service';
 import { SessionService } from '../services/session.service';
 import { RouterLink } from '@angular/router';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { ImageItem } from 'ng-gallery';
 import { PicturesBoxComponent } from "../templates/pictures-box/pictures-box.component";
 
 @Component({
@@ -23,7 +21,6 @@ export class AlbumPageComponent implements OnChanges {
 
   constructor(public authService: AuthService,
     private sessionService: SessionService,
-    private constantService: ConstantService,
     private webService: WebService,
     private utilService: UtilService) { }
 
@@ -76,8 +73,7 @@ export class AlbumPageComponent implements OnChanges {
             else if (pic.comment) {
               pcaption = pcaption + " : " + pic.comment;
             }
-            const figure = new ImageItem({ src: psrc, thumb: pthumb });
-            figures.push(figure);
+            figures.push({ src: psrc, thumb: pthumb, caption: pcaption });
           }
           this.figures = this.utilService.clone(figures);
         } else {
