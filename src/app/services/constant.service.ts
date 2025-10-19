@@ -44,7 +44,7 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
     resourceUri: this.resourceUrlBase + "/rayaSchool",
     iconUri: this.resourceUrlBase + "/rayaSchool/Icon_v1/",
     newsLogoUri: this.resourceUrlBase + "/rayaSchool/Icon_v1/newsLogo/",
-    themeUri: this.resourceUrlBase + "/rayaSchool/themes_v1_38/",
+    themeUri: this.resourceUrlBase + "/rayaSchool/themes_v1_39/",
     textToLogoUri: this.resourceUrlBase + "/services/TextToLogo.aspx",
     authenticationUri: this.webthinkerUri + "/wbutility/AuthenticateUser.aspx",
     webformUrl: this.webthinkerUri +"/wbutility/showForm.aspx",
@@ -183,7 +183,15 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
     326: { id: "ZEITOON_PARVARDEH", title: "زيتون پرورده", cat: 20 },
     327: { id: "JELEH", title: "ژله", cat: 20 },
     480: { id: "MILK", title: "شير", cat: 30 },
-    481: { id: "TEA", title: "چای", cat: 30 }
+    481: { id: "TEA", title: "چای", cat: 30 },
+    482: { id: "WATER_BOTTLE", title: "آب معدنی", cat: 30 },
+    483: { id: "SODA_WATER", title: "آب گازدار", cat: 30 },
+    484: { id: "YOGURT_DRINK", title: "دوغ", cat: 30 },
+    900: { id: "KEIK_KHANEGI_MILK", title: "کيک خانگی با شير", cat: 99 },
+    901: { id: "NAAN_PANIR_GERDOO_TEA", title: "نان پنير گردو با چای", cat: 99 },
+    902: { id: "SHIRMAAL_KARE_MORABA_TEA", title: "شيرمال کره مربا با چای", cat: 99 },
+    903: { id: "EGG_NIMROO_TEA", title: "تخم مرغ نيمرو با چای", cat: 99 },
+    904: { id: "PANKEIK_ASAL_TEA", title: "پنکيک و عسل با چای", cat: 99 }
   };
 
   public holidays = ["1404/07/04",

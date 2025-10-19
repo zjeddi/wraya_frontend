@@ -1,3 +1,5 @@
+@very_small_screen: 576px;
+
 .FoodReserve {
     padding: 20px 0;
 
@@ -31,17 +33,21 @@
         text-align:center;
     }
 
+    .date2 {
+        display: none;
+    }
+
     .FoodItemWrapper {
         display: inline-block;
         padding: 4px 2px;
         margin: 5px;
-        width: 120px;
+        width: 128px;
         text-align: center;
         border-radius: 10px;
 
         .FoodItem {
-            width: 64px;
-            height: 64px;
+            width: 118px;
+            height: 118px;
             padding: 0;
             display: inline-block;
         
@@ -52,6 +58,33 @@
                 height: 100%;
             }
         }        
+
+    }
+
+    @media only screen and (max-width:@very_small_screen) {
+
+        table {
+            .date1 {
+                display: none;
+            }
+
+            .date2 {
+                display: block;
+                font-size: 1.3em;
+            }
+        }
+
+        .FoodItemWrapper {
+
+            .FoodItem {
+                width: 108px;
+                height: 108px;
+
+                label {
+                    font-size: smaller;
+                }
+            }
+        }
     }
 
     form {

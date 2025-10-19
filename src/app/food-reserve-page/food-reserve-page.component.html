@@ -52,11 +52,12 @@
                     <div ngbAccordionCollapse>
                         <div ngbAccordionBody>
                             <ng-template>
-                                <table class="table table-hover">
+                                <table class="table">
                                     @for (day of brkfstweek; track $index) {
                                         <tr [style]="day.style">
-                                            <td>{{day.detailedFormat}}</td>
+                                            <td class="date1">{{day.detailedFormat}}</td>
                                             <td>
+                                                <div class="date2">{{day.detailedFormat}}</div>
                                                 @for (food of day.bfoods; track $index) {
                                                     <div class="FoodItemWrapper">
                                                         <span class="FoodItem">
@@ -86,11 +87,12 @@
                     <div ngbAccordionCollapse>
                         <div ngbAccordionBody>
                             <ng-template>
-                                <table class="table table-hover">
+                                <table class="table">
                                     @for (day of lnchweek; track $index) {
                                         <tr [style]="day.style">
-                                            <td>{{day.detailedFormat}}</td>
+                                            <td class="date1">{{day.detailedFormat}}</td>
                                             <td>
+                                                <div class="date2">{{day.detailedFormat}}</div>
                                                 @for (food of day.lfoods; track $index) {
                                                     <div class="FoodItemWrapper">
                                                         <span class="FoodItem">
@@ -120,11 +122,12 @@
                     <div ngbAccordionCollapse>
                         <div ngbAccordionBody>
                             <ng-template>
-                                <table class="table table-hover">
+                                <table class="table">
                                     @for (day of snckweek; track $index) {
                                         <tr [style]="day.style">
-                                            <td>{{day.detailedFormat}}</td>
+                                            <td class="date1">{{day.detailedFormat}}</td>
                                             <td>
+                                                <div class="date2">{{day.detailedFormat}}</div>
                                                 @for (food of day.sfoods; track $index) {
                                                     <div class="FoodItemWrapper">
                                                         <span class="FoodItem">
