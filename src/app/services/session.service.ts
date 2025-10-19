@@ -63,7 +63,7 @@ export class SessionService {
         sloganRow.style.display = slogan ? "block" : "none";
       }
       if (socialRow) {
-        socialRow.style.display = social ? "block" : "none";
+        socialRow.style.display = social ? "flex" : "none";
       }
   
       if (pageBody) {

@@ -14,6 +14,7 @@ import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 })
 export class SocialLinksComponent {
   @Input() socialLinks: SocialLinks = new SocialLinks();
+  enamad = {id: "", code: ""};
   address: string = "";
   geo: string = "";
   showInstagram: boolean = false;
@@ -30,6 +31,13 @@ export class SocialLinksComponent {
     }
     if (this.sessionService.data.config.contact.longitude) {
       this.geo = this.sessionService.data.config.contact.longitude + "," + this.sessionService.data.config.contact.latitude;
+    }
+  }
+
+  ngOnChanges() {
+    if (this.socialLinks.enamad) {
+      this.enamad.id = this.socialLinks.enamad.split('_')[0];
+      this.enamad.code = this.socialLinks.enamad.split('_')[1];
     }
   }
 
@@ -92,15 +100,6 @@ export class SocialLinksComponent {
       return "geo:" + this.geo;
     } else {
       return "http://www.google.com/maps/place/" + this.geo;
-    }
-  }
-
-  public enamadLink(): any {
-    let str = this.socialLinks.enamad;
-    if (str !== "") {
-        return { id: str.split('_')[0], code: str.split('_')[1] };
-    } else {
-        return { id: "", code: "" };
     }
   }
 }

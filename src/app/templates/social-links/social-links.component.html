@@ -1,8 +1,8 @@
-@if (socialLinks.enamad) {
-    <div class="Enamad" *ngIf="socialLinks.enamad.id">
-        <a aria-label="اينماد" referrerpolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id={{socialLinks.enamad.id}}&Code={{socialLinks.enamad.code}}">
+@if (enamad.id) {
+    <div class="Enamad">
+        <a aria-label="اينماد" referrerpolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id={{enamad.id}}&Code={{enamad.code}}">
             <span [class]="getSocialIcon()">
-                <img referrerpolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id={{socialLinks.enamad.id}}&Code={{socialLinks.enamad.code}}" alt="">
+                <img referrerpolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id={{enamad.id}}&Code={{enamad.code}}" />
             </span>
         </a>
     </div>

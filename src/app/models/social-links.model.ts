@@ -10,7 +10,7 @@ export class SocialLinks {
     telegram: string = "";
     instagram: string = "";
     phone: string = "";
-    enamad: any = {id: "", code: ""};
+    enamad: string = "";
 
     public get totalItems(): number {
       let ret: number = 1;
@@ -24,7 +24,7 @@ export class SocialLinks {
       if (this.aparat) ret++;
       if (this.telegram) ret++;
       if (this.instagram) ret++;
-      if (this.enamad.id) ret++;
+      if (this.enamad) ret++;
 
       return ret;
     }
