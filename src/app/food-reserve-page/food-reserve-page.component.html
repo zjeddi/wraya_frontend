@@ -1,4 +1,7 @@
 <div class="FoodReserve">
+    <div class="MenuLogo" *ngIf="menuLogoPath">
+        <img [src]="menuLogoPath" />
+    </div>
     <div ngbAccordion>
         <div ngbAccordionItem *ngIf="showCreditPanel">
             <h2 ngbAccordionHeader>

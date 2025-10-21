@@ -20,6 +20,7 @@ export class FoodReservePageComponent implements OnInit{
   control: PageControl = new PageControl();
   activeMealPayment: boolean = false;
   showCreditPanel: boolean = true;
+  menuLogoPath: string = "";
   credit: number = 0;
   brkfstweek: Array<any> = [];
   lnchweek: Array<any> = [];
@@ -151,6 +152,11 @@ export class FoodReservePageComponent implements OnInit{
     this.lnchweek = week.slice(0, 6);
     this.snckweek = week.slice(0, 6);
     this.showCreditPanel = !this.sessionService.data.config.food.foodSetting.reserveWithoutCredit;
+    if (this.sessionService.data.config.food.foodSetting.menuLogo) {
+        let tp = this.sessionService.data.config.tp;
+        this.menuLogoPath = this.utilService.getFilePath("../T/" + tp + "/MenuLogo.webp");
+    }
+
     let dfoods = this.sessionService.data.config.food.foodSetting.daysFoods;
     this.showbrkfstweek = (dfoods["شنبه"].Item1.length > 0) || (dfoods["يکشنبه"].Item1.length > 0) || (dfoods["دوشنبه"].Item1.length > 0) || (dfoods["سه شنبه"].Item1.length > 0) || (dfoods["چهارشنبه"].Item1.length > 0);
     this.showlnchweek = (dfoods["شنبه"].Item2.length > 0) || (dfoods["يکشنبه"].Item2.length > 0) || (dfoods["دوشنبه"].Item2.length > 0) || (dfoods["سه شنبه"].Item2.length > 0) || (dfoods["چهارشنبه"].Item2.length > 0);
