@@ -32,14 +32,18 @@
         </div>
         }
         <hr/>
-        <fieldset class="PrayBox" [class.float-start]="showPray && showWeather" *ngIf="showPray">
-            <legend>اوقات شرعي</legend>
-            <app-pray-box [pray]="data.pray"></app-pray-box>
-        </fieldset>
-        <fieldset class="WeatherBox" [class.float-end]="showPray && showWeather" *ngIf="showWeather">
-            <legend>وضعيت آب و هوا</legend>
-            <app-weather-box [weather]="data.weather"></app-weather-box>
-        </fieldset>
+        <div class="PrayBox">
+            <fieldset [class.float-start]="showPray && showWeather" *ngIf="showPray">
+                <legend>اوقات شرعي</legend>
+                <app-pray-box [pray]="data.pray"></app-pray-box>
+            </fieldset>
+        </div>
+        <div class="WeatherBox">
+            <fieldset [class.float-end]="showPray && showWeather" *ngIf="showWeather">
+                <legend>وضعيت آب و هوا</legend>
+                <app-weather-box [weather]="data.weather"></app-weather-box>
+            </fieldset>
+        </div>
     </div>
 
     <fieldset class="AyehBox" *ngIf="quran">

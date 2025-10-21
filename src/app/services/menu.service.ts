@@ -1,17 +1,18 @@
 import { Injectable } from '@angular/core';
 import { DeviceService } from './device.service';
-import { MenuItemData } from '../models/bootstrap/menu-item-data.model';
+import { MenuItemData } from '../models/bootstrap/menu/menu-item-data.model';
 import { ScreenMode } from '../models/enums/ScreenMode';
-import { SubmenuItemData } from '../models/bootstrap/submenu-item-data.model';
-import { SubSubmenuItemData } from '../models/bootstrap/sub-submenu-item-data.model';
+import { SubmenuItemData } from '../models/bootstrap/menu/submenu-item-data.model';
+import { SubSubmenuItemData } from '../models/bootstrap/menu/sub-submenu-item-data.model';
 import { SessionService } from './session.service';
 import { Router } from '@angular/router';
-import { MapLinks } from '../models/bootstrap/map-links.model';
+import { MapLinks } from '../models/bootstrap/maplink/map-links.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MenuService {
+  menus: Array<MenuItemData> = [];
 
   constructor(private router: Router, 
     private deviceService: DeviceService,
@@ -40,7 +41,7 @@ export class MenuService {
 
   menuClick(menu: any) {
     var mlink = menu.link;
-    if (this.sessionService.data.menuRedirect !== "") {
+    if (this.sessionService.data.menuRedirect) {
         var mredirects = this.sessionService.data.menuRedirect.split('|');
         for (let i = 0; i < mredirects.length; i++) {
             var mredirect = mredirects[i].split('=');
@@ -77,7 +78,7 @@ export class MenuService {
         function: imenu.function,
         display: true,
         ispublic: true,
-        disabled: false,
+        disabled: imenu.disabled,
         showmenu: false,
         submenus: [],
         items: [],
@@ -97,8 +98,8 @@ export class MenuService {
           icon: "", 
           function: ismenu.function, 
           display: true, 
-          ispublic: true, 
-          disabled: false, 
+          ispublic: imenu.ispublic, 
+          disabled: ismenu.disabled, 
           showmenu: false, 
           submenus: [], 
           items: [], 
@@ -119,8 +120,8 @@ export class MenuService {
             function: 
             issmenu.function, 
             display: true, 
-            ispublic: true, 
-            disabled: false, 
+            ispublic: ismenu.ispublic, 
+            disabled: issmenu.disabled, 
             showmenu: false 
           };
           this.setMenuDisplaySettings(subSubm);
@@ -149,6 +150,7 @@ export class MenuService {
       }
     }
 
+    // Object.assign(this.sessionService.data.config.menus, ...menus);
     return menus;
   }
 
@@ -163,37 +165,39 @@ export class MenuService {
     let texam = ((control & 8192) === 8192);
     let dexam = ((control & 16384) === 16384);
     let vote = ((control & 32768) === 32768);
+    let food = ((control & 65536) === 65536);
 
-    let menus = this.sessionService.data.config.menus;
-    for (let i = 0; i < menus.length; i++) {
-        let menu = menus[i];
-        if (!menu.ispublic) {
-            for (let j = 0; j < menu.submenus.length; j++) {
-                let subM = menu.submenus[j];
+    for (let i = 0; i < this.menus.length; i++) {
+      let menu = this.menus[i];
+      if (!menu.ispublic) {
+        for (let j = 0; j < menu.submenus.length; j++) {
+          let subM = menu.submenus[j];
 
-                if (subM.function === "Message") {
-                    subM.disabled = !msg;
-                } else if (subM.function === "ECalendar") {
-                    subM.disabled = !calendar;
-                } else if (subM.function === "Karbarg") {
-                    subM.disabled = !karbarg;
-                } else if (subM.function === "Report") {
-                    subM.disabled = !report;
-                } else if (subM.function === "Homework") {
-                    subM.disabled = !homework;
-                } else if (subM.function === "Discipline") {
-                    subM.disabled = !principal;
-                } else if (subM.function === "Finance") {
-                    subM.disabled = !finance;
-                } else if (subM.function === "Exam") {
-                    subM.disabled = !texam;
-                } else if (subM.function === "DExam") {
-                    subM.disabled = !dexam;
-                } else if (subM.function === "Vote") {
-                    subM.disabled = !vote;
-                }
-            }
+          if (subM.function === "Message") {
+              subM.disabled = !msg;
+          } else if (subM.function === "ECalendar") {
+              subM.disabled = !calendar;
+          } else if (subM.function === "Karbarg") {
+              subM.disabled = !karbarg;
+          } else if (subM.function === "Report") {
+              subM.disabled = !report;
+          } else if (subM.function === "Homework") {
+              subM.disabled = !homework;
+          } else if (subM.function === "Discipline") {
+              subM.disabled = !principal;
+          } else if (subM.function === "Finance") {
+              subM.disabled = !finance;
+          } else if (subM.function === "Exam") {
+              subM.disabled = !texam;
+          } else if (subM.function === "DExam") {
+              subM.disabled = !dexam;
+          } else if (subM.function === "Vote") {
+              subM.disabled = !vote;
+          } else if (subM.function === "FoodReserve") {
+              subM.disabled = !food;
+          }
         }
+      }
     }
   }
 

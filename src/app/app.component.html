@@ -21,10 +21,10 @@
         <div class="MapPanel">
             <div class="MapPanelContent">
                 @if (sessionService.groupData.menus.length > 0) {
-                    <app-menu-bar class="float-start" [info]="sessionService.groupData.menus" [mapLinks]="sessionService.data.config.maplinks"></app-menu-bar>
+                    <app-menu-bar class="float-start" [main]="false" [info]="sessionService.groupData.menus" [mapLinks]="sessionService.data.config.maplinks"></app-menu-bar>
                 }
                 @else if (sessionService.data.config.menus.length > 0) {
-                    <app-menu-bar class="float-start" [info]="sessionService.data.config.menus" [mapLinks]="sessionService.data.config.maplinks"></app-menu-bar>
+                    <app-menu-bar class="float-start" [main]="true" [info]="sessionService.data.config.menus" [mapLinks]="sessionService.data.config.maplinks"></app-menu-bar>
                 }
                 @if (sessionService.data.config.logintitle) {
                     <app-login-bar class="float-end" [loginTitle]="sessionService.data.config.logintitle"></app-login-bar>

@@ -11,7 +11,7 @@ import { SessionService } from '../services/session.service';
 import { UtilService } from '../services/util.service';
 import { CommonModule } from '@angular/common';
 import { NewsItem } from '../models/news/news-item.model';
-import { MapLinks } from '../models/bootstrap/map-links.model';
+import { MapLinks } from '../models/bootstrap/maplink/map-links.model';
 import { GroupsNewsComponent } from "../templates/groups-news/groups-news.component";
 import { AyehBoxComponent } from "../templates/ayeh-box/ayeh-box.component";
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";

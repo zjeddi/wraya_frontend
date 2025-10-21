@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { SocialLinks } from '../../models/social-links.model';
 import { SessionService } from '../../services/session.service';
 import { DeviceService } from '../../services/device.service';
@@ -12,7 +12,7 @@ import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
     templateUrl: './social-links.component.html',
     styleUrl: './social-links.component.less'
 })
-export class SocialLinksComponent {
+export class SocialLinksComponent implements OnChanges {
   @Input() socialLinks: SocialLinks = new SocialLinks();
   enamad = {id: "", code: ""};
   address: string = "";

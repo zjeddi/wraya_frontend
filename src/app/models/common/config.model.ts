@@ -1,5 +1,5 @@
-import { MapLinks } from "../bootstrap/map-links.model";
-import { MenuItemData } from "../bootstrap/menu-item-data.model";
+import { MapLinks } from "../bootstrap/maplink/map-links.model";
+import { MenuItemData } from "../bootstrap/menu/menu-item-data.model";
 import { SlideItem } from "../bootstrap/slide-item.model";
 import { ContactInfo } from "../contact-info.model";
 

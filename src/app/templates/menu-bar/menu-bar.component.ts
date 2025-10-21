@@ -3,11 +3,11 @@ import { MenuService } from '../../services/menu.service';
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnChanges, TemplateRef, inject } from '@angular/core';
 import { NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
-import { MenuItemData } from '../../models/bootstrap/menu-item-data.model';
+import { MenuItemData } from '../../models/bootstrap/menu/menu-item-data.model';
 import { AuthService } from '../../services/auth.service';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
 import { IconsModule } from './../icons/icons.module';
-import { MapLinks } from '../../models/bootstrap/map-links.model';
+import { MapLinks } from '../../models/bootstrap/maplink/map-links.model';
 
 @Component({
     selector: 'app-menu-bar',
@@ -18,6 +18,7 @@ import { MapLinks } from '../../models/bootstrap/map-links.model';
 export class MenuBarComponent implements OnChanges {
   menus: Array<MenuItemData> = [];
   @Input() info: Array<MenuItemData> = [];
+  @Input() main: boolean = true;
   @Input() mapLinks: MapLinks = new MapLinks();
   screenmode: string = "";
 	private offcanvasService = inject(NgbOffcanvas);
@@ -53,6 +54,9 @@ export class MenuBarComponent implements OnChanges {
   ngOnChanges() {
     this.screenmode = this.deviceService.screenMode;
     this.menus = this.menuService.getMenus(this.info, this.mapLinks, false);
+    if (this.main) {
+      this.menuService.menus = this.menus;
+    }
   }
 
   openOffcanvasMenu(content: TemplateRef<any>) {

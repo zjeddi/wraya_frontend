@@ -1,4 +1,4 @@
-import { MenuItemData } from "../bootstrap/menu-item-data.model";
+import { MenuItemData } from "../bootstrap/menu/menu-item-data.model";
 import { NewsItem } from "../news/news-item.model";
 import { Config } from "./config.model";
 
