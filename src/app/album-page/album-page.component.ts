@@ -30,14 +30,14 @@ export class AlbumPageComponent implements OnChanges {
   }
 
   async loadAlbum() {
-    let ftitle = this.sessionService.data.config.imgalt;
+    const ftitle = this.sessionService.data.config.imgalt;
 
     if (this.year == '0') {
       this.album.years = [];
       this.album.children = [];
-      let pdata = { ...this.sessionService.data.fpalbums };
+      const pdata = { ...this.sessionService.data.fpalbums };
 
-      var yeartitle = this.sessionService.data.config.school ? "سال تحصيلی " : "سال ";
+      let yeartitle = this.sessionService.data.config.school ? "سال تحصيلی " : "سال ";
       for (let i = 0; i < pdata.years.length; i++) {
         let year = { title: (yeartitle + pdata.years[i].num), children: <any>[] };
         for (let j = 0; j < pdata.years[i].categories.length; j++) {
@@ -47,7 +47,7 @@ export class AlbumPageComponent implements OnChanges {
           cat.children = [];
           if (cat.logo) {
             if (!cat.logo.endsWith(".jpg") && !cat.logo.endsWith(".png")) {
-              let logo = "../T/" + this.sessionService.data.config.tp + "/Album/" + cat.id + "/" + cat.logo + ".jpg";
+              const logo = "../T/" + this.sessionService.data.config.tp + "/Album/" + cat.id + "/" + cat.logo + ".jpg";
               cat.logo = this.utilService.getFilePath(logo);
             }
             year.children.push(cat);

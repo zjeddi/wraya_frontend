@@ -23,7 +23,7 @@ export class ExternalItemService {
     let ret : ExternalNewsItem[] = [];
     try {
       if (itemnews) {
-          for (var i = 0; i < itemnews.length; i++) {
+          for (let i = 0; i < itemnews.length; i++) {
             let item = new ExternalNewsItem();
             item.title = itemnews[i].title;
             item.link = itemnews[i].link;
@@ -41,7 +41,7 @@ export class ExternalItemService {
     let ret: Array<Occasion> = [];
     try {
       if (occasions) {
-            for (var i = 0; i < occasions.length; i++) {
+            for (let i = 0; i < occasions.length; i++) {
                 let occasion = occasions[i];
 
                 let addOccasion = false;

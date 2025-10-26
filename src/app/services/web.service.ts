@@ -308,56 +308,56 @@ export class WebService {
       hasAnswer = true;
       let img: HTMLImageElement = <HTMLImageElement>this.document.getElementById("uploadedimage1");
       let w = img.naturalWidth;
-      var h = img.naturalHeight;
+      let h = img.naturalHeight;
       htm += "<div class='Wrapper'><div class='ReplyContainer' id='img_container1' width='" + (w + 100) + "' height='" + h + "'><img class='ReplyImage' id='img1' src='" + exam.answerimage1 + "' /><canvas class='ReplyCanvas' id='img_canvas1' width='" + w + "' height='" + h + "' drawing></canvas><span style='display:none' class='Icon ClearIcon' ng-click='clear(1)'></span><span style='display:none' class='Icon DelIcon' ng-click='rotate(1)'></span></div></div>";
     }
     if (exam.answerimage2) {
       hasAnswer = true;
       let img: HTMLImageElement = <HTMLImageElement>this.document.getElementById("uploadedimage2");
       let w = img.naturalWidth;
-      var h = img.naturalHeight;
+      let h = img.naturalHeight;
       htm += "<div class='Wrapper'><div class='ReplyContainer' id='img_container2' width='" + (w + 100) + "' height='" + h + "'><img class='ReplyImage' id='img2' src='" + exam.answerimage2 + "' /><canvas class='ReplyCanvas' id='img_canvas2' width='" + w + "' height='" + h + "' drawing></canvas><span style='display:none' class='Icon ClearIcon' ng-click='clear(2)'></span><span style='display:none' class='Icon DelIcon' ng-click='rotate(2)'></span></div></div>";
     }
     if (exam.answerimage3) {
       hasAnswer = true;
       let img: HTMLImageElement = <HTMLImageElement>this.document.getElementById("uploadedimage3");
       let w = img.naturalWidth;
-      var h = img.naturalHeight;
+      let h = img.naturalHeight;
       htm += "<div class='Wrapper'><div class='ReplyContainer' id='img_container3' width='" + (w + 100) + "' height='" + h + "'><img class='ReplyImage' id='img3' src='" + exam.answerimage3 + "' /><canvas class='ReplyCanvas' id='img_canvas3' width='" + w + "' height='" + h + "' drawing></canvas><span style='display:none' class='Icon ClearIcon' ng-click='clear(3)'></span><span style='display:none' class='Icon DelIcon' ng-click='rotate(3)'></span></div></div>";
     }
     if (exam.answerimage4) {
       hasAnswer = true;
       let img: HTMLImageElement = <HTMLImageElement>this.document.getElementById("uploadedimage4");
       let w = img.naturalWidth;
-      var h = img.naturalHeight;
+      let h = img.naturalHeight;
       htm += "<div class='Wrapper'><div class='ReplyContainer' id='img_container4' width='" + (w + 100) + "' height='" + h + "'><img class='ReplyImage' id='img4' src='" + exam.answerimage4 + "' /><canvas class='ReplyCanvas' id='img_canvas4' width='" + w + "' height='" + h + "' drawing></canvas><span style='display:none' class='Icon ClearIcon' ng-click='clear(4)'></span><span style='display:none' class='Icon DelIcon' ng-click='rotate(4)'></span></div></div>";
     }
     if (exam.answerimage5) {
       hasAnswer = true;
       let img: HTMLImageElement = <HTMLImageElement>this.document.getElementById("uploadedimage5");
       let w = img.naturalWidth;
-      var h = img.naturalHeight;
+      let h = img.naturalHeight;
       htm += "<div class='Wrapper'><div class='ReplyContainer' id='img_container5' width='" + (w + 100) + "' height='" + h + "'><img class='ReplyImage' id='img5' src='" + exam.answerimage5 + "' /><canvas class='ReplyCanvas' id='img_canvas5' width='" + w + "' height='" + h + "' drawing></canvas><span style='display:none' class='Icon ClearIcon' ng-click='clear(5)'></span><span style='display:none' class='Icon DelIcon' ng-click='rotate(5)'></span></div></div>";
     }
     if (exam.answerimage6) {
       hasAnswer = true;
       let img: HTMLImageElement = <HTMLImageElement>this.document.getElementById("uploadedimage6");
       let w = img.naturalWidth;
-      var h = img.naturalHeight;
+      let h = img.naturalHeight;
       htm += "<div class='Wrapper'><div class='ReplyContainer' id='img_container6' width='" + (w + 100) + "' height='" + h + "'><img class='ReplyImage' id='img6' src='" + exam.answerimage6 + "' /><canvas class='ReplyCanvas' id='img_canvas6' width='" + w + "' height='" + h + "' drawing></canvas><span style='display:none' class='Icon ClearIcon' ng-click='clear(6)'></span><span style='display:none' class='Icon DelIcon' ng-click='rotate(6)'></span></div></div>";
     }
     if (exam.answerimage7) {
       hasAnswer = true;
       let img: HTMLImageElement = <HTMLImageElement>this.document.getElementById("uploadedimage7");
       let w = img.naturalWidth;
-      var h = img.naturalHeight;
+      let h = img.naturalHeight;
       htm += "<div class='Wrapper'><div class='ReplyContainer' id='img_container7' width='" + (w + 100) + "' height='" + h + "'><img class='ReplyImage' id='img7' src='" + exam.answerimage7 + "' /><canvas class='ReplyCanvas' id='img_canvas7' width='" + w + "' height='" + h + "' drawing></canvas><span style='display:none' class='Icon ClearIcon' ng-click='clear(7)'></span><span style='display:none' class='Icon DelIcon' ng-click='rotate(7)'></span></div></div>";
     }
     if (exam.answerimage8) {
       hasAnswer = true;
       let img: HTMLImageElement = <HTMLImageElement>this.document.getElementById("uploadedimage8");
       let w = img.naturalWidth;
-      var h = img.naturalHeight;
+      let h = img.naturalHeight;
       htm += "<div class='Wrapper'><div class='ReplyContainer' id='img_container8' width='" + (w + 100) + "' height='" + h + "'><img class='ReplyImage' id='img8' src='" + exam.answerimage8 + "' /><canvas class='ReplyCanvas' id='img_canvas8' width='" + w + "' height='" + h + "' drawing></canvas><span style='display:none' class='Icon ClearIcon' ng-click='clear(8)'></span><span style='display:none' class='Icon DelIcon' ng-click='rotate(8)'></span></div></div>";
     }
 

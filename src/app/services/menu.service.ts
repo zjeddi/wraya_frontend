@@ -40,11 +40,11 @@ export class MenuService {
   }
 
   menuClick(menu: any) {
-    var mlink = menu.link;
+    let mlink = menu.link;
     if (this.sessionService.data.menuRedirect) {
-        var mredirects = this.sessionService.data.menuRedirect.split('|');
+        let mredirects = this.sessionService.data.menuRedirect.split('|');
         for (let i = 0; i < mredirects.length; i++) {
-            var mredirect = mredirects[i].split('=');
+            let mredirect = mredirects[i].split('=');
             if (mredirect[0] == mlink) {
                 mlink = mredirect[1];
             }

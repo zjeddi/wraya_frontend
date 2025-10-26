@@ -36,9 +36,9 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
     this.itemsreceived = true;
     if (response.entity) {
         const jsonData = response.entity;
-        var crate = 0;
-        var raters = jsonData.raters;
-        var beenrated = false;
+        let crate = 0;
+        let raters = jsonData.raters;
+        let beenrated = false;
         try
         {
             this.content.visit = jsonData.visit;
@@ -56,7 +56,7 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
 
         let cpassword = this.utilService.getXmlNodeValue(newsData, "password");
         if (cpassword) {
-            var password = prompt("برای ادامه رمز مطلب را وارد نماييد");
+            const password = prompt("برای ادامه رمز مطلب را وارد نماييد");
             if (password !== cpassword) {
                 this.content.control.error = true;
                 this.content.control.msgtype = "text-danger";
@@ -151,13 +151,13 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
         this.getSetting(parseInt(csetting!));
         this.TCRate = { CID: this.id, CType: "Content", CRate: crate, beenRated: beenrated };
 
-        var ccomments = [];
+        let ccomments = [];
         if (this.content.showcomments) {
             let icomments = comments!.split("!*)");
             for (let i = 0; i < icomments.length; i++) {
                 if (icomments[i]) {
-                    var items = icomments[i].split("^");
-                    var comment = { Name: items[0], Date: items[1], Time: items[2].substring(0, 5), Message: items[3], Link: "" };
+                    let items = icomments[i].split("^");
+                    let comment = { Name: items[0], Date: items[1], Time: items[2].substring(0, 5), Message: items[3], Link: "" };
                     ccomments.push(comment);
                 }
             }

@@ -135,13 +135,13 @@ export class AuthService {
   }
 
   getFullName() {
-    let ret = this.user.name + " " + this.user.family;
+    const ret = this.user.name + " " + this.user.family;
     return ret;
   }
 
   private getLoginUrl(ucode: string, upass: string): string {
-    let tmp = this.sessionService.data.config.id + ";" + this.sessionService.data.config.tp + ";" + ucode + ";" + upass;
-    var param = this.securityService.encrypt(tmp);
+    const tmp = this.sessionService.data.config.id + ";" + this.sessionService.data.config.tp + ";" + ucode + ";" + upass;
+    const param = this.securityService.encrypt(tmp);
 
     return this.constantService.urls.authenticationUri + "?lprm1=" + param;
   }
