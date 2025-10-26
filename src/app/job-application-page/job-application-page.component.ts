@@ -85,9 +85,9 @@ export class JobApplicationPageComponent implements OnInit {
         this.control.enabled = false;
         this.control.submitting = true;
         this.prepareApplication();
-        let response = await this.webService.postJobApplication(this.japp, this.setting);
+        const response = await this.webService.postJobApplication(this.japp, this.setting);
         if (response.entity) {
-          let pdata = response.entity;
+          const pdata = response.entity;
           this.control.msg = pdata.Message;
           this.control.enabled = true;
           this.control.submitting = false;

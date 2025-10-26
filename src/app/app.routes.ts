@@ -37,6 +37,7 @@ import { AppUserPageComponent } from './application/app-user-page/app-user-page.
 import { FaqPageComponent } from './faq-page/faq-page.component';
 import { ManaPageComponent } from './mana-page/mana-page.component';
 import { FormPageComponent } from './form-page/form-page.component';
+import { TikReportPageComponent } from './tik-report-page/tik-report-page.component';
 
 export const routes: Routes = [
     {
@@ -92,6 +93,9 @@ export const routes: Routes = [
     }, {
         path: "messages",
         component: MessagesPageComponent
+    }, {
+        path: "reports/Tik",
+        component: TikReportPageComponent
     }, {
         path: "reports/:type",
         component: ReportsPageComponent

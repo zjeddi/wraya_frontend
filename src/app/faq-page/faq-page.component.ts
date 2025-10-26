@@ -23,9 +23,9 @@ export class FaqPageComponent implements OnInit {
 
   async ngOnInit() {
     this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
-    let response = await this.webService.getIntroduce("Faq");
+    const response = await this.webService.getIntroduce("Faq");
     if (response.entity) {
-        let pdata = response.entity;
+        const pdata = response.entity;
         this.info = JSON.parse(pdata.context);
     } else {
       this.utilService.modalAlert(this.constantService.messages.error, "danger", false);

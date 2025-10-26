@@ -36,7 +36,7 @@ export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
         this.etype = "تکليف";
     }
 
-    let response = await this.webService.getExams(this.type);
+    const response = await this.webService.getExams(this.type);
     if (response.entity) {
       const pdata = response.entity;
 

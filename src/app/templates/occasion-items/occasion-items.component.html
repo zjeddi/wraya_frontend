@@ -6,7 +6,7 @@
             }
             
             @if (occasion.type === 'slide' && (multislide == 0 || occasion.pics.length == 2)) {
-                <ngb-carousel [pauseOnHover]="false" [pauseOnFocus]="false" [interval]="3000">
+                <ngb-carousel [pauseOnHover]="false" [pauseOnFocus]="false" [interval]="interval">
                     @for (pic of occasion.pics; track $index) {
                         <ng-template ngbSlide>
                             <div class="picsum-img-wrapper">

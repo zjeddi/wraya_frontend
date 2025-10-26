@@ -28,10 +28,10 @@ export class NoexercisePageComponent implements OnInit, AfterViewInit {
     this.control.msg = "گزارش عدم انجام تکليف درسی";
     this.control.msgtype = "text-primary";
   
-    let response = await this.webService.getNoExercises();
+    const response = await this.webService.getNoExercises();
     this.control.itemsreceived = true;
     if (response.entity) {
-      let pdata = response.entity;
+      const pdata = response.entity;
       this.noexercise = pdata;
     } else {
       this.utilService.modalError(response.message, "danger", false);

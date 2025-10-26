@@ -1,7 +1,8 @@
 <div class="modal-body OnlinePaymentContainer">
-    <div *ngIf="bank === 'Pasargad'">
-        <img align="middle" src="https://resource.webthinker.net/Images/Finance/Pasargad.gif" />
-        <label>پرداخت از طريق سامانه امن بانک پاسارگاد</label>
+    <div>
+        <img align="middle" src="https://resource.webthinker.net/Images/Finance/{{bank}}.webp" />
+        <label *ngIf="bank === 'Pasargad'">پرداخت از طريق سامانه امن بانک پاسارگاد</label>
+        <label *ngIf="bank === 'Parsian'">پرداخت از طريق سامانه امن تجارت الکتروني: پارسيآن</label>
     </div>
     <hr />
     <div class="form-group form-inline">

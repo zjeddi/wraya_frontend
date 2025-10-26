@@ -1,6 +1,6 @@
 import { SessionService } from './../../services/session.service';
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, Input } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { ConstantService } from '../../services/constant.service';
 import { DeviceService } from '../../services/device.service';
 import { ScreenMode } from '../../models/enums/ScreenMode';
@@ -11,9 +11,10 @@ import { ScreenMode } from '../../models/enums/ScreenMode';
     styleUrl: './page-header.component.less',
     imports: [CommonModule]
 })
-export class PageHeaderComponent implements AfterViewInit {
+export class PageHeaderComponent implements OnChanges {
   @Input() headerText!: string;
   @Input() group!: boolean;
+  @Input() theme!: number;
   headerTextLogo!: string;
   ftitle: string = "رايامدرسه";
   screenmode: string = "";
@@ -22,7 +23,7 @@ export class PageHeaderComponent implements AfterViewInit {
     private deviceService: DeviceService,
     private sessionService: SessionService) {}
 
-  ngAfterViewInit() {
+  ngOnChanges() {
     this.ftitle = this.sessionService.data.config.ftitle + ", رايامدرسه";
     this.screenmode = this.deviceService.screenMode;
 
@@ -37,15 +38,15 @@ export class PageHeaderComponent implements AfterViewInit {
       if (this.headerText.indexOf("@") > 0) {
         let headerTxt1 = this.headerText.split('@')[0];
         let headerTxt2 = this.headerText.split('@')[1];
-        imgSrc +=  "&textsRelation=10&themeType=" + theme + "&Txt1=" + encodeURIComponent(headerTxt1) + "&Txt2=" + encodeURIComponent(headerTxt2);
+        imgSrc +=  "&textsRelation=10&themeType=" + this.theme + "&Txt1=" + encodeURIComponent(headerTxt1) + "&Txt2=" + encodeURIComponent(headerTxt2);
       }
       else if (this.headerText.indexOf("#") > 0) {
         let headerTxt1 = this.headerText.split('#')[0];
         let headerTxt2 = this.headerText.split('#')[1];
-        imgSrc += "&textsRelation=01&themeType=" + theme + "&Txt1=" + encodeURIComponent(headerTxt1) + "&Txt2=" + encodeURIComponent(headerTxt2);
+        imgSrc += "&textsRelation=01&themeType=" + this.theme + "&Txt1=" + encodeURIComponent(headerTxt1) + "&Txt2=" + encodeURIComponent(headerTxt2);
       }
       else {
-        imgSrc +=  "&textsRelation=10&themeType=" + theme + "&Txt1=" + encodeURIComponent(this.headerText) + "&Txt2=";
+        imgSrc +=  "&textsRelation=10&themeType=" + this.theme + "&Txt1=" + encodeURIComponent(this.headerText) + "&Txt2=";
       }
       this.headerText = this.headerText.replace('#', ' ').replace('@', ' ');
       this.headerTextLogo = imgSrc;

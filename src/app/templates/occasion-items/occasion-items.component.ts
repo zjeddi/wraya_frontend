@@ -14,10 +14,12 @@ export class OccasionItemsComponent {
   @Input() info: Array<Occasion> = [];
   @Input() showtitle: boolean = false;
   @Input() multislide: number = 0;
+  interval: number = 3000;
 
   constructor(private sessionService: SessionService) { }
 
   ngOnChanges() {
+    this.interval = this.sessionService.data.config.slideInterval;
     let ftitle = this.sessionService.data.config.imgalt;
     for (let i = 0; i < this.info.length; i++) {
       let otitle = ftitle + " --- " + this.info[i].title;

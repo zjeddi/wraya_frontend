@@ -40,7 +40,7 @@ export class AuthService {
   }
   
   async login(ucode: string, upass: string): Promise<boolean> {
-    let response = await this.getLoginInfo(ucode, upass);
+    const response = await this.getLoginInfo(ucode, upass);
     if (response) {
         let userobj: any = response;
         

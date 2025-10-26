@@ -31,7 +31,7 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
     this.memberLink = this.sessionService.data.config.teacherSiteActive;
     this.members = [];
     let members = [];
-    let response = await this.webService.getStaffList(this.type);
+    const response = await this.webService.getStaffList(this.type);
     if (response.entity) {
         const pdata = response.entity;
         for (let i = 0; i < pdata.length; i++) {

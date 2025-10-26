@@ -44,10 +44,10 @@
                                 <div class="PUp"></div>
                                 <div class="PBody">
                                     <div class="table1">
-                                        @if (sessionService.groupData.id.length > 1) {
-                                            <app-page-header [headerText]="sessionService.groupData.ftitle" [group]="true" id="headerRow"></app-page-header>
+                                        @if (sessionService.groupData.id) {
+                                            <app-page-header [theme]="sessionService.groupData.theme" [headerText]="sessionService.groupData.ftitle" [group]="true" id="headerRow"></app-page-header>
                                         } @else {
-                                            <app-page-header [headerText]="sessionService.data.config.ftitle" [group]="false" id="headerRow"></app-page-header>
+                                            <app-page-header [theme]="sessionService.data.config.theme" [headerText]="sessionService.data.config.ftitle" [group]="false" id="headerRow"></app-page-header>
                                         } 
                                         <div class="MapPanelSeperator" *ngIf="screenMode === 'xs'"></div>
                                         <div class="defaultMainBody">

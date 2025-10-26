@@ -26,7 +26,7 @@ export class MessagesPageComponent implements OnInit, AfterViewInit {
 
   async deleteMessage(msgId: number, row: number) {
     if (this.utilService.confirm()) {
-      let response = await this.webService.deleteMessage(msgId);
+      const response = await this.webService.deleteMessage(msgId);
       if (response.entity) {
           this.messages[row].hidden = true;
       } else {
@@ -39,10 +39,10 @@ export class MessagesPageComponent implements OnInit, AfterViewInit {
     this.control.itemsreceived = false;
     this.control.msg = "";
     this.messages = [];
-    let response = await this.webService.getMessages();
+    const response = await this.webService.getMessages();
     this.control.itemsreceived = true;
     if (response.entity) {
-        let pdata = response.entity;
+        const pdata = response.entity;
 
         for (let i = 0; i < pdata.length; i++) {
           let msg = pdata[i];

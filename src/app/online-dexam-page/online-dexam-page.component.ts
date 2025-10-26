@@ -73,9 +73,9 @@ export class OnlineDexamPageComponent implements OnChanges {
 
   async startExam() {
     this.introduction = false;
-    let response = await this.webService.getExam(this.id);
+    const response = await this.webService.getExam(this.id);
     if (response.entity) {
-      let pdata = response.entity;
+      const pdata = response.entity;
 
       this.exam.examId = pdata.examId;
       this.exam.status = pdata.status;
@@ -184,9 +184,9 @@ export class OnlineDexamPageComponent implements OnChanges {
     this.warningType = "waiting";
     
 
-    let response = await this.webService.postDExamAnswers(this.exam, this.constantService.urls.resourceUri);
+    const response = await this.webService.postDExamAnswers(this.exam, this.constantService.urls.resourceUri);
     if (response.entity) {
-            let pdata = response.entity;
+            const pdata = response.entity;
 
             if (pdata.error) {
                 this.confirmBox = false;

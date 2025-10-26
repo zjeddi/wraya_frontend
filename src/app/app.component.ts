@@ -69,7 +69,7 @@ export class AppComponent implements OnInit {
     this.devicdService.setDimensions();
     this.screenMode = this.devicdService.screenMode;
 
-    let response = await this.webService.getBootStrapData();
+    const response = await this.webService.getBootStrapData();
     if (response) {
         this.bootstrapData = response.entity;
         this.sessionService.loadData(this.bootstrapData, this.devicdService.deviceType);

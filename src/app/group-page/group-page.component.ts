@@ -61,7 +61,7 @@ export class GroupPageComponent implements AfterViewInit {
     this.sessionService.setPageVisibleColumns(false, true, false, false, true, false, false, true, true, true, this.tid);
 
     
-    let response = await this.webService.getGroupData(this.tid);
+    const response = await this.webService.getGroupData(this.tid);
     if (response.entity) {
       const pdata = response.entity;
       let theme = pdata.theme;

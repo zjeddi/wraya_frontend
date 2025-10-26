@@ -57,11 +57,11 @@ export class AlbumPageComponent implements OnChanges {
       }
     }
     else {
-        let response = await this.webService.getAlbumData(this.year);
+        const response = await this.webService.getAlbumData(this.year);
         this.figures = [];
         let figures = [];
         if (response.entity) {
-          let pdata = response.entity;
+          const pdata = response.entity;
           for (let j = 0; j < pdata.pics.length; j++) {
             let pic = pdata.pics[j];
             let pcaption: string = pic.title;

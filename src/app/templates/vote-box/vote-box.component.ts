@@ -46,7 +46,7 @@ export class VoteBoxComponent {
         else {
           answer = answer.slice(1);
           const uname = this.authService.getFullName();
-          let response = await this.webService.sendVote(this.vote.id, answer, uname);
+          const response = await this.webService.sendVote(this.vote.id, answer, uname);
           if (response.entity) {
             this.vote.submited = true;
             msg = "نظر شما با موفقيت ثبت گرديد";
@@ -66,11 +66,11 @@ export class VoteBoxComponent {
   }
 
   async showVoteResult() {
-    let response = await this.webService.getVoteResult(this.vote.id);
+    const response = await this.webService.getVoteResult(this.vote.id);
     if (response.entity)
     {
       let htm = "<table class='table'>";
-      let pdata = response.entity;
+      const pdata = response.entity;
       for (let i = 0; i < pdata.length; i++) {
         if (i < this.vote.answers.length) {
           let option = this.vote.answers[i];

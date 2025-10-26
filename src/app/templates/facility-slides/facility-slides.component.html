@@ -1,6 +1,6 @@
 <div class="Facilities">
     @if (info.length > 1) {
-        <ngb-carousel [pauseOnHover]="false" [pauseOnFocus]="false" [interval]="3000">
+        <ngb-carousel [pauseOnHover]="false" [pauseOnFocus]="false" [interval]="interval">
             @for (item of info; track $index) {
                 @if (item.img) {
                     <ng-template ngbSlide>

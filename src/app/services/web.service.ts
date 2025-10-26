@@ -181,6 +181,11 @@ export class WebService {
     return this.getData(httpData);
   }
 
+  async getTikReaderReports() {
+    let httpData = this.httpData("listTikReaderAnswers");
+    return this.getData(httpData);
+  }
+
   async getDisiplineReports(type: string) {
     let httpData = this.httpData("ListDiscipline", "CType", type);
     return this.getData(httpData);
@@ -216,8 +221,8 @@ export class WebService {
     return this.getData(httpData);
   }
 
-  async getFoodReserve() {
-    let httpData = this.httpData("GetFoodReserve");
+  async getFoodReserve(getCredit: boolean) {
+    let httpData = this.httpData("GetFoodReserve", "getCredit", getCredit ? "true" : "false");
     return this.getData(httpData);
   }
 
@@ -418,10 +423,11 @@ export class WebService {
     return this.postData("ChangePass", "", "", "", "", formData);
   }
 
-  async postFoodReserve(rsvList: string, foodSetting: string) {
+  async postFoodReserve(rsvList: string, foodSetting: string, updateCredit: boolean) {
     let formData = new FormData();
     formData.append("reserveList", rsvList);
     formData.append("foodSetting", foodSetting);
+    formData.append("updateCredit", updateCredit ? "true" : "false");
     return this.postData("SubmitFoodReserve", "", "", "", "", formData);
   }
 
@@ -433,7 +439,7 @@ export class WebService {
   async postFormData(formId: string, formXml: string, mobileNums: string[], smsConfirmMessage: string, files: any[], uniqFieldIndex: number, uniqFieldValue: string) {
     let formData = new FormData();
     let filenames = [];
-    if (files.length > 0) {
+    if (files.length > 0) {   
       for (let i = 0; i < files.length; i++) {
         formData.append(files[i].name, files[i].file);
         filenames.push(files[i].name);

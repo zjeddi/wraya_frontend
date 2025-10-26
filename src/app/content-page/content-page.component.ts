@@ -32,10 +32,10 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
 
   async ngOnChanges() {
     this.itemsreceived = false;
-    let response = await this.webService.getContent(this.tid, this.id);
+    const response = await this.webService.getContent(this.tid, this.id);
     this.itemsreceived = true;
     if (response.entity) {
-        let jsonData = response.entity;
+        const jsonData = response.entity;
         var crate = 0;
         var raters = jsonData.raters;
         var beenrated = false;

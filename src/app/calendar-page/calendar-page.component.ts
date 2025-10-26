@@ -37,7 +37,7 @@ export class CalendarPageComponent implements OnInit, AfterViewInit {
     this.wt = this.authService.user.token;
     this.screenmode = this.deviceService.screenMode;
 
-    let response = await this.webService.getCalendar();
+    const response = await this.webService.getCalendar();
     this.control.itemsreceived = true;
     if (response.entity) {
         this.calendar.months = [];

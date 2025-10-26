@@ -15,7 +15,7 @@ import { ReportData } from '../models/report/report-data.model';
 @Component({
     selector: 'app-report-page',
     templateUrl: './reports-page.component.html',
-    styles: ``,
+    styleUrl: './reports-page.component.less',
     imports: [CommonModule, NoItemFoundComponent, TitleTextComponent, NgbModule]
 })
 export class ReportsPageComponent implements OnChanges, AfterViewInit {
@@ -51,10 +51,10 @@ export class ReportsPageComponent implements OnChanges, AfterViewInit {
     else if (this.type === "PD") this.control.msg = "ليست گزارشهای توصيفی دوره ای";
     this.control.msgtype = "text-primary";
 
-    let response = await this.webService.getReports(this.type);
+    const response = await this.webService.getReports(this.type);
     this.control.itemsreceived = true;
     if (response.entity) {
-      let pdata = response.entity;
+      const pdata = response.entity;
 
       for (let i = 0; i < pdata.length; i++) {
         let year = pdata[i];

@@ -90,9 +90,9 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
 
           this.control.enabled = false;
           this.control.submitting = true;
-          let response = await this.webService.postRegisterApplication(this.reg, this.file, this.setting, this.op);
+          const response = await this.webService.postRegisterApplication(this.reg, this.file, this.setting, this.op);
           if (response.entity) {
-            let pdata = response.entity;
+            const pdata = response.entity;
             this.control.enabled = true;
             this.control.submitting = false;
             this.control.submitted = true;

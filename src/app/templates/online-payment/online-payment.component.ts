@@ -25,7 +25,7 @@ export class OnlinePaymentComponent {
   async payOnline() {
     if (this.amount > 0) {
         if (this.amount >= this.min && ((this.amount <= this.debt) || this.debt == 0)) {
-          let response = await this.webService.getPaymentLink(this.type, this.amount);
+          const response = await this.webService.getPaymentLink(this.type, this.amount);
           if (response.entity) {
                 const link = response.entity.url;
                 this.activeModal.close("ok");

@@ -46,12 +46,12 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
     }
     this.contents = [];
     this.itemsreceived = false;
-    let response = (isGroup) ? await this.webService.getGroupContents(this.tid, this.tindex, this.type, this.page) :
+    const response = (isGroup) ? await this.webService.getGroupContents(this.tid, this.tindex, this.type, this.page) :
                                await this.webService.getContents(this.type, this.page);
 
     this.itemsreceived = true;
     if (response.entity) {
-      let pdata = response.entity;
+      const pdata = response.entity;
       this.contents = [];
 
       for (let i = 0; i < pdata.length; i++) {

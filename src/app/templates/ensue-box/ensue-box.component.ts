@@ -65,9 +65,9 @@ export class EnsueBoxComponent {
 
   async submitEnsue(form: NgForm) {
     if (form.valid) {
-      let response = await this.webService.getEnsue(this.ecode, this.type);
+      const response = await this.webService.getEnsue(this.ecode, this.type);
       if (response.entity) {
-        var pdata = response.entity;
+        const pdata = response.entity;
         this.entered = (pdata.result == 1);
         if (this.entered) {
             this.image = pdata.image;

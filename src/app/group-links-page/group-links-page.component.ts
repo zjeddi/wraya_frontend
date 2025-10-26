@@ -27,7 +27,7 @@ export class GroupLinksPageComponent implements OnChanges {
     this.sessionService.setPageVisibleColumns(false, true, false, false, true, false, false, true, true, true, this.tid);
 
     this.items = [];
-    let response = await this.webService.getGroupLinks(this.tid, this.group);
+    const response = await this.webService.getGroupLinks(this.tid, this.group);
     this.control.itemsreceived = true;
     if (response.entity) {
         const pdata = response.entity;

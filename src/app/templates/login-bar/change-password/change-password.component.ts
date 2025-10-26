@@ -52,7 +52,7 @@ export class ChangePasswordComponent {
               else {
                 const opass = this.securityService.encrypt(this.oldPass);
                 const npass = this.securityService.encrypt(this.newPass);
-                let response = await this.webService.changePass(opass, npass);
+                const response = await this.webService.changePass(opass, npass);
                 if (response.entity) {
                   this.authService.user.pass = this.newPass;
                   this.utilService.modalAlert(this.constantService.messages.success, "success", false);

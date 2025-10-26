@@ -16,12 +16,14 @@ export class PicSliderBoxComponent implements OnChanges {
   images!: GalleryItem[];
   autoHeight: boolean = false;
   imagesize!: "cover"|"contain";
+  interval: number = 3000;
 
   constructor(private utilService: UtilService,
     private sessionService: SessionService
   ) {  }
 
   ngOnChanges() {
+    this.interval = this.sessionService.data.config.slideInterval;
     let ftitle = this.sessionService.data.config.imgalt;
     this.autoHeight = this.sessionService.data.config.sameSizeImages;
     this.imagesize = this.autoHeight ? "cover" : "contain";

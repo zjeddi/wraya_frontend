@@ -53,10 +53,10 @@ export class LibPageComponent implements AfterViewInit, OnChanges {
     this.library.items = [];
  
     if (this.cat !== "no" || this.search !== "no") {
-      let response = await this.webService.getLibItems(this.type, this.cat, this.search, this.page);
+      const response = await this.webService.getLibItems(this.type, this.cat, this.search, this.page);
       this.itemsreceived = true;
       if (response.entity) {
-          let pdata = response.entity;
+          const pdata = response.entity;
           let currentPage = parseInt(this.page);
           for (let i = 0; i < pdata.items.length; i++) {
               let book = pdata.items[i];

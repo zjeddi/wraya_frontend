@@ -41,10 +41,10 @@ export class KarbargPageComponent {
     this.control.msgtype = "text-primary";
     this.setReportView = this.sessionService.data.config.setReportView;
 
-    let response = await this.webService.getKarbargs();
+    const response = await this.webService.getKarbargs();
     this.control.itemsreceived = true;
     if (response.entity) {
-        let pdata = response.entity;
+        const pdata = response.entity;
 
         for (let i = 0; i < pdata.length; i++) {
           let month = pdata[i];

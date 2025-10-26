@@ -13,10 +13,12 @@ import { SessionService } from '../../services/session.service';
 export class FacilitySlidesComponent implements OnChanges{
   @Input() info: Array<SlideItem> = [];
   @Input() multislide: number = 0;
+  interval: number = 3000;
 
   constructor(private sessionService: SessionService) { }
 
   ngOnChanges() {
+    this.interval = this.sessionService.data.config.slideInterval;
     let ftitle = this.sessionService.data.config.imgalt;
     for (let i = 0; i < this.info.length; i++) {
       if (this.info[i].title) {

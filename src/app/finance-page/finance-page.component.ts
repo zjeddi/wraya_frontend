@@ -42,9 +42,9 @@ export class FinancePageComponent implements OnChanges{
     this.minMealPayment = this.sessionService.data.config.finance.terminalInfos.minMealPayment;
     this.minOtherPayment = this.sessionService.data.config.finance.terminalInfos.minOtherPayment;
 
-    let response = await this.webService.getPaymentData();
+    const response = await this.webService.getPaymentData();
     if (response.entity) {
-      let pdata = response.entity;
+      const pdata = response.entity;
       this.debt = pdata.debt;
       this.transactions = pdata.transactions;
     }

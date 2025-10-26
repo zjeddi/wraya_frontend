@@ -169,9 +169,9 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
 
     this.control.enabled = false;
     this.control.submitting = true;
-    let response = await this.webService.postFormData(this.id, formXml, mobileNums, this.smsConfirmMessage, this.files, this.uniqFieldIndex, this.uniqFieldValue);
+    const response = await this.webService.postFormData(this.id, formXml, mobileNums, this.smsConfirmMessage, this.files, this.uniqFieldIndex, this.uniqFieldValue);
     if (response.entity) {
-      let pdata = response.entity;
+      const pdata = response.entity;
       this.control.msg = "اطلاعات فرم شما با موفقيت ارسال شد. کد رهگيری شما : " + pdata.context.split(';')[1];
       this.control.enabled = true;
       this.control.submitting = false;

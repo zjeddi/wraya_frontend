@@ -143,10 +143,18 @@ export class FoodReservePageComponent implements OnInit{
     this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
     this.control.submitted = false;
     this.control.msg = "";
+    this.changeReserveDayLimit = parseInt(this.sessionService.data.config.food.foodSetting.changeReserveDayLimit);
     let tdf = this.sessionService.data.date.today.detailedFormat;
     let week = this.sessionService.data.date.thisWeek;
-    if (tdf.startsWith('چهارشنبه') || tdf.startsWith('پنجشنبه') || tdf.startsWith('جمعه')) {
-        week = this.sessionService.data.date.nextWeek;
+
+    if (this.changeReserveDayLimit === 1) {
+        if (tdf.startsWith('چهارشنبه') || tdf.startsWith('پنجشنبه') || tdf.startsWith('جمعه')) {
+            week = this.sessionService.data.date.nextWeek;
+        }
+    } else if (this.changeReserveDayLimit > 1) {
+        if (tdf.startsWith('سه شنبه') || tdf.startsWith('چهارشنبه') || tdf.startsWith('پنجشنبه') || tdf.startsWith('جمعه')) {
+            week = this.sessionService.data.date.nextWeek;
+        }
     }
     this.brkfstweek = week.slice(0, 6);
     this.lnchweek = week.slice(0, 6);
@@ -161,7 +169,6 @@ export class FoodReservePageComponent implements OnInit{
     this.showbrkfstweek = (dfoods["شنبه"].Item1.length > 0) || (dfoods["يکشنبه"].Item1.length > 0) || (dfoods["دوشنبه"].Item1.length > 0) || (dfoods["سه شنبه"].Item1.length > 0) || (dfoods["چهارشنبه"].Item1.length > 0);
     this.showlnchweek = (dfoods["شنبه"].Item2.length > 0) || (dfoods["يکشنبه"].Item2.length > 0) || (dfoods["دوشنبه"].Item2.length > 0) || (dfoods["سه شنبه"].Item2.length > 0) || (dfoods["چهارشنبه"].Item2.length > 0);
     this.showsnckweek = (dfoods["شنبه"].Item3.length > 0) || (dfoods["يکشنبه"].Item3.length > 0) || (dfoods["دوشنبه"].Item3.length > 0) || (dfoods["سه شنبه"].Item3.length > 0) || (dfoods["چهارشنبه"].Item3.length > 0);
-    this.changeReserveDayLimit = parseInt(this.sessionService.data.config.food.foodSetting.changeReserveDayLimit);
     this.activeMealPayment = this.sessionService.data.config.finance.terminalInfos.activeMealPayment;
 
     for (let i = 0; i < this.sessionService.data.config.food.foodSetting.foods.length; i++) {
@@ -184,9 +191,9 @@ export class FoodReservePageComponent implements OnInit{
         this.credit = this.sessionService.data.food.credit;
         this.purchasedFood = this.sessionService.data.food.purchasedFood;
     } else {
-        let response = await this.webService.getFoodReserve();
+        const response = await this.webService.getFoodReserve(this.showCreditPanel);
         if (response.entity) {
-            let pdata = response.entity;
+            const pdata = response.entity;
             this.originalReserve = this.utilService.clone(pdata.reserveList);
             this.credit = parseInt(pdata.credit);
 
@@ -258,7 +265,7 @@ export class FoodReservePageComponent implements OnInit{
     let currentReserveList = JSON.stringify(this.sessionService.data.food.reserve);
     let rsvList = JSON.stringify(reserveList);
     if (rsvList !== currentReserveList) {
-        let response = await this.webService.postFoodReserve(rsvList, JSON.stringify(this.sessionService.data.config.food.foodSetting));
+        const response = await this.webService.postFoodReserve(rsvList, JSON.stringify(this.sessionService.data.config.food.foodSetting), this.showCreditPanel);
         if (response.entity) {
             this.sessionService.data.food.reserve = this.utilService.clone(reserveList);
             this.utilService.modalAlert("تغييرات با موفقيت اعمال شدند", "success", false);

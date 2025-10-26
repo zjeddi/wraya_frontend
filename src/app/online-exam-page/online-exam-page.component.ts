@@ -64,7 +64,7 @@ export class OnlineExamPageComponent implements OnChanges {
     this.warning = "لطفا منتظر بمانيد.";
     this.warningType = "waiting";
 
-    let response = await this.webService.postExamAnswers(this.exam, this.answer);
+    const response = await this.webService.postExamAnswers(this.exam, this.answer);
     if (response.entity) {
       try
       {
@@ -92,9 +92,9 @@ export class OnlineExamPageComponent implements OnChanges {
 
   async startExam() {
     this.introduction = false;
-    let response = await this.webService.getExam(this.id);
+    const response = await this.webService.getExam(this.id);
     if (response.entity) {
-      let pdata = response.entity;
+      const pdata = response.entity;
 
       this.exam.status = pdata.status;
       if (this.exam.status === "Invalid") {
