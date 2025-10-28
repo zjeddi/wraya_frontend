@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, Validators } from '@angular/forms';
 import { PageControl } from '../models/common/page-control.model';
 import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
@@ -43,6 +43,13 @@ export class FoodReservePageComponent implements OnInit{
     this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, 0);
   }
 
+  func(event: any): void {
+    if (event.key === "FoodCredit") {
+        const payment = parseInt(event.value);
+        this.credit += payment;
+    }
+  }
+  
   changeReserve(option: number, day: string, food: any) {
     if (!food.reserved) {
         let week = this.brkfstweek;

@@ -53,9 +53,18 @@ export class MenuBarComponent implements OnChanges {
 
   ngOnChanges() {
     this.screenmode = this.deviceService.screenMode;
-    this.menus = this.menuService.getMenus(this.info, this.mapLinks, false);
     if (this.main) {
-      this.menuService.menus = this.menus;
+      if (this.menuService.menus.length === 0) {
+        this.menus = this.menuService.getMenus(this.info, this.mapLinks, false);
+        this.menuService.menus = this.menus;
+      } else {
+        this.menus = this.menuService.menus;
+        if (this.authService.authenticated) {
+          this.menuService.setMenuDisablitySettings(this.authService.user.control);
+        }
+      }
+    } else {
+      this.menus = this.menuService.getMenus(this.info, this.mapLinks, false);
     }
   }
 

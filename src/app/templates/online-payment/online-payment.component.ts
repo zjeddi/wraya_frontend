@@ -29,7 +29,11 @@ export class OnlinePaymentComponent {
           if (response.entity) {
                 const link = response.entity.url;
                 this.activeModal.close("ok");
-                window.open(link, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,width=800,height=600");
+                if (link) {
+                  window.open(link, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,width=800,height=600");
+                } else {
+                  this.utilService.alertError();                 
+                }
             }
             else {
               this.utilService.modalAlert("متاسفانه مشکلی رخ داد. لطفا بعدا امتحان کنيد", "danger", false);

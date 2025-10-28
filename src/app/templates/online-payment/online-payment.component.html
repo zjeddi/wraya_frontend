@@ -2,13 +2,13 @@
     <div>
         <img align="middle" src="https://resource.webthinker.net/Images/Finance/{{bank}}.webp" />
         <label *ngIf="bank === 'Pasargad'">پرداخت از طريق سامانه امن بانک پاسارگاد</label>
-        <label *ngIf="bank === 'Parsian'">پرداخت از طريق سامانه امن تجارت الکتروني: پارسيآن</label>
+        <label *ngIf="bank === 'Parsian'">پرداخت از طريق سامانه امن تجارت الکترونيک پارسيان</label>
     </div>
     <hr />
     <div class="form-group form-inline">
         <form #paymentForm="ngForm">
             <label style="margin-left: 15px">مقدار پرداخت (ريال)</label>
-            <input type="text" [(ngModel)]="amount" maxlength="10" (change)="amountChange()" />
+            <input type="text" name="amount" [(ngModel)]="amount" maxlength="10" (change)="amountChange()" />
             <button aria-label="پرداخت" type="button" class="btn btn-primary PayBtn" (click)="payOnline()"> پرداخت </button>
         </form>
     </div>
