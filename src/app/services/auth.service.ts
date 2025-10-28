@@ -9,6 +9,7 @@ import { HttpClient } from '@angular/common/http';
 import { timeout } from 'rxjs';
 import { lastValueFrom } from 'rxjs';
 import { Counter } from '../models/counter.model';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
@@ -18,7 +19,8 @@ export class AuthService {
   public user: User = new User();
   public authenticated: boolean = false;
 
-  constructor(private httpClient: HttpClient,
+  constructor(private router: Router,
+    private httpClient: HttpClient,
     private cacheService: CacheService,
     private securityService: SecurityService, 
     private sessionService: SessionService,
@@ -132,6 +134,7 @@ export class AuthService {
     this.user = new User();
     this.authenticated = false;
     this.cacheService.setAuthData(this.user);
+    this.router.navigate(['/firstpage']);
   }
 
   getFullName() {

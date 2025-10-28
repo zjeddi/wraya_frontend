@@ -2,8 +2,8 @@
     <div class="MenuLogo" *ngIf="menuLogoPath">
         <img [src]="menuLogoPath" />
     </div>
-    <div ngbAccordion>
-        <div ngbAccordionItem *ngIf="showCreditPanel">
+    <div ngbAccordion *ngIf="showCreditPanel">
+        <div ngbAccordionItem>
             <h2 ngbAccordionHeader>
                 <button ngbAccordionButton>اعتبار</button>
             </h2>
@@ -19,7 +19,9 @@
                 </div>
             </div>
         </div>
-        <div ngbAccordionItem *ngIf="(purchasedFood.length > 0)">
+    </div>
+    <div ngbAccordion *ngIf="(purchasedFood.length > 0)">
+        <div ngbAccordionItem>
             <h2 ngbAccordionHeader>
                 <button ngbAccordionButton>غذاهای خريداری شده</button>
             </h2>
@@ -48,7 +50,7 @@
     <form #foodReserveForm="ngForm">
         <div ngbAccordion>
             @if (showbrkfstweek) {
-                <div ngbAccordionItem>
+                <div ngbAccordionItem [hidden]="!bfastReservation">
                     <h2 ngbAccordionHeader>
                         <button ngbAccordionButton>صبحانه</button>
                     </h2>
@@ -83,7 +85,7 @@
                 </div>
             }
             @if (showlnchweek) {
-                <div ngbAccordionItem>
+                <div ngbAccordionItem [hidden]="!lunchReservation">
                     <h2 ngbAccordionHeader>
                         <button ngbAccordionButton>ناهار</button>
                     </h2>
@@ -118,7 +120,7 @@
                 </div>
             }
             @if (showsnckweek) {
-                <div ngbAccordionItem>
+                <div ngbAccordionItem [hidden]="!snackReservation">
                     <h2 ngbAccordionHeader>
                         <button ngbAccordionButton>ميان وعده</button>
                     </h2>

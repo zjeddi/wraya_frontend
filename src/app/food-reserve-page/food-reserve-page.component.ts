@@ -31,8 +31,11 @@ export class FoodReservePageComponent implements OnInit{
   originalReserve: any = {};
   purchasedFood: Array<any> = [];
   showbrkfstweek: boolean = false;
+  bfastReservation: boolean = false; 
   showlnchweek: boolean = false;
+  lunchReservation: boolean = false; 
   showsnckweek: boolean = false;
+  snackReservation: boolean = false; 
 
   constructor(private constantService: ConstantService,
     private utilService: UtilService,
@@ -154,12 +157,8 @@ export class FoodReservePageComponent implements OnInit{
     let tdf = this.sessionService.data.date.today.detailedFormat;
     let week = this.sessionService.data.date.thisWeek;
 
-    if (this.changeReserveDayLimit === 1) {
+    if (this.changeReserveDayLimit >= 1) {
         if (tdf.startsWith('چهارشنبه') || tdf.startsWith('پنجشنبه') || tdf.startsWith('جمعه')) {
-            week = this.sessionService.data.date.nextWeek;
-        }
-    } else if (this.changeReserveDayLimit > 1) {
-        if (tdf.startsWith('سه شنبه') || tdf.startsWith('چهارشنبه') || tdf.startsWith('پنجشنبه') || tdf.startsWith('جمعه')) {
             week = this.sessionService.data.date.nextWeek;
         }
     }
@@ -173,6 +172,9 @@ export class FoodReservePageComponent implements OnInit{
     }
 
     let dfoods = this.sessionService.data.config.food.foodSetting.daysFoods;
+    this.bfastReservation = this.sessionService.data.config.food.foodSetting.bfastReservation;
+    this.snackReservation = this.sessionService.data.config.food.foodSetting.snackReservation;
+    this.lunchReservation = this.sessionService.data.config.food.foodSetting.lunchReservation;
     this.showbrkfstweek = (dfoods["شنبه"].Item1.length > 0) || (dfoods["يکشنبه"].Item1.length > 0) || (dfoods["دوشنبه"].Item1.length > 0) || (dfoods["سه شنبه"].Item1.length > 0) || (dfoods["چهارشنبه"].Item1.length > 0);
     this.showlnchweek = (dfoods["شنبه"].Item2.length > 0) || (dfoods["يکشنبه"].Item2.length > 0) || (dfoods["دوشنبه"].Item2.length > 0) || (dfoods["سه شنبه"].Item2.length > 0) || (dfoods["چهارشنبه"].Item2.length > 0);
     this.showsnckweek = (dfoods["شنبه"].Item3.length > 0) || (dfoods["يکشنبه"].Item3.length > 0) || (dfoods["دوشنبه"].Item3.length > 0) || (dfoods["سه شنبه"].Item3.length > 0) || (dfoods["چهارشنبه"].Item3.length > 0);
