@@ -1,3 +1,4 @@
+import { DebtCreditEntry } from './finance/debt-credit-entry';
 export class User {
     public id: number = 0;
     public control: number = 0;
@@ -15,4 +16,5 @@ export class User {
     public ssemester: string = "";
     public sclass: string = "";
     public img: string = "";
+    public debtCreditEntry: DebtCreditEntry = new DebtCreditEntry();
 }

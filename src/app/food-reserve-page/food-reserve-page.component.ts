@@ -1,7 +1,8 @@
+import { AuthService } from './../services/auth.service';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { FormsModule, Validators } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { PageControl } from '../models/common/page-control.model';
 import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
@@ -21,7 +22,6 @@ export class FoodReservePageComponent implements OnInit{
   activeMealPayment: boolean = false;
   showCreditPanel: boolean = true;
   menuLogoPath: string = "";
-  credit: number = 0;
   brkfstweek: Array<any> = [];
   lnchweek: Array<any> = [];
   snckweek: Array<any> = [];
@@ -38,21 +38,26 @@ export class FoodReservePageComponent implements OnInit{
   snackReservation: boolean = false; 
 
   constructor(private constantService: ConstantService,
+    public authService: AuthService,
     private utilService: UtilService,
     private sessionService: SessionService,
-    private webService: WebService) { }
-
-  paymentLink(ttype: string) {
-    this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, 0);
+    private webService: WebService) {
   }
 
-  func(event: any): void {
-    if (event.key === "FoodCredit") {
-        const payment = parseInt(event.value);
-        this.credit += payment;
-    }
+  async paymentLink(ttype: string) {
+    const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, 0);
+    mdl.result.then(
+        (result) => {
+            const amount = localStorage.getItem("amount");
+            this.authService.user.debtCreditEntry.mealCredit += parseInt(amount!);
+        },
+        (reason) => {
+            const amount = localStorage.getItem("amount");
+            this.authService.user.debtCreditEntry.mealCredit += parseInt(amount!);
+        },
+    );
   }
-  
+
   changeReserve(option: number, day: string, food: any) {
     if (!food.reserved) {
         let week = this.brkfstweek;
@@ -197,14 +202,13 @@ export class FoodReservePageComponent implements OnInit{
         if (this.showsnckweek) {
             this.updateWeekData(this.snckweek, FoodTimeType.SNACK);
         }
-        this.credit = this.sessionService.data.food.credit;
         this.purchasedFood = this.sessionService.data.food.purchasedFood;
     } else {
         const response = await this.webService.getFoodReserve(this.showCreditPanel);
         if (response.entity) {
             const pdata = response.entity;
             this.originalReserve = this.utilService.clone(pdata.reserveList);
-            this.credit = parseInt(pdata.credit);
+            this.authService.user.debtCreditEntry.mealCredit = parseInt(pdata.credit);
 
             let purchasedFood = pdata.purchasedFood;
             if (purchasedFood.length > 0) {
@@ -219,7 +223,6 @@ export class FoodReservePageComponent implements OnInit{
             }
             this.sessionService.data.food.purchasedFood = this.utilService.clone(this.purchasedFood);
             this.sessionService.data.food.reserve = this.utilService.clone(this.originalReserve);
-            this.sessionService.data.food.credit = parseInt(pdata.credit);
             if (this.showbrkfstweek) {
                 this.updateWeekData(this.brkfstweek, FoodTimeType.BREAKFAST);
             }

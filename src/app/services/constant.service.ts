@@ -174,6 +174,7 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
     266: { id: "FRENCH_FRIES", title: "سيب زمينی سرخ کرده", main: 1, cat: 18 },
     267: { id: "BAKED_POTATO", title: "سيب زمينی تنوری", main: 1, cat: 18 },
     268: { id: "BAKED_CORN", title: "بلال تنوری", main: 1, cat: 18 },
+    269: { id: "PIRASHKI_GOOSHT", title: "پيراشکی گوشت", main: 1, cat: 18 },
     280: { id: "BAGHLAVA", title: "باقلوا", main: 0, cat: 19 },
     281: { id: "KNAFEH", title: "کنافه", main: 0, cat: 19 },
     282: { id: "KEIK_KHANEGI", title: "کيک خانگی", main: 0, cat: 19 },

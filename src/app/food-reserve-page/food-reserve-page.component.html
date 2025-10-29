@@ -10,7 +10,7 @@
             <div ngbAccordionCollapse>
                 <div ngbAccordionBody class="media text-danger">
                     <ng-template>
-                        اعتبار: {{credit | number}} ريال
+                        اعتبار: {{authService.user.debtCreditEntry.mealCredit | number}} ريال
                         <br />
                         @if (activeMealPayment) {
                             <button aria-label="افزايش اعتبار" (click)="paymentLink('meal')" class="btn btn-success PaymentLink">افزايش اعتبار</button>

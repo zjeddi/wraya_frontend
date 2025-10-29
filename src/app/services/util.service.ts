@@ -98,6 +98,7 @@ export class UtilService {
 		modalRef.componentInstance.debt = tdebt;
     modalRef.componentInstance.min = minPayment;
     modalRef.componentInstance.bank = bankName;
+    return modalRef;
   }
 
   async modalAlert(message: string, type: string, confirm: boolean) {
@@ -105,13 +106,14 @@ export class UtilService {
 		modalRef.componentInstance.message = message;
 		modalRef.componentInstance.type = type;
 		modalRef.componentInstance.Confirm = confirm;
+    return modalRef;
   };
 
   async modalError(message: string, type: string, confirm: boolean) {
     if (message) {
-		  this.modalAlert(message, type, confirm);
+		  return this.modalAlert(message, type, confirm);
     } else {
-		  this.modalAlert(this.constantService.messages.error, type, confirm);
+		  return this.modalAlert(this.constantService.messages.error, type, confirm);
     }
   };
 
@@ -119,12 +121,14 @@ export class UtilService {
 		const modalRef = await this.modalService.open(AlertHtmComponent, { scrollable: _scrollable,  size: _size });
 		modalRef.componentInstance.title = title;
 		modalRef.componentInstance.htm = htm;
+    return modalRef;
   };
 
   async modalUrl(title: string, url: string, _size: string) {
 		const modalRef = await this.modalService.open(AlertUrlComponent, { size: _size });
     modalRef.componentInstance.title = title;
     modalRef.componentInstance.url = this.securityService.getSafeUrl(url);
+    return modalRef;
   };
 
   async alertSuccess() {
