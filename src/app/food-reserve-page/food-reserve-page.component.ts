@@ -9,6 +9,7 @@ import { SessionService } from '../services/session.service';
 import { ConstantService } from '../services/constant.service';
 import { WebService } from '../services/web.service';
 import { FoodTimeType } from '../models/enums/food-time-type';
+import { CacheService } from '../services/cache.service';
 
 @Component({
     selector: 'app-food-reserve-page',
@@ -39,6 +40,7 @@ export class FoodReservePageComponent implements OnInit{
 
   constructor(private constantService: ConstantService,
     public authService: AuthService,
+    private cacheService: CacheService,
     private utilService: UtilService,
     private sessionService: SessionService,
     private webService: WebService) {
@@ -48,12 +50,14 @@ export class FoodReservePageComponent implements OnInit{
     const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, 0);
     mdl.result.then(
         (result) => {
-            const amount = localStorage.getItem("amount");
-            this.authService.user.debtCreditEntry.mealCredit += parseInt(amount!);
+            const amount = this.cacheService.getPaymentAmountData();
+            this.cacheService.deletePaymentAmountData();
+            this.authService.user.debtcredit.credit += parseInt(amount!);
         },
         (reason) => {
-            const amount = localStorage.getItem("amount");
-            this.authService.user.debtCreditEntry.mealCredit += parseInt(amount!);
+            const amount = this.cacheService.getPaymentAmountData();
+            this.cacheService.deletePaymentAmountData();
+            this.authService.user.debtcredit.credit += parseInt(amount!);
         },
     );
   }
@@ -204,11 +208,10 @@ export class FoodReservePageComponent implements OnInit{
         }
         this.purchasedFood = this.sessionService.data.food.purchasedFood;
     } else {
-        const response = await this.webService.getFoodReserve(this.showCreditPanel);
+        const response = await this.webService.getFoodReserve();
         if (response.entity) {
             const pdata = response.entity;
-            this.originalReserve = this.utilService.clone(pdata.reserveList);
-            this.authService.user.debtCreditEntry.mealCredit = parseInt(pdata.credit);
+            this.originalReserve = this.utilService.clone(pdata.reserve);
 
             let purchasedFood = pdata.purchasedFood;
             if (purchasedFood.length > 0) {
@@ -277,7 +280,7 @@ export class FoodReservePageComponent implements OnInit{
     let currentReserveList = JSON.stringify(this.sessionService.data.food.reserve);
     let rsvList = JSON.stringify(reserveList);
     if (rsvList !== currentReserveList) {
-        const response = await this.webService.postFoodReserve(rsvList, JSON.stringify(this.sessionService.data.config.food.foodSetting), this.showCreditPanel);
+        const response = await this.webService.postFoodReserve(rsvList, JSON.stringify(this.sessionService.data.config.food.foodSetting), this.showCreditPanel, this.authService.user.debtcredit.credit);
         if (response.entity) {
             this.sessionService.data.food.reserve = this.utilService.clone(reserveList);
             this.utilService.modalAlert("تغييرات با موفقيت اعمال شدند", "success", false);

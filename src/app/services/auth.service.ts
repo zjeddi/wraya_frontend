@@ -65,6 +65,9 @@ export class AuthService {
           } else {
               this.user.img = "data:image/jpeg;base64," + this.user.img;
           }
+          this.user.debtcredit.credit = userobj.info.debtcredit.credit;
+          this.user.debtcredit.tuition = userobj.info.debtcredit.tuition;
+          this.user.debtcredit.transport = userobj.info.debtcredit.transport;
 
           this.setToken();
 

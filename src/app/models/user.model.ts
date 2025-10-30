@@ -1,4 +1,4 @@
-import { DebtCreditEntry } from './finance/debt-credit-entry';
+import { UserDebtCredit } from './finance/user-debt-credit';
 export class User {
     public id: number = 0;
     public control: number = 0;
@@ -16,5 +16,5 @@ export class User {
     public ssemester: string = "";
     public sclass: string = "";
     public img: string = "";
-    public debtCreditEntry: DebtCreditEntry = new DebtCreditEntry();
+    public debtcredit: UserDebtCredit = new UserDebtCredit();
 }

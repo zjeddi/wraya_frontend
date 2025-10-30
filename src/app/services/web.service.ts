@@ -221,13 +221,13 @@ export class WebService {
     return this.getData(httpData);
   }
 
-  async getFoodReserve(getCredit: boolean) {
-    let httpData = this.httpData("GetFoodReserve", "getCredit", getCredit ? "true" : "false");
+  async getFoodReserve() {
+    let httpData = this.httpData("GetFoodReserve");
     return this.getData(httpData);
   }
 
-  async getPaymentData() {
-    let httpData = this.httpData("Payment");
+  async getTransactionsData() {
+    let httpData = this.httpData("Transactions");
     return this.getData(httpData);
   }
 
@@ -423,10 +423,11 @@ export class WebService {
     return this.postData("ChangePass", "", "", "", "", formData);
   }
 
-  async postFoodReserve(rsvList: string, foodSetting: string, updateCredit: boolean) {
+  async postFoodReserve(rsvList: string, foodSetting: string, updateCredit: boolean, credit: number) {
     let formData = new FormData();
     formData.append("reserveList", rsvList);
     formData.append("foodSetting", foodSetting);
+    formData.append("credit", credit.toString());
     formData.append("updateCredit", updateCredit ? "true" : "false");
     return this.postData("SubmitFoodReserve", "", "", "", "", formData);
   }

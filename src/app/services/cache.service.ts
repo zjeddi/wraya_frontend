@@ -7,6 +7,7 @@ export class CacheService {
 
   private BOOTSTRAP_KEY = {key: "bootstrap", ttl: 60000};
   private AUTH_KEY = {key: "auth", ttl: 600000};
+  private PAYMENT_AMOUNT_KEY = {key: "amount", ttl: 30000};
   private NOTIFICATION_KEY = {key: "notifications", ttl: 2592000000};
 
   constructor() { }
@@ -35,6 +36,19 @@ export class CacheService {
     return this.getItem(this.NOTIFICATION_KEY);
   }
 
+  setPaymentAmountData(val: any) {
+    this.setItem(this.PAYMENT_AMOUNT_KEY, val);
+  }
+
+  getPaymentAmountData() {
+    return this.getItem(this.PAYMENT_AMOUNT_KEY);
+  }
+
+  deletePaymentAmountData() {
+    return this.removeItem(this.PAYMENT_AMOUNT_KEY);
+  }
+
+  
   private setItem(key: any, val: any) {
     const now = new Date()
     let item = {"expiry": now.getTime() + key.ttl, "val": val};
@@ -54,5 +68,9 @@ export class CacheService {
       }
     }
     return null;
+  }
+
+  private removeItem(key: any) {
+    localStorage.removeItem(key.key);
   }
 }

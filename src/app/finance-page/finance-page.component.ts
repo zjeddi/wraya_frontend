@@ -4,6 +4,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
 import { WebService } from '../services/web.service';
+import { AuthService } from '../services/auth.service';
+import { CacheService } from '../services/cache.service';
 
 @Component({
     selector: 'app-finance-page',
@@ -21,14 +23,42 @@ export class FinancePageComponent implements OnChanges{
   minMealPayment: boolean = false;
   minOtherPayment: boolean = false;
   transactions: { [id: string]: any; } = {};
-  debt: any = { tuition: 0, transport: 0, credit: 0 };
 
   constructor(private utilService: UtilService,
+    public authService: AuthService,
+    private cacheService: CacheService,
     private sessionService: SessionService,
     private webService: WebService) { }
 
-  paymentLink(ttype: string, tdebt: number) {
-    this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, tdebt);
+  async paymentLink(ttype: string) {
+    let tdebt = 0;
+    if (ttype === "tuition") {
+      tdebt = this.authService.user.debtcredit.tuition;
+    } else if (ttype === "transport") {
+      tdebt = this.authService.user.debtcredit.transport;
+    }
+
+    const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, tdebt);
+    mdl.result.then(
+        (result) => {
+            const amount = this.cacheService.getPaymentAmountData();
+            this.cacheService.deletePaymentAmountData();
+            if (ttype === "tuition") {
+              this.authService.user.debtcredit.tuition -= parseInt(amount!);
+            } else if (ttype === "transport") {
+              this.authService.user.debtcredit.transport -= parseInt(amount!);
+            }
+        },
+        (reason) => {
+            const amount = this.cacheService.getPaymentAmountData();
+            this.cacheService.deletePaymentAmountData();
+            if (ttype === "tuition") {
+              this.authService.user.debtcredit.tuition -= parseInt(amount!);
+            } else if (ttype === "transport") {
+              this.authService.user.debtcredit.transport -= parseInt(amount!);
+            }
+        },
+    );
   }
 
   async ngOnChanges() {
@@ -42,11 +72,10 @@ export class FinancePageComponent implements OnChanges{
     this.minMealPayment = this.sessionService.data.config.finance.terminalInfos.minMealPayment;
     this.minOtherPayment = this.sessionService.data.config.finance.terminalInfos.minOtherPayment;
 
-    const response = await this.webService.getPaymentData();
+    const response = await this.webService.getTransactionsData();
     if (response.entity) {
       const pdata = response.entity;
-      this.debt = pdata.debt;
-      this.transactions = pdata.transactions;
+      this.transactions = pdata;
     }
   }
 }

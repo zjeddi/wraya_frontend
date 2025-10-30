@@ -2,15 +2,15 @@
     <div class="MenuLogo" *ngIf="menuLogoPath">
         <img [src]="menuLogoPath" />
     </div>
-    <div ngbAccordion *ngIf="showCreditPanel">
-        <div ngbAccordionItem>
+    <div ngbAccordion>
+        <div ngbAccordionItem *ngIf="showCreditPanel">
             <h2 ngbAccordionHeader>
                 <button ngbAccordionButton>اعتبار</button>
             </h2>
             <div ngbAccordionCollapse>
                 <div ngbAccordionBody class="media text-danger">
                     <ng-template>
-                        اعتبار: {{authService.user.debtCreditEntry.mealCredit | number}} ريال
+                        اعتبار: {{authService.user.debtcredit.credit | number}} ريال
                         <br />
                         @if (activeMealPayment) {
                             <button aria-label="افزايش اعتبار" (click)="paymentLink('meal')" class="btn btn-success PaymentLink">افزايش اعتبار</button>
@@ -19,9 +19,7 @@
                 </div>
             </div>
         </div>
-    </div>
-    <div ngbAccordion *ngIf="(purchasedFood.length > 0)">
-        <div ngbAccordionItem>
+        <div ngbAccordionItem *ngIf="(purchasedFood.length > 0)">
             <h2 ngbAccordionHeader>
                 <button ngbAccordionButton>غذاهای خريداری شده</button>
             </h2>
