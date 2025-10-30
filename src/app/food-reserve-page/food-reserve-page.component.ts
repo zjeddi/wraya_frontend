@@ -51,13 +51,17 @@ export class FoodReservePageComponent implements OnInit{
     mdl.result.then(
         (result) => {
             const amount = this.cacheService.getPaymentAmountData();
-            this.cacheService.deletePaymentAmountData();
-            this.authService.user.debtcredit.credit += parseInt(amount!);
+            if (amount) {
+                this.cacheService.deletePaymentAmountData();
+                this.authService.user.debtcredit.credit += parseInt(amount!);
+            }
         },
         (reason) => {
             const amount = this.cacheService.getPaymentAmountData();
-            this.cacheService.deletePaymentAmountData();
-            this.authService.user.debtcredit.credit += parseInt(amount!);
+            if (amount) {
+                this.cacheService.deletePaymentAmountData();
+                this.authService.user.debtcredit.credit += parseInt(amount!);
+            }
         },
     );
   }

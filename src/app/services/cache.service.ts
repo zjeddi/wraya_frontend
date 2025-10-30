@@ -7,7 +7,7 @@ export class CacheService {
 
   private BOOTSTRAP_KEY = {key: "bootstrap", ttl: 60000};
   private AUTH_KEY = {key: "auth", ttl: 600000};
-  private PAYMENT_AMOUNT_KEY = {key: "amount", ttl: 30000};
+  private PAYMENT_AMOUNT_KEY = {key: "amount", ttl: 60000};
   private NOTIFICATION_KEY = {key: "notifications", ttl: 2592000000};
 
   constructor() { }

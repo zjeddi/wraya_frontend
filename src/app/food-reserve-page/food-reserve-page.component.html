@@ -19,6 +19,7 @@
                 </div>
             </div>
         </div>
+        <br/>
         <div ngbAccordionItem *ngIf="(purchasedFood.length > 0)">
             <h2 ngbAccordionHeader>
                 <button ngbAccordionButton>غذاهای خريداری شده</button>
@@ -28,13 +29,13 @@
                     <ng-template>
                         <table class="table table-condensed">
                             <tr>
-                                <td class="hidden-xs">#</td>
+                                <td class="hidden-s">#</td>
                                 <td>تاريخ</td>
                                 <td>غذا</td>
                                 <td>مبلغ</td>
                             </tr>
                             <tr *ngFor="let food of purchasedFood; index as i">
-                                <td>{{(i + 1)}}</td>
+                                <td class="hidden-s">{{(i + 1)}}</td>
                                 <td>{{food.date}}</td>
                                 <td>{{food.title}}</td>
                                 <td>{{food.price | number}} ريال</td>

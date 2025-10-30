@@ -9,9 +9,9 @@
     <button aria-label="پرداخت حق سرويس" [disabled]="!activeTransportPayment" (click)="paymentLink('transport')" class="btn btn-primary">پرداخت حق سرويس</button>
 </div>
 <hr />
-<div ngbAccordion [closeOthers]="true">
-    <div ngbAccordionItem *ngFor="let entity of transactions | keyvalue">
-        @if (entity.value.length > 0) {
+<div *ngFor="let entity of transactions | keyvalue">
+    <div ngbAccordion *ngIf="(entity.value.length > 0)">
+        <div ngbAccordionItem>
             <h2 ngbAccordionHeader>
                 <button ngbAccordionButton>{{entity.key}}</button>
             </h2>
@@ -21,29 +21,23 @@
                         <table id="transactionsTable" class="table table-hover">
                             <thead>
                                 <tr>
-                                    <td style="width: 10px" class="hidden-xs">رديف</td>
-                                    <td>شماره فاکتور</td>
+                                    <td style="width: 10px" class="hidden-s">رديف</td>
                                     <td>تاريخ</td>
-                                    <td class="hidden-xs">ساعت</td>
+                                    <td class="hidden-s">ساعت</td>
                                     <td>مبلغ</td>
                                     <td class="hidden-xs">شماره کارت</td>
-                                    <td class="hidden-xs">کد پيگيری</td>
-                                    <td class="hidden-xs">شماره ارجاع</td>
-                                    <td class="hidden-xs">توضيحات</td>
+                                    <td>کد پيگيری</td>
                                 </tr>
                             </thead>
                             <tbody style="font-size:smaller">
                                 @for (finance of entity.value; track $index) {
                                     <tr [style.background-color] = "(finance.result === 0)  ? '#f2dede' : '#dff0d8'">
-                                        <td class="hidden-xs">{{($index + 1)}}</td>
-                                        <td>{{finance.invoice}}</td>
+                                        <td class="hidden-s">{{($index + 1)}}</td>
                                         <td>{{finance.date}}</td>
-                                        <td class="hidden-xs">{{finance.time}}</td>
+                                        <td class="hidden-s">{{finance.time}}</td>
                                         <td>{{finance.amount | number}}</td>
                                         <td class="hidden-xs">{{finance.card}}</td>
                                         <td>{{finance.trackId}}</td>
-                                        <td class="hidden-xs">{{finance.reference}}</td>
-                                        <td class="hidden-xs">{{finance.info}}</td>
                                     </tr>
                                 }
                             </tbody>
@@ -51,6 +45,7 @@
                     </ng-template>
                 </div>
             </div>
-        }
+        </div>
     </div>
+    <br />
 </div>

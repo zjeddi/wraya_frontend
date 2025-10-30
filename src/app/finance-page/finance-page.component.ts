@@ -1,4 +1,4 @@
-import { Component, OnChanges } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { UtilService } from '../services/util.service';
@@ -13,7 +13,7 @@ import { CacheService } from '../services/cache.service';
     templateUrl: './finance-page.component.html',
     styleUrl: './finance-page.component.less'
 })
-export class FinancePageComponent implements OnChanges{
+export class FinancePageComponent implements OnInit{
   activeTuitionPayment: boolean = false;
   activeTransportPayment: boolean = false;
   activeMealPayment: boolean = false;
@@ -41,27 +41,31 @@ export class FinancePageComponent implements OnChanges{
     const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, tdebt);
     mdl.result.then(
         (result) => {
-            const amount = this.cacheService.getPaymentAmountData();
+          const amount = this.cacheService.getPaymentAmountData();
+          if (amount) {
             this.cacheService.deletePaymentAmountData();
             if (ttype === "tuition") {
               this.authService.user.debtcredit.tuition -= parseInt(amount!);
             } else if (ttype === "transport") {
               this.authService.user.debtcredit.transport -= parseInt(amount!);
             }
+          }
         },
         (reason) => {
-            const amount = this.cacheService.getPaymentAmountData();
-            this.cacheService.deletePaymentAmountData();
+          const amount = this.cacheService.getPaymentAmountData();
+          this.cacheService.deletePaymentAmountData();
+          if (amount) {
             if (ttype === "tuition") {
               this.authService.user.debtcredit.tuition -= parseInt(amount!);
             } else if (ttype === "transport") {
               this.authService.user.debtcredit.transport -= parseInt(amount!);
             }
+          }
         },
     );
   }
 
-  async ngOnChanges() {
+  async ngOnInit() {
     this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
     this.activeTuitionPayment = this.sessionService.data.config.finance.terminalInfos.activeTuitionPayment;
     this.activeTransportPayment = this.sessionService.data.config.finance.terminalInfos.activeTransportPayment;
@@ -76,6 +80,8 @@ export class FinancePageComponent implements OnChanges{
     if (response.entity) {
       const pdata = response.entity;
       this.transactions = pdata;
+    } else {
+      this.utilService.modalError(response.message, "danger", false);
     }
   }
 }

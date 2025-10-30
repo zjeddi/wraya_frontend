@@ -7,9 +7,11 @@
     <hr />
     <div class="form-group form-inline">
         <form #paymentForm="ngForm">
-            <label style="margin-left: 15px">مقدار پرداخت (ريال)</label>
-            <input type="text" name="amount" [(ngModel)]="amount" maxlength="10" (change)="amountChange()" />
-            <button aria-label="پرداخت" type="button" class="btn btn-primary PayBtn" (click)="payOnline()"> پرداخت </button>
+            <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                <label style="margin-left: 15px">مقدار پرداخت (ريال)</label>
+                <input class="form-control eobj" type="text" name="amount" [(ngModel)]="amount" maxlength="10" (change)="amountChange()" />
+                <button aria-label="پرداخت" type="button" class="btn btn-primary PayBtn" (click)="payOnline()"> پرداخت </button>
+            </div>
         </form>
     </div>
 </div>
