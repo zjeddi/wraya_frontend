@@ -252,31 +252,37 @@ export class FoodReservePageComponent implements OnInit{
     for (let i1 = 0; i1 < this.brkfstweek.length; i1++) {
         let d = this.brkfstweek[i1];
         reserveList[d.date] = {'breakfast': [], 'lunch': [], 'snack': []};
-        for (let j1 = 0; j1 < d.bfoods.length; j1++) {
-            let f = d.bfoods[j1];
-            if (f.reserved) {
-                reserveList[d.date].breakfast.push(f.code);
-                break;
+        if (d.bfoods) {
+            for (let j1 = 0; j1 < d.bfoods.length; j1++) {
+                let f = d.bfoods[j1];
+                if (f.reserved) {
+                    reserveList[d.date].breakfast.push(f.code);
+                    break;
+                }
             }
         }
     }
     for (let i2 = 0; i2 < this.lnchweek.length; i2++) {
         let d = this.lnchweek[i2];
-        for (let j2 = 0; j2 < d.lfoods.length; j2++) {
-            let f = d.lfoods[j2];
-            if (f.reserved) {
-                reserveList[d.date].lunch.push(f.code);
-                break;
+        if (d.lfoods) {
+            for (let j2 = 0; j2 < d.lfoods.length; j2++) {
+                let f = d.lfoods[j2];
+                if (f.reserved) {
+                    reserveList[d.date].lunch.push(f.code);
+                    break;
+                }
             }
         }
     }
     for (let i3 = 0; i3 < this.snckweek.length; i3++) {
         let d = this.snckweek[i3];
-        for (let j3 = 0; j3 < d.sfoods.length; j3++) {
-            let f = d.sfoods[j3];
-            if (f.reserved) {
-                reserveList[d.date].snack.push(f.code);
-                break;
+        if (d.sfoods) {
+            for (let j3 = 0; j3 < d.sfoods.length; j3++) {
+                let f = d.sfoods[j3];
+                if (f.reserved) {
+                    reserveList[d.date].snack.push(f.code);
+                    break;
+                }
             }
         }
     }
