@@ -9,43 +9,82 @@
     <button aria-label="پرداخت حق سرويس" [disabled]="!activeTransportPayment" (click)="paymentLink('transport')" class="btn btn-primary">پرداخت حق سرويس</button>
 </div>
 <hr />
-<div *ngFor="let entity of transactions | keyvalue">
-    <div ngbAccordion *ngIf="(entity.value.length > 0)">
-        <div ngbAccordionItem>
-            <h2 ngbAccordionHeader>
-                <button ngbAccordionButton>{{entity.key}}</button>
-            </h2>
-            <div ngbAccordionCollapse>
-                <div ngbAccordionBody>
-                    <ng-template>
-                        <table id="transactionsTable" class="table table-hover">
-                            <thead>
-                                <tr>
-                                    <td style="width: 10px" class="hidden-s">رديف</td>
-                                    <td>تاريخ</td>
-                                    <td class="hidden-s">ساعت</td>
-                                    <td>مبلغ</td>
-                                    <td class="hidden-xs">شماره کارت</td>
-                                    <td>کد پيگيری</td>
-                                </tr>
-                            </thead>
-                            <tbody style="font-size:smaller">
-                                @for (finance of entity.value; track $index) {
-                                    <tr [style.background-color] = "(finance.result === 0)  ? '#f2dede' : '#dff0d8'">
-                                        <td class="hidden-s">{{($index + 1)}}</td>
-                                        <td>{{finance.date}}</td>
-                                        <td class="hidden-s">{{finance.time}}</td>
-                                        <td>{{finance.amount | number}}</td>
-                                        <td class="hidden-xs">{{finance.card}}</td>
-                                        <td>{{finance.trackId}}</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </ng-template>
+<ul ngbNav #nav="ngbNav" class="nav-tabs">
+    <li [ngbNavItem]="1" *ngIf="bills.length > 0">
+		<button ngbNavLink>صرتحسابها</button>
+		<ng-template ngbNavContent>
+        </ng-template>
+    </li>
+    <li [ngbNavItem]="2" *ngIf="cheques.length > 0">
+		<button ngbNavLink>چکها</button>
+		<ng-template ngbNavContent>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col" class="hidden-xs">#</th>
+                        <th scope="col">تاريخ چک</th>
+                        <th scope="col">بانک</th>
+                        <th scope="col">مقدار</th>
+                        <th scope="col">توضيح</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (cheque of cheques; track $index; let i = $index) {
+                        <tr [class]="cheque.style">
+                            <th scope="row" class="hidden-xs">{{ i + 1 }}</th>
+                            <td>{{ cheque.cdate }}</td>
+                            <td>{{ cheque.bank }}</td>
+                            <td>{{ cheque.amount | number }}</td>
+                            <td>{{ cheque.comment }}</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </ng-template>
+    </li>
+    <li [ngbNavItem]="3" *ngIf="haveTransactions">
+		<button ngbNavLink>پرداختهای برخط</button>
+		<ng-template ngbNavContent>
+            <div *ngFor="let entity of transactions | keyvalue">
+                <div ngbAccordion *ngIf="(entity.value.length > 0)">
+                    <div ngbAccordionItem>
+                        <h2 ngbAccordionHeader>
+                            <button ngbAccordionButton>{{entity.key}}</button>
+                        </h2>
+                        <div ngbAccordionCollapse>
+                            <div ngbAccordionBody>
+                                <ng-template>
+                                    <table id="transactionsTable" class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <td style="width: 10px" class="hidden-s">رديف</td>
+                                                <td>تاريخ</td>
+                                                <td class="hidden-s">ساعت</td>
+                                                <td>مبلغ</td>
+                                                <td class="hidden-xs">شماره کارت</td>
+                                                <td>کد پيگيری</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody style="font-size:smaller">
+                                            @for (finance of entity.value; track $index) {
+                                                <tr [style.background-color] = "(finance.result === 0)  ? '#f2dede' : '#dff0d8'">
+                                                    <td class="hidden-s">{{($index + 1)}}</td>
+                                                    <td>{{finance.date}}</td>
+                                                    <td class="hidden-s">{{finance.time}}</td>
+                                                    <td>{{finance.amount | number}}</td>
+                                                    <td class="hidden-xs">{{finance.card}}</td>
+                                                    <td>{{finance.trackId}}</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+                <br />
             </div>
-        </div>
-    </div>
-    <br />
-</div>
+        </ng-template>
+    </li>
+</ul>

@@ -13,7 +13,7 @@ import { CacheService } from '../services/cache.service';
     templateUrl: './finance-page.component.html',
     styleUrl: './finance-page.component.less'
 })
-export class FinancePageComponent implements OnInit{
+export class FinancePageComponent implements OnInit {
   activeTuitionPayment: boolean = false;
   activeTransportPayment: boolean = false;
   activeMealPayment: boolean = false;
@@ -23,6 +23,9 @@ export class FinancePageComponent implements OnInit{
   minMealPayment: boolean = false;
   minOtherPayment: boolean = false;
   transactions: { [id: string]: any; } = {};
+  haveTransactions: boolean = false;
+  bills: Array<any> = [];
+  cheques: Array<any> = [];
 
   constructor(private utilService: UtilService,
     public authService: AuthService,
@@ -66,6 +69,8 @@ export class FinancePageComponent implements OnInit{
   }
 
   async ngOnInit() {
+    this.bills = this.getBills(this.authService.user.bills);
+    this.cheques = this.getCheques(this.authService.user.cheques);
     this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
     this.activeTuitionPayment = this.sessionService.data.config.finance.terminalInfos.activeTuitionPayment;
     this.activeTransportPayment = this.sessionService.data.config.finance.terminalInfos.activeTransportPayment;
@@ -80,8 +85,41 @@ export class FinancePageComponent implements OnInit{
     if (response.entity) {
       const pdata = response.entity;
       this.transactions = pdata;
+      this.haveTransactions = (Object.keys(this.transactions).length > 0);
     } else {
       this.utilService.modalError(response.message, "danger", false);
     }
+  }
+
+  getBills(bills: any[]) {
+    let rbills: Array<any> = [];
+    for (let i = 0; i < bills.length; i++) {
+      let bill = {"amount": bills[i].amount }
+    }
+
+    return rbills;
+  }
+
+  getCheques(cheques: any[]) {
+    let rcheques: Array<any> = [];
+    for (let i = 0; i < cheques.length; i++) {
+      let ch = cheques[i];
+      let cheque = {cdate: ch.cdate, amount: ch.amount, bank: ch.bank, comment: "", style: "" };
+      if (ch.guarantee) {
+        cheque.comment = "چک ضمانتی";
+        cheque.style = "GuaranteeCheque";
+      } else {
+        if (ch.pdate) {
+          cheque.style = "PassCheque";
+        } else if (ch.rdate) {
+          cheque.comment = "چک برگشتی - تاريخ برگشت چک : " + ch.rdate;
+          cheque.style = "ReturnCheque";
+        } else {
+
+        }
+      }
+      rcheques.push(cheque);
+    }
+    return rcheques;
   }
 }

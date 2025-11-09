@@ -17,4 +17,6 @@ export class User {
     public sclass: string = "";
     public img: string = "";
     public debtcredit: UserDebtCredit = new UserDebtCredit();
+    public bills: Array<any> = [];
+    public cheques: Array<any> = [];
 }
