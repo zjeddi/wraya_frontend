@@ -1,18 +1,44 @@
 <div class="card text-danger TuitionPaymentDiv" *ngIf="authService.user.debtcredit.tuition > 0">
     مقدار بدهی شهريه: {{authService.user.debtcredit.tuition | number}} ريال
     <br />
-    <button aria-label="پرداخت شهريه" [disabled]="!activeTuitionPayment" (click)="paymentLink('tuition')" class="btn btn-success">پرداخت شهريه</button>
+    <button aria-label="پرداخت شهريه" [disabled]="!activeTuitionPayment" (click)="paymentLink('tuition', 0)" class="btn btn-success">پرداخت شهريه</button>
 </div>
 <div class="card text-danger TransportPaymentDiv" *ngIf="authService.user.debtcredit.transport > 0">
     مقدار بدهی سرويس: {{authService.user.debtcredit.transport | number}} ريال
     <br />
-    <button aria-label="پرداخت حق سرويس" [disabled]="!activeTransportPayment" (click)="paymentLink('transport')" class="btn btn-primary">پرداخت حق سرويس</button>
+    <button aria-label="پرداخت حق سرويس" [disabled]="!activeTransportPayment" (click)="paymentLink('transport', 0)" class="btn btn-primary">پرداخت حق سرويس</button>
 </div>
 <hr />
 <ul ngbNav #nav="ngbNav" class="nav-tabs">
     <li [ngbNavItem]="1" *ngIf="bills.length > 0">
 		<button ngbNavLink>صرتحسابها</button>
 		<ng-template ngbNavContent>
+            <table class="table">
+                <thead>
+                        <tr>
+                            <td style="width: 10px" class="hidden-xs">رديف</td>
+                            <td>عنوان</td>
+                            <td>مبلغ</td>
+                            <td>تاريخ سررسيد</td>
+                            <td></td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (bill of bills; track $index; let i = $index) {
+                            <tr [class]="bill.style">
+                                <th scope="row" class="hidden-xs">{{ i + 1 }}</th>
+                                <td>{{bill.title}}</td>
+                                <td>{{bill.amount | number}}</td>
+                                <td>{{bill.deadline}}</td>
+                                <td>
+                                    @if (bill.remain > 0) {
+                                        <button aria-label="پرداخت صورتحساب" (click)="paymentLink('bill', bill.id)" class="btn btn-primary">پرداخت صورتحساب</button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
         </ng-template>
     </li>
     <li [ngbNavItem]="2" *ngIf="cheques.length > 0">
@@ -22,7 +48,7 @@
                 <thead>
                     <tr>
                         <th scope="col" class="hidden-xs">#</th>
-                        <th scope="col">تاريخ چک</th>
+                        <th scope="col">تاريخ</th>
                         <th scope="col">بانک</th>
                         <th scope="col">مقدار</th>
                         <th scope="col">توضيح</th>

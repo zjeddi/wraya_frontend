@@ -33,12 +33,15 @@ export class FinancePageComponent implements OnInit {
     private sessionService: SessionService,
     private webService: WebService) { }
 
-  async paymentLink(ttype: string) {
+  async paymentLink(ttype: string, row: number) {
     let tdebt = 0;
     if (ttype === "tuition") {
       tdebt = this.authService.user.debtcredit.tuition;
     } else if (ttype === "transport") {
       tdebt = this.authService.user.debtcredit.transport;
+    } else if (ttype === "bill") {
+      ttype = "bill_" + this.bills[row].id;
+      tdebt = this.bills[row].remain;
     }
 
     const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, tdebt);
@@ -51,6 +54,9 @@ export class FinancePageComponent implements OnInit {
               this.authService.user.debtcredit.tuition -= parseInt(amount!);
             } else if (ttype === "transport") {
               this.authService.user.debtcredit.transport -= parseInt(amount!);
+            } else if (ttype.startsWith("bill")) {
+              const bid = parseInt(ttype.split('_')[1]);
+              this.updateBillRemain(bid, 0);
             }
           }
         },
@@ -62,10 +68,21 @@ export class FinancePageComponent implements OnInit {
               this.authService.user.debtcredit.tuition -= parseInt(amount!);
             } else if (ttype === "transport") {
               this.authService.user.debtcredit.transport -= parseInt(amount!);
+            } else if (ttype.startsWith("bill")) {
+              const bid = parseInt(ttype.split('_')[1]);
+              this.updateBillRemain(bid, 0);
             }
           }
         },
     );
+  }
+  updateBillRemain(billId: number, remain: number) {
+    for (let i = 0; i < this.bills.length; i++) {
+      if (this.bills[i].id === billId) {
+        this.bills[i].remain = remain;
+        return;
+      }
+    }
   }
 
   async ngOnInit() {
@@ -94,7 +111,8 @@ export class FinancePageComponent implements OnInit {
   getBills(bills: any[]) {
     let rbills: Array<any> = [];
     for (let i = 0; i < bills.length; i++) {
-      let bill = {"amount": bills[i].amount }
+      let bill = {title: bills[i].title, amount: bills[i].amount, deadline: bills[i].deadline, remain: bills[i].remain }
+      rbills.push(bill);
     }
 
     return rbills;
