@@ -90,7 +90,8 @@ export class FinancePageComponent implements OnInit {
   getBills(bills: any[]) {
     let rbills: Array<any> = [];
     for (let i = 0; i < bills.length; i++) {
-      let bill = {title: bills[i].title, amount: bills[i].amount, deadline: bills[i].deadline, remain: bills[i].remain, style: "bill" };
+      let bll = bills[i];
+      let bill = {id: bll.id, title: bll.title, amount: bll.amount, deadline: bll.deadline, remain: bll.remain, style: "bill" };
       if (bill.remain === 0) {
         bill.style += " bill-payed";
       }
@@ -104,7 +105,7 @@ export class FinancePageComponent implements OnInit {
     let rcheques: Array<any> = [];
     for (let i = 0; i < cheques.length; i++) {
       let ch = cheques[i];
-      let cheque = {cdate: ch.cdate, amount: ch.amount, bank: ch.bank, comment: "", style: "cheque" };
+      let cheque = {id: ch.id, cdate: ch.cdate, amount: ch.amount, bank: ch.bank, comment: "", style: "cheque" };
       if (ch.guarantee) {
         cheque.comment = "چک ضمانتی";
         cheque.style += " GuaranteeCheque";
