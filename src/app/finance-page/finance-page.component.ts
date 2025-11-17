@@ -111,7 +111,7 @@ export class FinancePageComponent implements OnInit {
   getBills(bills: any[]) {
     let rbills: Array<any> = [];
     for (let i = 0; i < bills.length; i++) {
-      let bill = {title: bills[i].title, amount: bills[i].amount, deadline: bills[i].deadline, remain: bills[i].remain }
+      let bill = {title: bills[i].title, amount: bills[i].amount, deadline: bills[i].deadline, remain: bills[i].remain, style: "bill" }
       rbills.push(bill);
     }
 
@@ -122,16 +122,16 @@ export class FinancePageComponent implements OnInit {
     let rcheques: Array<any> = [];
     for (let i = 0; i < cheques.length; i++) {
       let ch = cheques[i];
-      let cheque = {cdate: ch.cdate, amount: ch.amount, bank: ch.bank, comment: "", style: "" };
+      let cheque = {cdate: ch.cdate, amount: ch.amount, bank: ch.bank, comment: "", style: "cheque" };
       if (ch.guarantee) {
         cheque.comment = "چک ضمانتی";
-        cheque.style = "GuaranteeCheque";
+        cheque.style += " GuaranteeCheque";
       } else {
         if (ch.pdate) {
-          cheque.style = "PassCheque";
+          cheque.style = " PassCheque";
         } else if (ch.rdate) {
           cheque.comment = "چک برگشتی - تاريخ برگشت چک : " + ch.rdate;
-          cheque.style = "ReturnCheque";
+          cheque.style = " ReturnCheque";
         } else {
 
         }

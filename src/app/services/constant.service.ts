@@ -223,7 +223,7 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
     907: { id: "ADASI_TEA", title: "عدسی با چای", main: 1, cat: 99 },
     908: { id: "SNACK_PANIR_TEA", title: "اسنک پنير با چای", main: 1, cat: 99 },
     909: { id: "NAAN_TOAST_KHAMEH_MORABBA_TEA", title: "نان تست با خامه مربا و چای", main: 1, cat: 99 },
-    910: { id: "RICE_MILKL_TEA", title: "شيربرنج با چای", main: 1, cat: 99 },
+    910: { id: "RICE_MILK_TEA", title: "شيربرنج با چای", main: 1, cat: 99 },
     911: { id: "FERENI_TEA", title: "فرنی با چای", main: 1, cat: 99 },
   };
 

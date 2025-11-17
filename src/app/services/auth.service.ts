@@ -68,6 +68,8 @@ export class AuthService {
           this.user.debtcredit.credit = userobj.info.debtcredit.credit;
           this.user.debtcredit.tuition = userobj.info.debtcredit.tuition;
           this.user.debtcredit.transport = userobj.info.debtcredit.transport;
+          this.user.bills = userobj.info.bills;
+          this.user.cheques = userobj.info.cheques;
 
           this.setToken();
 

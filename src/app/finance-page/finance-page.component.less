@@ -1,40 +1,73 @@
-.TuitionPaymentDiv {
-    display: inline-block;
-    width: 49%;
-    font-size: larger;
-    text-align: center;
+.card {
+    margin-top: 40px;
+}
 
-    button {
-        width:150px;
-        margin: 30px 0;
+.debts {
+    .card-header {
+        background-color: #fa8072;
+    }
+
+    li {
+        padding: 7px 4px;
+        label {
+            width: 250px;
+        }
+
+        button {
+            font-size: 0.9em;
+            width: 140px;
+        };
     }
 }
 
-.TransportPaymentDiv {
-    display: inline-block;
-    width: 49%;
-    font-size: larger;
-    text-align: center;
+.bills {
+    .card-header {
+        background-color: #fbceb1;
+    }
 
-    button {
-        width:150px;
-        margin: 30px 0;
+    .bill {
+        border-bottom: 1px dotted silver;
+        padding-bottom: 10px;
+
+        .bill-amount {
+            display: inline-block;
+            width: 110px;
+            font-size: 0.9em;
+        }
+        .bill-deadline {
+            display: inline-block;
+            width: 150px;
+            font-size: 0.9em;
+            text-align: center;
+        }
+
+        button {
+            width: 80px;
+            font-size: 0.9em;
+        }
     }
 }
 
-.PassCheque {
-    background-color: #c6efd1;
+.cheques {
+    .card-header {
+        background-color: #f0e68c;
+    }
+
+    .PassCheque {
+        background-color: #c6efd1;
+    }
+
+    .ReturnCheque {
+        background-color: #f4baba;
+    }
+
+    .GuaranteeCheque {
+        background-color: #d4f3fc;
+    }
 }
 
-.ReturnCheque {
-    background-color: #f4baba;
+.transactions {
+    .card-header {
+        background-color: #90ee90;
+    }
 }
-
-.GuaranteeCheque {
-    background-color: #d4f3fc;
-}
-
-thead {
-    font-weight: bold;
-}
-

@@ -91,6 +91,11 @@ export class UtilService {
             bankName = terminalInfos.terminals.MEAL.bankName;
         }
         minPayment = terminalInfos.minMealPayment;
+    } else if (ttype.startsWith(TransactionType.BILL)) {
+        if (terminalInfos.terminals.TUITION) {
+            bankName = terminalInfos.terminals.TUITION.bankName;
+        }
+        minPayment = tdebt;
     }
 
 		const modalRef = await this.modalService.open(OnlinePaymentComponent, { size: "lg" });

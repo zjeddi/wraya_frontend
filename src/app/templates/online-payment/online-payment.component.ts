@@ -47,7 +47,4 @@ export class OnlinePaymentComponent {
       this.utilService.alertIncompleteForm();
     }
   }
-
-  amountChange() {
-  }
 }
