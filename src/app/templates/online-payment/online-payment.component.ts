@@ -1,4 +1,4 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { UtilService } from '../../services/util.service';
@@ -11,16 +11,24 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
     templateUrl: './online-payment.component.html',
     styleUrl: "./online-payment.component.less"
 })
-export class OnlinePaymentComponent {
+export class OnlinePaymentComponent implements OnInit {
   activeModal = inject(NgbActiveModal);
   @Input() type: string = "";
   @Input() debt: number = 0;
   @Input() bank: string = "";
   @Input() min: number = 0;
-  amount: number = 0;
+  amount!: number;
   
   constructor(private utilService: UtilService,
     private webService: WebService) { }
+
+  ngOnInit() {
+    if (this.debt > 0) {
+      this.amount = this.debt;
+    } else if (this.min > 0) {
+      this.amount = this.min;
+    }
+  }
 
   async payOnline() {
     if (this.amount > 0) {

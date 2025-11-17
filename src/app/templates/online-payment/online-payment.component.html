@@ -8,8 +8,8 @@
     <div class="form-group form-inline">
         <form #paymentForm="ngForm">
             <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                <label style="margin-left: 15px">مقدار پرداخت (ريال)</label>
-                <input class="form-control eobj" type="text" name="amount" [(ngModel)]="amount" maxlength="10" [readOnly]="min === debt" [value]="min" />
+                <label style="margin-left: 15px">مقدار (ريال)</label>
+                <input class="form-control eobj" type="number" name="amount" [(ngModel)]="amount" [min]="min" [readOnly]="(min === debt) && (min > 0)" />
                 <button aria-label="پرداخت" type="button" class="btn btn-primary PayBtn" (click)="payOnline()"> پرداخت </button>
             </div>
         </form>

@@ -33,15 +33,15 @@ export class FinancePageComponent implements OnInit {
     private sessionService: SessionService,
     private webService: WebService) { }
 
-  async paymentLink(ttype: string, row: number) {
+  async paymentLink(ttype: string, bill: any) {
     let tdebt = 0;
     if (ttype === "tuition") {
       tdebt = this.authService.user.debtcredit.tuition;
     } else if (ttype === "transport") {
       tdebt = this.authService.user.debtcredit.transport;
     } else if (ttype === "bill") {
-      ttype = "bill_" + this.bills[row].id;
-      tdebt = this.bills[row].remain;
+      ttype = "bill_" + bill.id;
+      tdebt = bill.remain;
     }
 
     const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, tdebt);

@@ -21,16 +21,16 @@
     <div class="card bills">
         <div class="card-header">صورتحسابها</div>
         <div class="bill card-body">
-                    @for (bill of bills; track $index; let i = $index) {
-                        <div [class]="bill.style">
-                            <div class="bill-title">{{bill.title}}</div>
-                            <div class="bill-amount">{{bill.amount | number}} ريال</div>
-                            <div class="bill-deadline"> سررسيد{{bill.deadline}}</div>
-                            @if (bill.remain > 0) {
-                                <button aria-label="پرداخت" (click)="paymentLink('bill', bill.id)" class="btn btn-primary">پرداخت</button>
-                            }
-                        </div>
+            @for (bill of bills; track $index; let i = $index) {
+                <div [class]="bill.style">
+                    <div class="bill-title">{{bill.title}}</div>
+                    <div class="bill-amount">{{bill.amount | number}} ريال</div>
+                    <div class="bill-deadline"> سررسيد{{bill.deadline}}</div>
+                    @if (bill.remain > 0) {
+                        <button aria-label="پرداخت" (click)="paymentLink('bill', bill)" class="btn btn-primary">پرداخت</button>
                     }
+                </div>
+            }
         </div>
     </div>
 }
