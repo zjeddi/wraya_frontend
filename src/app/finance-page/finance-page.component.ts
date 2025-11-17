@@ -13,6 +13,7 @@ import { CacheService } from '../services/cache.service';
     templateUrl: './finance-page.component.html',
     styleUrl: './finance-page.component.less'
 })
+
 export class FinancePageComponent implements OnInit {
   activeTuitionPayment: boolean = false;
   activeTransportPayment: boolean = false;
@@ -46,34 +47,12 @@ export class FinancePageComponent implements OnInit {
 
     const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, tdebt);
     mdl.result.then(
-        (result) => {
-          const amount = this.cacheService.getPaymentAmountData();
-          if (amount) {
-            this.cacheService.deletePaymentAmountData();
-            if (ttype === "tuition") {
-              this.authService.user.debtcredit.tuition -= parseInt(amount!);
-            } else if (ttype === "transport") {
-              this.authService.user.debtcredit.transport -= parseInt(amount!);
-            } else if (ttype.startsWith("bill")) {
-              const bid = parseInt(ttype.split('_')[1]);
-              this.updateBillRemain(bid, 0);
-            }
-          }
-        },
-        (reason) => {
-          const amount = this.cacheService.getPaymentAmountData();
-          this.cacheService.deletePaymentAmountData();
-          if (amount) {
-            if (ttype === "tuition") {
-              this.authService.user.debtcredit.tuition -= parseInt(amount!);
-            } else if (ttype === "transport") {
-              this.authService.user.debtcredit.transport -= parseInt(amount!);
-            } else if (ttype.startsWith("bill")) {
-              const bid = parseInt(ttype.split('_')[1]);
-              this.updateBillRemain(bid, 0);
-            }
-          }
-        },
+      (result) => {
+        this.finalizePayment(ttype);
+      },
+      (reason) => {
+        this.finalizePayment(ttype);
+      }
     );
   }
   updateBillRemain(billId: number, remain: number) {
@@ -102,7 +81,7 @@ export class FinancePageComponent implements OnInit {
     if (response.entity) {
       const pdata = response.entity;
       this.transactions = pdata;
-      this.haveTransactions = (Object.keys(this.transactions).length > 0);
+      this.haveTransactions = (Object.values(this.transactions).length > 0);
     } else {
       this.utilService.modalError(response.message, "danger", false);
     }
@@ -111,7 +90,10 @@ export class FinancePageComponent implements OnInit {
   getBills(bills: any[]) {
     let rbills: Array<any> = [];
     for (let i = 0; i < bills.length; i++) {
-      let bill = {title: bills[i].title, amount: bills[i].amount, deadline: bills[i].deadline, remain: bills[i].remain, style: "bill" }
+      let bill = {title: bills[i].title, amount: bills[i].amount, deadline: bills[i].deadline, remain: bills[i].remain, style: "bill" };
+      if (bill.remain === 0) {
+        bill.style += " bill-payed";
+      }
       rbills.push(bill);
     }
 
@@ -139,5 +121,20 @@ export class FinancePageComponent implements OnInit {
       rcheques.push(cheque);
     }
     return rcheques;
+  }
+
+  finalizePayment(ttype: string) {
+    const amount = this.cacheService.getPaymentAmountData();
+    if (amount) {
+      this.cacheService.deletePaymentAmountData();
+      if (ttype === "tuition") {
+        this.authService.user.debtcredit.tuition -= parseInt(amount!);
+      } else if (ttype === "transport") {
+        this.authService.user.debtcredit.transport -= parseInt(amount!);
+      } else if (ttype.startsWith("bill")) {
+        const bid = parseInt(ttype.split('_')[1]);
+        this.updateBillRemain(bid, 0);
+      }
+    }
   }
 }

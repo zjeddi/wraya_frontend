@@ -22,7 +22,7 @@
         <div class="card-header">صورتحسابها</div>
         <div class="bill card-body">
             @for (bill of bills; track $index; let i = $index) {
-                <div [class]="bill.style">
+                <div [class.bill-payed]="(bill.remain === 0)">
                     <div class="bill-title">{{bill.title}}</div>
                     <div class="bill-amount">{{bill.amount | number}} ريال</div>
                     <div class="bill-deadline"> سررسيد{{bill.deadline}}</div>
@@ -94,7 +94,7 @@
                                                     <td>{{finance.date}}</td>
                                                     <td class="hidden-s">{{finance.time}}</td>
                                                     <td>{{finance.amount | number}}</td>
-                                                    <td class="hidden-xs">{{finance.card}}</td>
+                                                    <td class="card-number hidden-xs">{{finance.card}}</td>
                                                     <td>{{finance.trackId}}</td>
                                                 </tr>
                                             }
