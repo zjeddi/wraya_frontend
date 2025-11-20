@@ -26,6 +26,7 @@ export class OnlineTransactionsComponent implements OnInit {
   async ngOnInit() {
     const tempData = this.sessionService.data.getTempData(TempDataTypes.TRANSACTIONS)
     if (tempData) {
+        this.dataLoaded = true;
         this.transactions = JSON.parse(tempData);
         this.haveTransactions = (Object.values(this.transactions).length > 0);
     } else {

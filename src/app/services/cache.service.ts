@@ -7,8 +7,8 @@ export class CacheService {
 
   private BOOTSTRAP_KEY = {key: "bootstrap", ttl: 60000};
   private AUTH_KEY = {key: "auth", ttl: 600000};
-  private PAYMENT_AMOUNT_KEY = {key: "amount", ttl: 60000};
   private NOTIFICATION_KEY = {key: "notifications", ttl: 2592000000};
+  private PAYMENT_AMOUNT_KEY = "amount";
 
   constructor() { }
 
@@ -37,29 +37,29 @@ export class CacheService {
   }
 
   setPaymentAmountData(val: any) {
-    this.setItem(this.PAYMENT_AMOUNT_KEY, val);
+    localStorage.setItem(this.PAYMENT_AMOUNT_KEY, val);
   }
 
   getPaymentAmountData() {
-    return this.getItem(this.PAYMENT_AMOUNT_KEY);
+    return localStorage.getItem(this.PAYMENT_AMOUNT_KEY);
   }
 
   deletePaymentAmountData() {
-    return this.removeItem(this.PAYMENT_AMOUNT_KEY);
+    localStorage.removeItem(this.PAYMENT_AMOUNT_KEY);
   }
 
   
   private setItem(key: any, val: any) {
     const now = new Date()
-    let item = {"expiry": now.getTime() + key.ttl, "val": val};
-    let valStr: string = JSON.stringify(item);
+    const item = {"expiry": now.getTime() + key.ttl, "val": val};
+    const valStr: string = JSON.stringify(item);
     localStorage.setItem(key.key, valStr);
   }
 
   private getItem(key: any) {
-    let valStr = localStorage.getItem(key.key);
+    const valStr = localStorage.getItem(key.key);
     if (valStr) {
-      let item = JSON.parse(valStr);
+      const item = JSON.parse(valStr);
       const now = new Date();
       if (now.getTime() < item.expiry) {
         return item.val;
