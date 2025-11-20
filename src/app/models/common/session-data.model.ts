@@ -23,8 +23,11 @@ import { VoteItem } from "../vote-item.model";
 import { Weather } from "../weather.model";
 import { RegisterationData } from '../bootstrap/registeration-data.model';
 import { AppreciationItems } from '../appreciation/appreciation-items.model';
+import { TempData } from './temp-data.model';
+import { TempDataTypes } from '../enums/temp-data-types';
 
 export class SessionData {
+    tempData: TempData = new TempData();
     homepage: boolean = true;
     config: Config = new Config();
     app: boolean = false;
@@ -101,6 +104,25 @@ export class SessionData {
             credit: 0,
             reserve: {},
             purchasedFood: []
+        }
+    }
+
+    deleteTempData(item: string) {
+        if (item === TempDataTypes.TRANSACTIONS) {
+            this.tempData.transactions = "";
+        }
+    }
+
+    getTempData(item: string) {
+        if (item === TempDataTypes.TRANSACTIONS) {
+            return this.tempData.transactions;
+        }
+        return "";
+    }
+
+    setTempData(item: string, val: string) {
+        if (item === TempDataTypes.TRANSACTIONS) {
+            this.tempData.transactions = val;
         }
     }
 }

@@ -1,11 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
-import { WebService } from '../services/web.service';
 import { AuthService } from '../services/auth.service';
 import { CacheService } from '../services/cache.service';
+import { OnlineTransactionsComponent } from '../templates/online-transactions/online-transactions.component';
+import { TempDataTypes } from '../models/enums/temp-data-types';
 
 @Component({
     selector: 'app-finance-page',
@@ -15,6 +16,7 @@ import { CacheService } from '../services/cache.service';
 })
 
 export class FinancePageComponent implements OnInit {
+  private modalService = inject(NgbModal);
   activeTuitionPayment: boolean = false;
   activeTransportPayment: boolean = false;
   activeMealPayment: boolean = false;
@@ -23,16 +25,13 @@ export class FinancePageComponent implements OnInit {
   minTransportPayment: boolean = false;
   minMealPayment: boolean = false;
   minOtherPayment: boolean = false;
-  transactions: { [id: string]: any; } = {};
-  haveTransactions: boolean = false;
   bills: Array<any> = [];
   cheques: Array<any> = [];
 
   constructor(private utilService: UtilService,
     public authService: AuthService,
     private cacheService: CacheService,
-    private sessionService: SessionService,
-    private webService: WebService) { }
+    private sessionService: SessionService) { }
 
   async paymentLink(ttype: string, bill: any) {
     let tdebt = 0;
@@ -49,12 +48,15 @@ export class FinancePageComponent implements OnInit {
     mdl.result.then(
       (result) => {
         this.finalizePayment(ttype);
+        this.sessionService.data.deleteTempData(TempDataTypes.TRANSACTIONS);
       },
       (reason) => {
         this.finalizePayment(ttype);
+        this.sessionService.data.deleteTempData(TempDataTypes.TRANSACTIONS);
       }
     );
   }
+
   updateBillRemain(billId: number, remain: number) {
     for (let i = 0; i < this.bills.length; i++) {
       if (this.bills[i].id === billId) {
@@ -64,10 +66,14 @@ export class FinancePageComponent implements OnInit {
     }
   }
 
+  async loadTransactions() {
+    const modalRef = await this.modalService.open(OnlineTransactionsComponent, { size: "lg" });
+  }
+
   async ngOnInit() {
+    this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
     this.bills = this.getBills(this.authService.user.bills);
     this.cheques = this.getCheques(this.authService.user.cheques);
-    this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
     this.activeTuitionPayment = this.sessionService.data.config.finance.terminalInfos.activeTuitionPayment;
     this.activeTransportPayment = this.sessionService.data.config.finance.terminalInfos.activeTransportPayment;
     this.activeMealPayment = this.sessionService.data.config.finance.terminalInfos.activeMealPayment;
@@ -76,15 +82,6 @@ export class FinancePageComponent implements OnInit {
     this.minTransportPayment = this.sessionService.data.config.finance.terminalInfos.minTransportPayment;
     this.minMealPayment = this.sessionService.data.config.finance.terminalInfos.minMealPayment;
     this.minOtherPayment = this.sessionService.data.config.finance.terminalInfos.minOtherPayment;
-
-    const response = await this.webService.getTransactionsData();
-    if (response.entity) {
-      const pdata = response.entity;
-      this.transactions = pdata;
-      this.haveTransactions = (Object.values(this.transactions).length > 0);
-    } else {
-      this.utilService.modalError(response.message, "danger", false);
-    }
   }
 
   getBills(bills: any[]) {

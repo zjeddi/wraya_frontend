@@ -1,0 +1,50 @@
+<div class="modal-header bg-success text-light">
+    <h5>پرداختهای برخط</h5>
+    <button aria-label="بستن" type="button" class="btn-close text-light" aria-label="Close" (click)="activeModal.dismiss('close')"></button>
+</div>
+<div class="modal-body transactions">
+    @if (haveTransactions) {
+        <div *ngFor="let entity of transactions | keyvalue">
+            <div ngbAccordion *ngIf="(entity.value.length > 0)">
+                <div ngbAccordionItem>
+                    <h2 ngbAccordionHeader>
+                        <button ngbAccordionButton>{{entity.key}}</button>
+                    </h2>
+                    <div ngbAccordionCollapse>
+                        <div ngbAccordionBody>
+                            <ng-template>
+                                <table id="transactionsTable" class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <td style="width: 10px" class="hidden-s">رديف</td>
+                                            <td>تاريخ</td>
+                                            <td class="hidden-s">ساعت</td>
+                                            <td>مبلغ</td>
+                                            <td class="hidden-xs">شماره کارت</td>
+                                            <td>کد پيگيری</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody style="font-size:smaller">
+                                        @for (finance of entity.value; track $index) {
+                                            <tr [style.background-color] = "(finance.result === 0)  ? '#f2dede' : '#dff0d8'">
+                                                <td class="hidden-s">{{($index + 1)}}</td>
+                                                <td>{{finance.date}}</td>
+                                                <td class="hidden-s">{{finance.time}}</td>
+                                                <td>{{finance.amount | number}}</td>
+                                                <td class="card-number hidden-xs">{{finance.card}}</td>
+                                                <td>{{finance.trackId}}</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+        </div>
+    } @else {
+        <h3 class="text-danger" [hidden]="!dataLoaded">تراکنشی برای شما ثبت نشده است</h3>
+    }
+</div>
