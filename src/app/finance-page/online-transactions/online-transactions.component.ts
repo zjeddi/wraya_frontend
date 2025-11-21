@@ -1,5 +1,5 @@
-import { TempData } from './../../models/common/temp-data.model';
-import { SessionService } from './../../services/session.service';
+import { TempData } from '../../models/common/temp-data.model';
+import { SessionService } from '../../services/session.service';
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UtilService } from '../../services/util.service';

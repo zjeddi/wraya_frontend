@@ -1,0 +1,24 @@
+<div class="modal-header text-light">
+    <h5>ليست غذاهای خريداری شده</h5>
+    <button aria-label="بستن" type="button" class="btn-close text-light" aria-label="Close" (click)="activeModal.dismiss('close')"></button>
+</div>
+<div class="modal-body">
+    <table class="table table-condensed">
+        <thead>
+            <tr>
+                <th  scope="col" class="hidden-s">#</th>
+                <th scope="col">تاريخ</th>
+                <th scope="col">غذا</th>
+                <th scope="col">مبلغ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let food of purchasedFood; index as i">
+                <td class="hidden-s">{{(i + 1)}}</td>
+                <td>{{food.date}}</td>
+                <td>{{food.title}}</td>
+                <td>{{food.price | number}} ريال</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

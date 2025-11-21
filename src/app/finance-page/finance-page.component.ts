@@ -5,7 +5,7 @@ import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
 import { AuthService } from '../services/auth.service';
 import { CacheService } from '../services/cache.service';
-import { OnlineTransactionsComponent } from '../templates/online-transactions/online-transactions.component';
+import { OnlineTransactionsComponent } from './online-transactions/online-transactions.component';
 import { TempDataTypes } from '../models/enums/temp-data-types';
 
 @Component({

@@ -1,7 +1,7 @@
 import { AuthService } from './../services/auth.service';
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { Component, inject, OnInit } from '@angular/core';
+import { NgbModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { FormsModule } from '@angular/forms';
 import { PageControl } from '../models/common/page-control.model';
 import { UtilService } from '../services/util.service';
@@ -10,6 +10,7 @@ import { ConstantService } from '../services/constant.service';
 import { WebService } from '../services/web.service';
 import { FoodTimeType } from '../models/enums/food-time-type';
 import { CacheService } from '../services/cache.service';
+import { PurchaseListComponent } from './purchase-list/purchase-list.component';
 
 @Component({
     selector: 'app-food-reserve-page',
@@ -19,6 +20,7 @@ import { CacheService } from '../services/cache.service';
 })
 export class FoodReservePageComponent implements OnInit{
 
+  private modalService = inject(NgbModal);
   control: PageControl = new PageControl();
   activeMealPayment: boolean = false;
   showCreditPanel: boolean = true;
@@ -64,6 +66,11 @@ export class FoodReservePageComponent implements OnInit{
             }
         },
     );
+  }
+
+  async purchaseList() {
+    const modalRef = await this.modalService.open(PurchaseListComponent, { size: "lg" });
+    modalRef.componentInstance.purchasedFood = this.purchasedFood;
   }
 
   changeReserve(option: number, day: string, food: any) {

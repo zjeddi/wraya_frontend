@@ -2,50 +2,21 @@
     <div class="MenuLogo" *ngIf="menuLogoPath">
         <img [src]="menuLogoPath" />
     </div>
-    <div ngbAccordion>
-        <div ngbAccordionItem *ngIf="showCreditPanel">
-            <h2 ngbAccordionHeader>
-                <button ngbAccordionButton>اعتبار</button>
-            </h2>
-            <div ngbAccordionCollapse>
-                <div ngbAccordionBody class="media text-danger">
-                    <ng-template>
-                        اعتبار: {{authService.user.debtcredit.credit | number}} ريال
-                        <br />
-                        @if (activeMealPayment) {
-                            <button aria-label="افزايش اعتبار" (click)="paymentLink('meal')" class="btn btn-success PaymentLink">افزايش اعتبار</button>
-                        }
-                    </ng-template>
-                </div>
+    @if (showCreditPanel || (purchasedFood.length > 0)) {
+        <div class="card credit">
+            <div class="card-body">
+                @if (showCreditPanel) {
+                    <label>اعتبار: {{authService.user.debtcredit.credit | number}} ريال</label>
+                    @if (activeMealPayment) {
+                        <button aria-label="افزايش اعتبار" (click)="paymentLink('meal')" class="btn btn-success PaymentLink">افزايش اعتبار</button>
+                    }
+                }
+                @if (purchasedFood.length > 0) {
+                    <button aria-label="غذاهای خريداری شده" (click)="purchaseList()" class="btn btn-success PurchaseLink">غذاهای خريداری شده</button>
+                }
             </div>
         </div>
-        <br/>
-        <div ngbAccordionItem *ngIf="(purchasedFood.length > 0)">
-            <h2 ngbAccordionHeader>
-                <button ngbAccordionButton>غذاهای خريداری شده</button>
-            </h2>
-            <div ngbAccordionCollapse>
-                <div ngbAccordionBody>
-                    <ng-template>
-                        <table class="table table-condensed">
-                            <tr>
-                                <td class="hidden-s">#</td>
-                                <td>تاريخ</td>
-                                <td>غذا</td>
-                                <td>مبلغ</td>
-                            </tr>
-                            <tr *ngFor="let food of purchasedFood; index as i">
-                                <td class="hidden-s">{{(i + 1)}}</td>
-                                <td>{{food.date}}</td>
-                                <td>{{food.title}}</td>
-                                <td>{{food.price | number}} ريال</td>
-                            </tr>
-                        </table>
-                    </ng-template>
-                </div>
-            </div>
-        </div>
-    </div>
+    }
     <form #foodReserveForm="ngForm">
         <div ngbAccordion>
             @if (showbrkfstweek) {
