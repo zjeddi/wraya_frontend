@@ -1,10 +1,10 @@
+<div class="modal-header">
+    <img align="middle" src="https://resource.webthinker.net/Images/Finance/{{bank}}.webp" />
+    <span *ngIf="bank === 'Pasargad'">پرداخت از طريق سامانه امن بانک پاسارگاد</span>
+    <span *ngIf="bank === 'Parsian'">پرداخت از طريق سامانه امن تجارت الکترونيک پارسيان</span>
+    <button aria-label="بستن" type="button" class="btn-close text-light" aria-label="Close" (click)="activeModal.dismiss('close')"></button>
+</div>
 <div class="modal-body OnlinePaymentContainer">
-    <div>
-        <img align="middle" src="https://resource.webthinker.net/Images/Finance/{{bank}}.webp" />
-        <label *ngIf="bank === 'Pasargad'">پرداخت از طريق سامانه امن بانک پاسارگاد</label>
-        <label *ngIf="bank === 'Parsian'">پرداخت از طريق سامانه امن تجارت الکترونيک پارسيان</label>
-    </div>
-    <hr />
     <div class="form-group form-inline">
         <form #paymentForm="ngForm">
             <div class="form-group d-flex flex-row align-items-center flex-wrap">

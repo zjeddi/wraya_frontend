@@ -17,117 +17,121 @@
             </div>
         </div>
     }
-    <form #foodReserveForm="ngForm">
-        <div ngbAccordion>
-            @if (showbrkfstweek) {
-                <div ngbAccordionItem [hidden]="!bfastReservation">
-                    <h2 ngbAccordionHeader>
-                        <button ngbAccordionButton>صبحانه</button>
-                    </h2>
-                    <div ngbAccordionCollapse>
-                        <div ngbAccordionBody>
-                            <ng-template>
-                                <table class="table">
-                                    @for (day of brkfstweek; track $index) {
-                                        <tr [style]="day.style">
-                                            <td class="date1">{{day.detailedFormat}}</td>
-                                            <td>
-                                                <div class="date2">{{day.detailedFormat}}</div>
-                                                @for (food of day.bfoods; track $index) {
-                                                    <div class="FoodItemWrapper">
-                                                        <span class="FoodItem">
-                                                            <span class="{{ food.id }}"></span>
-                                                        </span>
-                                                        <p>
-                                                            <label for="b_{{day.date1}}_{{food.code}}">{{ food.title }}<br /><span [hidden]="food.price === 0">{{ food.price | number}} ريال</span></label>
-                                                            <br />
-                                                            <input type="checkbox" id="b_{{day.date1}}_{{food.code}}" name="{{day.date1}}_{{food.code}}" [(ngModel)]="food.reserved" [disabled]="!day.active" (click)="changeReserve(0, day.date, food)" />
-                                                        </p>
-                                                    </div>
-                                                }
-                                            </td>
-                                        </tr>
-                                    }
-                                </table>
-                            </ng-template>
+    <div class="card reserve">
+        <div class="card-body">
+            <form #foodReserveForm="ngForm">
+                <div ngbAccordion>
+                    @if (showbrkfstweek) {
+                        <div ngbAccordionItem [hidden]="!bfastReservation">
+                            <h2 ngbAccordionHeader>
+                                <button ngbAccordionButton>صبحانه</button>
+                            </h2>
+                            <div ngbAccordionCollapse>
+                                <div ngbAccordionBody>
+                                    <ng-template>
+                                        <table class="table">
+                                            @for (day of brkfstweek; track $index) {
+                                                <tr [style]="day.style">
+                                                    <td class="date1">{{day.detailedFormat}}</td>
+                                                    <td>
+                                                        <div class="date2">{{day.detailedFormat}}</div>
+                                                        @for (food of day.bfoods; track $index) {
+                                                            <div class="FoodItemWrapper">
+                                                                <span class="FoodItem">
+                                                                    <span class="{{ food.id }}"></span>
+                                                                </span>
+                                                                <p>
+                                                                    <label for="b_{{day.date1}}_{{food.code}}">{{ food.title }}<br /><span [hidden]="food.price === 0">{{ food.price | number}} ريال</span></label>
+                                                                    <br />
+                                                                    <input type="checkbox" id="b_{{day.date1}}_{{food.code}}" name="{{day.date1}}_{{food.code}}" [(ngModel)]="food.reserved" [disabled]="!day.active" (click)="changeReserve(0, day.date, food)" />
+                                                                </p>
+                                                            </div>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </table>
+                                    </ng-template>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            }
-            @if (showlnchweek) {
-                <div ngbAccordionItem [hidden]="!lunchReservation">
-                    <h2 ngbAccordionHeader>
-                        <button ngbAccordionButton>ناهار</button>
-                    </h2>
-                    <div ngbAccordionCollapse>
-                        <div ngbAccordionBody>
-                            <ng-template>
-                                <table class="table">
-                                    @for (day of lnchweek; track $index) {
-                                        <tr [style]="day.style">
-                                            <td class="date1">{{day.detailedFormat}}</td>
-                                            <td>
-                                                <div class="date2">{{day.detailedFormat}}</div>
-                                                @for (food of day.lfoods; track $index) {
-                                                    <div class="FoodItemWrapper">
-                                                        <span class="FoodItem">
-                                                            <span class="{{ food.id }}"></span>
-                                                        </span>
-                                                        <p>
-                                                            <label for="l_{{day.date1}}_{{food.code}}">{{ food.title }}<br /><span [hidden]="food.price === 0">{{ food.price | number}} ريال</span></label>
-                                                            <br />
-                                                            <input type="checkbox" id="l_{{day.date1}}_{{food.code}}" name="{{day.date1}}_{{food.code}}" [(ngModel)]="food.reserved" [disabled]="!day.active" (click)="changeReserve(1, day.date, food)" />
-                                                        </p>
-                                                    </div>
-                                                }
-                                            </td>
-                                        </tr>
-                                    }
-                                </table>
-                            </ng-template>
+                    }
+                    @if (showlnchweek) {
+                        <div ngbAccordionItem [hidden]="!lunchReservation">
+                            <h2 ngbAccordionHeader>
+                                <button ngbAccordionButton>ناهار</button>
+                            </h2>
+                            <div ngbAccordionCollapse>
+                                <div ngbAccordionBody>
+                                    <ng-template>
+                                        <table class="table">
+                                            @for (day of lnchweek; track $index) {
+                                                <tr [style]="day.style">
+                                                    <td class="date1">{{day.detailedFormat}}</td>
+                                                    <td>
+                                                        <div class="date2">{{day.detailedFormat}}</div>
+                                                        @for (food of day.lfoods; track $index) {
+                                                            <div class="FoodItemWrapper">
+                                                                <span class="FoodItem">
+                                                                    <span class="{{ food.id }}"></span>
+                                                                </span>
+                                                                <p>
+                                                                    <label for="l_{{day.date1}}_{{food.code}}">{{ food.title }}<br /><span [hidden]="food.price === 0">{{ food.price | number}} ريال</span></label>
+                                                                    <br />
+                                                                    <input type="checkbox" id="l_{{day.date1}}_{{food.code}}" name="{{day.date1}}_{{food.code}}" [(ngModel)]="food.reserved" [disabled]="!day.active" (click)="changeReserve(1, day.date, food)" />
+                                                                </p>
+                                                            </div>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </table>
+                                    </ng-template>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            }
-            @if (showsnckweek) {
-                <div ngbAccordionItem [hidden]="!snackReservation">
-                    <h2 ngbAccordionHeader>
-                        <button ngbAccordionButton>ميان وعده</button>
-                    </h2>
-                    <div ngbAccordionCollapse>
-                        <div ngbAccordionBody>
-                            <ng-template>
-                                <table class="table">
-                                    @for (day of snckweek; track $index) {
-                                        <tr [style]="day.style">
-                                            <td class="date1">{{day.detailedFormat}}</td>
-                                            <td>
-                                                <div class="date2">{{day.detailedFormat}}</div>
-                                                @for (food of day.sfoods; track $index) {
-                                                    <div class="FoodItemWrapper">
-                                                        <span class="FoodItem">
-                                                            <span class="{{ food.id }}"></span>
-                                                        </span>
-                                                        <p>
-                                                            <label for="s_{{day.date1}}_{{food.code}}">{{ food.title }}<br /><span [hidden]="food.price === 0">{{ food.price | number}} ريال</span></label>
-                                                            <br />
-                                                            <input type="checkbox" id="s_{{day.date1}}_{{food.code}}" name="{{day.date1}}_{{food.code}}" [(ngModel)]="food.reserved" [disabled]="!day.active" (click)="changeReserve(2, day.date, food)" />
-                                                        </p>
-                                                    </div>
-                                                }
-                                            </td>
-                                        </tr>
-                                    }
-                                </table>
-                            </ng-template>
+                    }
+                    @if (showsnckweek) {
+                        <div ngbAccordionItem [hidden]="!snackReservation">
+                            <h2 ngbAccordionHeader>
+                                <button ngbAccordionButton>ميان وعده</button>
+                            </h2>
+                            <div ngbAccordionCollapse>
+                                <div ngbAccordionBody>
+                                    <ng-template>
+                                        <table class="table">
+                                            @for (day of snckweek; track $index) {
+                                                <tr [style]="day.style">
+                                                    <td class="date1">{{day.detailedFormat}}</td>
+                                                    <td>
+                                                        <div class="date2">{{day.detailedFormat}}</div>
+                                                        @for (food of day.sfoods; track $index) {
+                                                            <div class="FoodItemWrapper">
+                                                                <span class="FoodItem">
+                                                                    <span class="{{ food.id }}"></span>
+                                                                </span>
+                                                                <p>
+                                                                    <label for="s_{{day.date1}}_{{food.code}}">{{ food.title }}<br /><span [hidden]="food.price === 0">{{ food.price | number}} ريال</span></label>
+                                                                    <br />
+                                                                    <input type="checkbox" id="s_{{day.date1}}_{{food.code}}" name="{{day.date1}}_{{food.code}}" [(ngModel)]="food.reserved" [disabled]="!day.active" (click)="changeReserve(2, day.date, food)" />
+                                                                </p>
+                                                            </div>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </table>
+                                    </ng-template>
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                    }
                 </div>
-            }
+                <br />
+                <div>
+                    <button aria-label="ارسال تغييرات رزرو غذا" class="btn btn-primary btn-lg" (click)="submitChanges()" [disabled]="control.submitted" style="width: 200px">ارسال تغييرات</button>
+                </div>
+            </form>
         </div>
-        <br />
-        <div>
-            <button aria-label="ارسال تغييرات رزرو غذا" class="btn btn-primary btn-lg" (click)="submitChanges()" [disabled]="control.submitted" style="width: 200px">ارسال تغييرات</button>
-        </div>
-    </form>
+    </div>
 </div>
