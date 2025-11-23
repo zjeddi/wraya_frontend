@@ -5,13 +5,13 @@
         <ul class="list-group list-group-flush">
             @if (authService.user.debtcredit.tuition > 0) {
                 <li>
-                    <label>بدهی شهريه: {{authService.user.debtcredit.tuition | number}} ريال</label>
+                    <label [class]="tuitionDebtLabelClass">بدهی شهريه: {{authService.user.debtcredit.tuition | number}} ريال</label>
                     <button aria-label="پرداخت" [disabled]="!activeTuitionPayment" (click)="paymentLink('tuition', 0)" class="btn btn-primary">پرداخت شهريه</button>
                 </li>
             }
             @if (authService.user.debtcredit.transport > 0) {
                 <li>
-                    <label>بدهی سرويس: {{authService.user.debtcredit.transport | number}} ريال</label>
+                    <label [class]="transportDebtLabelClass">بدهی سرويس: {{authService.user.debtcredit.transport | number}} ريال</label>
                     <button aria-label="پرداخت" [disabled]="!activeTransportPayment" (click)="paymentLink('transport', 0)" class="btn btn-primary">پرداخت حق سرويس</button>
                 </li>
             }

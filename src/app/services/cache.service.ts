@@ -1,16 +1,19 @@
+import { PaymentEvents } from '../models/enums/payment-events';
 import { Injectable } from '@angular/core';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CacheService {
-
   private BOOTSTRAP_KEY = {key: "bootstrap", ttl: 60000};
   private AUTH_KEY = {key: "auth", ttl: 600000};
   private NOTIFICATION_KEY = {key: "notifications", ttl: 2592000000};
-  private PAYMENT_AMOUNT_KEY = "amount";
+  private TUITION_PAYMENT_AMOUNT_KEY = "tuition-payment";
+  private TRANSPORT_PAYMENT_AMOUNT_KEY = "transport-payment";
+  private MEAL_PAYMENT_AMOUNT_KEY = "meal-payment";
+  private BILL_PAYMENT_AMOUNT_KEY = "bill-payment";
 
-  constructor() { }
+  constructor() {}
 
   setBoostrapData(val: any) {
     this.setItem(this.BOOTSTRAP_KEY, val);
@@ -36,19 +39,35 @@ export class CacheService {
     return this.getItem(this.NOTIFICATION_KEY);
   }
 
-  setPaymentAmountData(val: any) {
-    localStorage.setItem(this.PAYMENT_AMOUNT_KEY, val);
+  setPaymentAmountData(mevent: PaymentEvents, val: any) {
+    const key = this.getPaymentEvent(mevent);
+    localStorage.setItem(key, val);
   }
 
-  getPaymentAmountData() {
-    return localStorage.getItem(this.PAYMENT_AMOUNT_KEY);
+  getPaymentAmountData(mevent: PaymentEvents) {
+    const key = this.getPaymentEvent(mevent);
+    return localStorage.getItem(key);
   }
 
-  deletePaymentAmountData() {
-    localStorage.removeItem(this.PAYMENT_AMOUNT_KEY);
+  deletePaymentAmountData(mevent: PaymentEvents) {
+    const key = this.getPaymentEvent(mevent);
+    localStorage.removeItem(key);
   }
-
   
+  private getPaymentEvent(mevent: PaymentEvents): string {
+    let key = "";
+    if (mevent === PaymentEvents.TUITION_PAYMENT) {
+      key = this.TUITION_PAYMENT_AMOUNT_KEY;
+    } else if (mevent === PaymentEvents.MEAL_PAYMENT) {
+      key = this.MEAL_PAYMENT_AMOUNT_KEY;
+    } else if (mevent === PaymentEvents.TRANSPORT_PAYMENT) {
+      key = this.TRANSPORT_PAYMENT_AMOUNT_KEY;
+    } else if (mevent === PaymentEvents.BILL_PAYMENT) {
+      key = this.BILL_PAYMENT_AMOUNT_KEY;
+    }
+    return key;
+  }
+
   private setItem(key: any, val: any) {
     const now = new Date()
     const item = {"expiry": now.getTime() + key.ttl, "val": val};

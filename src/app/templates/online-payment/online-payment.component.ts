@@ -33,6 +33,10 @@ export class OnlinePaymentComponent implements OnInit {
   async payOnline() {
     if (this.amount > 0) {
         if (this.amount >= this.min && ((this.amount <= this.debt) || this.debt == 0)) {
+          const link = "http://www.rayaschool.ir/gschool/a.aspx";
+          this.activeModal.close("ok");
+          //window.open(link, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,width=800,height=600");
+
           const response = await this.webService.getPaymentLink(this.type, this.amount);
           if (response.entity) {
                 const link = response.entity.url;
@@ -42,10 +46,10 @@ export class OnlinePaymentComponent implements OnInit {
                 } else {
                   this.utilService.alertError();                 
                 }
-            }
-            else {
-              this.utilService.modalAlert("متاسفانه مشکلی رخ داد. لطفا بعدا امتحان کنيد", "danger", false);
-            }
+          }
+          else {
+            this.utilService.modalAlert("متاسفانه مشکلی رخ داد. لطفا بعدا امتحان کنيد", "danger", false);
+          }
         } else if (this.amount < this.min) {
           this.utilService.modalAlert("حداقل بايد " + this.min + " ريال وارد کنيد", "danger", false);
         } else {

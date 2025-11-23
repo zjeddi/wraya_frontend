@@ -33,7 +33,7 @@ import { HomeLinkComponent } from "./templates/home-link/home-link.component";
 })
 export class AppComponent implements OnInit {
   @HostBinding('attr.app-version') appVersionAttr = environment.appVersion;
- 
+
   screenMode: string = "";
   topRowItems: Array<string> = [];
   firstRowItems: Array<string> = [];

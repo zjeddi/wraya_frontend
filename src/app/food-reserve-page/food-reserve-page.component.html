@@ -6,7 +6,7 @@
         <div class="card credit">
             <div class="card-body">
                 @if (showCreditPanel) {
-                    <label>اعتبار: {{authService.user.debtcredit.credit | number}} ريال</label>
+                    <label [class]="creditLabelClass">اعتبار: {{authService.user.debtcredit.credit | number}} ريال</label>
                     @if (activeMealPayment) {
                         <button aria-label="افزايش اعتبار" (click)="paymentLink('meal')" class="btn btn-success PaymentLink">افزايش اعتبار</button>
                     }

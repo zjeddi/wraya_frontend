@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, HostListener, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NgbModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { UtilService } from '../services/util.service';
@@ -7,6 +7,7 @@ import { AuthService } from '../services/auth.service';
 import { CacheService } from '../services/cache.service';
 import { OnlineTransactionsComponent } from './online-transactions/online-transactions.component';
 import { TempDataTypes } from '../models/enums/temp-data-types';
+import { PaymentEvents } from '../models/enums/payment-events';
 
 @Component({
     selector: 'app-finance-page',
@@ -17,6 +18,64 @@ import { TempDataTypes } from '../models/enums/temp-data-types';
 
 export class FinancePageComponent implements OnInit {
   private modalService = inject(NgbModal);
+  @HostListener("window:storage", ["$event"])
+  onStorageChange(event: StorageEvent) {
+    console.log("Finance LocalStorage Change");
+    if (event.key === PaymentEvents.TUITION_PAYMENT) {
+        console.log("Finance TUITION detection");
+        const amount = event.newValue;
+        console.log("Finance TUITION payment : " + amount);
+        console.log("Finance LocalStorage value : ");
+        console.log(localStorage);
+        this.cacheService.deletePaymentAmountData(PaymentEvents.TUITION_PAYMENT);
+        console.log("Finance LocalStorage value after deletion : ");
+        if (amount) {
+          this.tuitionDebtLabelClass += " highlight-label";
+          console.log("Finance current tuition debt value : " + this.authService.user.debtcredit.tuition);
+          this.authService.user.debtcredit.tuition -= parseInt(amount);
+          console.log("Finance new tuition debt value : " + this.authService.user.debtcredit.tuition);
+          this.sessionService.data.deleteTempData(TempDataTypes.TRANSACTIONS);
+          console.log("Finance invalidating transactions cache");
+        }
+    } else if (event.key === PaymentEvents.TRANSPORT_PAYMENT) {
+        console.log("Finance TRANSPORT detection");
+        const amount = event.newValue;
+        console.log("Finance TRANSPORT payment : " + amount);
+        console.log("Finance LocalStorage value : ");
+        console.log(localStorage);
+        this.cacheService.deletePaymentAmountData(PaymentEvents.TRANSPORT_PAYMENT);
+        console.log("Finance LocalStorage value after deletion : ");
+        if (amount) {
+          this.tuitionDebtLabelClass += " highlight-label";
+          console.log("Finance current transport debt value : " + this.authService.user.debtcredit.transport);
+          this.authService.user.debtcredit.transport -= parseInt(amount);
+          console.log("Finance new transport debt value : " + this.authService.user.debtcredit.transport);
+          this.sessionService.data.deleteTempData(TempDataTypes.TRANSACTIONS);
+          console.log("Finance invalidating transactions cache");
+        }
+    } else if (event.key === PaymentEvents.BILL_PAYMENT) {
+        console.log("Finance BILL detection");
+        const amount = event.newValue;
+        console.log("Finance BILL payment : " + amount);
+        console.log("Finance LocalStorage value : ");
+        console.log(localStorage);
+        console.log("Finance LocalStorage value after deletion : ");
+        this.cacheService.deletePaymentAmountData(PaymentEvents.BILL_PAYMENT);
+        if (amount) {
+          console.log("Finance current bills:");
+          console.log(this.bills);
+          const bid = parseInt(this.ttype.split('_')[1]);
+          this.updateBillRemain(bid, 0);
+          console.log("Finance new bills:");
+          console.log(this.bills);
+          this.sessionService.data.deleteTempData(TempDataTypes.TRANSACTIONS);
+          console.log("Finance invalidating transactions cache");
+        }
+    }
+  }
+
+  tuitionDebtLabelClass: string = "tuition-debt-label";
+  transportDebtLabelClass: string = "transport-debt-label";
   activeTuitionPayment: boolean = false;
   activeTransportPayment: boolean = false;
   activeMealPayment: boolean = false;
@@ -27,14 +86,16 @@ export class FinancePageComponent implements OnInit {
   minOtherPayment: boolean = false;
   bills: Array<any> = [];
   cheques: Array<any> = [];
+  ttype: string = "";
 
   constructor(private utilService: UtilService,
     public authService: AuthService,
     private cacheService: CacheService,
-    private sessionService: SessionService) { }
+    private sessionService: SessionService) {}
 
   async paymentLink(ttype: string, bill: any) {
     let tdebt = 0;
+    this.ttype = ttype;
     if (ttype === "tuition") {
       tdebt = this.authService.user.debtcredit.tuition;
     } else if (ttype === "transport") {
@@ -45,16 +106,6 @@ export class FinancePageComponent implements OnInit {
     }
 
     const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, tdebt);
-    mdl.result.then(
-      (result) => {
-        this.finalizePayment(ttype);
-        this.sessionService.data.deleteTempData(TempDataTypes.TRANSACTIONS);
-      },
-      (reason) => {
-        this.finalizePayment(ttype);
-        this.sessionService.data.deleteTempData(TempDataTypes.TRANSACTIONS);
-      }
-    );
   }
 
   updateBillRemain(billId: number, remain: number) {
@@ -67,7 +118,7 @@ export class FinancePageComponent implements OnInit {
   }
 
   async loadTransactions() {
-    const modalRef = await this.modalService.open(OnlineTransactionsComponent, { size: "lg" });
+    const modalRef = await this.modalService.open(OnlineTransactionsComponent, { size: "lg", scrollable: true });
   }
 
   async ngOnInit() {
@@ -119,20 +170,5 @@ export class FinancePageComponent implements OnInit {
       rcheques.push(cheque);
     }
     return rcheques;
-  }
-
-  finalizePayment(ttype: string) {
-    const amount = this.cacheService.getPaymentAmountData();
-    if (amount) {
-      this.cacheService.deletePaymentAmountData();
-      if (ttype === "tuition") {
-        this.authService.user.debtcredit.tuition -= parseInt(amount!);
-      } else if (ttype === "transport") {
-        this.authService.user.debtcredit.transport -= parseInt(amount!);
-      } else if (ttype.startsWith("bill")) {
-        const bid = parseInt(ttype.split('_')[1]);
-        this.updateBillRemain(bid, 0);
-      }
-    }
   }
 }

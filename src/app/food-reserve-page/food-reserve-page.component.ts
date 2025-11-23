@@ -1,6 +1,6 @@
 import { AuthService } from './../services/auth.service';
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, HostListener, inject, OnInit } from '@angular/core';
 import { NgbModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { FormsModule } from '@angular/forms';
 import { PageControl } from '../models/common/page-control.model';
@@ -11,6 +11,8 @@ import { WebService } from '../services/web.service';
 import { FoodTimeType } from '../models/enums/food-time-type';
 import { CacheService } from '../services/cache.service';
 import { PurchaseListComponent } from './purchase-list/purchase-list.component';
+import { TempDataTypes } from '../models/enums/temp-data-types';
+import { PaymentEvents } from '../models/enums/payment-events';
 
 @Component({
     selector: 'app-food-reserve-page',
@@ -19,9 +21,32 @@ import { PurchaseListComponent } from './purchase-list/purchase-list.component';
     styleUrl: './food-reserve-page.component.less'
 })
 export class FoodReservePageComponent implements OnInit{
-
   private modalService = inject(NgbModal);
+  @HostListener("window:storage", ["$event"])
+  onStorageChange(event: StorageEvent) {
+    console.log("FoodReserve LocalStorage Change");
+    if (event.key === PaymentEvents.MEAL_PAYMENT) {
+        console.log("FoodReserve MEAL payment detection");
+        const amount = event.newValue;
+        console.log("FoodReserve MEAL payment : " + amount);
+        console.log("FoodReserve LocalStorage value : ");
+        console.log(localStorage);
+        this.cacheService.deletePaymentAmountData(PaymentEvents.MEAL_PAYMENT);
+        console.log("FoodReserve LocalStorage value after deletion : ");
+        console.log(localStorage);
+        if (amount) {
+            this.creditLabelClass += " highlight-label";
+            console.log("FoodReserve current credit value : " + this.authService.user.debtcredit.credit);
+            this.authService.user.debtcredit.credit += parseInt(amount);
+            console.log("FoodReserve new credit value : " + this.authService.user.debtcredit.credit);
+            this.sessionService.data.deleteTempData(TempDataTypes.TRANSACTIONS);
+            console.log("FoodReserve invalidating transactions cache");
+        }
+    }
+  }
+    
   control: PageControl = new PageControl();
+  creditLabelClass: string = "credit-label";
   activeMealPayment: boolean = false;
   showCreditPanel: boolean = true;
   menuLogoPath: string = "";
@@ -45,32 +70,15 @@ export class FoodReservePageComponent implements OnInit{
     private cacheService: CacheService,
     private utilService: UtilService,
     private sessionService: SessionService,
-    private webService: WebService) {
-  }
+    private webService: WebService) {}
 
   async paymentLink(ttype: string) {
     const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, 0);
-    mdl.result.then(
-        (result) => {
-            const amount = this.cacheService.getPaymentAmountData();
-            if (amount) {
-                this.cacheService.deletePaymentAmountData();
-                this.authService.user.debtcredit.credit += parseInt(amount!);
-            }
-        },
-        (reason) => {
-            const amount = this.cacheService.getPaymentAmountData();
-            if (amount) {
-                this.cacheService.deletePaymentAmountData();
-                this.authService.user.debtcredit.credit += parseInt(amount!);
-            }
-        },
-    );
   }
 
   async purchaseList() {
-    const modalRef = await this.modalService.open(PurchaseListComponent, { size: "lg" });
-    modalRef.componentInstance.purchasedFood = this.purchasedFood;
+    const modalRef = await this.modalService.open(PurchaseListComponent, { size: "lg", scrollable: true });
+    modalRef.componentInstance.purchasedFood = this.purchasedFood.reverse();
   }
 
   changeReserve(option: number, day: string, food: any) {
