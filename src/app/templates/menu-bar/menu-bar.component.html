@@ -37,6 +37,9 @@
                                 @for (submenu of menu.submenus; track $index) {
                                     <li *ngIf="submenu.display" [hidden]="submenu.disabled || (!authService.authenticated && !submenu.ispublic)">
                                         <a disabled="true" (click)="mobileMenuClick(submenu, menu, null)">
+                                            @if (submenu.icon) {
+                                                <bi [name]="submenu.icon"></bi>
+                                            }
                                             {{submenu.title}}
                                             <bi name="caret-down" *ngIf="submenu.hasSubmenus"></bi>
                                         </a>

@@ -12,6 +12,7 @@ import { House, HouseFill, Newspaper, Telephone, Check, CheckCircle, Exclamation
   MortarboardFill,
   Mortarboard,
   PersonVideo3,
+  UiChecksGrid,
   AwardFill,
   ClockHistory,
   Stars,
@@ -22,7 +23,13 @@ import { House, HouseFill, Newspaper, Telephone, Check, CheckCircle, Exclamation
   Download,
   Bank,
   Fullscreen,
-  Dribbble} from 'ng-bootstrap-icons/icons';
+  ListCheck,
+  Dribbble,
+  JournalRichtext,
+  Pencil,
+  MenuUp,
+  Chat,
+  CurrencyDollar} from 'ng-bootstrap-icons/icons';
 
 // Select some icons (use an object, not an array)
 const icons = {
@@ -32,6 +39,7 @@ const icons = {
   Telephone,
   People,
   PeopleFill,
+  Chat,
   ChatText,
   Check,
   CheckCircle,
@@ -57,12 +65,14 @@ const icons = {
   CardImage,
   List,
   XLg,
+  MenuUp,
   ArrowRightCircle,
   ArrowLeftCircle,
   BookHalf,
   DiscFill,
   ChevronLeft,
   BarChartLineFill,
+  Pencil,
   PencilSquare,
   Building,
   Images,
@@ -74,6 +84,7 @@ const icons = {
   EyeSlash,
   QuestionSquare,
   Award,
+  UiChecksGrid,
   AwardFill,
   Mortarboard,
   XCircle,
@@ -86,8 +97,10 @@ const icons = {
   Download,
   Bank,
   Fullscreen,
-  Dribbble
-};
+  ListCheck,
+  Dribbble,
+  JournalRichtext,
+  CurrencyDollar};
 
 @NgModule({
   imports: [

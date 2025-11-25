@@ -42,9 +42,9 @@ export class MenuService {
   menuClick(menu: any) {
     let mlink = menu.link;
     if (this.sessionService.data.menuRedirect) {
-        let mredirects = this.sessionService.data.menuRedirect.split('|');
+        const mredirects = this.sessionService.data.menuRedirect.split('|');
         for (let i = 0; i < mredirects.length; i++) {
-            let mredirect = mredirects[i].split('=');
+            const mredirect = mredirects[i].split('=');
             if (mredirect[0] == mlink) {
                 mlink = mredirect[1];
             }
@@ -67,8 +67,8 @@ export class MenuService {
     }
 
     for (let i = 0; i < info.length; i++) {
-      let imenu = info[i];
-      let menu: MenuItemData = {
+      const imenu = info[i];
+      const menu: MenuItemData = {
         id: "vmenu" + menus.length, 
         maplink: false,
         title: updateTitles ? this.updateTitle(imenu.title) : imenu.title,
@@ -90,12 +90,12 @@ export class MenuService {
       }
 
       for (let j = 0; j < imenu.submenus.length; j++) {
-        let ismenu = imenu.submenus[j];
-        let subm: SubmenuItemData = {
+        const ismenu = imenu.submenus[j];
+        const subm: SubmenuItemData = {
           title: updateTitles ? this.updateTitle(ismenu.title) : ismenu.title,
           setting: ismenu.setting,
           link: ismenu.link, 
-          icon: "", 
+          icon: ismenu.icon, 
           function: ismenu.function, 
           display: true, 
           ispublic: imenu.ispublic, 
@@ -111,8 +111,8 @@ export class MenuService {
             menu.items.push(subm);
         }
         for (let k = 0; k < ismenu.submenus.length; k++) {
-          let issmenu = ismenu.submenus[k];
-          let subSubm : SubSubmenuItemData = { 
+          const issmenu = ismenu.submenus[k];
+          const subSubm : SubSubmenuItemData = { 
             title: updateTitles ? this.updateTitle(issmenu.title) : issmenu.title,
             setting: issmenu.setting, 
             link: issmenu.link, 
@@ -155,20 +155,20 @@ export class MenuService {
   }
 
   public setMenuDisablitySettings(control: number) {
-    let msg = ((control & 64) === 64);
-    let calendar = ((control & 128) === 128);
-    let karbarg = ((control & 256) === 256);
-    let report = ((control & 512) === 512);
-    let homework = ((control & 1024) === 1024);
-    let principal = ((control & 2048) === 2048);
-    let finance = ((control & 4096) === 4096);
-    let texam = ((control & 8192) === 8192);
-    let dexam = ((control & 16384) === 16384);
-    let vote = ((control & 32768) === 32768);
-    let food = ((control & 65536) === 65536);
+    const msg = ((control & 64) === 64);
+    const calendar = ((control & 128) === 128);
+    const karbarg = ((control & 256) === 256);
+    const report = ((control & 512) === 512);
+    const homework = ((control & 1024) === 1024);
+    const principal = ((control & 2048) === 2048);
+    const finance = ((control & 4096) === 4096);
+    const texam = ((control & 8192) === 8192);
+    const dexam = ((control & 16384) === 16384);
+    const vote = ((control & 32768) === 32768);
+    const food = ((control & 65536) === 65536);
 
     for (let i = 0; i < this.menus.length; i++) {
-      let menu = this.menus[i];
+      const menu = this.menus[i];
       if (!menu.ispublic) {
         for (let j = 0; j < menu.submenus.length; j++) {
           let subM = menu.submenus[j];
@@ -224,7 +224,7 @@ export class MenuService {
   processMapLinks(mapLinks: MapLinks, menus: MenuItemData[]) {
     if (mapLinks.item0.link || mapLinks.item1.link || mapLinks.item2.link) {
       if (mapLinks.item0.title && mapLinks.item0.link) {
-        let menu: MenuItemData = {
+        const menu: MenuItemData = {
           id: "vmenu" + menus.length,
           maplink: true, 
           title: mapLinks.item0.title,
@@ -243,7 +243,7 @@ export class MenuService {
          menus.push(menu);
       }
       if (mapLinks.item1.title && mapLinks.item1.link) {
-        let menu: MenuItemData = {
+        const menu: MenuItemData = {
           id: "vmenu" + menus.length,
           maplink: true,
           title: mapLinks.item1.title,
@@ -262,7 +262,7 @@ export class MenuService {
         menus.push(menu);
       }
       if (mapLinks.item2.title && mapLinks.item2.link) {
-        let menu: MenuItemData = {
+        const menu: MenuItemData = {
           id: "vmenu" + menus.length,
           maplink: true,
           title: mapLinks.item2.title,
