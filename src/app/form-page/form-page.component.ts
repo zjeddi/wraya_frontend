@@ -33,7 +33,7 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
   @Input() id!: string;
   formId: string = "";
   @HostListener("window:storage", ["$event"])
-  onStorageChange(event: StorageEvent) {
+  async onStorageChange(event: StorageEvent) {
     console.log("Finance LocalStorage Change");
     if (event.key === PaymentEvents.FORM_PAYMENT) {
       console.log("Finance FORM detection");
@@ -50,6 +50,7 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
           paymentBox.value = amount;
           this.sessionService.data.deleteTempData(TempDataTypes.TRANSACTIONS);
           console.log("Finance invalidating transactions cache");
+          await this.submitForm();
         }
       }
     }
@@ -144,18 +145,23 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
   }    
 
   async onSubmit() {
+    await this.submitForm();
+  }
+
+  async submitForm() {
     console.log(this.dynamicForm.value);
+    if (!this.dynamicForm.valid) {
+      this.dynamicForm.markAllAsTouched();
+      return;
+    }
+
     let paymentBox = document.getElementById("paymentBox");
     if (paymentBox) {
       const payment = (paymentBox as HTMLInputElement).value;
       if (!payment) {
-        await this.utilService.modalError(this.constantService.messages.paymentRequired, "danger", false);
+        await this.paymentLink();
         return;
       }
-    }
-    if (!this.dynamicForm.valid) {
-      this.dynamicForm.markAllAsTouched();
-      return;
     }
 
     let formXml = "<?xml version=\"1.0\" encoding=\"UTF-16\"?><formFields>";
@@ -269,7 +275,7 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
           this.formConfig.push({ otype: fieldType, type: "number", name: "text_" + index, label: clabel, required: creq, maxLength: cmax, value: dval, min: cminv, max: cmaxv });
           break;
         case "PayOnline":
-          this.formConfig.push({ otype: fieldType, type: "payonline", name: "text_" + index, label: clabel, required: creq, maxLength: cmax, value: dval, min: cminv, max: cmaxv });
+          this.formConfig.push({ otype: fieldType, type: "payonline", name: "text_" + index, label: clabel, required: false, maxLength: cmax, value: dval, min: cminv, max: cmaxv });
           this.minPayment = cminv;
           break;
         case "Text":

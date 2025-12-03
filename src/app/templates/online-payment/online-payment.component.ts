@@ -23,11 +23,14 @@ export class OnlinePaymentComponent implements OnInit {
   constructor(private utilService: UtilService,
     private webService: WebService) { }
 
-  ngOnInit() {
+  async ngOnInit() {
     if (this.debt > 0) {
       this.amount = this.debt;
     } else if (this.min > 0) {
       this.amount = this.min;
+    }
+    if (this.min === this.debt) {
+      await this.payOnline();
     }
   }
 
