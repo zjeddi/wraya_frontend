@@ -114,13 +114,17 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
     let ncode = "";
     const ncodeBox = document.getElementById(this.ncode) as HTMLInputElement;
     if (ncodeBox) {
-      ncode = ncodeBox.value;
+      ncode = ncodeBox.value.replaceAll('_', '');
     }
-    let tdebt = this.minPayment;
-    let ttype = "form_" + this.formId;
-    this.ttype = ttype;
+    if (ncode) {
+      let tdebt = this.minPayment;
+      let ttype = "form_" + this.formId;
+      this.ttype = ttype;
 
-    const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, tdebt, this.ncode);
+      const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, tdebt, this.ncode);
+    } else {
+      this.utilService.modalAlert(this.constantService.messages.ncodeReuired, "danger", false);
+    }
   }
 
   onChange(event: any) {
