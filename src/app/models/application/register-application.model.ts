@@ -68,4 +68,5 @@ export class RegisterApplication {
     document: string = "";
     image: string = "";
     signature: string = "";
+    payment: number = 0;
 }

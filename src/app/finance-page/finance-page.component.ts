@@ -105,7 +105,7 @@ export class FinancePageComponent implements OnInit {
       tdebt = bill.remain;
     }
 
-    const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, tdebt);
+    const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, tdebt, this.authService.user.ncode);
   }
 
   updateBillRemain(billId: number, remain: number) {

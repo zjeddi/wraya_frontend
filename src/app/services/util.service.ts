@@ -73,7 +73,7 @@ export class UtilService {
     this.router.navigate([link]);
   }
 
-  async paymentLink(terminalInfos: any, ttype: string, tdebt: number) {
+  async paymentLink(terminalInfos: any, ttype: string, tdebt: number, ncode: string) {
     let minPayment = 0;
     let bankName = terminalInfos.terminals.OTHER.bankName;
     if (ttype === TransactionType.TUITION) {
@@ -96,10 +96,21 @@ export class UtilService {
             bankName = terminalInfos.terminals.TUITION.bankName;
         }
         minPayment = tdebt;
+    } else if (ttype.startsWith(TransactionType.FORM)) {
+        if (terminalInfos.terminals.OTHER) {
+            bankName = terminalInfos.terminals.OTHER.bankName;
+        }
+        minPayment = tdebt;
+    } else if (ttype.startsWith(TransactionType.REGISTER)) {
+        if (terminalInfos.terminals.REGISTER) {
+            bankName = terminalInfos.terminals.REGISTER.bankName;
+        }
+        minPayment = tdebt;
     }
 
 		const modalRef = await this.modalService.open(OnlinePaymentComponent, { size: "lg" });
 		modalRef.componentInstance.type = ttype;
+    modalRef.componentInstance.ncode = ncode;
 		modalRef.componentInstance.debt = tdebt;
     modalRef.componentInstance.min = minPayment;
     modalRef.componentInstance.bank = bankName;

@@ -403,6 +403,12 @@
                     </div>
                 </div>
             </div>
+            <div>
+                <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showpayment > 0">
+                    <input type="text" id="paymentBox" name="payment" [(ngModel)]="reg.payment" maxlength="10" required />
+                    <input type="button" aria-label="پرداخت" (click)="paymentLink()" class="bg-info form-control payment-btn" value="پرداخت ({{ control.config.min | number }} ريال)" />
+                </div>
+            </div>
             <div class="card-body ConfirmDiv" [hidden]="control.submitting">
                 <input type="checkbox" id="confirmCheck" name="confirmCheck" [(ngModel)]="control.enabled" />&nbsp;
                 <label style="width:inherit" class="text-primary" for="confirmCheck">تاييد می شود که تمامی اطلاعات وارد شده صحيح است</label>

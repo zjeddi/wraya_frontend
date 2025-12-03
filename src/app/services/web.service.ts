@@ -251,10 +251,11 @@ export class WebService {
     return this.getData(httpData);
   }
 
-  async getPaymentLink(type: string, amount: number) {
+  async getPaymentLink(type: string, amount: number, ncode: string) {
     let formData = new FormData();
     formData.append("type", type);
     formData.append("amount", amount.toString());
+    formData.append("ncode", ncode);
 
     return this.postData("PaymentLink", "", "", "", "", formData);
   }

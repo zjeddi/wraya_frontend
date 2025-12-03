@@ -1,7 +1,8 @@
+import { CacheService } from './../services/cache.service';
 import { IFormStructure } from './../models/common/iform-structure';
 import { UtilService } from './../services/util.service';
 import { WebService } from './../services/web.service';
-import { AfterViewChecked, AfterViewInit, Component, Input } from '@angular/core';
+import { AfterViewChecked, AfterViewInit, Component, HostListener, inject, Input } from '@angular/core';
 import { SessionService } from '../services/session.service';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -14,6 +15,8 @@ import { TitleTextComponent } from "../templates/title-text/title-text.component
 import { ButtonPanelComponent } from "../templates/button-panel/button-panel.component";
 import { StarTagComponent } from "../templates/star-tag/star-tag.component";
 import { ConstantService } from '../services/constant.service';
+import { PaymentEvents } from '../models/enums/payment-events';
+import { TempDataTypes } from '../models/enums/temp-data-types';
 import SignaturePad from "signature_pad";
 
 @Component({
@@ -25,19 +28,47 @@ import SignaturePad from "signature_pad";
 })
 
 export class FormPageComponent implements AfterViewInit, AfterViewChecked {
-  control: PageControl = new PageControl();
+
   @Input() op!: string;
   @Input() id!: string;
+  formId: string = "";
+  @HostListener("window:storage", ["$event"])
+  onStorageChange(event: StorageEvent) {
+    console.log("Finance LocalStorage Change");
+    if (event.key === PaymentEvents.FORM_PAYMENT) {
+      console.log("Finance FORM detection");
+      const amount = event.newValue;
+      console.log("Finance Form payment : " + amount);
+      console.log("Finance LocalStorage value : ");
+      console.log(localStorage);
+      console.log("Finance LocalStorage value after deletion : ");
+      this.cacheService.deletePaymentAmountData(PaymentEvents.FORM_PAYMENT);
+      if (amount) {
+        const fid = this.ttype.split('_')[1];
+        if (fid === this.formId) {
+          let paymentBox = document.getElementById("paymentBox") as HTMLInputElement;
+          paymentBox.value = amount;
+          this.sessionService.data.deleteTempData(TempDataTypes.TRANSACTIONS);
+          console.log("Finance invalidating transactions cache");
+        }
+      }
+    }
+  }
+
+  control: PageControl = new PageControl();
   formConfig: IFormStructure[] = [];
   dynamicForm: FormGroup = this.formBuilder.group({});
   sig!: SignaturePad;
   files: Array<{"name": string, "file": File}> = [];
   uniqFieldIndex: number = 0;
   uniqFieldValue: string = "";
-  
   smsConfirmMessage!: string;
+  ncode: string = "";
+  ttype: string = "";
+  minPayment: number = 0;
 
   constructor (private formBuilder: FormBuilder,
+    private cacheService: CacheService,
     private constantService: ConstantService,
     private sessionService: SessionService,
     private utilService: UtilService,
@@ -53,6 +84,7 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
     if (response.entity) {
         const parser = new DOMParser();
         const formData = parser.parseFromString(response.entity.context,"text/xml");
+        this.formId = this.utilService.getXmlNodeValue(formData, "ID").trim();
         this.smsConfirmMessage = this.utilService.getXmlNodeValue(formData, "SMSConfirmMessage").trim();
         const referenceForm = this.utilService.getXmlNodeValue(formData, "referenceForm").trim();
         let formGroup: Record<string, any> = {};
@@ -78,6 +110,19 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
     this.sig.clear();
   }
 
+  async paymentLink() {
+    let ncode = "";
+    const ncodeBox = document.getElementById(this.ncode) as HTMLInputElement;
+    if (ncodeBox) {
+      ncode = ncodeBox.value;
+    }
+    let tdebt = this.minPayment;
+    let ttype = "form_" + this.formId;
+    this.ttype = ttype;
+
+    const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, tdebt, this.ncode);
+  }
+
   onChange(event: any) {
     const file: File = event.target.files[0];
     if (file.size > this.constantService.FORM_MAX_FILE_UPLOAD_SIZE) {
@@ -96,6 +141,14 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
 
   async onSubmit() {
     console.log(this.dynamicForm.value);
+    let paymentBox = document.getElementById("paymentBox");
+    if (paymentBox) {
+      const payment = (paymentBox as HTMLInputElement).value;
+      if (!payment) {
+        await this.utilService.modalError(this.constantService.messages.paymentRequired, "danger", false);
+        return;
+      }
+    }
     if (!this.dynamicForm.valid) {
       this.dynamicForm.markAllAsTouched();
       return;
@@ -110,15 +163,6 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
         if (element.type === "signature") {
           let signature = (this.sig) ? this.sig.toDataURL() : "";
           formXml += "<Field><Type>Signature</Type><fieldName>" + element.label + "</fieldName><Data>" + signature  +"</Data></Field>";    
-        } else if (element.type === "signature") {
-          let simg = "";
-          if (this.sig) {
-            simg = this.sig.toDataURL();
-            if (simg.length > 8000) {
-              simg = "";
-            }
-          }
-          formXml += "<Field><Type>Signature</Type><fieldName>" + element.label + "</fieldName><Data>" + simg  +"</Data></Field>";    
         } else if (element.type === "pic" || element.type === "personelypic" || element.type === "file") {
           let evalue = this.files.some(file => file.name === (element.name + '^' + element.label)) ? "Yes" : "";
           formXml += "<Field><Type>" + element.otype + "</Type><fieldName>" + element.label + "</fieldName><Data>" + evalue +"</Data></Field>";    
@@ -201,6 +245,10 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
       const dval = field.querySelector("Default")?.textContent || "";
       const cname = fieldType.toLocaleLowerCase() + "_" + index;
       const cuniq = field.querySelector("Uniq")?.textContent === "1";
+      const cminvstr = field.querySelector("Minimum")?.textContent || "0";
+      const cmaxvstr = field.querySelector("Maximum")?.textContent || "0";
+      const cminv = parseInt(cminvstr);
+      const cmaxv = parseInt(cmaxvstr);
       if (cuniq) {
         this.uniqFieldIndex = (index + 1);
       }
@@ -214,7 +262,11 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
           break;
         case "Int":
         case "Float":
-          this.formConfig.push({ otype: fieldType, type: "number", name: "text_" + index, label: clabel, required: creq, maxLength: cmax, value: dval });
+          this.formConfig.push({ otype: fieldType, type: "number", name: "text_" + index, label: clabel, required: creq, maxLength: cmax, value: dval, min: cminv, max: cmaxv });
+          break;
+        case "PayOnline":
+          this.formConfig.push({ otype: fieldType, type: "payonline", name: "text_" + index, label: clabel, required: creq, maxLength: cmax, value: dval, min: cminv, max: cmaxv });
+          this.minPayment = cminv;
           break;
         case "Text":
         case "TextArea":
@@ -230,6 +282,9 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
           this.formConfig.push({ otype: fieldType, type: ctype, name: cname, label: clabel, required: creq });
           break;
         case "NationalCode":
+          this.formConfig.push({ otype: fieldType, type: ctype, label: clabel, name: "text_" + index, required: creq });
+          this.ncode = "text_" + index;
+          break;
         case "MobilePhone":
         case "URL":
         case "FDate":

@@ -12,6 +12,8 @@ export class CacheService {
   private TRANSPORT_PAYMENT_AMOUNT_KEY = "transport-payment";
   private MEAL_PAYMENT_AMOUNT_KEY = "meal-payment";
   private BILL_PAYMENT_AMOUNT_KEY = "bill-payment";
+  private FORM_PAYMENT_AMOUNT_KEY = "form-payment";
+  private REGISTER_PAYMENT_AMOUNT_KEY = "register-payment";
 
   constructor() {}
 
@@ -64,6 +66,10 @@ export class CacheService {
       key = this.TRANSPORT_PAYMENT_AMOUNT_KEY;
     } else if (mevent === PaymentEvents.BILL_PAYMENT) {
       key = this.BILL_PAYMENT_AMOUNT_KEY;
+    } else if (mevent === PaymentEvents.FORM_PAYMENT) {
+      key = this.FORM_PAYMENT_AMOUNT_KEY;
+    } else if (mevent === PaymentEvents.REGISTER_PAYMENT) {
+      key = this.REGISTER_PAYMENT_AMOUNT_KEY;
     }
     return key;
   }

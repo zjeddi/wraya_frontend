@@ -103,6 +103,8 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
         78: { id: "ZERESHK_POLO_SMALL", title: "زرشک پلو با مرغ نيم پرس", main: 1, cat: 4 },
         79: { id: "SHEVID_POLO_MORGH", title: "شويد پلو با مرغ", main: 1, cat: 4 },
         80: { id: "SHEVID_POLO_MORGH_SMALL", title: "شويد پلو با مرغ نيم پرس", main: 1, cat: 4 },
+        81: { id: "POLO_MORGH_PORTOGHALI", title: "پلو مرغ پرتقالی", main: 1, cat: 4 },
+        82: { id: "POLO_MORGH_PORTOGHALI_SMALL", title: "پلو مرغ پرتقالی نيم پرس", main: 1, cat: 4 },
         100: { id: "MAKARANI", title: "ماکارانی", main: 1, cat: 6 },
         101: { id: "MAKARANI_SMALL", title: "ماکارانی نيم پرس", main: 1, cat: 6 },
         102: { id: "MAKARANI_GHARCH", title: "ماکارانی با قارچ", main: 1, cat: 6 },
@@ -193,6 +195,7 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
         267: { id: "BAKED_POTATO", title: "سيب زمينی تنوری", main: 1, cat: 18 },
         268: { id: "BAKED_CORN", title: "بلال تنوری", main: 1, cat: 18 },
         269: { id: "PIRASHKI_GOOSHT", title: "پيراشکی گوشت", main: 1, cat: 18 },
+        270: { id: "BURK_ESFENAJ", title: "بورک اسفناج", main: 1, cat: 18 },
         280: { id: "BAGHLAVA", title: "باقلوا", main: 0, cat: 19 },
         281: { id: "KNAFEH", title: "کنافه", main: 0, cat: 19 },
         282: { id: "KEIK_KHANEGI", title: "کيک خانگی", main: 0, cat: 19 },
@@ -327,7 +330,9 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
       invalidExam: "چنين آزمونی وجود ندارد",
       answerTimePassed: "زمان شما به اتمام رسيده است. لطفا پاسخها را ارسال کنيد",
       answerSubmitted: "پاسخهای شما با موفقيت ارسال شدند",
-      largeFormFileSelected: "سايز فايل ارسالی نمی تواند بيشتر از دو مگابايت باشد"
+      largeFormFileSelected: "سايز فايل ارسالی نمی تواند بيشتر از دو مگابايت باشد",
+      paymentRequired: "پرداخت انجام نشده است",
+      ncodeReuired: "کد ملی را وارد نکرده ايد"
   };
   
   public images = {

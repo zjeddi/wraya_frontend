@@ -14,6 +14,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 export class OnlinePaymentComponent implements OnInit {
   activeModal = inject(NgbActiveModal);
   @Input() type: string = "";
+  @Input() ncode: string = "";
   @Input() debt: number = 0;
   @Input() bank: string = "";
   @Input() min: number = 0;
@@ -33,11 +34,11 @@ export class OnlinePaymentComponent implements OnInit {
   async payOnline() {
     if (this.amount > 0) {
         if (this.amount >= this.min && ((this.amount <= this.debt) || this.debt == 0)) {
-          const link = "http://www.rayaschool.ir/gschool/a.aspx";
           this.activeModal.close("ok");
+          //const link = "http://www.rayaschool.ir/gschool/a.aspx";
           //window.open(link, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,width=800,height=600");
 
-          const response = await this.webService.getPaymentLink(this.type, this.amount);
+          const response = await this.webService.getPaymentLink(this.type, this.amount, this.ncode);
           if (response.entity) {
                 const link = response.entity.url;
                 this.activeModal.close("ok");

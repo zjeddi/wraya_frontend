@@ -73,7 +73,7 @@ export class FoodReservePageComponent implements OnInit{
     private webService: WebService) {}
 
   async paymentLink(ttype: string) {
-    const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, 0);
+    const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, 0, this.authService.user.ncode);
   }
 
   async purchaseList() {

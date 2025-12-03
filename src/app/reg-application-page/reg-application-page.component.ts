@@ -5,7 +5,7 @@ import { DeviceService } from './../services/device.service';
 import { SessionService } from './../services/session.service';
 import { Router } from '@angular/router';
 import { ConstantService } from './../services/constant.service';
-import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
+import { AfterViewInit, Component, HostListener, Input, OnInit } from '@angular/core';
 import { PageControl } from '../models/common/page-control.model';
 import { CommonModule } from '@angular/common';
 import { StarTagComponent } from "../templates/star-tag/star-tag.component";
@@ -20,6 +20,9 @@ import { AllowInputDirective } from '../services/directives/allow-input.directiv
 import { SafePersianDirective } from '../services/directives/safe-persian.directive';
 import { NgxMaskDirective } from 'ngx-mask';
 import SignaturePad from "signature_pad";
+import { PaymentEvents } from '../models/enums/payment-events';
+import { TempDataTypes } from '../models/enums/temp-data-types';
+import { CacheService } from '../services/cache.service';
 
 @Component({
     selector: 'app-reg-application-page',
@@ -30,6 +33,27 @@ import SignaturePad from "signature_pad";
   })
 export class RegApplicationPageComponent implements OnInit, AfterViewInit {
   @Input() op!: string;
+
+  @HostListener("window:storage", ["$event"])
+  onStorageChange(event: StorageEvent) {
+    console.log("Finance LocalStorage Change");
+    if (event.key === PaymentEvents.REGISTER_PAYMENT) {
+      console.log("Finance REG detection");
+      const amount = event.newValue;
+      console.log("Finance REG payment : " + amount);
+      console.log("Finance LocalStorage value : ");
+      console.log(localStorage);
+      console.log("Finance LocalStorage value after deletion : ");
+      this.cacheService.deletePaymentAmountData(PaymentEvents.REGISTER_PAYMENT);
+      if (amount) {
+        let paymentBox = document.getElementById("paymentBox") as HTMLInputElement;
+        paymentBox.value = amount;
+        this.sessionService.data.deleteTempData(TempDataTypes.TRANSACTIONS);
+        console.log("Finance invalidating transactions cache");
+      }
+    }
+  }
+
   control: PageControl = new PageControl();
   screenMode: string = "";
   setting: number = 0;
@@ -45,6 +69,7 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
 
   constructor(private router: Router,
     private imageCompress: NgxImageCompressService,
+    private cacheService: CacheService,
     private constantService: ConstantService,
     private deviceService: DeviceService,
     private utilService: UtilService,
@@ -53,17 +78,26 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
   ) {}
 
   compressFile() {
-      this.imageCompress.uploadFile().then(({image, orientation}) => {
-          this.imgResultBeforeCompression = image;
-          const iqlty = this.constantService.images.personely.quality;
-          const maxw = this.constantService.images.personely.maxwidth;
-          const maxh = this.constantService.images.personely.maxheight;
-          this.imageCompress
-              .compressFile(image, orientation, iqlty, iqlty, maxw, maxh)
-              .then(compressedImage => {
-                  this.imgResultAfterCompression = compressedImage;
-              });
-      });
+    this.imageCompress.uploadFile().then(({image, orientation}) => {
+      this.imgResultBeforeCompression = image;
+      const iqlty = this.constantService.images.personely.quality;
+      const maxw = this.constantService.images.personely.maxwidth;
+      const maxh = this.constantService.images.personely.maxheight;
+      this.imageCompress
+          .compressFile(image, orientation, iqlty, iqlty, maxw, maxh)
+          .then(compressedImage => {
+              this.imgResultAfterCompression = compressedImage;
+          });
+    });
+  }
+
+  async paymentLink() {
+    const ncode = this.reg.ncode;
+    if (ncode) {
+      const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, "register", this.control.config.min, ncode);
+    } else {
+      this.utilService.modalAlert(this.constantService.messages.ncodeReuired, "danger", false);
+    }
   }
 
   async submit(form: NgForm) {
@@ -72,6 +106,8 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
         this.utilService.modalAlert("لطفا شماره همراه پدر يا مادر را وارد کنيد تا کد رهگيری به شما پيامک شود.", "danger", false);
       } else if ((this.control.config.showpic === '2') && (this.imgResultAfterCompression.length < 100)) {
         this.utilService.modalAlert("تصوير پرسنلی را وارد نماييد", "danger", false);
+      }  else if ((this.control.config.showpayment === "2") && (this.reg.payment === 0)) {
+        this.utilService.modalAlert(this.constantService.messages.paymentRequired, "danger", false);
       } else {
         let progress = true;
         if (this.sig) {

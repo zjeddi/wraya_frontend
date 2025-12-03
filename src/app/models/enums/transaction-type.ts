@@ -1,6 +1,8 @@
 export enum TransactionType {
     TUITION = "tuition",
     TRANSPORT = "transport",
+    REGISTER = "register",
     MEAL = "meal",
-    BILL = "bill"
+    BILL = "bill",
+    FORM = "form"
 }
