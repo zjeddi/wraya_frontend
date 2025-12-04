@@ -32,6 +32,7 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
   @Input() op!: string;
   @Input() id!: string;
   formId: string = "";
+  formCost: number = 0;
   @HostListener("window:storage", ["$event"])
   async onStorageChange(event: StorageEvent) {
     console.log("Finance LocalStorage Change");
@@ -66,7 +67,6 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
   smsConfirmMessage!: string;
   ncode: string = "";
   ttype: string = "";
-  minPayment: number = 0;
 
   constructor (private formBuilder: FormBuilder,
     private cacheService: CacheService,
@@ -86,6 +86,7 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
         const parser = new DOMParser();
         const formData = parser.parseFromString(response.entity.context,"text/xml");
         this.formId = this.utilService.getXmlNodeValue(formData, "ID").trim();
+        this.formCost = parseInt(this.utilService.getXmlNodeValue(formData, "Cost").trim());
         this.smsConfirmMessage = this.utilService.getXmlNodeValue(formData, "SMSConfirmMessage").trim();
         const referenceForm = this.utilService.getXmlNodeValue(formData, "referenceForm").trim();
         let formGroup: Record<string, any> = {};
@@ -118,7 +119,7 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
       ncode = ncodeBox.value.replaceAll('_', '');
     }
     if (ncode) {
-      let tdebt = this.minPayment;
+      let tdebt = this.formCost;
       let ttype = "form_" + this.formId;
       this.ttype = ttype;
 
@@ -156,12 +157,10 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
     }
 
     let paymentBox = document.getElementById("paymentBox");
-    if (paymentBox) {
-      const payment = (paymentBox as HTMLInputElement).value;
-      if (!payment) {
-        await this.paymentLink();
-        return;
-      }
+    const payment = (paymentBox as HTMLInputElement).value;
+    if (this.formCost > 0 && !payment) {
+      await this.paymentLink();
+      return;
     }
 
     let formXml = "<?xml version=\"1.0\" encoding=\"UTF-16\"?><formFields>";
@@ -274,9 +273,6 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
         case "Float":
           this.formConfig.push({ otype: fieldType, type: "number", name: "text_" + index, label: clabel, required: creq, maxLength: cmax, value: dval, min: cminv, max: cmaxv });
           break;
-        case "PayOnline":
-          this.formConfig.push({ otype: fieldType, type: "payonline", name: "text_" + index, label: clabel, required: false, maxLength: cmax, value: dval, min: cminv, max: cmaxv });
-          this.minPayment = cminv;
           break;
         case "Text":
         case "TextArea":
