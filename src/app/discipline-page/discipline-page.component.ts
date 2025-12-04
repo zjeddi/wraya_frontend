@@ -46,7 +46,7 @@ export class DisciplinePageComponent implements OnChanges, AfterViewInit {
     if (response.entity) {
       this.disipline = response.entity;
     } else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
     }
   }
 

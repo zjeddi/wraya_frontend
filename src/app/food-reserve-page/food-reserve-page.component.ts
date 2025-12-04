@@ -256,7 +256,7 @@ export class FoodReservePageComponent implements OnInit{
             }
             this.sessionService.data.food.loaded = true;
         } else {
-            this.utilService.modalError(response.message, "danger", false);
+            await this.utilService.modalError(response.message, "danger", false);
         }
     }
   }
@@ -308,13 +308,13 @@ export class FoodReservePageComponent implements OnInit{
         const response = await this.webService.postFoodReserve(rsvList, JSON.stringify(this.sessionService.data.config.food.foodSetting), this.showCreditPanel, this.authService.user.debtcredit.credit);
         if (response.entity) {
             this.sessionService.data.food.reserve = this.utilService.clone(reserveList);
-            this.utilService.modalAlert("تغييرات با موفقيت اعمال شدند", "success", false);
+            await this.utilService.modalAlert("تغييرات با موفقيت اعمال شدند", "success", false);
             this.control.submitted = true;
         } else {
-          this.utilService.modalError(response.message, "danger", false);
+          await this.utilService.modalError(response.message, "danger", false);
         }
     } else {
-        this.utilService.modalAlert("تغييرات با موفقيت اعمال شدند", "success", false);
+        await this.utilService.modalAlert("تغييرات با موفقيت اعمال شدند", "success", false);
         this.control.submitted = true;
     }
   }

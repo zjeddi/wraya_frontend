@@ -48,19 +48,19 @@ export class OnlinePaymentComponent implements OnInit {
                 if (link) {
                   window.open(link, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,width=800,height=600");
                 } else {
-                  this.utilService.alertError();                 
+                  await this.utilService.alertError();                 
                 }
           }
           else {
-            this.utilService.modalAlert("متاسفانه مشکلی رخ داد. لطفا بعدا امتحان کنيد", "danger", false);
+            await this.utilService.modalAlert("متاسفانه مشکلی رخ داد. لطفا بعدا امتحان کنيد", "danger", false);
           }
         } else if (this.amount < this.min) {
-          this.utilService.modalAlert("حداقل بايد " + this.min + " ريال وارد کنيد", "danger", false);
+          await this.utilService.modalAlert("حداقل بايد " + this.min + " ريال وارد کنيد", "danger", false);
         } else {
-          this.utilService.modalAlert("شما بيش از مبلغ بدهی را وارد کرده ايد!", "danger", false);
+          await this.utilService.modalAlert("شما بيش از مبلغ بدهی را وارد کرده ايد!", "danger", false);
         }
     } else {
-      this.utilService.alertIncompleteForm();
+      await this.utilService.alertIncompleteForm();
     }
   }
 }

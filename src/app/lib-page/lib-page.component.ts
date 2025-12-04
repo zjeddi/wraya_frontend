@@ -57,9 +57,9 @@ export class LibPageComponent implements AfterViewInit, OnChanges {
       this.itemsreceived = true;
       if (response.entity) {
           const pdata = response.entity;
-          let currentPage = parseInt(this.page);
+          const currentPage = parseInt(this.page);
           for (let i = 0; i < pdata.items.length; i++) {
-              let book = pdata.items[i];
+              const book = pdata.items[i];
               this.library.items.push(book);
           }
 
@@ -68,7 +68,7 @@ export class LibPageComponent implements AfterViewInit, OnChanges {
           this.paging.base = "/lib/" + this.type + "/" + this.cat + "/" + this.search + "/";
 
       } else {
-        this.utilService.modalError(response.message, "danger", false);
+        await this.utilService.modalError(response.message, "danger", false);
       }
     }
   }

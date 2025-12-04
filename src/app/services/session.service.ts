@@ -367,6 +367,7 @@ export class SessionService {
       this.data.sregdata.link = ((this.data.sregdata.setting & 2) === 2);
       this.data.sregdata.ensue = ((this.data.sregdata.setting & 4) === 4);
       this.data.sregdata.print = ((this.data.sregdata.setting & 8) === 8);
+      this.data.sregdata.cost = (this.data.sregdata.setting - (this.data.sregdata.setting % 1000000));
 
       this.data.jappdata.setting = this.data.config.jappmenu;
       this.data.jappdata.link = ((this.data.jappdata.setting & 2) === 2);

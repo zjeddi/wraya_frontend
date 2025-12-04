@@ -153,7 +153,7 @@ export class OnlineDexamPageComponent implements OnChanges {
           }
         }
       } else {
-        this.utilService.modalError(response.message, "danger", false);
+        await this.utilService.modalError(response.message, "danger", false);
       }
   }  
 
@@ -198,7 +198,7 @@ export class OnlineDexamPageComponent implements OnChanges {
                 this.warningType = "success";
             }
     } else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
     }
   }
 
@@ -219,7 +219,7 @@ export class OnlineDexamPageComponent implements OnChanges {
     this.confirmBox = true;
 };
 
-showAnswers(type: string) {
+async showAnswers(type: string) {
   let ltitle = "";
   let link = "";
   if (type === 'user') {
@@ -229,7 +229,7 @@ showAnswers(type: string) {
   if (!this.sessionService.data.app && (this.screenMode === 'xs')) {
     window.open(link);
   } else {
-    this.utilService.modalUrl(ltitle, link, "xl");
+    await this.utilService.modalUrl(ltitle, link, "xl");
   }
 };
 

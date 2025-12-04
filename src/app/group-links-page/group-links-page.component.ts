@@ -36,7 +36,7 @@ export class GroupLinksPageComponent implements OnChanges {
             this.items.push(clink);
         }
     } else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
     }
   }
 }

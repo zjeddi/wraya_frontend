@@ -74,7 +74,7 @@ export class JobApplicationPageComponent implements OnInit {
       }
 
       if (errmsg) {
-        this.utilService.modalAlert(errmsg, "warning", false);
+        await this.utilService.modalAlert(errmsg, "warning", false);
         return;
       } else {
         this.japp.image = this.imgResultAfterCompression;
@@ -94,12 +94,12 @@ export class JobApplicationPageComponent implements OnInit {
           this.control.submitted = true;
           this.control.msgtype = (pdata.Status > 0) ? "text-success" : "text-danger";
         } else {
-            this.utilService.modalError(response.message, "danger", false);
+            await this.utilService.modalError(response.message, "danger", false);
             return;
         }
       }
     } else {
-      this.utilService.alertIncompleteForm();
+      await this.utilService.alertIncompleteForm();
       return;
     }
   }

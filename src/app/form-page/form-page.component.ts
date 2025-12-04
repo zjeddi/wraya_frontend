@@ -94,7 +94,7 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
         this.fillFormGroup(formGroup);
         this.dynamicForm = this.formBuilder.group(formGroup);
     } else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
       window.history.back();
     }
   }
@@ -112,7 +112,7 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
     this.sig.clear();
   }
 
-  async paymentLink() {
+  async directPaymentPage() {
     let ncode = "";
     const ncodeBox = document.getElementById(this.ncode) as HTMLInputElement;
     if (ncodeBox) {
@@ -123,18 +123,18 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
       let ttype = "form_" + this.formId;
       this.ttype = ttype;
 
-      const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, tdebt, this.ncode);
+      await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, tdebt, this.ncode);
     } else {
-      this.utilService.modalAlert(this.constantService.messages.ncodeReuired, "danger", false);
+      await this.utilService.modalAlert(this.constantService.messages.ncodeReuired, "danger", false);
     }
   }
 
-  onChange(event: any) {
+  async onChange(event: any) {
     const file: File = event.target.files[0];
     if (file.size > this.constantService.FORM_MAX_FILE_UPLOAD_SIZE) {
       const ebox = <HTMLInputElement>(document.getElementById(event.target.name));
       ebox.value = "";
-      this.utilService.modalError(this.constantService.messages.largeFormFileSelected, "danger", false);
+      await this.utilService.modalError(this.constantService.messages.largeFormFileSelected, "danger", false);
       return;
     } else {
       const fid = event.target.name + "^" + event.target.title;
@@ -159,7 +159,7 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
     let paymentBox = document.getElementById("paymentBox");
     const payment = (paymentBox as HTMLInputElement).value;
     if (this.formCost > 0 && !payment) {
-      await this.paymentLink();
+      await this.directPaymentPage();
       return;
     }
 
@@ -231,7 +231,7 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
       this.control.submitted = true;
       this.control.msgtype = "text-success";
     } else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
       this.control.enabled = true;
       this.control.submitting = false;
       this.control.submitted = false;

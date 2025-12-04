@@ -19,10 +19,10 @@ import { IconsModule } from '../templates/icons/icons.module';
 import { AllowInputDirective } from '../services/directives/allow-input.directive';
 import { SafePersianDirective } from '../services/directives/safe-persian.directive';
 import { NgxMaskDirective } from 'ngx-mask';
-import SignaturePad from "signature_pad";
 import { PaymentEvents } from '../models/enums/payment-events';
 import { TempDataTypes } from '../models/enums/temp-data-types';
 import { CacheService } from '../services/cache.service';
+import SignaturePad from "signature_pad";
 
 @Component({
     selector: 'app-reg-application-page',
@@ -32,10 +32,9 @@ import { CacheService } from '../services/cache.service';
     imports: [NgxMaskDirective, FormsModule, IconsModule, CommonModule, StarTagComponent, ButtonPanelComponent, TitleTextComponent, LivingWithOptionsComponent, AshnayeeOptionsComponent, AllowInputDirective, SafePersianDirective],
   })
 export class RegApplicationPageComponent implements OnInit, AfterViewInit {
-  @Input() op!: string;
 
   @HostListener("window:storage", ["$event"])
-  onStorageChange(event: StorageEvent) {
+  async onStorageChange(event: StorageEvent) {
     console.log("Finance LocalStorage Change");
     if (event.key === PaymentEvents.REGISTER_PAYMENT) {
       console.log("Finance REG detection");
@@ -50,10 +49,12 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
         paymentBox.value = amount;
         this.sessionService.data.deleteTempData(TempDataTypes.TRANSACTIONS);
         console.log("Finance invalidating transactions cache");
+        await this.submitData();
       }
     }
   }
 
+  @Input() op!: string;
   control: PageControl = new PageControl();
   screenMode: string = "";
   setting: number = 0;
@@ -66,6 +67,7 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
   imgResultBeforeCompression: string = '';
   sig!: SignaturePad;
   file!: File;
+  cost: number = 0;
 
   constructor(private router: Router,
     private imageCompress: NgxImageCompressService,
@@ -91,61 +93,65 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
     });
   }
 
-  async paymentLink() {
-    const ncode = this.reg.ncode;
-    if (ncode) {
-      const mdl = await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, "register", this.control.config.min, ncode);
+  async submit(form: NgForm) {
+    if (form.valid) {
+      await this.submitData();
     } else {
-      this.utilService.modalAlert(this.constantService.messages.ncodeReuired, "danger", false);
+      await this.utilService.alertIncompleteForm();
     }
   }
 
-  async submit(form: NgForm) {
-    if (form.valid) {
-      if ((((this.setting & 16) === 16) || ((this.setting & 32) === 32)) && !this.reg.fmobile && !this.reg.mmobile) {
-        this.utilService.modalAlert("لطفا شماره همراه پدر يا مادر را وارد کنيد تا کد رهگيری به شما پيامک شود.", "danger", false);
-      } else if ((this.control.config.showpic === '2') && (this.imgResultAfterCompression.length < 100)) {
-        this.utilService.modalAlert("تصوير پرسنلی را وارد نماييد", "danger", false);
-      }  else if ((this.control.config.showpayment === "2") && (this.reg.payment === 0)) {
-        this.utilService.modalAlert(this.constantService.messages.paymentRequired, "danger", false);
+  async submitData() {
+    const ncode = this.reg.ncode;
+    if ((((this.setting & 16) === 16) || ((this.setting & 32) === 32)) && !this.reg.fmobile && !this.reg.mmobile) {
+      await this.utilService.modalAlert("لطفا شماره همراه پدر يا مادر را وارد کنيد تا کد رهگيری به شما پيامک شود.", "danger", false);
+      return;
+    } else if ((this.control.config.showpic === '2') && (this.imgResultAfterCompression.length < 100)) {
+      await this.utilService.modalAlert("تصوير پرسنلی را وارد نماييد", "danger", false);
+      return;
+    }  else if ((this.cost > 0) && (this.reg.payment === 0)) {
+      if (ncode) {
+        await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, "register", this.control.config.min, ncode);
       } else {
-        let progress = true;
-        if (this.sig) {
-          this.reg.signature = this.sig.toDataURL();
-          if (this.reg.signature.length > 8000) {
-            progress = false;
-            this.utilService.modalAlert("لطفا امضای کوچکتری انتخاب کنيد", "danger", false);
-          }
-        }
-
-        if (progress) {
-          this.reg.image = this.imgResultAfterCompression;
-          if (this.reg.image.length > 23) {
-            this.reg.image = this.reg.image.substring(23);
-          }
-
-          this.control.enabled = false;
-          this.control.submitting = true;
-          const response = await this.webService.postRegisterApplication(this.reg, this.file, this.setting, this.op);
-          if (response.entity) {
-            const pdata = response.entity;
-            this.control.enabled = true;
-            this.control.submitting = false;
-            this.control.submitted = true;
-            if (pdata.success == 1) {
-              this.control.msg = "کد رهگيری : " + pdata.regId + "<br/>" + pdata.msg;
-              this.control.msgtype = "text-success";
-            } else {
-              this.control.msg = pdata.msg;
-              this.control.msgtype = "text-danger";
-            }
-          } else {
-              this.utilService.modalError(response.message, "danger", false);
-          }
+        await this.utilService.modalAlert(this.constantService.messages.ncodeReuired, "danger", false);
+      }
+      return;
+    } else {
+      let progress = true;
+      if (this.sig) {
+        this.reg.signature = this.sig.toDataURL();
+        if (this.reg.signature.length > 8000) {
+          progress = false;
+          await this.utilService.modalAlert("لطفا امضای کوچکتری انتخاب کنيد", "danger", false);
+          return;
         }
       }
-    } else {
-      this.utilService.alertIncompleteForm();
+
+      if (progress) {
+        this.reg.image = this.imgResultAfterCompression;
+        if (this.reg.image.length > 23) {
+          this.reg.image = this.reg.image.substring(23);
+        }
+
+        this.control.enabled = false;
+        this.control.submitting = true;
+        const response = await this.webService.postRegisterApplication(this.reg, this.file, this.setting, this.op);
+        if (response.entity) {
+          const pdata = response.entity;
+          this.control.enabled = true;
+          this.control.submitting = false;
+          this.control.submitted = true;
+          if (pdata.success == 1) {
+            this.control.msg = "کد رهگيری : " + pdata.regId + "<br/>" + pdata.msg;
+            this.control.msgtype = "text-success";
+          } else {
+            this.control.msg = pdata.msg;
+            this.control.msgtype = "text-danger";
+          }
+        } else {
+            await this.utilService.modalError(response.message, "danger", false);
+        }
+      }
     }
   }
 
@@ -155,6 +161,7 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
     if (!this.sessionService.data.sregdata.link) {
       this.router.navigate(['/firstpage']);
     }
+    this.cost = this.sessionService.data.sregdata.cost;
 
     this.control.config = this.sessionService.data.config.regitems;
     this.control.op = "submit";

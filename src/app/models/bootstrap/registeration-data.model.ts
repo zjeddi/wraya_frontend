@@ -5,4 +5,5 @@ export class RegisterationData {
     link: boolean = false;
     print: boolean = false;
     context: string = "";
+    cost: number = 0;
 }

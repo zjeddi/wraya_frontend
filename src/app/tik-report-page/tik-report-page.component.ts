@@ -44,7 +44,7 @@ export class TikReportPageComponent implements AfterViewInit {
         this.reports.push(report) ;
       }
     } else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
     }
   }
 }

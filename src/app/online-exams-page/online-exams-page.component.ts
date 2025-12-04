@@ -46,7 +46,7 @@ export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
       }
 
     } else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
     }
     this.itemsreceived = true;
   }

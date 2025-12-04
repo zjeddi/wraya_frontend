@@ -38,14 +38,14 @@ export class ContactPageComponent implements OnChanges {
         if (form.valid) {
             const response = await this.webService.postComment(this.type, this.tid, this.uname, this.uemail, this.umobile, this.umessage);
             if (response.entity) {
-                this.utilService.modalAlert("پيام شما با موفقيت ارسال شد", "success", false);
+                await this.utilService.modalAlert("پيام شما با موفقيت ارسال شد", "success", false);
                 this.umessage = "";
             }
             else {
-                this.utilService.modalError(response.message, "danger", false);
+                await this.utilService.modalError(response.message, "danger", false);
             }
         } else {
-            this.utilService.alertIncompleteForm();
+            await this.utilService.alertIncompleteForm();
         }
     }    
 

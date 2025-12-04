@@ -30,7 +30,7 @@ export class MessagesPageComponent implements OnInit, AfterViewInit {
       if (response.entity) {
           this.messages[row].hidden = true;
       } else {
-        this.utilService.modalError(response.message, "danger", false);
+        await this.utilService.modalError(response.message, "danger", false);
       }
     }
   }
@@ -56,7 +56,7 @@ export class MessagesPageComponent implements OnInit, AfterViewInit {
           this.messages.push(msg);
         }
     } else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
     }
   }
 

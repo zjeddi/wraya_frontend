@@ -59,7 +59,7 @@ export class CalendarPageComponent implements OnInit, AfterViewInit {
             this.calendar.months.push(mitem);
         }
     } else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
     }
   }
 

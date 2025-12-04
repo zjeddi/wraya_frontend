@@ -64,13 +64,13 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
                 return;
             }
         }
-        let cimg1 = this.utilService.getXmlNodeValue(newsData, "img1");
-        let cimg2 = this.utilService.getXmlNodeValue(newsData, "img2");
-        let cimg3 = this.utilService.getXmlNodeValue(newsData, "img3");
-        let cimg4 = this.utilService.getXmlNodeValue(newsData, "img4");
-        let cfile = this.utilService.getXmlNodeValue(newsData, "file");
-        let csetting = this.utilService.getXmlNodeValue(newsData, "setting");
-        let comments = this.utilService.getXmlNodeValue(newsData, "comments");
+        const cimg1 = this.utilService.getXmlNodeValue(newsData, "img1");
+        const cimg2 = this.utilService.getXmlNodeValue(newsData, "img2");
+        const cimg3 = this.utilService.getXmlNodeValue(newsData, "img3");
+        const cimg4 = this.utilService.getXmlNodeValue(newsData, "img4");
+        const cfile = this.utilService.getXmlNodeValue(newsData, "file");
+        const csetting = this.utilService.getXmlNodeValue(newsData, "setting");
+        const comments = this.utilService.getXmlNodeValue(newsData, "comments");
 
         this.content.author = this.utilService.getXmlNodeValue(newsData, "author");
         this.content.date = this.utilService.getXmlNodeValue(newsData, "date");
@@ -165,7 +165,7 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
 
         this.imgalt = this.sessionService.data.config.imgalt + " : " + this.content.title;
     } else {
-        this.utilService.modalError(response.message, "danger", false);
+        await this.utilService.modalError(response.message, "danger", false);
       }
   }
   

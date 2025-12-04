@@ -27,7 +27,7 @@ export class HtmPageComponent implements OnChanges {
         const pdata = response.entity;
         this.context = pdata.context;
     } else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
     }
   }
 }

@@ -65,7 +65,7 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
           item.detaildate = (isGroup) ? "" : this.dateService.detailDate(item.date);
           item.hasattachment = false;
           item.thumbnail = this.utilService.getThumbnail(item.thumbnail, !isGroup);
-          let icon = this.utilService.getAttachmentIcon(item.hasfile);
+          const icon = this.utilService.getAttachmentIcon(item.hasfile);
           if (icon) {
             item.hasattachment = true;
             item.attachmenticon = icon;
@@ -89,7 +89,7 @@ export class NewsPageComponent implements OnChanges, AfterViewInit {
         }
       }
     } else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
     }
   }
 

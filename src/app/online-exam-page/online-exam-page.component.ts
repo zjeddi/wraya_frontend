@@ -83,10 +83,10 @@ export class OnlineExamPageComponent implements OnChanges {
         }
       }
       catch {
-        this.utilService.alertError();
+        await this.utilService.alertError();
       }
     } else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
     }
   }
 
@@ -157,7 +157,7 @@ export class OnlineExamPageComponent implements OnChanges {
         }
       }
     } else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
     }
   }
 
@@ -185,7 +185,7 @@ export class OnlineExamPageComponent implements OnChanges {
       this.answerTime = this.dateService.adornTime(pdata.answerTime);
     }
     if (pdata.titems) {
-        let titems = pdata.titems.split(',');
+        const titems = pdata.titems.split(',');
         for (let i = 0; i < titems.length; i++) {
             let optioni = parseInt(titems[i]) - 1;
             this.exam.questions[optioni].bgcolor = this.constantService.colors.successBgColor;
@@ -193,7 +193,7 @@ export class OnlineExamPageComponent implements OnChanges {
         }
     }
     if (pdata.fitems) {
-        let fitems = pdata.fitems.split(',');
+        const fitems = pdata.fitems.split(',');
         for (let ii = 0; ii < fitems.length; ii++) {
             let optionii = parseInt(fitems[ii]) - 1;
             this.exam.questions[optionii].bgcolor = this.constantService.colors.errorBgColor;
@@ -201,7 +201,7 @@ export class OnlineExamPageComponent implements OnChanges {
         }
     }
     if (pdata.tlist) {
-        let tlist = pdata.tlist;
+        const tlist = pdata.tlist;
         for (let iii = 0; iii < tlist.length; iii++) {
           this.exam.questions[iii].TAnswer = parseInt(tlist[iii]);
         }
@@ -221,7 +221,7 @@ export class OnlineExamPageComponent implements OnChanges {
     this.warningBox = false;
   }
 
-  openConfirmBox() {
+  async openConfirmBox() {
     this.answer = "";
     for (let i = 1; i <= this.exam.questions.length; i++) {
         if (this.exam.questions[i - 1].val) {
@@ -231,7 +231,7 @@ export class OnlineExamPageComponent implements OnChanges {
         }
     }
     if ((this.emptynotallowed === '1') && (this.answer.indexOf('0') >= 0)) {
-      this.utilService.modalAlert("پاسخ تمام سوالات را بايد ارسال نماييد", "danger", false);
+      await this.utilService.modalAlert("پاسخ تمام سوالات را بايد ارسال نماييد", "danger", false);
     } else {
       window.scrollTo(0, 1);
       this.confirmBox = true;

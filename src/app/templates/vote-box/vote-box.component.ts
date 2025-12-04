@@ -83,10 +83,10 @@ export class VoteBoxComponent {
       };
       htm += "</table>";
 
-      this.utilService.modalHtm(this.vote.title, htm, true, "lg");
+      await this.utilService.modalHtm(this.vote.title, htm, true, "lg");
     }
     else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
     }
   }
 }

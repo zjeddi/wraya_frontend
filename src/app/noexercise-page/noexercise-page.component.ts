@@ -34,7 +34,7 @@ export class NoexercisePageComponent implements OnInit, AfterViewInit {
       const pdata = response.entity;
       this.noexercise = pdata;
     } else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
     }
   }
 

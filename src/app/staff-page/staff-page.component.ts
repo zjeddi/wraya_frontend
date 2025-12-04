@@ -52,7 +52,7 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
         }
         this.members = this.utilService.clone(members);
     } else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
     }
   }
 
@@ -66,7 +66,7 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
     }
   }
 
-  memberComments(member: StaffItem) {
+  async memberComments(member: StaffItem) {
     const comment = member.comment.trim();
     if (comment) {
       let commentTxt = comment.replace(/<[^>]+>/g, '');
@@ -74,7 +74,7 @@ export class StaffPageComponent implements OnChanges, AfterViewInit {
         window.open(commentTxt);
       } else {
         const ptitle = member.name + " " + member.family;
-        this.utilService.modalHtm(ptitle, member.comment, true, "lg");
+        await this.utilService.modalHtm(ptitle, member.comment, true, "lg");
       }
     }
   }

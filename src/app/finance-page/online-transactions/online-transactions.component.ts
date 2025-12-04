@@ -38,7 +38,7 @@ export class OnlineTransactionsComponent implements OnInit {
         this.haveTransactions = (Object.values(this.transactions).length > 0);
         this.sessionService.data.setTempData(TempDataTypes.TRANSACTIONS, JSON.stringify(pdata));
       } else {
-        this.utilService.modalError(response.message, "danger", false);
+        await this.utilService.modalError(response.message, "danger", false);
       }
     }
   }

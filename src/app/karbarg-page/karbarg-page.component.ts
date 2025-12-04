@@ -47,12 +47,12 @@ export class KarbargPageComponent {
         const pdata = response.entity;
 
         for (let i = 0; i < pdata.length; i++) {
-          let month = pdata[i];
+          const month = pdata[i];
           this.report.push(month);
         }
 
     } else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
     }
   }
 

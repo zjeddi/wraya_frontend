@@ -66,7 +66,7 @@ export class ReportsPageComponent implements OnChanges, AfterViewInit {
       }
 
     } else {
-      this.utilService.modalError(response.message, "danger", false);
+      await this.utilService.modalError(response.message, "danger", false);
     }
   }
 
@@ -74,7 +74,7 @@ export class ReportsPageComponent implements OnChanges, AfterViewInit {
     this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
   }
 
-  openReport(report: ReportData) {
-    this.utilService.modalUrl(report.title, report.file, "xl");
+  async openReport(report: ReportData) {
+    await this.utilService.modalUrl(report.title, report.file, "xl");
   }
 }

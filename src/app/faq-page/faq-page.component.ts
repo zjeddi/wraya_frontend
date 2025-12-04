@@ -28,7 +28,7 @@ export class FaqPageComponent implements OnInit {
         const pdata = response.entity;
         this.info = JSON.parse(pdata.context);
     } else {
-      this.utilService.modalAlert(this.constantService.messages.error, "danger", false);
+      await this.utilService.modalAlert(this.constantService.messages.error, "danger", false);
     }
   }
 }

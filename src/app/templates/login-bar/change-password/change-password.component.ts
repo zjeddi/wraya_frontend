@@ -41,13 +41,13 @@ export class ChangePasswordComponent {
   async changePassword(form: NgForm) {
     if (form.valid) {
       if (this.oldPass != this.authService.user.pass) {
-        this.utilService.modalAlert(this.constantService.messages.wrongPassword, "danger", false);
+        await this.utilService.modalAlert(this.constantService.messages.wrongPassword, "danger", false);
       } else {
         if (this.newPass == this.repeatPass) {
           if (this.oldPass != this.newPass) {
             if (this.securityService.strength(this.newPass) > 0) {
               if (this.securityService.strength(this.newPass) === 0) {
-                this.utilService.modalAlert(this.constantService.messages.weekPassword, "danger", false);
+                await this.utilService.modalAlert(this.constantService.messages.weekPassword, "danger", false);
               }
               else {
                 const opass = this.securityService.encrypt(this.oldPass);
@@ -55,20 +55,20 @@ export class ChangePasswordComponent {
                 const response = await this.webService.changePass(opass, npass);
                 if (response.entity) {
                   this.authService.user.pass = this.newPass;
-                  this.utilService.modalAlert(this.constantService.messages.success, "success", false);
+                  await this.utilService.modalAlert(this.constantService.messages.success, "success", false);
                   this.activeModal.close();
                 } else {
-                  this.utilService.modalError(response.message, "danger", false);
+                  await this.utilService.modalError(response.message, "danger", false);
                 }
               }
             } else {
-              this.utilService.modalAlert(this.constantService.messages.weekPassword, "danger", false);
+              await this.utilService.modalAlert(this.constantService.messages.weekPassword, "danger", false);
             }
           } else {
-            this.utilService.modalAlert(this.constantService.messages.oldPassword, "danger", false);
+            await this.utilService.modalAlert(this.constantService.messages.oldPassword, "danger", false);
           }
         } else {
-          this.utilService.modalAlert(this.constantService.messages.unmatchPassword, "danger", false);
+          await this.utilService.modalAlert(this.constantService.messages.unmatchPassword, "danger", false);
         }
       }
       this.resetPassForm(this.passwordChanged);
