@@ -109,13 +109,6 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
     } else if ((this.control.config.showpic === '2') && (this.imgResultAfterCompression.length < 100)) {
       await this.utilService.modalAlert("تصوير پرسنلی را وارد نماييد", "danger", false);
       return;
-    }  else if ((this.cost > 0) && (this.reg.payment === 0)) {
-      if (ncode) {
-        await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, "register", this.control.config.min, ncode);
-      } else {
-        await this.utilService.modalAlert(this.constantService.messages.ncodeReuired, "danger", false);
-      }
-      return;
     } else {
       let progress = true;
       if (this.sig) {
@@ -131,6 +124,15 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
         this.reg.image = this.imgResultAfterCompression;
         if (this.reg.image.length > 23) {
           this.reg.image = this.reg.image.substring(23);
+        }
+
+        if ((this.cost > 0) && (this.reg.payment === 0)) {
+          if (ncode) {
+            await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, "register", this.cost, ncode);
+          } else {
+            await this.utilService.modalAlert(this.constantService.messages.ncodeReuired, "danger", false);
+          }
+          return;
         }
 
         this.control.enabled = false;

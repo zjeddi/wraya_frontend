@@ -45,14 +45,11 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
       console.log("Finance LocalStorage value after deletion : ");
       this.cacheService.deletePaymentAmountData(PaymentEvents.FORM_PAYMENT);
       if (amount) {
-        const fid = this.ttype.split('_')[1];
-        if (fid === this.formId) {
-          let paymentBox = document.getElementById("paymentBox") as HTMLInputElement;
-          paymentBox.value = amount;
-          this.sessionService.data.deleteTempData(TempDataTypes.TRANSACTIONS);
-          console.log("Finance invalidating transactions cache");
-          await this.submitForm();
-        }
+        let paymentBox = document.getElementById("paymentBox") as HTMLInputElement;
+        paymentBox.value = amount;
+        this.sessionService.data.deleteTempData(TempDataTypes.TRANSACTIONS);
+        console.log("Finance invalidating transactions cache");
+        await this.submitForm();
       }
     }
   }
@@ -114,16 +111,13 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
 
   async directPaymentPage() {
     let ncode = "";
-    const ncodeBox = document.getElementById(this.ncode) as HTMLInputElement;
+    const ncodeBox = document.getElementById(this.ncode);
     if (ncodeBox) {
-      ncode = ncodeBox.value.replaceAll('_', '');
+      ncode = (document.getElementById(this.ncode) as HTMLInputElement).value;
     }
     if (ncode) {
-      let tdebt = this.formCost;
-      let ttype = "form_" + this.formId;
-      this.ttype = ttype;
-
-      await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, ttype, tdebt, this.ncode);
+      this.ttype = "form_" + this.formId;
+      await this.utilService.paymentLink(this.sessionService.data.config.finance.terminalInfos, this.ttype, this.formCost, this.ncode);
     } else {
       await this.utilService.modalAlert(this.constantService.messages.ncodeReuired, "danger", false);
     }
@@ -153,13 +147,6 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
     console.log(this.dynamicForm.value);
     if (!this.dynamicForm.valid) {
       this.dynamicForm.markAllAsTouched();
-      return;
-    }
-
-    let paymentBox = document.getElementById("paymentBox");
-    const payment = (paymentBox as HTMLInputElement).value;
-    if (this.formCost > 0 && !payment) {
-      await this.directPaymentPage();
       return;
     }
 
@@ -219,6 +206,13 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
       }
     }
     formXml += "</formFields>";
+
+    let paymentBox = document.getElementById("paymentBox");
+    const payment = (paymentBox as HTMLInputElement).value;
+    if (this.formCost > 0 && !payment) {
+      await this.directPaymentPage();
+      return;
+    }
 
     this.control.enabled = false;
     this.control.submitting = true;
