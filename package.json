@@ -32,10 +32,8 @@
     "ngx-image-compress": "^18.1.5",
     "ngx-mask": "^19.0.7",
     "ngx-persian": "^2.0.1",
-    "postcss": "^8.5.6",
     "rxjs": "~7.8.0",
     "signature_pad": "^5.1.1",
-    "tailwindcss": "^4.1.17",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
   },
