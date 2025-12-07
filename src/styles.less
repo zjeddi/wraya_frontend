@@ -32,11 +32,6 @@
     100% { transform: translate(0, 0); }
 }
 
-@keyframes reveal {
-    from { transform: translateY(20px); }
-    to { opacity: 1; transform: none; }
-}
-
 @keyframes movehomelink {
     5% {
         transform: translateY(-5px);
@@ -57,12 +52,6 @@
     100% {
         transform: translateY(0);
     }
-}
-
-@keyframes shake {
-    0%, 100% { transform: translateX(0) scale(1.05); }
-    25% { transform: translateX(-5px) scale(1.05); }
-    75% { transform: translateX(5px) scale(1.05); }
 }
 
 @keyframes tilt-shaking {
@@ -109,38 +98,9 @@
     }
 }
 
-@keyframes buzz {
-    50% {
-        transform: translateX(3px) rotate(2deg);
-    }
-
-    100% {
-        transform: translateX(-3px) rotate(-2deg);
-    }
-}
-
 @keyframes pop {
     50% {
         transform: scale(1.1);
-    }
-}
-
-@keyframes popinout {
-    50% {
-        transform: scale(0.9);
-    }
-
-    100% {
-        transform: scale(1);
-    }
-}
-
-@keyframes flip {
-    0% {
-            transform: rotateX(0);
-    }
-    100% {
-            transform: rotateX(-180deg);
     }
 }
 
@@ -197,35 +157,6 @@
     }
 
     100% {
-        opacity: 1;
-    }
-}
-
-@keyframes slideForward {
-    0% {
-        transform: translateZ(0);
-    }
-
-    100% {
-        transform: translateZ(160px);
-    }
-}
-
-@keyframes scaleUpCenter {
-  0% {
-    transform: scale(0.5);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes scaleUp {
-    0% {
-    }
-
-    100% {
-        transform: scale(1);
         opacity: 1;
     }
 }
