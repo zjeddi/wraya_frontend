@@ -188,6 +188,7 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
         242: { id: "PIZZA_GOOSHT_MORGH", title: "پيتزا گوشت/مرغ", main: 1, cat: 13 },
         243: { id: "PIZZA_GOOSHT_MORGH_SMALL", title: "پيتزا گوشت/مرغ کوچک", main: 1, cat: 13 },
         244: { id: "PIZZA_PIKO", title: "پيتزا پيکو", main: 1, cat: 13 },
+        245: { id: "PACHINI_MORGH", title: "پاچينی مرغ", main: 1, cat: 13 },
         260: { id: "SAMBOOSEH", title: "سمبوسه", main: 1, cat: 18 },
         261: { id: "SAMBOOSEH_HOME", title: "سمبوسه خانگی", main: 1, cat: 18 },
         262: { id: "SAMBOOSEH_GOOSHT_MORGH", title: "سمبوسه گوشت/مرغ", main: 1, cat: 18 },
