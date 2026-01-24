@@ -1,4 +1,7 @@
 @if (this.sessionService.data.loaded) {
+    @if (sessionService.data.config.showMournLine) {
+        <app-mourn-link></app-mourn-link>
+    }
     @if (sessionService.data.app) {
         <div class="AppPage" app-disable-right-click>
             <div class="AppHeaderLogo">
@@ -44,11 +47,13 @@
                                 <div class="PUp"></div>
                                 <div class="PBody">
                                     <div class="table1">
-                                        @if (sessionService.groupData.id) {
-                                            <app-page-header [theme]="sessionService.groupData.theme" [headerText]="sessionService.groupData.ftitle" [group]="true" id="headerRow"></app-page-header>
-                                        } @else {
-                                            <app-page-header [theme]="sessionService.data.config.theme" [headerText]="sessionService.data.config.ftitle" [group]="false" id="headerRow"></app-page-header>
-                                        } 
+                                        @if (!sessionService.data.config.hideHeader) {
+                                            @if (sessionService.groupData.id) {
+                                                <app-page-header [theme]="sessionService.groupData.theme" [headerText]="sessionService.groupData.ftitle" [group]="true" id="headerRow"></app-page-header>
+                                            } @else {
+                                                <app-page-header [theme]="sessionService.data.config.theme" [headerText]="sessionService.data.config.ftitle" [group]="false" id="headerRow"></app-page-header>
+                                            }
+                                        }
                                         <div class="MapPanelSeperator" *ngIf="screenMode === 'xs'"></div>
                                         <div class="defaultMainBody">
                                             @if (firstRowItems.length > 0) {

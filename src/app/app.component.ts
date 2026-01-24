@@ -24,12 +24,13 @@ import { BakBarComponent } from "./templates/application/bak-bar/bak-bar.compone
 import { ProfileBarComponent } from "./templates/application/profile-bar/profile-bar.component";
 import { AppreciationLinkComponent } from "./templates/appreciation/appreciation-link/appreciation-link.component";
 import { HomeLinkComponent } from "./templates/home-link/home-link.component";
+import { MournLinkComponent } from "./templates/mourn-link/mourn-link.component";
 
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrl: './app.component.less',
-    imports: [CommonModule, FormsModule, RouterOutlet, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent, SocialLinksComponent, FooterMenuComponent, TitleBarComponent, BakBarComponent, ProfileBarComponent, AppreciationLinkComponent, HomeLinkComponent]
+    imports: [CommonModule, FormsModule, RouterOutlet, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent, SocialLinksComponent, FooterMenuComponent, TitleBarComponent, BakBarComponent, ProfileBarComponent, AppreciationLinkComponent, HomeLinkComponent, MournLinkComponent]
 })
 export class AppComponent implements OnInit {
   @HostBinding('attr.app-version') appVersionAttr = environment.appVersion;
@@ -53,7 +54,7 @@ export class AppComponent implements OnInit {
     public spinnerService: SpinnerService,
     private authService: AuthService, 
     private cacheService: CacheService, 
-    private devicdService: DeviceService,
+    private deviceService: DeviceService,
     private webService: WebService,
     private constantService: ConstantService,
     private utilService: UtilService,
@@ -66,13 +67,13 @@ export class AppComponent implements OnInit {
     }
 
   async ngOnInit() {  
-    this.devicdService.setDimensions();
-    this.screenMode = this.devicdService.screenMode;
+    this.deviceService.setDimensions();
+    this.screenMode = this.deviceService.screenMode;
 
     const response = await this.webService.getBootStrapData();
     if (response) {
         this.bootstrapData = response.entity;
-        this.sessionService.loadData(this.bootstrapData, this.devicdService.deviceType);
+        this.sessionService.loadData(this.bootstrapData, this.deviceService.deviceType);
         this.updateHeaderTags();
 
         this.setRowItemsData();
@@ -85,8 +86,8 @@ export class AppComponent implements OnInit {
       if (uinfo) {
         let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
         themeLink.href = this.constantService.urls.themeUri + "Theme1000/FStyle_app.css";
-        this.maxHeight = (this.devicdService.screenHeight - 70).toString() + "px";
-        this.maxWidth = (this.devicdService.screenWidth - 60).toString() + "px";
+        this.maxHeight = (this.deviceService.screenHeight - 70).toString() + "px";
+        this.maxWidth = (this.deviceService.screenWidth - 60).toString() + "px";
 
         this.authService.loadUser(uinfo);
       }

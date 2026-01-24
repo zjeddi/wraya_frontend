@@ -41,7 +41,9 @@ export class Config {
     schoolcounters: any;
     foodsetting: any;
     terminalinfos: any;
-    hideHomeLink: boolean = true;
+    hideHomeLink: boolean = false;
+    showMournLine: boolean = false;
+    hideHeader: boolean = false;
     kidaActive: boolean = false;
     kavoshkadeActive: boolean = false;
     contact: ContactInfo = new ContactInfo();
