@@ -144,7 +144,7 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
   }
 
   async submitForm() {
-    console.log(this.dynamicForm.value);
+    //console.log(this.dynamicForm.value);
     if (!this.dynamicForm.valid) {
       this.dynamicForm.markAllAsTouched();
       return;
@@ -296,6 +296,9 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
         case "Radio":
           const soptions = field.querySelector("Options")?.textContent || "";
           let options = [];
+          if (fieldType === "Select" && creq) {
+            options.push({"label": "", "value": ""})
+          }
           for (let i = 0; i < soptions.split('^').length; i++) {
             const soption = soptions.split('^')[i];
             options.push({"label": soption, "value": soption});

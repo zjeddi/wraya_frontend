@@ -32,7 +32,7 @@
                     <label class="form-check-label slabel" [for]="(control.name + '_' + $index)">
                       {{ option.label }}
                     </label>
-                    <input class="form-check-input" type="radio" [name]="control.name" [id]="(control.name + '_' + $index)" [value]="option.value" />
+                    <input class="form-check-input" type="radio" [formControlName]="control.name" [id]="(control.name + '_' + $index)" [value]="option.value" />
                   }
                 }
                 @if (control.type === 'groupselect') {
