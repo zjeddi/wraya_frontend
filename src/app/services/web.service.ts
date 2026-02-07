@@ -4,7 +4,7 @@ import { DeviceService } from './device.service';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { AuthService } from './auth.service';
 import { Inject, Injectable } from '@angular/core';
-import { environment } from '../../environments/environment.dev';
+import { environment } from '../../environments/environment';
 import { HttpGetData } from '../models/common/http-get-data.model';
 import { HttpResponseData } from '../models/common/http-response-data.model';
 import { lastValueFrom } from 'rxjs';
@@ -44,7 +44,7 @@ export class WebService {
     param4: string = "", val4: string = ""): HttpGetData {
 
     const url = environment.apiPathRoot + "Api.aspx";
-    const devParams: HttpParams = new HttpParams()
+    const params: HttpParams = new HttpParams()
       .set("Function", func)
       .set("device", this.deviceService.deviceType)
       .set("screen", this.deviceService.screenMode)
@@ -54,19 +54,14 @@ export class WebService {
       .set(param3 ? param3: "a3", val3)
       .set(param4 ? param4: "a3", val4)
 
-    const prodParams: HttpParams = new HttpParams()
-      .set("Function", func)
-      .set("device", this.deviceService.deviceType)
-      .set("screen", this.deviceService.screenMode);
-    
+   
     const headers: HttpHeaders = new HttpHeaders().set("wt", this.authService.user.token);
     
-    const devOptions = {params: devParams};
-    const prodOptions = {params: prodParams, headers: headers};
+    const options = {params: params};
 
     let ret: HttpGetData = {
       url: url,
-      params: environment.production ? prodOptions : devOptions
+      params: options
     };
 
     return ret;
@@ -89,7 +84,7 @@ export class WebService {
     formData: FormData, retryTimes: number = 0) {
 
     const url = environment.apiPathRoot + "Api.aspx";
-    const devParams: HttpParams = new HttpParams()
+    const params: HttpParams = new HttpParams()
       .set("Function", func)
       .set("device", this.deviceService.deviceType)
       .set("screen", this.deviceService.screenMode)
@@ -97,19 +92,13 @@ export class WebService {
       .set(param1 ? param1: "a1", val1)
       .set(param2 ? param2: "a2", val2)
 
-    const prodParams: HttpParams = new HttpParams()
-      .set("Function", func)
-      .set("device", this.deviceService.deviceType)
-      .set("screen", this.deviceService.screenMode);
-    
     const headers: HttpHeaders = new HttpHeaders().set("wt", this.authService.user.token);
     
-    const devOptions = {params: devParams};
-    const prodOptions = {params: prodParams, headers: headers};
+    const options = {params: params};
   
     try {
       return await lastValueFrom(
-        this.httpClient.post<any>(url, formData, environment.production ? prodOptions : devOptions)
+        this.httpClient.post<any>(url, formData, options)
         .pipe(timeout(this.constantService.timeouts.generalPost))
         .pipe(retry(retryTimes))
       )
