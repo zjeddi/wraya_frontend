@@ -42,6 +42,7 @@ export class Config {
     foodsetting: any;
     terminalinfos: any;
     hideHomeLink: boolean = false;
+    hideNewsLink: boolean = false;
     showMournLine: boolean = false;
     hideHeader: boolean = false;
     kidaActive: boolean = false;

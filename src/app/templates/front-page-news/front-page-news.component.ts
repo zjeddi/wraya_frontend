@@ -13,20 +13,22 @@ import { DeviceService } from '../../services/device.service';
     styleUrl: './front-page-news.component.less'
 })
 export class FrontPageNewsComponent implements OnInit {
+  @Input() news: Array<NewsItem> = [];
+  @Input() count: number = 0;
+  @Input() tid: string = "";
+  pageSize: number = 10;
+  app: boolean = false;
+  screenMode: string = "";
+  hideNewLink: boolean = false;  
+
   constructor(private constantService: ConstantService,
     private devicdService: DeviceService,
     public sessionService: SessionService
   ) {};
 
-  pageSize: number = 10;
-  @Input() news: Array<NewsItem> = [];
-  @Input() count: number = 0;
-  @Input() tid: string = "";
-  app: boolean = false;
-  screenMode: string = "";
-
   ngOnInit() {
     this.app = this.sessionService.data.app;
+    this.hideNewLink = this.sessionService.data.config.hideNewsLink;
     this.screenMode = this.devicdService.screenMode;
   }
 
