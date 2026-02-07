@@ -39,7 +39,12 @@ export class AlbumPageComponent implements OnChanges {
 
       let yeartitle = this.sessionService.data.config.school ? "سال تحصيلی " : "سال ";
       for (let i = 0; i < pdata.years.length; i++) {
-        let year = { title: (yeartitle + pdata.years[i].num), children: <any>[] };
+        let ynum = pdata.years[i].num;
+        if (this.sessionService.data.config.school) {
+          const idx = (ynum.length / 2);
+          ynum = ynum.slice(idx) + "-" + ynum.slice(0, idx);
+        }
+        let year = { title: (yeartitle + ynum), children: <any>[] };
         for (let j = 0; j < pdata.years[i].categories.length; j++) {
           let cat = pdata.years[i].categories[j];
           cat.link = "album/" + cat.id;
@@ -53,7 +58,9 @@ export class AlbumPageComponent implements OnChanges {
             year.children.push(cat);
           }
         }
-        this.album.years.push(year);
+        if (year.children.length > 0) {
+          this.album.years.push(year);
+        }
       }
     }
     else {
