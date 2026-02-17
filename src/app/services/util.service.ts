@@ -52,7 +52,7 @@ export class UtilService {
   }
   
   addFormF(formId: string) {
-    this.router.navigate(["/form/add/" + formId]);
+    this.router.navigate(["form/add/" + formId]);
     //const src = "/frame/form/add/" + formId + "/6000";
     //this.router.navigate([src]);
   }

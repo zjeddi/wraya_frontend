@@ -144,7 +144,7 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
   }
 
   async submitForm() {
-    //console.log(this.dynamicForm.value);
+    console.log(this.dynamicForm.value);
     if (!this.dynamicForm.valid) {
       this.dynamicForm.markAllAsTouched();
       return;
@@ -167,13 +167,8 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
           let elabel = element.label;
           let evalue = "";
           if (element.type === "radio") {
-            let relements = document.getElementsByName(element.name);
-            for (let rindex = 0; rindex <relements.length; rindex++) {
-              const elementBox = <HTMLInputElement>(relements[rindex]);
-              if (elementBox.checked) {
-                evalue = elementBox.value;
-                break;
-              }
+            if (this.dynamicForm.value[element.name]) {
+              evalue = this.dynamicForm.value[element.name];
             }
           } else if (element.type === "groupselect") {
             let relements = document.getElementsByName(element.name);

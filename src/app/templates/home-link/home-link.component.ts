@@ -12,6 +12,6 @@ export class HomeLinkComponent {
   constructor(private router: Router) { }
 
   goHome() {
-    this.router.navigate(['/firstpage']);
+    this.router.navigate(['firstpage']);
   }
 }

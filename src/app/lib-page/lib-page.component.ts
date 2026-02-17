@@ -41,7 +41,7 @@ export class LibPageComponent implements AfterViewInit, OnChanges {
     private utilService: UtilService) { }
 
   searchLibrary() {
-    this.router.navigate(["/lib/" + this.type + "/" + this.subject + "/" + this.text + "/0"]);
+    this.router.navigate(["lib/" + this.type + "/" + this.subject + "/" + this.text + "/0"]);
   }
 
   async ngOnChanges() {

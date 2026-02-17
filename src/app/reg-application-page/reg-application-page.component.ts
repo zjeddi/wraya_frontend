@@ -161,7 +161,7 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
     this.screenMode = this.deviceService.screenMode;
     this.setting = this.sessionService.data.sregdata.setting;
     if (!this.sessionService.data.sregdata.link) {
-      this.router.navigate(['/firstpage']);
+      this.router.navigate(['firstpage']);
     }
     this.cost = this.sessionService.data.sregdata.cost;
 

@@ -139,7 +139,7 @@ export class AuthService {
     this.user = new User();
     this.authenticated = false;
     this.cacheService.setAuthData(this.user);
-    this.router.navigate(['/firstpage']);
+    this.router.navigate(['firstpage']);
   }
 
   getFullName() {
