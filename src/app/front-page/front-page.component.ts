@@ -24,7 +24,7 @@ import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 import { SlideItem } from '../models/bootstrap/slide-item.model';
 import { PicSliderBoxComponent } from "../templates/pic-slider-box/pic-slider-box.component";
 import { SchoolCounterComponent } from "../templates/school-counter/school-counter.component";
-import { ApplicationDownloadComponent } from "../templates/application-download/application-download.component";
+import { ApplicationDownloadComponent } from "./application-download/application-download.component";
 import { TypingBoxComponent } from "../templates/typing-box/typing-box.component";
 import { SecurityService } from '../services/security.service';
 

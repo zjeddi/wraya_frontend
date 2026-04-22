@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { Counter } from '../../models/counter.model';
+import { Counter } from '../../../models/counter.model';
 
 @Component({
     preserveWhitespaces: false,

@@ -21,6 +21,7 @@ export class Config {
     teacherSiteActive: boolean = false;
     usertitle: string = "";
     logintitle: string = "";
+    menutitle: string = "";
     egroup: string = "";
     menu: number = 0;
     regmenu: number = 0;

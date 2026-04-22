@@ -19,8 +19,8 @@ export class AppreciationLinkComponent {
     this.sessionService.data.appreciations.visible = false;
   }
 
-  displayAppreciations() {
+  async displayAppreciations() {
     this.close();
-    this.modalService.open(AppreciationsPageComponent, { fullscreen: true, scrollable: false });
+    await this.modalService.open(AppreciationsPageComponent, { fullscreen: true, scrollable: false });
   }
 }

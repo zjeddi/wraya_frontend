@@ -12,8 +12,6 @@ import { StarTagComponent } from "../templates/star-tag/star-tag.component";
 import { ButtonPanelComponent } from "../templates/button-panel/button-panel.component";
 import { TitleTextComponent } from "../templates/title-text/title-text.component";
 import { NgxImageCompressService } from 'ngx-image-compress';
-import { LivingWithOptionsComponent } from "../templates/living-with-options/living-with-options.component";
-import { AshnayeeOptionsComponent } from "../templates/ashnayee-options/ashnayee-options.component";
 import { FormsModule, NgForm } from '@angular/forms';
 import { IconsModule } from '../templates/icons/icons.module';
 import { AllowInputDirective } from '../services/directives/allow-input.directive';
@@ -23,6 +21,8 @@ import { PaymentEvents } from '../models/enums/payment-events';
 import { TempDataTypes } from '../models/enums/temp-data-types';
 import { CacheService } from '../services/cache.service';
 import SignaturePad from "signature_pad";
+import { LivingWithOptionsComponent } from './living-with-options/living-with-options.component';
+import { AshnayeeOptionsComponent } from './ashnayee-options/ashnayee-options.component';
 
 @Component({
     selector: 'app-reg-application-page',

@@ -15,8 +15,8 @@ import { GroupsBoxComponent } from "../groups-box/groups-box.component";
 import { ComponentLinkComponent } from "../component-link/component-link.component";
 import { ToolIconComponent } from "../tool-icon/tool-icon.component";
 import { ToolIcon } from '../../models/tool-icon.model';
-import { AdvBoxComponent } from "../adv-box/adv-box.component";
-import { VoteBoxComponent } from "../vote-box/vote-box.component"
+import { AdvBoxComponent } from "./adv-box/adv-box.component";
+import { VoteBoxComponent } from "./vote-box/vote-box.component"
 import { MashahirBoxComponent } from "../mashahir-box/mashahir-box.component";
 import { HtmBoxComponent } from "../htm-box/htm-box.component";
 import { SessionData } from '../../models/common/session-data.model';
@@ -49,7 +49,7 @@ export class SideItemsComponent implements OnInit {
     for (let i = 0; i < this.items.length; i++) {
       const item = this.items[i];
       let sitem = { title: item, type: item, content: "", visible: true};
-      if (item === "شعار سال") sitem.title = "سال ١٤٠٤";
+      if (item === "شعار سال") sitem.title = "سال ۱۴۰۵";
       else if (item === "ساعت و تاريخ") sitem.title = this.data.date.today.detailedFormat;
       else if (item === "لينک صفحه پيش ثبت نام") sitem.title = "پيش ثبت نام";
       else if (item === "لينک صفحه دعوت به همکاری") sitem.title = "دعوت به همکاری";

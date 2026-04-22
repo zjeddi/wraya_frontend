@@ -21,11 +21,11 @@ export class PicturesBoxComponent {
     this.ftitle = this.sessionService.data.config.imgalt;
   }
 
-  openFullscreen(content: TemplateRef<any>, index: number) {
+  async openFullscreen(content: TemplateRef<any>, index: number) {
     this.hideHomeLink = this.sessionService.data.config.hideHomeLink;
     this.sessionService.data.config.hideHomeLink = true;
     this.index = index;
-		const modalRef = this.modalService.open(content, { fullscreen: true });
+		const modalRef = await this.modalService.open(content, { fullscreen: true });
     modalRef.result.then(
       (result) => {
         this.sessionService.data.config.hideHomeLink = this.hideHomeLink;

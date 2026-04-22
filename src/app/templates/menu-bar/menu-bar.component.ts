@@ -1,3 +1,4 @@
+import { SessionService } from './../../services/session.service';
 import { DeviceService } from '../../services/device.service';
 import { MenuService } from '../../services/menu.service';
 import { CommonModule } from '@angular/common';
@@ -22,8 +23,10 @@ export class MenuBarComponent implements OnChanges {
   @Input() mapLinks: MapLinks = new MapLinks();
   screenmode: string = "";
 	private offcanvasService = inject(NgbOffcanvas);
+  menuTitle: string = "";
 
   constructor(public authService: AuthService,
+    private sessionService: SessionService,
     private menuService: MenuService,
     private deviceService: DeviceService) {}
 
@@ -53,6 +56,7 @@ export class MenuBarComponent implements OnChanges {
 
   ngOnChanges() {
     this.screenmode = this.deviceService.screenMode;
+    this.menuTitle = this.sessionService.data.config.menutitle;
     if (this.main) {
       if (this.menuService.menus.length === 0) {
         this.menus = this.menuService.getMenus(this.info, this.mapLinks, false);

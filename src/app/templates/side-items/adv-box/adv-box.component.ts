@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { AdvItem } from '../../models/adv-item.model';
+import { AdvItem } from '../../../models/adv-item.model';
 import { RouterLink } from '@angular/router';
 
 @Component({

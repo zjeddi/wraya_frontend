@@ -28,8 +28,8 @@ export class RegPageComponent implements OnInit, AfterViewInit {
     private sessionService: SessionService
   ) { }
 
-  regEnsue() {
-		const modalRef = this.modalService.open(EnsueBoxComponent);
+  async regEnsue() {
+		const modalRef = await this.modalService.open(EnsueBoxComponent);
 		modalRef.componentInstance.type = "0";
 		modalRef.componentInstance.showPrint = this.print;
 		modalRef.componentInstance.schoolName = this.sessionService.data.config.ftitle;

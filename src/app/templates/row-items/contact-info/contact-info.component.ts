@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { ContactInfo } from '../../models/contact-info.model';
+import { ContactInfo } from '../../../models/contact-info.model';
 
 @Component({
     selector: 'app-contact-info',
