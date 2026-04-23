@@ -25,7 +25,7 @@ export class MessagesPageComponent implements OnInit, AfterViewInit {
   ) { }
 
   async deleteMessage(msgId: number, row: number) {
-    if (this.utilService.confirm()) {
+    if (await this.utilService.confirm()) {
       const response = await this.webService.deleteMessage(msgId);
       if (response.entity) {
           this.messages[row].hidden = true;

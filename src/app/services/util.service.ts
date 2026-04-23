@@ -29,7 +29,7 @@ export class UtilService {
       window.UtilService = this;
     }
 
-  public checkIfImageExists(url: string, callback: any) {
+  checkIfImageExists(url: string, callback: any) {
       const img = new Image();
       img.src = url;
   
@@ -46,7 +46,7 @@ export class UtilService {
       }
   }
   
-  public handleError(error: HttpErrorResponse) {
+  handleError(error: HttpErrorResponse) {
     return;
       //return throwError(() => this.alertError());
   }
@@ -69,8 +69,8 @@ export class UtilService {
     this.router.navigate([src]);
   }
 
-  routeTo(link: string) {
-    this.router.navigate([link]);
+  async routeTo(link: string) {
+    await this.router.navigate([link]);
   }
 
   async paymentLink(terminalInfos: any, ttype: string, tdebt: number, ncode: string) {
@@ -127,9 +127,9 @@ export class UtilService {
 
   async modalError(message: string, type: string, confirm: boolean) {
     if (message) {
-		  return this.modalAlert(message, type, confirm);
+		  return await this.modalAlert(message, type, confirm);
     } else {
-		  return this.modalAlert(this.constantService.messages.error, type, confirm);
+		  return await this.modalAlert(this.constantService.messages.error, type, confirm);
     }
   };
 
@@ -171,8 +171,8 @@ export class UtilService {
     await this.modalAlert(this.constantService.messages.captchaError, "danger", false);
   };
 
-  confirm() {
-    return (confirm("آيا مطمئن هستيد؟"));
+  async confirm() {
+    return (await confirm("آيا مطمئن هستيد؟"));
   };
 
   getXmlNodeValue(xml: XMLDocument, node: string) {
