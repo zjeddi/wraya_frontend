@@ -16,6 +16,11 @@
                     در مدت پاسخگويی هرگز از کليد <span dir="ltr" lang="en">F5</span> يا refresh که صفحه را دوباره بارگذاری می کنند استفاده نکنيد.
                 </div>
             </div>
+            <div class="card" *ngIf="!app">
+                <div class="card-header bg-danger">
+                    لازم نيست هر سوال را در يک صفحه جواب دهيد بلکه بهتر است هر چند سوال در يک صفحه جواب داده شود تا هم حجم اينترنت کمتری مصرف شود و هم احتمال خطای ارسال پاسخها کمتر شود.
+                </div>
+            </div>
             <button aria-label="شروع آزمون" (click)="startExam()" class="StartBtn btn btn-lg btn-primary float-end"> شروع </button>
         </div>
     } @else {

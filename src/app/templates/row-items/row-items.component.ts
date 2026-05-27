@@ -37,6 +37,7 @@ export class RowItemsComponent {
   pray: PrayInfo = new PrayInfo();
   weather: Weather = new Weather();
   schoolcounters: any = {};
+  friendsTitle: string = "";
 
   mapOptions: object = {};
   
@@ -46,6 +47,7 @@ export class RowItemsComponent {
     this.screenMode = this.deviceService.screenMode;
     this.occasions = this.sessionService.data.occasions;
     this.islides = this.sessionService.data.config.islides;
+    this.friendsTitle = this.sessionService.data.config.linkstitle;
     this.friends = this.sessionService.data.friends;
     this.counter = this.sessionService.data.counter;
     this.pray = this.sessionService.data.pray;

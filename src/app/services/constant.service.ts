@@ -348,8 +348,8 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
   
   public images = {
       exam: {
-        maxwidth: 900, 
-        maxheight: 1300, 
+        maxwidth: 700, 
+        maxheight: 1000, 
         quality: 60 
       },
       personely: { 
