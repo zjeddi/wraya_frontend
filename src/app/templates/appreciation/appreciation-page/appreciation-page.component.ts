@@ -22,7 +22,7 @@ export class AppreciationPageComponent implements OnChanges {
   ngOnChanges() {
     this.htm = this.utilService.nextlinetoBR(this.context);
     let tp = this.sessionService.data.config.tp;
-    let stampUrl = this.utilService.getFilePath("../T/" + tp + "/stamp.gif");
+    let stampUrl = this.sessionService.getStgPath("stamp.gif", "", "");
     this.utilService.checkIfImageExists(stampUrl, (exists: any) => {
       if (exists) {
         let rand = Math.floor(Math.random() * 100) % 100;

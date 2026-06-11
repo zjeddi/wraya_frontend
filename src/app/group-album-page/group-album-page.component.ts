@@ -34,8 +34,8 @@ export class GroupAlbumPageComponent implements OnChanges {
         for (let j = 0; j < pdata.pics.length; j++) {
           let pic = pdata.pics[j];
           let pcaption = pic.title;
-          const psrc = this.utilService.getFilePath(pic.img);
-          const pthumb = this.utilService.getFilePath(pic.simg);
+          const psrc = this.sessionService.getStgPath(pic.img, "pic", this.sessionService.groupData.id);
+          const pthumb = this.sessionService.getStgPath(pic.simg, "pic", this.sessionService.groupData.id);
           if (!pcaption) {
             pcaption = pic.comment;
           }

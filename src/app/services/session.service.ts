@@ -13,6 +13,7 @@ import { GroupData } from '../models/common/group-data.model';
 export class SessionService {
   data: SessionData = new SessionData();
   groupData: GroupData = new GroupData();
+  STG_PATH = "https://stg1.webthinker.net";
 
   constructor(private utilService: UtilService, 
     private cacheService: CacheService,
@@ -110,7 +111,7 @@ export class SessionService {
     this.data.config.prtitles = this.setPrTitles(bootstrapData);
     this.data.date = this.tinfoService.getDates(bootstrapData);
     this.data.vote = this.tinfoService.getVote(bootstrapData);
-    this.data.advs = this.tinfoService.getAdvs(bootstrapData, this.data.config.tp);
+    this.data.advs = this.tinfoService.getAdvs(bootstrapData, this.data.config.tp, this.getStgPath("", "advertise", ""));
     this.data.counter = this.tinfoService.getCounter(bootstrapData);
     this.data.bdates = this.tinfoService.getBirthdates(bootstrapData);
     this.data.friends = this.tinfoService.getFriends(bootstrapData);
@@ -452,4 +453,15 @@ export class SessionService {
         element.style.removeProperty("padding");
       }
   }
+
+  getStgPath(file: string, folder: string, groupId: string) {
+    let ufolder = this.utilService.getUploadPath(this.data.config.tp);
+    if (groupId) {
+      return this.STG_PATH + "/" + this.data.config.id.toString() + "/" + ufolder + "/groups/" + groupId + "/t/" + folder + "/" + file;
+    } else {
+      return this.STG_PATH + "/" + this.data.config.id.toString() + "/" + ufolder + "/t/" + (folder ? (folder + "/") : "") + file;
+    }
+  }
+
+
 }

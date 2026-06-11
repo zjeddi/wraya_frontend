@@ -13,7 +13,6 @@ import { Counter } from '../models/counter.model';
 import { GroupItem } from '../models/group-item.model';
 import { VoteItem } from '../models/vote-item.model';
 import { ConstantService } from './constant.service';
-import { FaqItem } from '../models/faq-item.model';
 
 @Injectable({
   providedIn: 'root'
@@ -203,7 +202,7 @@ export class TinfoService {
     return ret;
   }
 
-  getAdvs(tinfo: any, tprefix: string): AdvItem[] {
+  getAdvs(tinfo: any, tprefix: string, path: string): AdvItem[] {
     let ret: Array<AdvItem> = [];
     try {
       if (tinfo.advs) {
@@ -217,7 +216,7 @@ export class TinfoService {
             aitem.url = advs[i].url;
             aitem.order = advs[i].order;
             aitem.route = (aitem.url.indexOf("http") < 0);
-            aitem.img = this.utilService.getFilePath("../T/" + tprefix + "/Advertise/" + aitem.id + ".jpg");
+            aitem.img = path + aitem.id + ".jpg";
 
             ret.push(aitem);
           }

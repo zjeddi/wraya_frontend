@@ -52,8 +52,7 @@ export class AlbumPageComponent implements OnChanges {
           cat.children = [];
           if (cat.logo) {
             if (!cat.logo.endsWith(".jpg") && !cat.logo.endsWith(".png")) {
-              const logo = "../T/" + this.sessionService.data.config.tp + "/Album/" + cat.id + "/" + cat.logo + ".jpg";
-              cat.logo = this.utilService.getFilePath(logo);
+              cat.logo = this.sessionService.getStgPath(cat.id + "/" + cat.logo + ".jpg", "album", "");
             }
             year.children.push(cat);
           }
@@ -72,8 +71,8 @@ export class AlbumPageComponent implements OnChanges {
           for (let j = 0; j < pdata.pics.length; j++) {
             let pic = pdata.pics[j];
             let pcaption: string = pic.title;
-            const psrc: string = this.utilService.getFilePath(pic.img);
-            const pthumb: string = this.utilService.getFilePath(pic.simg);
+            const psrc: string = this.sessionService.getStgPath(pic.img, "album", "");
+            const pthumb: string = this.sessionService.getStgPath(pic.simg, "album", "");
             if (!pcaption) {
               pcaption = pic.comment;
             }

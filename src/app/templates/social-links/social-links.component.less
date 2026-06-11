@@ -4,11 +4,19 @@ div {
     margin: 15px;
     border-radius: 8px;
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    text-align: center;
     
     &:hover {
         animation: rotate-center 700ms ease-in-out both;
         animation-iteration-count: 1;
     }
+}
+
+/* Center social icons consistently across mobile browsers */
+.SmallIcon,
+.MediumIcon,
+.Icon {
+    display: inline-block;
 }
 
 .SmallIcon {

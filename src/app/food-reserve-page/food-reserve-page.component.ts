@@ -196,7 +196,7 @@ export class FoodReservePageComponent implements OnInit{
     this.showCreditPanel = !this.sessionService.data.config.food.foodSetting.reserveWithoutCredit;
     if (this.sessionService.data.config.food.foodSetting.menuLogo) {
         let tp = this.sessionService.data.config.tp;
-        this.menuLogoPath = this.utilService.getFilePath("../T/" + tp + "/MenuLogo.webp");
+        this.menuLogoPath = this.sessionService.getStgPath("MenuLogo.webp", "", "");
     }
 
     let dfoods = this.sessionService.data.config.food.foodSetting.daysFoods;

@@ -29,8 +29,8 @@ export class PicSliderBoxComponent implements OnChanges {
     this.imagesize = this.autoHeight ? "cover" : "contain";
     this.images = [];
     for (let i = 0; i < this.pics.length; i++) {
-      let img = this.utilService.getFilePath("../T/" + this.tp + "/Album/" + this.pics[i].album + "/" + this.pics[i].img);
-      let simg = this.utilService.getFilePath("../T/" + this.tp + "/Album/" + this.pics[i].album + "/" + this.pics[i].simg);
+      let img = this.sessionService.getStgPath(this.pics[i].album + "/" + this.pics[i].img, "album", "");
+      let simg = this.sessionService.getStgPath(this.pics[i].album + "/" + this.pics[i].simg, "album", "");
       this.images.push(new ImageItem({ src: img, thumb: simg, alt: ftitle + " : جديدترين عکس " + (i + 1) }));      
     }
   }

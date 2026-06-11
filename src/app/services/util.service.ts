@@ -330,6 +330,35 @@ export class UtilService {
     );
   }
 
+  getUploadPath(stp: string) {
+    const tp = stp.toUpperCase();
+    if (tp == "PS_") return "0";
+    else if (tp == "PS2_") return "1";
+    else if (tp == "PS3_") return "2";
+    else if (tp == "PS4_") return "3";
+    else if (tp == "PS5_") return "4";
+    else if (tp == "PS6_") return "5";
+    else if (tp == "S_") return "100";
+    else if (tp == "S2_") return "101";
+    else if (tp == "S3_") return "102";
+    else if (tp == "S4_") return "103";
+    else if (tp == "S5_") return "104";
+    else if (tp == "S6_") return "105";
+    else if (tp == "G_") return "200";
+    else if (tp == "G2_") return "201";
+    else if (tp == "G3_") return "202";
+    else if (tp == "G4_") return "203";
+    else if (tp == "G5_") return "204";
+    else if (tp == "G6_") return "205";
+    else if (tp == "H_") return "300";
+    else if (tp == "H2_") return "301";
+    else if (tp == "H3_") return "302";
+    else if (tp == "H4_") return "303";
+    else if (tp == "H5_") return "304";
+    else if (tp == "H6_") return "305";
+    else return "";
+  }
+
   private type({ word, speed, backwards = false }: any) {
     return interval(speed).pipe(
       map(x => backwards ? word.substring(0, word.length - x) : word.substring(0, x + 1)),
@@ -337,3 +366,4 @@ export class UtilService {
     );
   }
 }
+
