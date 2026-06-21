@@ -324,6 +324,15 @@
                             <option value="هيچکدام">هيچکدام</option>
                         </select>
                     </div>
+                    <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showsayyed > 0">
+                        <label>خانواده سيد؟</label>
+                        <select class="form-control form-select" name="sayyed" [(ngModel)]="reg.sayyed">
+                            <option value="0">-</option>
+                            <option value="2">پدر سيد</option>
+                            <option value="1">مادر سيد</option>
+                            <option value="3">پدر و مادر سيد</option>
+                        </select>
+                    </div>
                     <div class="form-group d-flex flex-row align-items-center flex-wrap" *ngIf="control.config.showparentsdivorced > 0">
                         <label>پدر و مادر طلاق گرفته اند؟</label>
                         <input type="checkbox" name="parentsdivorced" [(ngModel)]="reg.parentsdivorced" />

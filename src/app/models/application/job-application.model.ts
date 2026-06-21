@@ -64,6 +64,7 @@ export class JobApplication {
     linuxos: string = "0";
     msoffice: string = "0";
     internet: string = "0";
+    ai: string = "0";
     consultactivity: string = "";
     researchactivity: string = "";
     compilationactivity: string = "";

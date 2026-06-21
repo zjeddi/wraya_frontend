@@ -107,18 +107,21 @@ export class OnlineDexamPageComponent implements OnChanges {
         this.showQuestionsPanel = true;
 
         if (pdata.answerFile) {
-            this.exam.answerFile = decodeURIComponent(pdata.answerFile);
-            this.exam.answerFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tp + "/" + this.exam.answerFile);
+          const answerFile = decodeURIComponent(pdata.answerFile);
+          this.exam.answerFile = this.sessionService.getStgPath(answerFile, "exam", "");
+          //this.exam.answerFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tp + "/" + this.exam.answerFile);
         }
 
         this.exam.questionFileType = pdata.questionFileType;
         this.exam.questionFile = decodeURIComponent(pdata.questionFile);
-        if (this.exam.questionFileType === "pdf") {
+        this.exam.questionFile = this.sessionService.getStgPath(this.exam.questionFile, "exam", "");
+        /*if (this.exam.questionFileType === "pdf") {
           let pdfLink = "../../T/" + this.sessionService.data.config.tp + "/" + this.exam.questionFile;
           this.exam.questionFile = this.utilService.getFilePath("../Scripts/ViewerJS_v2/viewer.html?file=" + pdfLink);
         } else {
           this.exam.questionFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tp + "/" + this.exam.questionFile);
-        }
+        }*/
+
         this.qfileUrl = this.securityService.getSafeUrl(this.exam.questionFile);
 
         this.showOptionsPanel = true;
@@ -224,7 +227,8 @@ async showAnswers(type: string) {
   let link = "";
   if (type === 'user') {
     ltitle = "پاسخهای شما";
-    link = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tp + "/Exam/" + this.exam.examId + "/" + this.exam.sanswers + "?ct=" + Date.now())
+    link = this.sessionService.getStgPath(this.exam.sanswers + "?ct=" + Date.now(), "exam/" + this.exam.examId, "");
+    //link = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tp + "/Exam/" + this.exam.examId + "/" + this.exam.sanswers + "?ct=" + Date.now())
   }
   if (!this.sessionService.data.app && (this.screenMode === 'xs')) {
     window.open(link);

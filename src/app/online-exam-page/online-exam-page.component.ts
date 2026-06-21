@@ -114,18 +114,21 @@ export class OnlineExamPageComponent implements OnChanges {
         this.exam.title = pdata.title;
         this.exam.type = pdata.type;
         if (this.exam.type !== "multiVote" && pdata.answerFile) {
-            const answerFile = decodeURIComponent(pdata.answerFile);
-            this.exam.answerFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tp + "/" + answerFile);
+          const answerFile = decodeURIComponent(pdata.answerFile);
+          this.exam.answerFile = this.sessionService.getStgPath(answerFile, "exam", "");
+          //this.exam.answerFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tp + "/" + answerFile);
         }
-        this.exam.questionFile = decodeURIComponent(pdata.questionFile);
 
         this.exam.questionFileType = pdata.questionFileType;
-        if (this.exam.questionFileType === "pdf") {
-          let pdfLink = "../../T/" + this.sessionService.data.config.tp + "/" + this.exam.questionFile;
-          this.exam.questionFile = this.utilService.getFilePath("../Scripts/ViewerJS_v2/viewer.html?file=" + pdfLink);
+        this.exam.questionFile = decodeURIComponent(pdata.questionFile);
+        this.exam.questionFile = this.sessionService.getStgPath(this.exam.questionFile, "exam", "");
+        /*if (this.exam.questionFileType === "pdf") {
+          this.exam.questionFile = this.sessionService.getStgPath(this.exam.questionFile, "exam", "");
+          //let pdfLink = "../../T/" + this.sessionService.data.config.tp + "/" + this.exam.questionFile;
+          //this.exam.questionFile = this.utilService.getFilePath("../Scripts/ViewerJS_v2/viewer.html?file=" + pdfLink);
         } else {
           this.exam.questionFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tp + "/" + this.exam.questionFile);
-        }
+        }*/
 
         this.qfileUrl = this.securityService.getSafeUrl(this.exam.questionFile);
         const questions = parseInt(pdata.questions);
@@ -138,12 +141,12 @@ export class OnlineExamPageComponent implements OnChanges {
         }
 
         if (this.exam.status === "AlreadySubmitted") {
-            this.getTExamSummary(pdata);
-            this.disableOptionsPanel();
-            let alist = pdata.sanswers.split('');
-            for (let iii = 0; iii < alist.length; iii++) {
-              this.exam.questions[iii].val = parseInt(alist[iii]);
-            }
+          this.getTExamSummary(pdata);
+          this.disableOptionsPanel();
+          let alist = pdata.sanswers.split('');
+          for (let iii = 0; iii < alist.length; iii++) {
+            this.exam.questions[iii].val = parseInt(alist[iii]);
+          }
         }
         else if (this.exam.answerFile) {
           this.disableOptionsPanel();
