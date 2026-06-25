@@ -1,0 +1,73 @@
+.btn {
+	margin: 35px 0 10px 0;
+	min-width: 250px;
+	font-size: larger;
+}
+
+#paymentBox {
+	display: none;
+}
+
+.form-group {
+	min-width: 350px;
+	width: 49%;
+	display: inline-block;
+	padding: 1px;
+}
+
+.form-group * {
+	vertical-align: middle;
+}
+
+.form-group .error {
+	color: red;
+	font-weight: bold;
+	font-size: larger;
+	margin-right: 10px;
+}
+
+.form-group .form-label {
+	display: block;
+	margin: 10px 0 3px 0;
+	font-size: 1.05em;
+}
+
+.form-group .slabel {
+	font-style: italic;
+	font-size: .95em;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+	width: 250px;
+}
+
+.form-group input[type="checkbox"] {
+	width: 20px;
+	margin: 10px;
+}
+
+.form-group input[type="radio"] {
+	width: 20px;
+	margin: 0 5px;
+}
+
+.form-group bi {
+	width: 40px;
+	height: 40px;
+	display: inline-block;
+	cursor: pointer;
+}
+
+@media only screen and (max-width: 576px) {
+	.form-group {
+		display: block;
+	}
+
+	input,
+  select,
+  textarea {
+		max-width: 350px;
+	}
+}

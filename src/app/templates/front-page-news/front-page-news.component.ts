@@ -10,7 +10,7 @@ import { DeviceService } from '../../services/device.service';
     selector: 'app-front-page-news',
     imports: [CommonModule, RouterLink],
     templateUrl: './front-page-news.component.html',
-    styleUrl: './front-page-news.component.less'
+    styleUrl: './front-page-news.component.css'
 })
 export class FrontPageNewsComponent implements OnInit {
   @Input() news: Array<NewsItem> = [];

@@ -13,7 +13,7 @@ import { fadeInAnimation } from '../services/animations';
     selector: 'app-content-page',
     imports: [CommonModule, NgbModule, IconsModule, HtmBoxComponent],
     templateUrl: './content-page.component.html',
-    styleUrl: './content-page.component.less',
+    styleUrl: './content-page.component.css',
     animations: [fadeInAnimation]
 })
 

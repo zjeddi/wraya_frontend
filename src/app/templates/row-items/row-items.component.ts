@@ -22,7 +22,7 @@ import { DeviceType } from '../../models/enums/DeviceType';
 @Component({
     selector: 'app-row-items',
     templateUrl: './row-items.component.html',
-    styleUrl: './row-items.component.less',
+    styleUrl: './row-items.component.css',
     imports: [CommonModule, LeafletModule, FacilitySlidesComponent, OccasionItemsComponent, PrayBoxComponent, CounterInfoComponent, WeatherBoxComponent, ContactInfoComponent, FriendsBoxComponent, SchoolCounterComponent]
 })
 export class RowItemsComponent {

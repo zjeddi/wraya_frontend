@@ -9,7 +9,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
     selector: 'app-online-payment',
     imports: [CommonModule, FormsModule],
     templateUrl: './online-payment.component.html',
-    styleUrl: "./online-payment.component.less"
+    styleUrl: "./online-payment.component.css"
 })
 export class OnlinePaymentComponent implements OnInit {
   activeModal = inject(NgbActiveModal);

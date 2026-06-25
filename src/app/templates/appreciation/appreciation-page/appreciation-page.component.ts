@@ -7,7 +7,7 @@ import { HtmBoxComponent } from "../../htm-box/htm-box.component";
   selector: 'app-appreciation-page',
   imports: [HtmBoxComponent],
   templateUrl: './appreciation-page.component.html',
-  styleUrl: './appreciation-page.component.less'
+  styleUrl: './appreciation-page.component.css'
 })
 export class AppreciationPageComponent implements OnChanges {
   @Input() title!: string;

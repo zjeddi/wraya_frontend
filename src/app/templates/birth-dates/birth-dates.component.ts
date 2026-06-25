@@ -8,7 +8,7 @@ import { bdatesAnimation } from '../../services/animations';
 @Component({
     selector: 'app-birth-dates',
     templateUrl: './birth-dates.component.html',
-    styleUrl: './birth-dates.component.less',
+    styleUrl: './birth-dates.component.css',
     imports: [ToolIconComponent, CommonModule],
     animations: [bdatesAnimation]
 })

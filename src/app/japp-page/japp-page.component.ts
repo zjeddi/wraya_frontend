@@ -12,7 +12,7 @@ import { fadeInAnimation, slideInUpAnimation } from '../services/animations';
     selector: 'app-japp-page',
     imports: [CommonModule, HtmBoxComponent],
     templateUrl: './japp-page.component.html',
-    styleUrl: './japp-page.component.less',
+    styleUrl: './japp-page.component.css',
     animations: [fadeInAnimation, slideInUpAnimation]
 })
 

@@ -24,7 +24,7 @@ import SignaturePad from "signature_pad";
   imports: [CommonModule, ReactiveFormsModule, HtmBoxComponent, NgxMaskDirective, IconsModule, AllowInputDirective, 
     TitleTextComponent, ButtonPanelComponent, StarTagComponent],
   templateUrl: './form-page.component.html',
-  styleUrl: './form-page.component.less'
+  styleUrl: './form-page.component.css'
 })
 
 export class FormPageComponent implements AfterViewInit, AfterViewChecked {

@@ -1,15 +1,25 @@
-<div class="Faqs">
-    <div class="Title text-primary">سوالات پرتکرار</div>
-    <div ngbAccordion [closeOthers]="true">
+<div class="Faqs max-w-4xl mx-auto px-4 py-8">
+    <div class="Title text-primary text-2xl font-bold mb-6 text-right">
+        سوالات پرتکرار
+    </div>
+    
+    <div ngbAccordion [closeOthers]="true" class="space-y-3">
         @for (entity of info; track $index) {
-            <div ngbAccordionItem [collapsed]="true">
+            <div ngbAccordionItem [collapsed]="true" class="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
+                
                 <h2 ngbAccordionHeader>
-                    <button ngbAccordionButton>{{entity.question}}</button>
+                    <button ngbAccordionButton 
+                            class="w-full px-6 py-4 text-right font-medium text-gray-800 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50 transition-colors duration-200">
+                        {{entity.question}}
+                    </button>
                 </h2>
+                
                 <div ngbAccordionCollapse>
                     <div ngbAccordionBody>
                         <ng-template>
-                            <app-htm-box [context]="entity.answer"></app-htm-box>
+                            <div class="px-6 pb-4 text-right text-gray-700 border-t border-gray-100 pt-4">
+                                <app-htm-box [context]="entity.answer"></app-htm-box>
+                            </div>
                         </ng-template>
                     </div>
                 </div>

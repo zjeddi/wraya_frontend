@@ -1,0 +1,51 @@
+.container {
+	padding-top: 30px;
+}
+
+.row {
+	text-align: right;
+	padding-bottom: 15px;
+	margin-bottom: 20px;
+	border-bottom: 1px dotted silver;
+}
+
+.row:hover img {
+	animation: tilt-shaking 1s ease-in-out;
+}
+
+.col-md-auto {
+	width: 110px;
+}
+
+.col-md-auto img {
+	width: 100px;
+}
+
+.col {
+	padding-top: 15px;
+}
+
+.card-title {
+	width: 100%;
+}
+
+.card-title a {
+	text-decoration: none;
+}
+
+.card-text {
+	width: 100%;
+}
+
+.AllNewsLink {
+	position: relative;
+	display: inline-block;
+	margin: 10px auto 60px auto;
+	font-weight: bold;
+	font-size: 1.8em;
+	text-align: center;
+}
+
+.AllNewsLink a {
+	text-decoration: none;
+}

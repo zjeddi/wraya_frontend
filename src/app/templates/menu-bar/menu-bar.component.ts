@@ -13,7 +13,7 @@ import { MapLinks } from '../../models/bootstrap/maplink/map-links.model';
 @Component({
     selector: 'app-menu-bar',
     templateUrl: './menu-bar.component.html',
-    styleUrl: './menu-bar.component.less',
+    styleUrl: './menu-bar.component.css',
     imports: [CommonModule, NgbCollapseModule, IconsModule]
 })
 export class MenuBarComponent implements OnChanges {

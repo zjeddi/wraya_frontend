@@ -1,0 +1,11 @@
+.Verbose {
+	margin: auto;
+}
+
+.Verbose .VerboseContent {
+	font-size: 1.3em;
+}
+
+.Verbose .VerboseMeaning {
+	margin-top: 10px;
+}

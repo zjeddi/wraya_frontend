@@ -8,7 +8,7 @@ import { RouterLink } from '@angular/router';
     selector: 'app-pagination',
     imports: [CommonModule, RouterLink, IconsModule],
     templateUrl: './pagination.component.html',
-    styleUrl: './pagination.component.less'
+    styleUrl: './pagination.component.css'
 })
 export class PaginationComponent {
   @Input() info!: PaginationData;

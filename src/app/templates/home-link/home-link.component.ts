@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
   selector: 'app-home-link',
   imports: [IconsModule],
   templateUrl: './home-link.component.html',
-  styleUrl: './home-link.component.less'
+  styleUrl: './home-link.component.css'
 })
 export class HomeLinkComponent {
   constructor(private router: Router) { }

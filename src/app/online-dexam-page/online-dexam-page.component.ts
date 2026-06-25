@@ -16,7 +16,7 @@ import { SafeUrl } from '@angular/platform-browser';
     selector: 'app-online-dexam-page',
     imports: [CommonModule, FormsModule],
     templateUrl: './online-dexam-page.component.html',
-    styleUrl: './online-dexam-page.component.less'
+    styleUrl: './online-dexam-page.component.css'
 })
 
 export class OnlineDexamPageComponent implements OnChanges {

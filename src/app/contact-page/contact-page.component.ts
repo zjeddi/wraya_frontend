@@ -12,7 +12,7 @@ import { NgxMaskDirective } from 'ngx-mask';
 @Component({
     selector: 'app-contact-page',
     templateUrl: './contact-page.component.html',
-    styleUrl: './contact-page.component.less',
+    styleUrl: './contact-page.component.css',
     imports: [CommonModule, FormsModule, AllowInputDirective, NgxMaskDirective]
 })
 

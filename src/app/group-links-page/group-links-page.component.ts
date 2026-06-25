@@ -9,7 +9,7 @@ import { WebService } from '../services/web.service';
     selector: 'app-group-links-page',
     imports: [CommonModule],
     templateUrl: './group-links-page.component.html',
-    styleUrl: './group-links-page.component.less'
+    styleUrl: './group-links-page.component.css'
 })
 export class GroupLinksPageComponent implements OnChanges {
   @Input() tid: string = "";

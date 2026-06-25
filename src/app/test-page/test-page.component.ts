@@ -5,7 +5,7 @@ import { ParallaxDirective } from "../services/directives/parallax.directive";
   selector: 'app-test-page',
   imports: [ParallaxDirective],
   templateUrl: './test-page.component.html',
-  styleUrl: './test-page.component.less'
+  styleUrl: './test-page.component.css'
 })
 export class TestPageComponent {
 

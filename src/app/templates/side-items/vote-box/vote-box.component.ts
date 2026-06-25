@@ -11,7 +11,7 @@ import { FormsModule, NgForm } from '@angular/forms';
     selector: 'app-vote-box',
     imports: [CommonModule, FormsModule],
     templateUrl: './vote-box.component.html',
-    styleUrl: './vote-box.component.less'
+    styleUrl: './vote-box.component.css'
 })
 export class VoteBoxComponent {
   @Input() vote: VoteItem = new VoteItem();

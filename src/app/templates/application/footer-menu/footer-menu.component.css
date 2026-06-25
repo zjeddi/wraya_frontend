@@ -1,0 +1,33 @@
+.AppFooterMenu {
+	position: fixed;
+	bottom: 0;
+	height: 70px;
+	width: 100%;
+	background-color: #002B4E;
+	padding: 8px;
+	margin: 0;
+}
+
+.AppFooterMenu div {
+	width: 50px;
+	height: 50px;
+	margin: 2px 4px;
+	display: inline-block;
+}
+
+.AppFooterMenu bi {
+	width: 100%;
+	height: 100%;
+	color: white;
+}
+
+.AppFooterMenu .Notification {
+	width: 26px;
+	height: 26px;
+	display: block;
+	position: relative;
+	top: -55px;
+	left: -31px;
+	border-radius: 13px;
+	background-color: red;
+}

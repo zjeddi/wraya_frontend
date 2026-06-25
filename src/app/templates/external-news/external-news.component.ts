@@ -7,7 +7,7 @@ import { ConstantService } from '../../services/constant.service';
     selector: 'app-external-news',
     imports: [CommonModule],
     templateUrl: './external-news.component.html',
-    styleUrl: './external-news.component.less'
+    styleUrl: './external-news.component.css'
 })
 export class ExternalNewsComponent implements OnChanges {
 

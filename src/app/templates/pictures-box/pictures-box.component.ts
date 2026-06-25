@@ -8,7 +8,7 @@ import { IconsModule } from '../../templates/icons/icons.module';
     selector: 'app-pictures-box',
     imports: [CommonModule, IconsModule],
     templateUrl: './pictures-box.component.html',
-    styleUrl: './pictures-box.component.less'
+    styleUrl: './pictures-box.component.css'
 })
 export class PicturesBoxComponent {
 	private modalService = inject(NgbModal);

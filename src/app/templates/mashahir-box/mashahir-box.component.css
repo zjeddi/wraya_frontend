@@ -1,0 +1,40 @@
+.Mashahir {
+	margin: auto;
+}
+
+.Mashahir .MashahirImg {
+	display: inline-block;
+	cursor: pointer;
+}
+
+.Mashahir .MashahirImg img {
+	max-width: 150px;
+	max-height: 250px;
+	display: block;
+	margin: auto;
+	border-radius: 5px;
+}
+
+.Mashahir .MashahirContent {
+	display: inline-block;
+	font-size: 1.2em;
+	vertical-align: top;
+	padding: 10px 20px;
+}
+
+.Mashahir .MashahirContent .MashahirTitle {
+	display: block;
+	font-size: larger;
+	font-weight: bold;
+	padding-bottom: 15px;
+}
+
+.Mashahir .MashahirContent .MashahirAbstract {
+	display: block;
+}
+
+.Mashahir .MashahirContent .MashahirLink {
+	padding-top: 15px;
+	text-align: left;
+	display: block;
+}

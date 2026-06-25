@@ -16,7 +16,7 @@ import { DeviceService } from '../services/device.service';
 @Component({
     selector: 'app-lib-page',
     templateUrl: './lib-page.component.html',
-    styleUrl: './lib-page.component.less',
+    styleUrl: './lib-page.component.css',
     imports: [CommonModule, NoItemFoundComponent, FormsModule, PaginationComponent, IconsModule, RouterLink]
 })
 

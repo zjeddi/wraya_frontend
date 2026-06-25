@@ -9,7 +9,7 @@ import { CommonModule } from '@angular/common';
   selector: 'app-footer-menu',
   imports: [IconsModule, CommonModule],
   templateUrl: './footer-menu.component.html',
-  styleUrl: './footer-menu.component.less'
+  styleUrl: './footer-menu.component.css'
 })
 export class FooterMenuComponent implements OnInit {
   album: boolean = false;

@@ -24,7 +24,7 @@ import { SessionData } from '../../models/common/session-data.model';
 @Component({
     selector: 'app-side-items',
     templateUrl: './side-items.component.html',
-    styleUrl: './side-items.component.less',
+    styleUrl: './side-items.component.css',
     imports: [CommonModule, VoteBoxComponent, HadisBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, LigBartarComponent, ExternalNewsComponent, DateBoxComponent, BirthDatesComponent, GroupsBoxComponent, ComponentLinkComponent, ToolIconComponent, AdvBoxComponent, MashahirBoxComponent, HtmBoxComponent]
 })
 

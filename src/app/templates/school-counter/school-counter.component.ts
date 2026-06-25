@@ -7,7 +7,7 @@ import { IconsModule } from '../icons/icons.module'
   selector: 'app-school-counter',
   imports: [CommonModule, NgxAnimatedCounterModule, IconsModule],
   templateUrl: './school-counter.component.html',
-  styleUrl: './school-counter.component.less'
+  styleUrl: './school-counter.component.css'
 })
 export class SchoolCounterComponent implements OnInit {
   @Input() counters: any;

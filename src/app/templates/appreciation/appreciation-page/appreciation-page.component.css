@@ -1,0 +1,18 @@
+.SchoolStamp {
+	position: relative;
+	display: block;
+	top: -30px;
+	left: -80px;
+	margin: auto;
+	opacity: 0.5;
+	width: 200px;
+	max-height: 200px;
+	z-index: 0;
+}
+
+@media only screen and (max-width: 576px) {
+	.SchoolStamp {
+		width: 150px;
+		max-height: 150px;
+	}
+}

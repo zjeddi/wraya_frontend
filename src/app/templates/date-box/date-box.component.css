@@ -1,0 +1,13 @@
+.ClockDiv {
+	width: 150px;
+	height: 150px;
+	margin: auto;
+}
+
+.CalendarItem {
+	margin-top: 10px;
+}
+
+.CalendarItem div {
+	border-top: 1px solid #aaa;
+}

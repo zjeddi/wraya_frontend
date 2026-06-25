@@ -5,7 +5,7 @@ import { ClockBoxComponent } from "./clock-box/clock-box.component";
 @Component({
     selector: 'app-date-box',
     templateUrl: './date-box.component.html',
-    styleUrl: './date-box.component.less',
+    styleUrl: './date-box.component.css',
     imports: [CommonModule, ClockBoxComponent]
 })
 export class DateBoxComponent {

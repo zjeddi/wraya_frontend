@@ -1,0 +1,76 @@
+.ImageLink {
+	text-align: center;
+	margin: 30px 20px;
+	transition: all 1s;
+	display: inline-block;
+	width: 250px;
+	border-radius: 2px;
+	box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.9) 0px 0px 0px 1px;
+}
+
+.ImageLink:hover .Title {
+	animation: swing 1s ease;
+}
+
+.ImageLink a {
+	display: block;
+	text-decoration: none;
+}
+
+.ImageLink a img {
+	width: 100%;
+}
+
+.ImageLink a div .Icon {
+	display: inline-block;
+	width: 45px;
+	height: 100%;
+	background-color: #444;
+}
+
+.ImageLink a div .Icon bi {
+	display: inline-block;
+	color: white;
+	width: 70%;
+}
+
+.ImageLink a div span {
+	color: #061d3a;
+	display: inline-block;
+	width: 205px;
+	font-size: 1.1em;
+	font-weight: bold;
+	padding: 5px;
+}
+
+@media only screen and (max-width: 768px) {
+	.ImageLink {
+		margin: 30px 12px;
+		width: 235px;
+	}
+
+	.ImageLink a div span {
+		width: 190px;
+	}
+}
+
+@media only screen and (max-width: 576px) {
+	.ImageLink {
+		width: 275px;
+	}
+
+	.ImageLink a div span {
+		width: 230px;
+	}
+}
+
+.SideImageLink {
+	text-align: center;
+	margin: auto;
+	transition: all 1s;
+}
+
+.SideImageLink:hover {
+	animation: swing 1s ease;
+	animation-iteration-count: 1;
+}

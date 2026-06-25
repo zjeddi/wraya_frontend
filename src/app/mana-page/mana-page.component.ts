@@ -9,7 +9,7 @@ import { AuthService } from '../services/auth.service';
   selector: 'app-mana-page',
   imports: [],
   templateUrl: './mana-page.component.html',
-  styleUrl: './mana-page.component.less'
+  styleUrl: './mana-page.component.css'
 })
 export class ManaPageComponent implements OnChanges {
   safeUrl!: SafeUrl;

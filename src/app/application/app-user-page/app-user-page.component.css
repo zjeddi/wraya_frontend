@@ -1,0 +1,14 @@
+.UserProfile {
+	font-size: larger;
+	text-align: center;
+}
+
+.UserProfile .UserTitle {
+	font-size: larger;
+	margin: 20px 0;
+}
+
+.UserProfile button {
+	width: 200px;
+	margin: 20px auto;
+}

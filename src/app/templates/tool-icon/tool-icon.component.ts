@@ -6,7 +6,7 @@ import { ConstantService } from '../../services/constant.service';
     selector: 'app-tool-icon',
     imports: [],
     templateUrl: './tool-icon.component.html',
-    styleUrl: './tool-icon.component.less'
+    styleUrl: './tool-icon.component.css'
 })
 export class ToolIconComponent implements OnChanges {
   constructor(private constantService: ConstantService) { 

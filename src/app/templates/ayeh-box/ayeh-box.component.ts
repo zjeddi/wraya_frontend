@@ -8,7 +8,7 @@ import { HtmBoxComponent } from "../htm-box/htm-box.component";
     selector: 'app-ayeh-box',
     imports: [CommonModule, HtmBoxComponent],
     templateUrl: './ayeh-box.component.html',
-    styleUrl: './ayeh-box.component.less'
+    styleUrl: './ayeh-box.component.css'
 })
 export class AyehBoxComponent {
   constructor(private constantService: ConstantService) { }

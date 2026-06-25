@@ -1,0 +1,13 @@
+.Title {
+	overflow: hidden;
+	display: inline-block;
+	font-size: 1.6em;
+	font-weight: bold;
+	padding-right: 15px;
+}
+
+@media only screen and (max-width: 576px) {
+	.Title {
+		font-size: 1.4em;
+	}
+}

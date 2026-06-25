@@ -18,7 +18,7 @@ import { NgxMaskDirective } from 'ngx-mask';
 @Component({
     selector: 'app-job-application-page',
     templateUrl: './job-application-page.component.html',
-    styleUrl: './job-application-page.component.less',
+    styleUrl: './job-application-page.component.css',
     imports: [NgxMaskDirective, FormsModule, CommonModule, ButtonPanelComponent, StarTagComponent, TitleTextComponent, AllowInputDirective]
 })
 export class JobApplicationPageComponent implements OnInit {

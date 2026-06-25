@@ -10,7 +10,7 @@ import { AllowInputDirective } from '../../services/directives/allow-input.direc
     selector: 'app-ensue-box',
     imports: [CommonModule, FormsModule, AllowInputDirective],
     templateUrl: './ensue-box.component.html',
-    styleUrl: './ensue-box.component.less'
+    styleUrl: './ensue-box.component.css'
 })
 export class EnsueBoxComponent {
   activeModal = inject(NgbActiveModal);

@@ -1,0 +1,24 @@
+app-counter-info {
+	display: block;
+}
+
+.Counter {
+	color: white;
+	margin: auto;
+}
+
+.Counter div label:first-of-type {
+	width: 125px;
+}
+
+.Counter div label:last-of-type {
+	text-align: left;
+	direction: ltr;
+}
+
+@media only screen and (max-width: 576) {
+	.Counter div {
+		display: inline-block;
+		width: 49%;
+	}
+}

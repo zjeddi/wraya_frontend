@@ -1,0 +1,129 @@
+.ApplicationContent {
+	padding: 10px;
+}
+
+.ApplicationContent button {
+	margin: 15px;
+	min-width: 200px;
+	font-size: larger;
+}
+
+@media only screen and (max-width: 576px) {
+	.ApplicationContent {
+		padding: 5px;
+	}
+
+	.ApplicationContent button {
+		width: 90%;
+		margin: 15px auto;
+	}
+}
+
+.RegisterForm {
+	margin: 10px 5px 60px 5px;
+}
+
+.RegisterForm label {
+	width: 200px;
+}
+
+.RegisterForm input,
+.RegisterForm select,
+.RegisterForm textarea,
+.RegisterForm button {
+	margin-top: 5px;
+	margin-bottom: 10px;
+}
+
+.RegisterForm input[type="checkbox"] {
+	margin-top: 15px;
+	margin-bottom: 15px;
+	border-radius: 5px;
+	width: 20px;
+	height: 20px;
+}
+
+.RegisterForm img {
+	border-radius: 5px;
+	margin-bottom: 10px;
+}
+
+.RegisterForm .MsgDiv {
+	text-align: center;
+	margin: 30px 0;
+}
+
+@media only screen and (max-width: very_small_screen) {
+	.RegisterForm .MsgDiv {
+		font-size: smaller;
+	}
+}
+
+.RegisterForm .InfoDiv button {
+	width: 200px;
+	margin-left: 10px;
+}
+
+.RegisterForm .InfoDiv input[type=text],
+.RegisterForm .InfoDiv select,
+.RegisterForm .InfoDiv textarea {
+	width: 250px;
+}
+
+.RegisterForm .SchoolDiv input[type=text],
+.RegisterForm .SchoolDiv select,
+.RegisterForm .SchoolDiv textarea {
+	width: 250px;
+}
+
+.RegisterForm .GradeDiv input[type=text],
+.RegisterForm .GradeDiv select,
+.RegisterForm .GradeDiv textarea {
+	width: 250px;
+}
+
+.RegisterForm .FatherDiv input[type=text],
+.RegisterForm .FatherDiv select,
+.RegisterForm .FatherDiv textarea {
+	width: 250px;
+}
+
+.RegisterForm .MotherDiv input[type=text],
+.RegisterForm .MotherDiv select,
+.RegisterForm .MotherDiv textarea {
+	width: 250px;
+}
+
+.RegisterForm .FamilyDiv input[type=text],
+.RegisterForm .FamilyDiv select,
+.RegisterForm .FamilyDiv textarea {
+	width: 250px;
+}
+
+.RegisterForm .OtherInfoDiv input[type=text],
+.RegisterForm .OtherInfoDiv select,
+.RegisterForm .OtherInfoDiv textarea {
+	width: 250px;
+}
+
+.RegisterForm .OtherInfoDiv bi {
+	width: 40px;
+	height: 40px;
+	display: inline-block;
+	cursor: pointer;
+}
+
+.RegisterForm .ConfirmDiv {
+	margin-top: 20px;
+	font-size: larger;
+}
+
+@media only screen and (max-width: 576px) {
+	.RegisterForm .ConfirmDiv {
+		font-size: inherit;
+	}
+}
+
+.RegisterForm #paymentBox {
+	display: none;
+}

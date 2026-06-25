@@ -12,7 +12,7 @@ import { Router, RouterLink } from '@angular/router';
     selector: 'app-staff-page',
     imports: [CommonModule, RouterLink],
     templateUrl: './staff-page.component.html',
-    styleUrl: './staff-page.component.less'
+    styleUrl: './staff-page.component.css'
 })
 export class StaffPageComponent implements OnChanges, AfterViewInit {
   members: Array<StaffItem> = [];

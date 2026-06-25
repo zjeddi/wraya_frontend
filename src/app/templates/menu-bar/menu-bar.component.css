@@ -1,0 +1,113 @@
+bi {
+	display: inline-block;
+	width: 28px;
+	height: 28px;
+	padding-left: 5px;
+}
+
+.offcanvas-header bi {
+	height: 36px;
+	width: 36px;
+	color: white;
+	cursor: pointer;
+}
+
+.MenuSelect button {
+	font-size: 1.1em;
+	font-weight: bold;
+}
+
+.MenuSelect button bi {
+	width: 40px;
+	height: 40px;
+}
+
+.MenuSelect .btn-link {
+	color: white;
+	text-shadow: 2px 2px 4px #000000;
+}
+
+@media only screen and (max-width: 576px) {
+	.MenuSelect .btn-link span {
+		display: none;
+	}
+}
+
+.MobileMenuTD {
+	overflow-y: hidden;
+}
+
+.MobileMenuTD .MenuSelect {
+	cursor: pointer;
+	text-align: center;
+	height: auto;
+	padding: 10px 5px;
+	line-height: 25px;
+}
+
+.MobileMenuTD .MenuSelect span {
+	font-size: larger;
+}
+
+.MobileMenuTD .MobileMenu {
+	padding: 0;
+	margin: 0;
+}
+
+.MobileMenuTD .MobileMenu li {
+	cursor: pointer;
+	display: block;
+	width: 100%;
+	padding: 5px 0;
+	box-shadow: inset 0 1px 0 #888888;
+}
+
+.MobileMenuTD .MobileMenu li > ul {
+	width: 100%;
+	border-radius: 5px;
+	padding: 5px;
+}
+
+.MobileMenuTD .MobileMenu li > ul > li {
+	display: block;
+	width: 100%;
+	border-radius: 4px;
+}
+
+.MobileMenuTD .MobileMenu li > ul > li a {
+	padding-right: 45px;
+}
+
+.MobileMenuTD .MobileMenu li > ul > li > ul {
+	width: 100%;
+	border-radius: 5px;
+	padding: 5px 0;
+}
+
+.MobileMenuTD .MobileMenu li > ul > li > ul > li {
+	display: block;
+	width: 100%;
+	border-radius: 4px;
+}
+
+.MobileMenuTD .MobileMenu li > ul > li > ul > li a {
+	padding-right: 70px;
+}
+
+.MobileMenuTD .MobileMenu li > ul > li > ul > a {
+	color: #555555;
+}
+
+.MobileMenuTD .MobileMenu li > ul > li > ul > li:last-child {
+	border-bottom: 0;
+}
+
+.MobileMenuTD .MobileMenu > li:last-child {
+	border-bottom: 0;
+}
+
+.MobileMenuTD .MobileMenu .MapLink {
+	font-size: 1.3em;
+	padding-bottom: 20px;
+	text-shadow: 2px 2px 4px #000000;
+}

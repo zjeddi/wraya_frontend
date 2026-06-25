@@ -1,0 +1,81 @@
+.LoginDiv {
+	padding: 5px;
+	width: 220px;
+	margin-top: 4px;
+	margin-left: 6px;
+	border-radius: 7px;
+	box-shadow: rgba(0, 0, 0, 0.45) 0px 25px 20px -20px;
+}
+
+.LoginDiv .Greeting {
+	text-align: left;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.LoginDiv bi {
+	width: 32px;
+	height: 32px;
+	display: inline-block;
+}
+
+.LoginDiv .PassToggle {
+	width: 20px;
+	height: 20px;
+	position: relative;
+	top: -40px;
+	right: 5px;
+	display: inline-block;
+	filter: brightness(0.3) saturate(100%);
+}
+
+.LoginDiv div:first-child {
+	cursor: pointer;
+}
+
+.LoginDiv div .ng-invalid {
+	background-color: unset;
+}
+
+.LoginDiv .LoginForm {
+	margin: 0 10px;
+}
+
+.LoginDiv .LoginForm form {
+	padding: 8px 3px;
+}
+
+.LoginDiv .LoginForm input {
+	margin: 5px auto;
+	width: 100%;
+	color: black;
+}
+
+.LoginDiv .LoginForm button {
+	margin: 8px auto;
+	width: 100%;
+	color: black;
+}
+
+.LoginDiv .LoginForm .UserInfo {
+	margin: 8px 0px;
+	padding: 8px 3px;
+}
+
+.LoginDiv .LoginForm .UserInfo p {
+	text-align: center;
+}
+
+.LoginDiv .LoginForm .UserInfo img {
+	display: block;
+	width: 160px;
+	margin: 5px auto;
+	border-radius: 5px;
+}
+
+@media only screen and (max-width: 576px) {
+	.LoginDiv {
+		margin-left: unset;
+	}
+}

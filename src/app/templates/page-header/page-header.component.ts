@@ -8,7 +8,7 @@ import { ScreenMode } from '../../models/enums/ScreenMode';
 @Component({
     selector: 'app-page-header',
     templateUrl: './page-header.component.html',
-    styleUrl: './page-header.component.less',
+    styleUrl: './page-header.component.css',
     imports: [CommonModule]
 })
 export class PageHeaderComponent implements OnChanges {

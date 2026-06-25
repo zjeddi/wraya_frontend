@@ -1,0 +1,7 @@
+.Joke {
+	margin: auto;
+}
+
+.Joke .JokeContent {
+	font-size: 1.2em;
+}

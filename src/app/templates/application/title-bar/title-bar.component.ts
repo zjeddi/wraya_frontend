@@ -5,7 +5,7 @@ import { Component, Input } from '@angular/core';
   selector: 'app-title-bar',
   imports: [],
   templateUrl: './title-bar.component.html',
-  styleUrl: './title-bar.component.less'
+  styleUrl: './title-bar.component.css'
 })
 export class TitleBarComponent {
   @Input() maxWidth!: string;

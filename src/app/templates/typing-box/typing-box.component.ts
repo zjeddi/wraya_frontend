@@ -6,7 +6,7 @@ import { AsyncPipe } from '@angular/common';
 @Component({
   selector: 'app-typing-box',
   templateUrl: './typing-box.component.html',
-  styleUrl: './typing-box.component.less',
+  styleUrl: './typing-box.component.css',
   imports: [AsyncPipe]
 })
 export class TypingBoxComponent implements OnChanges {

@@ -13,7 +13,7 @@ import { IconsModule } from '../../icons/icons.module';
     selector: 'app-change-password',
     imports: [NgbModule, FormsModule, AllowInputDirective, IconsModule],
     templateUrl: './change-password.component.html',
-    styleUrl: './change-password.component.less'
+    styleUrl: './change-password.component.css'
 })
 export class ChangePasswordComponent {
   passwordChanged: boolean = false;

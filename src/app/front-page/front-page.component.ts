@@ -31,7 +31,7 @@ import { SecurityService } from '../services/security.service';
 @Component({
     selector: 'app-first-page-items',
     templateUrl: './front-page.component.html',
-    styleUrl: './front-page.component.less',
+    styleUrl: './front-page.component.css',
     imports: [CommonModule, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, MashahirBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, BirthDatesComponent, GroupsBoxComponent, LigBartarComponent, ComponentLinkComponent, FrontPageNewsComponent, ExternalNewsComponent, FacilitySlidesComponent, OccasionItemsComponent, HtmBoxComponent, PicSliderBoxComponent, SchoolCounterComponent, ApplicationDownloadComponent, TypingBoxComponent]
 })
 

@@ -1,0 +1,26 @@
+.ApplicationContent {
+	text-align: center;
+	padding: 10px;
+}
+
+.ApplicationContent button {
+	min-width: 200px;
+	font-size: larger;
+	margin: 15px;
+}
+
+@media only screen and (max-width: 576px) {
+	.ApplicationContent {
+		padding: 5px;
+	}
+
+	.ApplicationContent button {
+		width: 90%;
+		margin: 15px auto;
+	}
+}
+
+.ApplicationContent .ApplicationContentControl {
+	text-align: center;
+	padding: 10px;
+}

@@ -11,7 +11,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
   selector: 'app-faq-page',
   imports: [NgbModule, HtmBoxComponent],
   templateUrl: './faq-page.component.html',
-  styleUrl: './faq-page.component.less'
+  styleUrl: './faq-page.component.css'
 })
 export class FaqPageComponent implements OnInit {
   info: Array<FaqItem> = [];

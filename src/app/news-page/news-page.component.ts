@@ -14,7 +14,7 @@ import { Info } from 'ng-bootstrap-icons/icons';
 @Component({
     selector: 'app-news-page',
     templateUrl: './news-page.component.html',
-    styleUrl: './news-page.component.less',
+    styleUrl: './news-page.component.css',
     imports: [CommonModule, NoItemFoundComponent, PaginationComponent, RouterLink]
 })
 export class NewsPageComponent implements OnChanges, AfterViewInit {

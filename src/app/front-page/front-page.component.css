@@ -1,0 +1,71 @@
+.FrontPage {
+	align-items: center;
+	text-align: center;
+}
+
+.FrontPage fieldset {
+	text-align: right;
+	margin: 40px 0;
+	padding: 10px;
+}
+
+.FrontPage fieldset legend {
+	font-weight: bold;
+	text-align: right;
+	border-bottom: 1px solid silver;
+}
+
+.FrontPage .AyehBox img {
+	margin: inherit;
+	width: 100px;
+}
+
+.FrontPage .HadisBox img {
+	margin: inherit;
+	width: 100px;
+}
+
+.FrontPage .VerboseBox .Icon {
+	width: 64px;
+}
+
+.FrontPage .VerboseBox img {
+	margin: inherit;
+	width: 100px;
+}
+
+.FrontPage .ManagerQouteBox {
+	margin: 30px 0;
+	text-align: center;
+	min-height: 100px;
+	line-height: 1.35;
+}
+
+.FrontPage .JokeBox .Icon {
+	width: 64px;
+}
+
+.FrontPage .MashahirBox .Icon {
+	width: 64px;
+}
+
+.FrontPage .ExternalNewsContainerBox fieldset legend img {
+	width: 64px;
+}
+
+@media only screen and (max-width: 768px) {
+	.FrontPage .ManagerQouteBox {
+		margin: 20px 0;
+		min-height: 110px;
+	}
+}
+
+@media only screen and (max-width: 576px) {
+	.FrontPage .GroupsBox .GroupBox {
+		margin: 15px 10px;
+	}
+
+	.FrontPage .ExternalNewsContainerBox {
+		padding: 10px;
+	}
+}

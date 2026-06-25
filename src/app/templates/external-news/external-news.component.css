@@ -1,0 +1,21 @@
+.ExternalNewsBox .Icon {
+	text-align: center;
+	margin-bottom: 10px;
+}
+
+.ExternalNewsBox .Icon img {
+	width: 100px;
+	margin: auto;
+}
+
+.ExternalNewsBox ul {
+	padding: 5px;
+}
+
+.ExternalNewsBox ul li {
+	list-style: none;
+}
+
+.ExternalNewsBox a {
+	text-decoration: none;
+}

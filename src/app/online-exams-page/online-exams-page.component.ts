@@ -11,7 +11,7 @@ import { SessionService } from '../services/session.service';
 @Component({
     selector: 'app-online-exam-page',
     templateUrl: './online-exams-page.component.html',
-    styleUrl: './online-exams-page.component.html',
+    styleUrl: './online-exams-page.component.css',
     imports: [CommonModule, NoItemFoundComponent]
 })
 export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {

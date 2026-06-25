@@ -6,7 +6,7 @@ import { PageControl } from '../../models/common/page-control.model';
     selector: 'app-button-panel',
     imports: [CommonModule],
     templateUrl: './button-panel.component.html',
-    styleUrl: './button-panel.component.less'
+    styleUrl: './button-panel.component.css'
 })
 export class ButtonPanelComponent {
   @Input() info: PageControl = new PageControl();

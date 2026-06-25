@@ -1,0 +1,8 @@
+.FriendBox {
+	display: block;
+}
+
+.FriendBox a {
+	color: white;
+	text-decoration: none;
+}

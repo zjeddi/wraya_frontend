@@ -12,7 +12,7 @@ import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.c
   selector: 'app-tik-report-page',
   imports: [TitleTextComponent, NgbModule, NoItemFoundComponent],
   templateUrl: './tik-report-page.component.html',
-  styleUrl: './tik-report-page.component.less'
+  styleUrl: './tik-report-page.component.css'
 })
 export class TikReportPageComponent implements AfterViewInit {
   wt: string = "";

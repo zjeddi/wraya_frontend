@@ -1,0 +1,154 @@
+.JAppForm {
+	margin: 10px 5px 60px 5px;
+}
+
+.JAppForm label {
+	width: 110px;
+	margin-right: 10px;
+}
+
+.JAppForm input,
+.JAppForm select,
+.JAppForm textarea,
+.JAppForm button {
+	margin-top: 5px;
+	margin-bottom: 10px;
+}
+
+.JAppForm input[type="checkbox"] {
+	margin-top: 15px;
+	margin-bottom: 15px;
+	border-radius: 5px;
+	width: 20px;
+	height: 20px;
+}
+
+.JAppForm img {
+	border-radius: 5px;
+	margin-bottom: 10px;
+}
+
+.JAppForm table th,
+.JAppForm table td {
+	padding: 8px;
+}
+
+@media only screen and (max-width: very_small_screen) {
+	.JAppForm table th,
+  .JAppForm table td {
+		padding: 3px;
+	}
+}
+
+.JAppForm .InfoDiv label {
+	width: 110px;
+}
+
+.JAppForm .InfoDiv button {
+	width: 150px;
+	margin-left: 10px;
+}
+
+.JAppForm .InfoDiv input[type=text],
+.JAppForm .InfoDiv select,
+.JAppForm .InfoDiv textarea {
+	width: 250px;
+}
+
+@media only screen and (max-width: very_small_screen) {
+	.JAppForm .InfoDiv textarea {
+		width: 90%;
+	}
+
+	.JAppForm .InfoDiv input[type=text] {
+		width: 90%;
+	}
+
+	.JAppForm .InfoDiv select {
+		width: 90%;
+	}
+}
+
+.JAppForm .FamilyDiv div label:nth-of-type(1) {
+	width: 120px;
+}
+
+.JAppForm .FamilyDiv div label:nth-of-type(2) {
+	width: 95px;
+}
+
+.JAppForm .FamilyDiv div label:nth-of-type(3) {
+	width: 70px;
+}
+
+.JAppForm .FamilyDiv input[type=text] {
+	width: 110px;
+}
+
+.JAppForm .FamilyDiv select {
+	width: 110px;
+}
+
+@media only screen and (max-width: very_small_screen) {
+	.JAppForm .FamilyDiv input[type=text] {
+		width: 90%;
+	}
+
+	.JAppForm .FamilyDiv select {
+		width: 90%;
+	}
+}
+
+.JAppForm .EduDiv input,
+.JAppForm .EduDiv select,
+.JAppForm .EduDiv textarea,
+.JAppForm .EduDiv button {
+	margin-bottom: 0px;
+}
+
+.JAppForm .JobDiv label {
+	width: 120px;
+}
+
+.JAppForm .JobDiv input[type=text],
+.JAppForm .JobDiv textarea {
+	width: 250px;
+}
+
+.JAppForm .ItDiv label {
+	width: 180px;
+}
+
+.JAppForm .ItDiv select {
+	width: 160px;
+}
+
+.JAppForm .LangDiv label {
+	width: 150px;
+}
+
+.JAppForm .LangDiv input[type=text],
+.JAppForm .LangDiv select,
+.JAppForm .LangDiv textarea {
+	width: 180px;
+}
+
+.JAppForm .ExtraDiv label {
+	width: 100px;
+}
+
+.JAppForm .ExtraDiv input[type=text],
+.JAppForm .ExtraDiv textarea {
+	width: 250px;
+}
+
+.JAppForm .ConfirmDiv {
+	margin-top: 20px;
+	font-size: larger;
+}
+
+@media only screen and (max-width: very_small_screen) {
+	.JAppForm .ConfirmDiv {
+		font-size: inherit;
+	}
+}

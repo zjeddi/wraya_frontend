@@ -19,7 +19,7 @@ import { WeatherBoxComponent } from "../../templates/weather-box/weather-box.com
   selector: 'app-app-today-page',
   imports: [CommonModule, IconsModule, LigBartarComponent, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, VerboseBoxComponent, JokeBoxComponent, PrayBoxComponent, QuotationBoxComponent, WeatherBoxComponent],
   templateUrl: './app-today-page.component.html',
-  styleUrl: './app-today-page.component.less'
+  styleUrl: './app-today-page.component.css'
 })
 export class AppTodayPageComponent {
   today: boolean = false;

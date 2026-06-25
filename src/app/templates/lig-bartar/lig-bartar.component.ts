@@ -7,7 +7,7 @@ import { tableAnimation } from '../../services/animations';
     selector: 'app-lig-bartar',
     imports: [CommonModule],
     templateUrl: './lig-bartar.component.html',
-    styleUrl: './lig-bartar.component.less',
+    styleUrl: './lig-bartar.component.css',
     animations: [tableAnimation]
 })
 export class LigBartarComponent {

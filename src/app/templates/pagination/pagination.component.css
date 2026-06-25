@@ -1,0 +1,16 @@
+.Pagination {
+	width: 350px;
+	margin: 60px auto;
+	direction: ltr;
+}
+
+.Pagination div {
+	display: inline-block;
+	padding-left: 35px;
+	font-size: 1.3em;
+}
+
+.Pagination bi {
+	width: 45px;
+	height: 45px;
+}

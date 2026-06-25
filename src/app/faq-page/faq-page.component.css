@@ -1,0 +1,43 @@
+.Faqs {
+	margin-top: 20px;
+}
+
+.Faqs .Title {
+	margin: 20px;
+	text-align: center;
+	font-size: 1.6em;
+}
+
+.Faqs .card {
+	opacity: 0.6;
+	box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+	margin: 30px 10px;
+	padding: 10px;
+	border-radius: 10px;
+	cursor: pointer;
+	transition: 400ms;
+}
+
+.Faqs .card .Question {
+	margin: 20px 0 10px 0;
+	font-weight: bold;
+	font-size: 1.1em;
+}
+
+.Faqs .card .Answer {
+	margin-top: 10px;
+	display: none;
+	font-size: 0.8em;
+}
+
+.Faqs .card:hover {
+	opacity: 1;
+}
+
+.Faqs .card:hover .Answer {
+	display: block;
+}
+
+.Faqs:hover > .card:not(:hover) {
+	opacity: 0.2;
+}

@@ -1,0 +1,42 @@
+.modal-header {
+	padding: 0 10px 0 20px;
+}
+
+.modal-header span {
+	font-size: 18px;
+	padding-right: 20px;
+}
+
+.OnlinePaymentContainer {
+	min-height: 400px;
+	max-width: 100%;
+	padding: 30px 10px 0 10px;
+}
+
+.OnlinePaymentContainer button {
+	width: 150px;
+	margin-right: 10px;
+}
+
+.OnlinePaymentContainer label {
+	font-size: 20px;
+}
+
+.OnlinePaymentContainer input {
+	width: 140px;
+}
+
+@media only screen and (max-width: 576px) {
+	.OnlinePaymentContainer {
+		padding: 30px 5px 0 5px;
+	}
+
+	.OnlinePaymentContainer input {
+		width: 130px;
+	}
+
+	.OnlinePaymentContainer button {
+		width: 100px;
+		margin-right: 10px;
+	}
+}

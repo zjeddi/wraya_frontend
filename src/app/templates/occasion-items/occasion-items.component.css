@@ -1,0 +1,16 @@
+.Occasions {
+	display: block;
+}
+
+.Occasions img {
+	width: 100%;
+}
+
+.Occasions .OccasionSingleFigure {
+	width: 100%;
+	height: 100%;
+}
+
+.Occasions .OccasionSingleFigure .OccasionSingleImage {
+	width: 100%;
+}

@@ -20,7 +20,7 @@ import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
     selector: 'app-group-page',
     imports: [CommonModule, ToolIconComponent, FrontPageNewsComponent, GroupsNewsComponent, AyehBoxComponent, HtmBoxComponent],
     templateUrl: './group-page.component.html',
-    styleUrl: './group-page.component.less'
+    styleUrl: './group-page.component.css'
 })
 export class GroupPageComponent implements AfterViewInit {
   @Input() tid: string = "";

@@ -1,0 +1,39 @@
+textarea {
+	margin: 10px;
+}
+
+button {
+	margin: 10px;
+	width: 100px;
+}
+
+@media only screen and (max-width: 576px) {
+	button button {
+		width: 100%;
+	}
+}
+
+.Social {
+	text-align: center;
+	margin-bottom: 60px;
+}
+
+.Social div {
+	margin: 15px;
+	border-radius: 8px;
+}
+
+.Social div:hover {
+	background-color: #FF7E00;
+}
+
+.Social a {
+	text-decoration: none;
+}
+
+.Social .Icon {
+	margin: 8px auto;
+	border-radius: 5px;
+	width: 52px;
+	height: 52px;
+}

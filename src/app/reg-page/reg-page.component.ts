@@ -12,7 +12,7 @@ import { fadeInAnimation, slideInUpAnimation } from '../services/animations';
     selector: 'app-reg-page',
     imports: [CommonModule, HtmBoxComponent],
     templateUrl: './reg-page.component.html',
-    styleUrl: './reg-page.component.less',
+    styleUrl: './reg-page.component.css',
     animations: [fadeInAnimation, slideInUpAnimation]
 })
 export class RegPageComponent implements OnInit, AfterViewInit {

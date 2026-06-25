@@ -15,7 +15,7 @@ import { ReportData } from '../models/report/report-data.model';
 @Component({
     selector: 'app-report-page',
     templateUrl: './reports-page.component.html',
-    styleUrl: './reports-page.component.less',
+    styleUrl: './reports-page.component.css',
     imports: [CommonModule, NoItemFoundComponent, TitleTextComponent, NgbModule]
 })
 export class ReportsPageComponent implements OnChanges, AfterViewInit {

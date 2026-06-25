@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
   selector: 'app-mourn-link',
   imports: [],
   templateUrl: './mourn-link.component.html',
-  styleUrl: './mourn-link.component.less'
+  styleUrl: './mourn-link.component.css'
 })
 export class MournLinkComponent {
 

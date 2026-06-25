@@ -9,7 +9,7 @@ import { CommonModule } from '@angular/common';
   selector: 'app-app-menu-page',
   imports: [CommonModule],
   templateUrl: './app-menu-page.component.html',
-  styleUrl: './app-menu-page.component.less'
+  styleUrl: './app-menu-page.component.css'
 })
 export class AppMenuPageComponent implements OnInit {
   data!: SessionData;

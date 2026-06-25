@@ -29,7 +29,7 @@ import { MournLinkComponent } from "./templates/mourn-link/mourn-link.component"
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
-    styleUrl: './app.component.less',
+    styleUrl: './app.component.css',
     imports: [CommonModule, FormsModule, RouterOutlet, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent, SocialLinksComponent, FooterMenuComponent, TitleBarComponent, BakBarComponent, ProfileBarComponent, AppreciationLinkComponent, HomeLinkComponent, MournLinkComponent]
 })
 export class AppComponent implements OnInit {

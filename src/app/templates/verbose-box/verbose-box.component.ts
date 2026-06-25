@@ -7,7 +7,7 @@ import { CommonModule } from '@angular/common';
     selector: 'app-verbose-box',
     imports: [CommonModule, ToolIconComponent],
     templateUrl: './verbose-box.component.html',
-    styleUrl: './verbose-box.component.less'
+    styleUrl: './verbose-box.component.css'
 })
 export class VerboseBoxComponent {
   @Input() verbose: VerboseItem = new VerboseItem();

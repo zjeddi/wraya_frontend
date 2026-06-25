@@ -8,7 +8,7 @@ import { UtilService } from '../../services/util.service';
   selector: 'app-pic-slider-box',
   imports: [GalleryModule],
   templateUrl: './pic-slider-box.component.html',
-  styleUrl: './pic-slider-box.component.less'
+  styleUrl: './pic-slider-box.component.css'
 })
 export class PicSliderBoxComponent implements OnChanges {
   @Input() tp: string = "";

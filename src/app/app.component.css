@@ -1,0 +1,201 @@
+.MapPanel {
+	font-size: larger;
+	position: fixed;
+	width: 100%;
+	z-index: 1000;
+}
+
+.MapPanel a:hover {
+	text-decoration: none;
+}
+
+.table0 {
+	margin: auto;
+}
+
+.table1 {
+	margin: auto;
+}
+
+@media only screen and (max-width: 768px) {
+	.table0 {
+		max-width: 100%;
+	}
+
+  .table1 {
+		max-width: 100%;
+	}
+}
+
+.PBtmDiv {
+	display: block;
+	text-align: center;
+}
+
+.btmMenuTD {
+	display: block;
+}
+
+.PUp {
+	background-size: 100% auto;
+}
+
+.PBtm {
+	background-size: 100% auto;
+}
+
+.AppPage {
+	background-color: white;
+	margin: 0;
+	padding: 70px 0 0 0;
+	height: 100%;
+}
+
+.AppPage .Container {
+	overflow-y: auto;
+	padding-bottom: 70px;
+}
+
+.AppPage .AppHeaderLogo {
+	overflow: hidden;
+	padding-top: 15px;
+	height: 70px;
+	position: fixed;
+	width: 100%;
+	top: 0;
+	background-color: #FF7E00;
+}
+
+article {
+	-webkit-box-flex: 3;
+	-moz-flex: 3 1 58%;
+	-ms-flex: 3 1 58%;
+	-webkit-flex: 3 1 58%;
+	flex: 3 1 58%;
+	overflow: hidden;
+}
+
+aside {
+	-webkit-box-flex: 1;
+	-moz-flex: 1 6 21%;
+	-ms-flex: 1 6 21%;
+	-webkit-flex: 1 6 21%;
+	flex: 1 6 21%;
+}
+
+@media only screen and (max-width: 576px) {
+	article {
+		-webkit-box-flex: unset;
+		-moz-flex: unset;
+		-ms-flex: unset;
+		-webkit-flex: unset;
+		flex: unset;
+		display: block;
+	}
+
+  aside {
+		-webkit-box-flex: unset;
+		-moz-flex: unset;
+		-ms-flex: unset;
+		-webkit-flex: unset;
+		flex: unset;
+		display: block;
+	}
+}
+
+.Slogan {
+	text-align: center;
+	display: block;
+	background-color: white;
+	padding: 100px 5px;
+	font-size: 1.2em;
+	color: #333333;
+	text-shadow: 3px 1px 3px rgba(196, 196, 196, 0.96);
+}
+
+.SocialPanel {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 15px;
+}
+
+.SocialPanel:empty {
+	display: none;
+}
+
+.FirstRow {
+	-webkit-box-flex: 5;
+	-moz-flex: 5 1 100%;
+	-ms-flex: 5 1 100%;
+	-webkit-flex: 5 1 100%;
+	flex: 5 1 100%;
+}
+
+.FirstRow:empty {
+	display: none;
+}
+
+.FirstRow .FirstRowItems {
+	display: inline-block;
+}
+
+@media only screen and (max-width: 576px) {
+	.FirstRow {
+		flex: unset;
+		display: block;
+	}
+
+	.FirstRow .FirstRowItems {
+		display: block;
+	}
+}
+
+.LastRow {
+	-webkit-box-flex: 5;
+	-moz-flex: 5 1 100%;
+	-ms-flex: 5 1 100%;
+	-webkit-flex: 5 1 100%;
+	flex: 5 1 100%;
+}
+
+.LastRow:empty {
+	display: none;
+}
+
+.LastRow .LastRowItems {
+	display: inline-block;
+}
+
+@media only screen and (max-width: 576px) {
+	.LastRow {
+		flex: unset;
+		display: block;
+	}
+
+	.LastRow .LastRowItems {
+		display: block;
+	}
+}
+
+.Spinner {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.6);
+	z-index: 9999;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.Spinner .SpinnerLoading {
+	width: 100px;
+	height: 100px;
+	border-radius: 50%;
+	border: 10px solid #ddd;
+	border-top-color: orange;
+	animation: loading 1s linear infinite;
+}

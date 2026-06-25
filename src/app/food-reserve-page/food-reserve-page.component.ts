@@ -18,7 +18,7 @@ import { PaymentEvents } from '../models/enums/payment-events';
     selector: 'app-food-reserve-page',
     imports: [CommonModule, NgbModule, FormsModule],
     templateUrl: './food-reserve-page.component.html',
-    styleUrl: './food-reserve-page.component.less'
+    styleUrl: './food-reserve-page.component.css'
 })
 export class FoodReservePageComponent implements OnInit{
   private modalService = inject(NgbModal);

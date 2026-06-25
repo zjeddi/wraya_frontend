@@ -6,7 +6,7 @@ import { ContactInfo } from '../../../models/contact-info.model';
     selector: 'app-contact-info',
     imports: [CommonModule],
     templateUrl: './contact-info.component.html',
-    styleUrl: './contact-info.component.less'
+    styleUrl: './contact-info.component.css'
 })
 export class ContactInfoComponent {
 

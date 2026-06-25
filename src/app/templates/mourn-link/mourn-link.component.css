@@ -1,0 +1,17 @@
+div {
+	background-image: url("https://resource.webthinker.net/rayaschool/images/mourn.png");
+	background-size: cover;
+	width: 256px;
+	height: 256px;
+	position: fixed;
+	left: 0;
+	top: 0;
+	z-index: 1000;
+}
+
+@media only screen and (max-width: 576px) {
+	div {
+		width: 180px;
+		height: 180px;
+	}
+}

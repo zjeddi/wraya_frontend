@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
     selector: 'app-groups-box',
     imports: [CommonModule, RouterLink],
     templateUrl: './groups-box.component.html',
-    styleUrl: './groups-box.component.less'
+    styleUrl: './groups-box.component.css'
 })
 export class GroupsBoxComponent implements OnChanges {
   @Input() groups: Array<GroupItem> = [];

@@ -1,0 +1,63 @@
+.UserAlbum {
+	margin: 40px 10px 60px 10px;
+}
+
+.UserAlbum .accordion-body {
+	padding: 10px 0;
+}
+
+.UserAlbum .AlbumsBox {
+	padding-top: 10px;
+	text-align: center;
+	width: 100%;
+	overflow: hidden;
+}
+
+.UserAlbum .AlbumsBox .AlbumBox {
+	margin: 9px;
+	display: inline-block;
+	border: none;
+	width: 300px;
+	text-align: center;
+	vertical-align: top;
+	padding: 1px;
+	border-top-right-radius: 4px;
+	border-top-left-radius: 4px;
+	border-bottom-right-radius: 15px;
+	border-bottom-left-radius: 15px;
+	box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+}
+
+.UserAlbum .AlbumsBox .AlbumBox a {
+	width: 100%;
+	height: 180px;
+	display: block;
+	overflow: hidden;
+	text-decoration: none;
+	text-align: center;
+}
+
+.UserAlbum .AlbumsBox .AlbumBox a img {
+	border-top-right-radius: 3px;
+	border-top-left-radius: 3px;
+	width: 100%;
+	min-height: 100%;
+}
+
+.UserAlbum .AlbumsBox .AlbumBox .caption {
+	margin-top: 13px;
+	height: 40px;
+	overflow: hidden;
+	font-size: 0.9em;
+	line-height: 1;
+}
+
+.UserAlbum .AlbumsBox .AlbumBox:hover a img {
+	animation: pop 1s ease-in-out;
+}
+
+@media only screen and (max-width: 576px) {
+	.UserAlbum {
+		margin: 40px 0;
+	}
+}

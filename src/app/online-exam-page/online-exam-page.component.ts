@@ -15,7 +15,7 @@ import { SafeUrl } from '@angular/platform-browser';
     selector: 'app-online-exam-page',
     imports: [CommonModule, FormsModule],
     templateUrl: './online-exam-page.component.html',
-    styleUrl: './online-exam-page.component.less'
+    styleUrl: './online-exam-page.component.css'
 })
 export class OnlineExamPageComponent implements OnChanges {
   exam: ExamInfo = new ExamInfo();

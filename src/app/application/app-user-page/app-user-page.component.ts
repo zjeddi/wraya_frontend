@@ -7,7 +7,7 @@ import { AuthService } from '../../services/auth.service';
   selector: 'app-app-user-page',
   imports: [],
   templateUrl: './app-user-page.component.html',
-  styleUrl: './app-user-page.component.less'
+  styleUrl: './app-user-page.component.css'
 })
 export class AppUserPageComponent implements OnInit {
   modalService = inject(NgbModal);

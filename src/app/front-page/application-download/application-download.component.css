@@ -1,0 +1,33 @@
+.ApplicationDownload {
+	text-align: center;
+	font-size: larger;
+}
+
+.ApplicationDownload .AndroidLogo {
+	display: block;
+	margin: 10px;
+	max-width: 256px;
+	margin: 10px auto;
+}
+
+.ApplicationDownload div {
+	padding: 20px;
+}
+
+.ApplicationDownload a {
+	display: inline-block;
+	margin: 5px;
+	transition: all 0.3s;
+	box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
+}
+
+.ApplicationDownload a:hover {
+	animation: swing 1s ease;
+	animation-iteration-count: 1;
+}
+
+.ApplicationDownload .SchoolId {
+	font-size: larger;
+	font-weight: bold;
+	margin: 0 10px;
+}

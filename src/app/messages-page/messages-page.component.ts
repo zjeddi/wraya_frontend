@@ -12,7 +12,7 @@ import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
     selector: 'app-messages-page',
     imports: [CommonModule, NoItemFoundComponent, HtmBoxComponent],
     templateUrl: './messages-page.component.html',
-    styleUrl: './messages-page.component.less'
+    styleUrl: './messages-page.component.css'
 })
 export class MessagesPageComponent implements OnInit, AfterViewInit {
 

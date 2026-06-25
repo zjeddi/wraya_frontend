@@ -5,7 +5,7 @@ import { SessionService } from '../../services/session.service';
   selector: 'app-application-download',
   imports: [],
   templateUrl: './application-download.component.html',
-  styleUrl: './application-download.component.less',
+  styleUrl: './application-download.component.css',
 })
 export class ApplicationDownloadComponent implements OnChanges {
   @Input() sid: number = 0;

@@ -15,7 +15,7 @@ import { DeviceType } from '../../models/enums/DeviceType';
   selector: 'app-app-contact-page',
   imports: [FormsModule, CommonModule],
   templateUrl: './app-contact-page.component.html',
-  styleUrl: './app-contact-page.component.less'
+  styleUrl: './app-contact-page.component.css'
 })
 export class AppContactPageComponent implements OnInit {
   screenMode: string = "";

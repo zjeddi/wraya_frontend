@@ -1,0 +1,12 @@
+.Quotation {
+	margin: auto;
+}
+
+.Quotation .QuotationRavi {
+	font-size: smaller;
+}
+
+.Quotation .QuotationContent {
+	margin-top: 8px;
+	font-size: 1.2em;
+}

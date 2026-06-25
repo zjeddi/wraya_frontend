@@ -1,0 +1,43 @@
+.Ayeh {
+	margin: auto;
+}
+
+.Ayeh a {
+	text-decoration: none;
+}
+
+.Ayeh .Sooreh {
+	display: inline-block;
+	position: relative;
+	font-size: 0.9em;
+	font-weight: bold;
+	margin: 15px 0;
+}
+
+.Ayeh .Tafsir {
+	margin-top: 25px;
+}
+
+.Ayeh .Audio {
+	margin: 10px 0;
+	font-size: 2em;
+}
+
+.Ayeh .Arabi {
+	margin-top: 8px;
+}
+
+.Ayeh .Farsi {
+	margin-top: 8px;
+}
+
+.Ayeh:hover {
+	animation: shine 2s linear;
+	animation-iteration-count: 1;
+}
+
+@media only screen and (max-width: 576px) {
+	.Ayeh audio {
+		width: 100%;
+	}
+}

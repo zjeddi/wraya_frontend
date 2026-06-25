@@ -10,7 +10,7 @@ import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
     selector: 'app-social-links',
     imports: [CommonModule, NgbTooltip],
     templateUrl: './social-links.component.html',
-    styleUrl: './social-links.component.less'
+    styleUrl: './social-links.component.css'
 })
 export class SocialLinksComponent implements OnChanges {
   @Input() socialLinks: SocialLinks = new SocialLinks();

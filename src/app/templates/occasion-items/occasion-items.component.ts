@@ -8,7 +8,7 @@ import { SessionService } from '../../services/session.service';
     selector: 'app-occasion-items',
     imports: [CommonModule, NgbModule],
     templateUrl: './occasion-items.component.html',
-    styleUrl: './occasion-items.component.less'
+    styleUrl: './occasion-items.component.css'
 })
 export class OccasionItemsComponent {
   @Input() info: Array<Occasion> = [];

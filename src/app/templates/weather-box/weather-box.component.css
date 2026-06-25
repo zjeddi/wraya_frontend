@@ -1,0 +1,26 @@
+app-weather-box {
+	display: block;
+}
+
+.Weather {
+	margin: auto;
+}
+
+.Weather div label:first-of-type {
+	width: 125px;
+}
+
+.Weather div label:last-of-type {
+	text-align: left;
+}
+
+@media only screen and (max-width: 576) {
+	.Weather div {
+		display: inline-block;
+		width: 49%;
+	}
+}
+
+.Weather img {
+	width: 50px;
+}

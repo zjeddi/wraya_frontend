@@ -1,0 +1,23 @@
+app-pray-box {
+	display: block;
+}
+
+.Pray {
+	margin: auto;
+}
+
+.Pray div label:first-of-type {
+	width: 125px;
+}
+
+.Pray div label:last-of-type {
+	text-align: left;
+	direction: ltr;
+}
+
+@media only screen and (max-width: 576) {
+	.Pray div {
+		display: inline-block;
+		width: 49%;
+	}
+}

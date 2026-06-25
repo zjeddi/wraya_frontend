@@ -11,7 +11,7 @@ import { TempDataTypes } from '../../models/enums/temp-data-types';
   selector: 'app-online-transactions',
   imports: [CommonModule, NgbModule],
   templateUrl: './online-transactions.component.html',
-  styleUrl: './online-transactions.component.less'
+  styleUrl: './online-transactions.component.css'
 })
 export class OnlineTransactionsComponent implements OnInit {
   activeModal = inject(NgbActiveModal);

@@ -6,7 +6,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
   selector: 'app-purchase-list',
   imports: [CommonModule],
   templateUrl: './purchase-list.component.html',
-  styleUrl: './purchase-list.component.less'
+  styleUrl: './purchase-list.component.css'
 })
 export class PurchaseListComponent {
   activeModal = inject(NgbActiveModal);

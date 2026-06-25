@@ -8,7 +8,7 @@ import { SessionService } from '../../services/session.service';
     selector: 'app-facility-slides',
     imports: [CommonModule, NgbModule],
     templateUrl: './facility-slides.component.html',
-    styleUrl: './facility-slides.component.less'
+    styleUrl: './facility-slides.component.css'
 })
 export class FacilitySlidesComponent implements OnChanges{
   @Input() info: Array<SlideItem> = [];

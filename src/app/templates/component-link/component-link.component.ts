@@ -9,7 +9,7 @@ import { IconsModule } from './../icons/icons.module';
 @Component({
     selector: 'app-component-link',
     templateUrl: './component-link.component.html',
-    styleUrl: './component-link.component.less',
+    styleUrl: './component-link.component.css',
     imports: [ToolIconComponent, RouterLink, IconsModule]
 })
 export class ComponentLinkComponent {

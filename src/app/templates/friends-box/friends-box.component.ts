@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
     selector: 'app-friends-box',
     imports: [CommonModule, RouterLink],
     templateUrl: './friends-box.component.html',
-    styleUrl: './friends-box.component.less'
+    styleUrl: './friends-box.component.css'
 })
 export class FriendsBoxComponent {
   @Input() friends: Array<FriendItem> = [];

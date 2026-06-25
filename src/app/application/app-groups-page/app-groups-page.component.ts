@@ -7,7 +7,7 @@ import { GroupItem } from '../../models/group-item.model';
   selector: 'app-app-groups-page',
   imports: [GroupsBoxComponent],
   templateUrl: './app-groups-page.component.html',
-  styleUrl: './app-groups-page.component.less'
+  styleUrl: './app-groups-page.component.css'
 })
 export class AppGroupsPageComponent {
   groups!: Array<GroupItem>;

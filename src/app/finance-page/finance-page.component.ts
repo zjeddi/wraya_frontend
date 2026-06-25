@@ -13,7 +13,7 @@ import { PaymentEvents } from '../models/enums/payment-events';
     selector: 'app-finance-page',
     imports: [CommonModule, NgbModule],
     templateUrl: './finance-page.component.html',
-    styleUrl: './finance-page.component.less'
+    styleUrl: './finance-page.component.css'
 })
 
 export class FinancePageComponent implements OnInit {

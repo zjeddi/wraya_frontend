@@ -27,7 +27,7 @@ import { AshnayeeOptionsComponent } from './ashnayee-options/ashnayee-options.co
 @Component({
     selector: 'app-reg-application-page',
     templateUrl: './reg-application-page.component.html',
-    styleUrl: './reg-application-page.component.less',
+    styleUrl: './reg-application-page.component.css',
     providers: [NgxImageCompressService],
     imports: [NgxMaskDirective, FormsModule, IconsModule, CommonModule, StarTagComponent, ButtonPanelComponent, TitleTextComponent, LivingWithOptionsComponent, AshnayeeOptionsComponent, AllowInputDirective, SafePersianDirective],
   })

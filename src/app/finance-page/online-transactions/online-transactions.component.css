@@ -1,0 +1,12 @@
+.transactions {
+	padding: 0 7px;
+}
+
+.transactions .card-header {
+	background-color: #90ee90;
+}
+
+.transactions .card-number {
+	direction: ltr;
+	text-align: right;
+}

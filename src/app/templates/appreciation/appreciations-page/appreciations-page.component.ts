@@ -7,7 +7,7 @@ import { AppreciationPageComponent } from "../appreciation-page/appreciation-pag
   selector: 'app-appreciations-page',
   imports: [NgbModule, AppreciationPageComponent],
   templateUrl: './appreciations-page.component.html',
-  styleUrl: './appreciations-page.component.less'
+  styleUrl: './appreciations-page.component.css'
 })
 export class AppreciationsPageComponent implements OnInit {
   appreciations: any;

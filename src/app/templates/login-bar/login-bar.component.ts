@@ -13,7 +13,7 @@ import { AllowInputDirective } from '../../services/directives/allow-input.direc
 @Component({
     selector: 'app-login-bar',
     templateUrl: './login-bar.component.html',
-    styleUrl: './login-bar.component.less',
+    styleUrl: './login-bar.component.css',
     imports: [CommonModule, FormsModule, IconsModule, NgbModule, AllowInputDirective]
 })
 export class LoginBarComponent {

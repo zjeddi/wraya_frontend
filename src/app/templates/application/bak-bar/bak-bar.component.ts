@@ -6,7 +6,7 @@ import {Location} from '@angular/common';
   selector: 'app-bak-bar',
   imports: [IconsModule],
   templateUrl: './bak-bar.component.html',
-  styleUrl: './bak-bar.component.less'
+  styleUrl: './bak-bar.component.css'
 })
 export class BakBarComponent {
 

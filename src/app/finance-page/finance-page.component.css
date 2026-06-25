@@ -1,0 +1,97 @@
+.card {
+	margin-top: 40px;
+}
+
+.payment-button {
+	width: 200px;
+	margin: 20px auto;
+	font-size: 1.1em;
+	display: block;
+}
+
+.debts .card-header {
+	background-color: #fa8072;
+}
+
+.debts li {
+	padding: 7px 4px;
+}
+
+.debts li label {
+	width: 250px;
+}
+
+.debts li button {
+	font-size: 0.9em;
+	width: 140px;
+}
+
+.debts .tuition-debt-label {
+	font-weight: bold;
+}
+
+.debts .transport-debt-label {
+	font-weight: bold;
+}
+
+.debts .highlight-label {
+	font-style: italic;
+	text-decoration: underline;
+	text-decoration-color: orange;
+}
+
+.bills .card-header {
+	background-color: #fbceb1;
+}
+
+.bills .bill {
+	border-bottom: 1px dotted silver;
+	padding-bottom: 10px;
+}
+
+.bills .bill .bill-title {
+	font-size: 1.2em;
+	margin-bottom: 10px;
+}
+
+.bills .bill .bill-amount {
+	display: inline-block;
+	width: 110px;
+	font-size: 0.9em;
+}
+
+.bills .bill .bill-deadline {
+	display: inline-block;
+	width: 150px;
+	font-size: 0.9em;
+	text-align: center;
+}
+
+.bills .bill button {
+	width: 80px;
+	font-size: 0.9em;
+}
+
+.bills .bill-payed {
+	color: darkgreen;
+}
+
+.bills .bill-payed .bill-deadline {
+	display: none;
+}
+
+.cheques .card-header {
+	background-color: #f0e68c;
+}
+
+.cheques .PassCheque {
+	background-color: #c6efd1;
+}
+
+.cheques .ReturnCheque {
+	background-color: #f4baba;
+}
+
+.cheques .GuaranteeCheque {
+	background-color: #d4f3fc;
+}
