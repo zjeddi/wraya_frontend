@@ -1,23 +1,8 @@
-<div class="ApplicationContent max-w-7xl mx-auto px-4 py-8">
-    <div class="ApplicationContentControl flex flex-wrap gap-4 justify-center items-center mb-8" @slideInUp>
-        <button *ngIf="link" 
-                aria-label="فرم دعوت به همکاری" 
-                class="btn btn-lg btn-primary px-6 py-3 bg-primary text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50 transition-all duration-200 transform hover:scale-105"
-                (click)="jappFormPage()">
-            فرم دعوت به همکاری
-        </button>
-        
-        <button *ngIf="ensueType" 
-                aria-label="پيگيری وضعيت دعوت به همکاری" 
-                class="btn btn-lg btn-primary px-6 py-3 bg-primary text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50 transition-all duration-200 transform hover:scale-105"
-                (click)="jappEnsue()">
-            پيگيری با کد رهگيری
-        </button>
+<div class="ApplicationContent">
+    <div class="ApplicationContentControl" @slideInUp>
+        <button aria-label="فرم دعوت به همکاری" *ngIf="link" class="btn btn-lg btn-primary" (click)="jappFormPage()"> فرم دعوت به همکاری </button>
+        <button aria-label="پيگيری وضعيت دعوت به همکاری" *ngIf="ensueType" class="btn btn-lg btn-primary" (click)="jappEnsue()"> پيگيری با کد رهگيری </button>
     </div>
-    
-    <div *ngIf="ensueType" class="groupsRowSeperator w-full h-px bg-gray-200 my-6"></div>
-    
-    <div class="mt-6" @fadeIn>
-        <app-htm-box [context]="context"></app-htm-box>
-    </div>
+    <div *ngIf="ensueType" class="groupsRowSeperator"></div>
+    <app-htm-box [context]="context" @fadeIn></app-htm-box>
 </div>

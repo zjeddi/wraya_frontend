@@ -1,6 +1,6 @@
 <div class="OnlineExams">
     @if (exams.length > 0) {
-    <table class="table table-condensed bg-body">
+        <table class="table table-condensed bg-body">
             <thead>
                 <tr>
                     <td *ngIf="screenmode !== 'xs'">رديف</td>
@@ -9,13 +9,15 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let exam of exams; index as i">
-                    <td *ngIf="screenmode !== 'xs'">{{i + 1}}</td>
-                    <td>{{exam.title}}</td>
-                    <td>
-                        <button aria-label="آزمون" (click)="loadExam(exam)" [class]="(screenmode === 'xs') ? 'float-end btn btn-primary' : 'btn btn-primary'" style="min-width:100px">{{linkTitle(exam)}}</button>
-                    </td>
-                </tr>
+                @for (exam of exams; track $index) {
+                    <tr>
+                        <td *ngIf="screenmode !== 'xs'">{{$index + 1}}</td>
+                        <td>{{exam.title}}</td>
+                        <td>
+                            <button aria-label="آزمون" (click)="loadExam(exam)" [class]="(screenmode === 'xs') ? 'float-end btn btn-primary' : 'btn btn-primary'" style="min-width:100px">{{linkTitle(exam)}}</button>
+                        </td>
+                    </tr>
+                }
             </tbody>
         </table>
     } @else if (itemsreceived) {
