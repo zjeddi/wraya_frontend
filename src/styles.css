@@ -380,6 +380,21 @@ audio {
 	transform: scaleX(1);
 }
 
+.table-transparent {
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: transparent;
+    --bs-table-hover-bg: rgba(255,255,255,.05); /* or transparent */
+    --bs-table-active-bg: transparent;
+}
+
+.table-transparent thead {
+    font-size: 1.3em;
+}
+
+.table-transparent td {
+    padding: 10px;
+}
+
 .NewsBox {
 	margin: 30px 10px;
 	padding-top: 30px;
