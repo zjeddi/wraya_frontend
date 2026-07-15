@@ -300,6 +300,8 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
           }
           if (fieldType === "Select") {
             this.formConfig.push({ otype: fieldType, type: ctype, value: options[0].value, label: clabel, name: cname, required: creq, options: options });
+          } else if (fieldType === "groupSelect") {
+            this.formConfig.push({ otype: fieldType, type: ctype, label: clabel, name: cname, required: false, options: options });
           } else {
             this.formConfig.push({ otype: fieldType, type: ctype, label: clabel, name: cname, required: creq, options: options });
           }

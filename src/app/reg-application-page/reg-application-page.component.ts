@@ -235,5 +235,5 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
     if (file) {
       this.file = file;
     }
-  }    
+  }
 }
