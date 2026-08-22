@@ -1,53 +1,90 @@
-swiper-slide {
-	text-align: center;
-	font-size: 18px;
-	background: #444;
-	display: flex;
-	justify-content: center;
-	align-items: center;
+.PicSlider {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  flex-direction: column;
 }
 
-swiper-slide img {
-	width: 100%;
-	object-fit: cover;
+.MainSwiper {
+  width: 100%;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+  margin-bottom: 8px;
 }
 
-swiper-container {
-	width: 100%;
-	height: 300px;
-	overflow: hidden;
-	margin-left: auto;
-	margin-right: auto;
+.MainSwiper .picsum-img-wrapper {
+  aspect-ratio: 16 / 8;
 }
 
-swiper-slide {
-	background-size: cover;
-	background-position: center;
-	overflow: hidden;
+.MainSwiper .picsum-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-swiper-slide img {
-	width: 100%;
-	object-fit: cover;
+/* ---------- Thumbnail strip: full-bleed, no rounding, thin gaps ---------- */
+
+.ThumbsSwiper {
+  width: 100%;
+  height: 90px;
+  margin: 0;
+  padding: 0;
 }
 
-.mySwiper {
-	height: 80%;
-	width: 100%;
+.ThumbsSwiper swiper-slide {
+  width: auto;
+  border-radius: 0;
+  overflow: hidden;
+  opacity: 1;
+  cursor: pointer;
 }
 
-.mySwiper2 {
-	height: 20%;
-	box-sizing: border-box;
-	padding: 10px 0;
+.ThumbsSwiper swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 0;
 }
 
-.mySwiper2 swiper-slide {
-	width: 25%;
-	height: 100%;
-	opacity: 0.4;
+.ThumbsSwiper swiper-slide.swiper-slide-thumb-active img {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: -2px;
 }
 
-.mySwiper2 .swiper-slide-thumb-active {
-	opacity: 1;
+@media only screen and (max-width: 576px) {
+  .ThumbsSwiper {
+    height: 64px;
+  }
+
+  .ThumbsSwiper swiper-slide img {
+    height: 64px;
+  }
+}
+
+/* ---------- Plain chevron nav arrows ---------- */
+
+.PicSlider ::ng-deep swiper-container.MainSwiper .swiper-button-prev,
+.PicSlider ::ng-deep swiper-container.MainSwiper .swiper-button-next {
+  width: 36px;
+  height: 36px;
+  color: rgba(255, 255, 255, 0.85);
+  background: none;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.PicSlider ::ng-deep swiper-container.MainSwiper .swiper-button-prev:hover,
+.PicSlider ::ng-deep swiper-container.MainSwiper .swiper-button-next:hover {
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.PicSlider ::ng-deep swiper-container.MainSwiper .swiper-button-prev::after,
+.PicSlider ::ng-deep swiper-container.MainSwiper .swiper-button-next::after {
+  font-size: 22px;
+  font-weight: 600;
 }

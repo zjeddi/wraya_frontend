@@ -1,19 +1,24 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { SlideItem } from '../../models/bootstrap/slide-item.model';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, Input, ElementRef, ViewChild, AfterViewInit, OnChanges } from '@angular/core';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { SessionService } from '../../services/session.service';
+import { register } from 'swiper/element/bundle';
+
+register();
 
 @Component({
     selector: 'app-facility-slides',
-    imports: [CommonModule, NgbModule],
+    imports: [
+      NgbModule
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
     templateUrl: './facility-slides.component.html',
     styleUrl: './facility-slides.component.css'
 })
-export class FacilitySlidesComponent implements OnChanges{
-  @Input() info: Array<SlideItem> = [];
+export class FacilitySlidesComponent implements OnChanges, AfterViewInit{
+  @Input() info: any[] = [];
   @Input() multislide: number = 0;
-  interval: number = 3000;
+  @ViewChild('swiperEl') swiperEl!: ElementRef;
+  interval: number = 4000;
 
   constructor(private sessionService: SessionService) { }
 
@@ -27,5 +32,27 @@ export class FacilitySlidesComponent implements OnChanges{
         this.info[i].alt = ftitle; 
       }
     }
+  }
+
+  ngAfterViewInit() {
+    const params = {
+      effect: 'coverflow',
+      grabCursor: true,
+      centeredSlides: true,
+      slidesPerView: 'auto',
+      coverflowEffect: {
+        rotate: 30,
+        stretch: 0,
+        depth: 120,
+        modifier: 1,
+        slideShadows: true,
+      },
+      autoplay: { delay: this.interval, disableOnInteraction: false },
+      loop: true,
+      pagination: { clickable: true },
+      navigation: true,
+    };
+    Object.assign(this.swiperEl.nativeElement, params);
+    this.swiperEl.nativeElement.initialize();
   }
 }

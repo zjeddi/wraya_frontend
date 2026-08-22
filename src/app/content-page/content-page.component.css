@@ -1,137 +1,222 @@
 .NewsContentBox {
-	padding: 20px 10px;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+  font-family: inherit;
 }
 
-.NewsContentBox bi {
-	width: 50px;
-	height: 50px;
-	display: inline-block;
-	margin-left: 15px;
-	position: relative;
-	bottom: 10px;
-	color: orangered;
+/* ---------- Header ---------- */
+
+.NewsHeader {
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.18);
 }
 
 .NewsContentBox .Title {
-	font-size: 1.5em;
-	margin: 20px 7px;
+  font-size: 1.85em;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 18px;
 }
 
-.NewsContentBox .AttachmentBox {
-	margin: 30px 0;
+.StatsDiv {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
-.NewsContentBox .AttachmentBox label {
-	font-size: larger;
-	cursor: pointer;
+.StatChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.85em;
+  color: inherit;
+  background: rgba(128, 128, 128, 0.1);
+  border-radius: 999px;
 }
 
-.NewsContentBox .AttachmentBox .Icon {
-	margin: 0 7px;
-	cursor: pointer;
-	width: 32px;
+.NewsContentBox bi {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  color: orangered;
 }
 
-.NewsContentBox .AttachmentBox .FancyLink {
-	font-size: 1.4em;
-	position: relative;
-	display: inline-block;
+.RatingChip {
+  padding: 4px 14px;
 }
 
-.NewsContentBox .ImagesBox img {
-	display: block;
-	max-width: 95%;
-	margin-top: 20px;
-	border-radius: 7px;
+/* ---------- Body ---------- */
+
+.NewsBody {
+  font-size: 1.05em;
+  line-height: 1.9;
 }
 
-.NewsContentBox .StatsDiv {
-	font-size: 1.4em;
+/* ---------- Attachment ---------- */
+
+.AttachmentBox {
+  margin: 32px 0;
 }
 
-.NewsContentBox .StatsDiv div {
-	display: inline-block;
-	width: 33%;
+.FancyLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  font-size: 1.05em;
+  color: inherit;
+  text-decoration: none;
+  background: rgba(79, 124, 255, 0.08);
+  border: 1.5px solid rgba(79, 124, 255, 0.3);
+  border-radius: 12px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.FancyLink:hover {
+  background: rgba(79, 124, 255, 0.15);
+  border-color: rgba(79, 124, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.FancyLink label {
+  cursor: pointer;
+}
+
+.FancyLink .Icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.DownloadArrow {
+  transition: transform 0.2s ease;
+}
+
+.FancyLink:hover .DownloadArrow {
+  transform: translateY(2px);
+}
+
+/* ---------- Images ---------- */
+
+.ImagesBox {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.ImgFrame {
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.ImagesBox img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+  transition: transform 0.4s ease;
+}
+
+.ImgFrame:hover img {
+  transform: scale(1.06);
 }
 
 @media only screen and (max-width: 576px) {
-	.NewsContentBox {
-		padding: 20px 5px;
-	}
+  .NewsContentBox {
+    padding: 20px 12px 36px;
+  }
 
-	.NewsContentBox .ImagesBox img {
-		max-width: 100%;
-	}
+  .NewsContentBox .Title {
+    font-size: 1.4em;
+  }
+
+  .ImagesBox {
+    grid-template-columns: 1fr;
+  }
+
+  .FancyLink {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
+/* ---------- Star rating (unchanged, kept from original) ---------- */
+
 .rating {
-	float: left;
-	direction: ltr;
+  float: left;
+  direction: ltr;
 }
 
 .rating:not(:checked) > input {
-	position: absolute;
-	clip: rect(0, 0, 0, 0);
+  position: absolute;
+  clip: rect(0, 0, 0, 0);
 }
 
 .rating:not(:checked) > label {
-	float: right;
-	width: 1em;
-	padding: 0 .06em;
-	overflow: hidden;
-	white-space: nowrap;
-	cursor: pointer;
-	font-size: 120%;
-	color: #ddd;
-	text-shadow: 1px 1px #bbb, 2px 2px #666, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
+  float: right;
+  width: 1em;
+  padding: 0 .06em;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: pointer;
+  font-size: 120%;
+  color: #ddd;
+  text-shadow: 1px 1px #bbb, 2px 2px #666, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
 }
 
 .rating:not(:checked) > label:before {
-	content: '★ ';
+  content: '★ ';
 }
 
 .rating:not(:checked) > label:hover {
-	color: gold;
-	text-shadow: 1px 1px #daa520, 2px 2px #B57340, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
+  color: gold;
+  text-shadow: 1px 1px #daa520, 2px 2px #B57340, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
 }
 
 .rating:not(:checked) > label:hover ~ label {
-	color: gold;
-	text-shadow: 1px 1px #daa520, 2px 2px #B57340, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
+  color: gold;
+  text-shadow: 1px 1px #daa520, 2px 2px #B57340, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
 }
 
 .rating > label:active {
-	position: relative;
-	top: 2px;
-	left: 2px;
+  position: relative;
+  top: 2px;
+  left: 2px;
 }
 
 .rating > label:hover ~ input:checked ~ label {
-	color: #ea0;
-	text-shadow: 1px 1px #daa520, 2px 2px #B57340, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
+  color: #ea0;
+  text-shadow: 1px 1px #daa520, 2px 2px #B57340, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
 }
 
 .rating > input:checked ~ label {
-	color: #f70;
-	text-shadow: 1px 1px #c60, 2px 2px #940, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
+  color: #f70;
+  text-shadow: 1px 1px #c60, 2px 2px #940, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
 }
 
 .rating > input:checked ~ label:hover {
-	color: #ea0;
-	text-shadow: 1px 1px #daa520, 2px 2px #B57340, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
+  color: #ea0;
+  text-shadow: 1px 1px #daa520, 2px 2px #B57340, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
 }
 
 .rating > input:checked ~ label:hover ~ label {
-	color: #ea0;
-	text-shadow: 1px 1px #daa520, 2px 2px #B57340, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
+  color: #ea0;
+  text-shadow: 1px 1px #daa520, 2px 2px #B57340, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
 }
 
 .rating > input + label:hover {
-	color: #ea0;
-	text-shadow: 1px 1px #daa520, 2px 2px #B57340, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
+  color: #ea0;
+  text-shadow: 1px 1px #daa520, 2px 2px #B57340, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
 }
 
 .rating > input + label:hover ~ label {
-	color: #ea0;
-	text-shadow: 1px 1px #daa520, 2px 2px #B57340, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
+  color: #ea0;
+  text-shadow: 1px 1px #daa520, 2px 2px #B57340, 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
 }

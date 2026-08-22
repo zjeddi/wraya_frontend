@@ -1,1 +1,27 @@
-<gallery [items]="images" thumbs="[items]" [imageSize]="imagesize" [autoplayInterval]="interval" [autoHeight]="autoHeight" [thumbHeight]="87" [thumbWidth]="116" [loop]="true" [autoplay]="true" ></gallery>
+<div class="PicSlider">
+    <swiper-container #mainSwiper init="false" class="MainSwiper">
+        @for (item of images; track $index) {
+            @if (item.src) {
+                <swiper-slide>
+                    <div class="picsum-img-wrapper">
+                        <img [src]="item.src" [alt]="item.alt" />
+                        @if (item.title) {
+                            <div class="carousel-caption">
+                                <h3>{{item.title}}</h3>
+                            </div>
+                        }
+                    </div>
+                </swiper-slide>
+            }
+        }
+    </swiper-container>
+    <swiper-container #thumbsSwiper init="false" class="ThumbsSwiper">
+        @for (item of images; track $index) {
+            @if (item.thumb) {
+                <swiper-slide>
+                    <img [src]="item.thumb" [alt]="item.alt" />
+                </swiper-slide>
+            }
+        }
+    </swiper-container>
+</div>

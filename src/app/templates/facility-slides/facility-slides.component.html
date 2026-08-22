@@ -1,9 +1,9 @@
 <div class="Facilities">
     @if (info.length > 1) {
-        <ngb-carousel [pauseOnHover]="false" [pauseOnFocus]="false" [interval]="interval">
+        <swiper-container #swiperEl init="false">
             @for (item of info; track $index) {
                 @if (item.img) {
-                    <ng-template ngbSlide>
+                    <swiper-slide>
                         <div class="picsum-img-wrapper">
                             @if (item.link) {
                                 <a aria-label="صفحه مطلب" [href]="item.link">
@@ -12,30 +12,31 @@
                             } @else {
                                 <img [src]="item.img" [alt]="item.alt" />
                             }
+                            @if (item.title) {
+                                <div class="carousel-caption">
+                                    <h3>{{item.title}}</h3>
+                                </div>
+                            }
                         </div>
-                        @if (item.title) {
-                            <div class="carousel-caption">
-                                <h3>{{item.title}}</h3>
-                            </div>
-                        } 
-                    </ng-template>
+                    </swiper-slide>
                 }
             }
-        </ngb-carousel>
+        </swiper-container>
     } @else if (info.length === 1) {
-        <div>
+        <div class="picsum-img-wrapper single">
             @for (item of info; track $index) {
-                <div>
-                    @if (item.link) {
-                        <a aria-label="صفحه مطلب" [href]="item.link">
-                            <img [src]="item.img" [alt]="item.alt" />
-                        </a>
-                    } @else {
-                        <div class="picsum-img-wrapper">
-                            <img [src]="item.img" [alt]="item.alt" />
-                        </div>
-                    }
-                </div>
+                @if (item.link) {
+                    <a aria-label="صفحه مطلب" [href]="item.link">
+                        <img [src]="item.img" [alt]="item.alt" />
+                    </a>
+                } @else {
+                    <img [src]="item.img" [alt]="item.alt" />
+                }
+                @if (item.title) {
+                    <div class="carousel-caption">
+                        <h3>{{item.title}}</h3>
+                    </div>
+                }
             }
         </div>
     }

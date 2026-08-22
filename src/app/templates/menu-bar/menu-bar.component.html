@@ -7,53 +7,67 @@
             <div class="MobileMenuTD">
                 <ul class="MobileMenu">
                     @for (menu of menus; track $index) {
-                        <li *ngIf="menu.display" [hidden]="(!authService.authenticated && !menu.ispublic)" [class.MapLink]="menu.maplink">
-                            @if (menu.function === "complex") {
-                                <bi name="building"></bi>
-                            } @else if (menu.function === "Home") {
-                                <bi name="house-fill"></bi>
-                            } @else if (menu.function === "User") {
-                                <bi name="person-fill"></bi>
-                            } @else if (menu.function === "About") {
-                                <bi name="people-fill"></bi>
-                            } @else if (menu.function === "News") {
-                                <bi name="newspaper"></bi>
-                            } @else if (menu.function === "Facility") {
-                                <bi name="images"></bi>
-                            } @else if (menu.function === "Register") {
-                                <bi name="pencil-square"></bi>
-                            } @else if (menu.function === "JobApplication") {
-                                <bi name="person-lines-fill"></bi>
-                            } @else if (menu.function === "Faq") {
-                                <bi name="question-square"></bi>
-                            } @else if (menu.function === "Contact") {
-                                <bi name="chat-text"></bi>
-                            }
-                            <a disabled="true" (click)="mobileMenuClick(menu, null, null)">
-                                {{menu.title}}
-                                <bi name="caret-down-fill" *ngIf="menu.hasSubmenus"></bi>
-                            </a>
-                            <ul *ngIf="menu.hasSubmenus" class="collapse" [ngbCollapse]="!menu.showmenu" [id]="menu.id">
-                                @for (submenu of menu.submenus; track $index) {
-                                    <li *ngIf="submenu.display" [hidden]="submenu.disabled || (!authService.authenticated && !submenu.ispublic)">
-                                        <a disabled="true" (click)="mobileMenuClick(submenu, menu, null)">
-                                            @if (submenu.icon) {
-                                                <bi [name]="submenu.icon"></bi>
-                                            }
-                                            {{submenu.title}}
-                                            <bi name="caret-down" *ngIf="submenu.hasSubmenus"></bi>
-                                        </a>
-                                        <ul *ngIf="submenu.hasSubmenus" class="collapse" [ngbCollapse]="!submenu.showmenu">
-                                            @for (subSubmenu of submenu.submenus; track $index) {
-                                                <li *ngIf="subSubmenu.display" [hidden]="(!authService.authenticated && !subSubmenu.ispublic)">
-                                                    <a disabled="true" (click)="mobileMenuClick(subSubmenu, null, submenu)">{{subSubmenu.title}}</a>
+                        @if (menu.display) {
+                            <li [hidden]="(!authService.authenticated && !menu.ispublic)" [class.MapLink]="menu.maplink">
+                                @if (menu.function === "complex") {
+                                    <bi name="building"></bi>
+                                } @else if (menu.function === "Home") {
+                                    <bi name="house-fill"></bi>
+                                } @else if (menu.function === "User") {
+                                    <bi name="person-fill"></bi>
+                                } @else if (menu.function === "About") {
+                                    <bi name="people-fill"></bi>
+                                } @else if (menu.function === "News") {
+                                    <bi name="newspaper"></bi>
+                                } @else if (menu.function === "Facility") {
+                                    <bi name="images"></bi>
+                                } @else if (menu.function === "Register") {
+                                    <bi name="pencil-square"></bi>
+                                } @else if (menu.function === "JobApplication") {
+                                    <bi name="person-lines-fill"></bi>
+                                } @else if (menu.function === "Faq") {
+                                    <bi name="question-square"></bi>
+                                } @else if (menu.function === "Contact") {
+                                    <bi name="chat-text"></bi>
+                                }
+                                <a disabled="true" (click)="mobileMenuClick(menu, null, null)">
+                                    {{menu.title}}
+                                    @if (menu.hasSubmenus) {
+                                        <bi name="caret-down-fill"></bi>
+                                    }
+                                </a>
+                                @if (menu.hasSubmenus) {
+                                    <ul class="collapse" [ngbCollapse]="!menu.showmenu" [id]="menu.id">
+                                        @for (submenu of menu.submenus; track $index) {
+                                            @if (submenu.display) {
+                                                <li [hidden]="submenu.disabled || (!authService.authenticated && !submenu.ispublic)">
+                                                    <a disabled="true" (click)="mobileMenuClick(submenu, menu, null)">
+                                                        @if (submenu.icon) {
+                                                            <bi [name]="submenu.icon"></bi>
+                                                        }
+                                                        {{submenu.title}}
+                                                        @if (submenu.hasSubmenus) {
+                                                            <bi name="caret-down"></bi>
+                                                        }
+                                                    </a>
+                                                    @if (submenu.hasSubmenus) {
+                                                        <ul class="collapse" [ngbCollapse]="!submenu.showmenu">
+                                                            @for (subSubmenu of submenu.submenus; track $index) {
+                                                                @if (subSubmenu.display) {
+                                                                    <li [hidden]="(!authService.authenticated && !subSubmenu.ispublic)">
+                                                                        <a disabled="true" (click)="mobileMenuClick(subSubmenu, null, submenu)">{{subSubmenu.title}}</a>
+                                                                    </li>
+                                                                }
+                                                            }
+                                                        </ul>
+                                                    }
                                                 </li>
                                             }
-                                        </ul>
-                                    </li>
+                                        }
+                                    </ul>
                                 }
-                            </ul>
-                        </li>
+                            </li>
+                        }
                     }
                 </ul>
             </div>

@@ -1,10 +1,9 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { PageControl } from '../../models/common/page-control.model';
 
 @Component({
     selector: 'app-button-panel',
-    imports: [CommonModule],
+    imports: [],
     templateUrl: './button-panel.component.html',
     styleUrl: './button-panel.component.css'
 })

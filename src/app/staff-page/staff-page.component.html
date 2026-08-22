@@ -2,7 +2,7 @@
     @for (member of members; track $index) {
         <div class="card">
             <div class="img_div">
-                <img [ngStyle]="{'cursor': memberLink ? 'pointer' : 'default'}"  [src]="member.image" [alt]="member.title" (click)="memberClick(member)" />
+                <img [ngStyle]="{'cursor': memberLink ? 'pointer' : 'default'}" [src]="member.image" [alt]="member.title" (click)="memberClick(member)" />
             </div>
             <div class="card-body">
                 <h4 class="card-title text-center">
@@ -16,7 +16,9 @@
                 </h4>
             </div>
             @if (!memberLink) {
-                <button aria-label="اطلاعات بيشتر کادر مجموعه" *ngIf="member.comment" (click)="memberComments(member)" class="card-link">اطلاعات بيشتر</button>
+                @if (member.comment) {
+                    <button aria-label="اطلاعات بيشتر کادر مجموعه" (click)="memberComments(member)" class="card-link">اطلاعات بيشتر</button>
+                }
             }
         </div>
     }

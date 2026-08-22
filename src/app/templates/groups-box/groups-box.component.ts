@@ -1,6 +1,5 @@
 import { SessionService } from './../../services/session.service';
 import { ConstantService } from './../../services/constant.service';
-import { CommonModule } from '@angular/common';
 import { Component, Input, OnChanges } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { GroupItem } from '../../models/group-item.model';
@@ -8,7 +7,9 @@ import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'app-groups-box',
-    imports: [CommonModule, RouterLink],
+    imports: [
+      RouterLink
+    ],
     templateUrl: './groups-box.component.html',
     styleUrl: './groups-box.component.css'
 })

@@ -1,8 +1,27 @@
 <div class="ApplicationContent">
     <div class="ApplicationContentControl" @slideInUp>
-        <button aria-label="فرم پيش ثبت نام" *ngIf="link" class="btn btn-lg btn-primary" (click)="regFormPage()"> فرم پيش ثبت نام </button>
-        <button aria-label="پيگيری وضعيت پيش ثبت نام" *ngIf="ensueType" class="btn btn-lg btn-primary" (click)="regEnsue()"> پيگيری با کد رهگيری </button>
+        @if (link) {
+            <button aria-label="فرم پيش ثبت نام" class="ActionBtn Primary" (click)="regFormPage()">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 2v6h6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 18v-6M9 15h6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                فرم پيش ثبت نام
+            </button>
+        }
+        @if (ensueType) {
+            <button aria-label="پيگيری وضعيت پيش ثبت نام" class="ActionBtn Secondary" (click)="regEnsue()">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                پيگيری با کد رهگيری
+            </button>
+        }
     </div>
-    <div *ngIf="ensueType" class="groupsRowSeperator"></div>
+    @if (ensueType) {
+        <div class="groupsRowSeperator"></div>
+    }
     <app-htm-box [context]="context" @fadeIn></app-htm-box>
 </div>

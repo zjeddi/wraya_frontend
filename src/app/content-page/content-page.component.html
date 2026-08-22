@@ -1,32 +1,58 @@
-<div class="NewsContentBox" *ngIf="itemsreceived">
-    <div>
-        <div class="StatsDiv">
-            <div *ngIf="!content.hidestats"><bi name="bar-chart-line-fill"></bi>{{content.visit}} بازديد</div>
-            <div><div style="margin: auto; width: 120px; direction: ltr" my-rating info="TCRate" *ngIf="content.canrate"></div></div>
-            <div style="direction:ltr">{{content.date}}</div>
-        </div>
-        <hr />
-        <div class="Title">
-            {{content.title}}
-        </div>
+@if (itemsreceived) {
+  <div class="NewsContentBox">
+    <div class="NewsHeader">
+      <div class="Title">{{content.title}}</div>
+      <div class="StatsDiv">
+        @if (!content.hidestats) {
+          <div class="StatChip">
+            <bi name="bar-chart-line-fill"></bi>
+            <span>{{content.visit}} بازديد</span>
+          </div>
+        }
+        @if (content.canrate) {
+          <div class="StatChip RatingChip">
+            <div style="direction: ltr" my-rating info="TCRate"></div>
+          </div>
+        }
+        <div class="StatChip DateChip" style="direction:ltr">{{content.date}}</div>
+      </div>
     </div>
-    <div *ngIf="content.context || content.file || content.hasImage">
-        <app-htm-box [context]="content.context" @fadeIn></app-htm-box>
-        <div *ngIf="(content.file)" class="AttachmentBox" @fadeIn>
-            <div class="FancyLink">
-                <a aria-label="دريافت فايل ضميمه مطلب" target="_blank" [href]="content.file">
-                    <img class="Icon" [src]="content.attachmentIcon" *ngIf="(content.attachmentIcon)" alt="دريافت فايل ضميمه : {{imgalt}}" />
-                    <label>دريافت فايل ضميمه</label>
-                    <img class="Icon" [src]="content.attachmentIcon" *ngIf="(content.attachmentIcon)" alt="دريافت فايل ضميمه : {{imgalt}}" />
-                </a>
-            </div>
-        </div>
-        <div *ngIf="content.hasImage" class="ImagesBox" @fadeIn>
-            <img [src]="content.img1" *ngIf="(content.img1)" alt="تصوير ضميمه : {{imgalt}}" />
-            <img [src]="content.img2" *ngIf="(content.img2)" alt="تصوير ضميمه : {{imgalt}}" />
-            <img [src]="content.img3" *ngIf="(content.img3)" alt="تصوير ضميمه : {{imgalt}}" />
-            <img [src]="content.img4" *ngIf="(content.img4)" alt="تصوير ضميمه : {{imgalt}}" />
-        </div>
-    </div>
-</div>
 
+    @if (content.context || content.file || content.hasImage) {
+      <div class="NewsBody">
+        <app-htm-box [context]="content.context" @fadeIn></app-htm-box>
+
+        @if (content.file) {
+          <div class="AttachmentBox" @fadeIn>
+            <a aria-label="دريافت فايل ضميمه مطلب" target="_blank" [href]="content.file" class="FancyLink">
+              @if (content.attachmentIcon) {
+                <img class="Icon" [src]="content.attachmentIcon" alt="دريافت فايل ضميمه : {{imgalt}}" />
+              }
+              <label>دريافت فايل ضميمه</label>
+              <svg class="DownloadArrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        }
+
+        @if (content.hasImage) {
+          <div class="ImagesBox" @fadeIn>
+            @if (content.img1) {
+              <div class="ImgFrame"><img [src]="content.img1" alt="تصوير ضميمه : {{imgalt}}" /></div>
+            }
+            @if (content.img2) {
+              <div class="ImgFrame"><img [src]="content.img2" alt="تصوير ضميمه : {{imgalt}}" /></div>
+            }
+            @if (content.img3) {
+              <div class="ImgFrame"><img [src]="content.img3" alt="تصوير ضميمه : {{imgalt}}" /></div>
+            }
+            @if (content.img4) {
+              <div class="ImgFrame"><img [src]="content.img4" alt="تصوير ضميمه : {{imgalt}}" /></div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+}

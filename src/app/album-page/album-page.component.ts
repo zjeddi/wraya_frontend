@@ -1,7 +1,6 @@
 import { UtilService } from './../services/util.service';
 import { WebService } from './../services/web.service';
 import { Component, Input, OnChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { AuthService } from '../services/auth.service';
 import { SessionService } from '../services/session.service';
 import { RouterLink } from '@angular/router';
@@ -10,7 +9,11 @@ import { PicturesBoxComponent } from "../templates/pictures-box/pictures-box.com
 
 @Component({
     selector: 'app-album-page',
-    imports: [CommonModule, NgbModule, RouterLink, PicturesBoxComponent],
+    imports: [
+      NgbModule, 
+      RouterLink, 
+      PicturesBoxComponent
+    ],
     templateUrl: './album-page.component.html',
     styleUrl: './album-page.component.css'
 })

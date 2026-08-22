@@ -7,7 +7,10 @@ import { PicturesBoxComponent } from "../templates/pictures-box/pictures-box.com
 
 @Component({
     selector: 'app-group-album-page',
-    imports: [CommonModule, PicturesBoxComponent],
+    imports: [
+      CommonModule, 
+      PicturesBoxComponent
+    ],
     templateUrl: './group-album-page.component.html',
     styleUrl: './group-album-page.component.css'
 })
@@ -31,11 +34,12 @@ export class GroupAlbumPageComponent implements OnChanges {
     const response = await this.webService.getGroupAlbum(this.tid, this.group);
     if (response.entity) {
         const pdata = response.entity;
+        let groupid = pdata.tid;
         for (let j = 0; j < pdata.pics.length; j++) {
           let pic = pdata.pics[j];
           let pcaption = pic.title;
-          const psrc = this.sessionService.getStgPath(pic.img, "pic", this.sessionService.groupData.id);
-          const pthumb = this.sessionService.getStgPath(pic.simg, "pic", this.sessionService.groupData.id);
+          const psrc = this.sessionService.getStgPath(pic.img, "pic", groupid);
+          const pthumb = this.sessionService.getStgPath(pic.simg, "pic", groupid);
           if (!pcaption) {
             pcaption = pic.comment;
           }

@@ -1,11 +1,10 @@
 import { ExternalNewsItem } from '../../models/news/external-news-item.model';
-import { CommonModule } from '@angular/common';
 import { Component, Input, OnChanges } from '@angular/core';
 import { ConstantService } from '../../services/constant.service';
 
 @Component({
     selector: 'app-external-news',
-    imports: [CommonModule],
+    imports: [],
     templateUrl: './external-news.component.html',
     styleUrl: './external-news.component.css'
 })

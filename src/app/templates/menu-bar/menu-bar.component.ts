@@ -1,7 +1,6 @@
 import { SessionService } from './../../services/session.service';
 import { DeviceService } from '../../services/device.service';
 import { MenuService } from '../../services/menu.service';
-import { CommonModule } from '@angular/common';
 import { Component, Input, OnChanges, TemplateRef, inject } from '@angular/core';
 import { NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
 import { MenuItemData } from '../../models/bootstrap/menu/menu-item-data.model';
@@ -14,7 +13,10 @@ import { MapLinks } from '../../models/bootstrap/maplink/map-links.model';
     selector: 'app-menu-bar',
     templateUrl: './menu-bar.component.html',
     styleUrl: './menu-bar.component.css',
-    imports: [CommonModule, NgbCollapseModule, IconsModule]
+    imports: [
+      NgbCollapseModule, 
+      IconsModule
+    ]
 })
 export class MenuBarComponent implements OnChanges {
   menus: Array<MenuItemData> = [];

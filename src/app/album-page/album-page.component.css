@@ -1,63 +1,177 @@
 .UserAlbum {
-	margin: 40px 10px 60px 10px;
+  margin: 40px 10px 60px 10px;
+}
+
+.UserAlbum .AlbumsBox,
+.UserAlbum .AlbumsBox .AlbumBox,
+.UserAlbum .AlbumsBox .AlbumBox * {
+  box-sizing: border-box;
+}
+
+/* ---------- Accordion ---------- */
+
+.UserAlbum ::ng-deep .accordion-item {
+  border: none;
+  margin-bottom: 12px;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.UserAlbum ::ng-deep .accordion-button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+  background: rgba(128, 128, 128, 0.06);
+  font-weight: 600;
+  font-size: 0.95em;
+  padding: 14px 20px;
+}
+
+.UserAlbum ::ng-deep .accordion-button::after {
+  position: absolute;
+  left: 20px;
+}
+
+.UserAlbum ::ng-deep .accordion-button:not(.collapsed) {
+  background: rgba(79, 124, 255, 0.1);
+  color: inherit;
+  box-shadow: none;
+}
+
+.UserAlbum ::ng-deep .accordion-button:focus {
+  box-shadow: none;
 }
 
 .UserAlbum .accordion-body {
-	padding: 10px 0;
+  padding: 20px 4px 10px;
 }
 
+/* ---------- Album grid ---------- */
+
 .UserAlbum .AlbumsBox {
-	padding-top: 10px;
-	text-align: center;
-	width: 100%;
-	overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  padding-top: 6px;
 }
 
 .UserAlbum .AlbumsBox .AlbumBox {
-	margin: 9px;
-	display: inline-block;
-	border: none;
-	width: 300px;
-	text-align: center;
-	vertical-align: top;
-	padding: 1px;
-	border-top-right-radius: 4px;
-	border-top-left-radius: 4px;
-	border-bottom-right-radius: 15px;
-	border-bottom-left-radius: 15px;
-	box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+  flex: 0 0 300px;
+  width: 300px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  background: rgba(128, 128, 128, 0.04);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
 }
 
-.UserAlbum .AlbumsBox .AlbumBox a {
-	width: 100%;
-	height: 180px;
-	display: block;
-	overflow: hidden;
-	text-decoration: none;
-	text-align: center;
+.UserAlbum .AlbumsBox .AlbumBox:hover {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.08);
+  transform: translateY(-3px);
 }
 
-.UserAlbum .AlbumsBox .AlbumBox a img {
-	border-top-right-radius: 3px;
-	border-top-left-radius: 3px;
-	width: 100%;
-	min-height: 100%;
+.UserAlbum .AlbumsBox .AlbumBox .Thumb {
+  position: relative;
+  display: block;
+  width: 300px;
+  height: 220px;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.UserAlbum .AlbumsBox .AlbumBox .Thumb img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300px !important;
+  height: 220px !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.UserAlbum .AlbumsBox .AlbumBox:hover .Thumb img {
+  transform: scale(1.08);
 }
 
 .UserAlbum .AlbumsBox .AlbumBox .caption {
-	margin-top: 13px;
-	height: 40px;
-	overflow: hidden;
-	font-size: 0.9em;
-	line-height: 1;
+  padding: 16px 14px 20px;
+  height: auto;
+  overflow: hidden;
+  font-size: 1.1em;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
 }
 
-.UserAlbum .AlbumsBox .AlbumBox:hover a img {
-	animation: pop 1s ease-in-out;
+.UserAlbum .AlbumsBox .AlbumBox .caption a {
+  text-decoration: none;
+  color: inherit;
 }
+
+/* ---------- Locked state ---------- */
+
+.UserAlbum .AlbumsBox .AlbumBox.locked .Thumb img {
+  filter: grayscale(60%) brightness(0.75);
+}
+
+.LockOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 1;
+}
+
+.UserAlbum .AlbumsBox .AlbumBox.locked {
+  cursor: not-allowed;
+}
+
+.UserAlbum .AlbumsBox .AlbumBox.locked .caption a {
+  color: rgba(128, 128, 128, 0.9);
+  cursor: not-allowed;
+}
+
+/* ---------- Mobile ---------- */
 
 @media only screen and (max-width: 576px) {
-	.UserAlbum {
-		margin: 40px 0;
-	}
+  .UserAlbum {
+    margin: 40px 0;
+  }
+
+  .UserAlbum .AlbumsBox {
+    gap: 10px;
+  }
+
+  .UserAlbum .AlbumsBox .AlbumBox {
+    flex: 0 0 calc(50% - 5px);
+    width: calc(50% - 5px);
+    min-width: 140px;
+    flex-shrink: 0;
+  }
+
+  .UserAlbum .AlbumsBox .AlbumBox .Thumb {
+    width: 100%;
+    height: 200px;
+  }
+
+  .UserAlbum .AlbumsBox .AlbumBox .Thumb img {
+    width: 100% !important;
+    height: 200px !important;
+  }
+
+  .UserAlbum .AlbumsBox .AlbumBox .caption {
+    font-size: 1em;
+  }
 }

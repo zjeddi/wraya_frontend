@@ -1,3 +1,8 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
 .modal-header {
 	background-color: #444;
 	color: white;
@@ -105,71 +110,94 @@
 	}
 }
 
-.galleryWrapper {
-	width: 95%;
-	margin: 20px auto;
-	overflow: hidden;
-	text-align: center;
-	vertical-align: top;
+.thumb-gallery ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  column-count: 2;
+  column-gap: 1.25rem;
 }
 
-.galleryWrapper .gallery {
-	list-style: none;
-	margin: 0;
-	padding: 0;
+@media (min-width: 640px) {
+  .thumb-gallery ul { column-count: 3; }
 }
 
-.galleryWrapper .gallery li {
-	display: inline-block;
-	width: 220px;
-	height: 220px;
-	margin: 10px;
-	position: relative;
-	box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+@media (min-width: 768px) {
+  .thumb-gallery ul { column-count: 4; }
 }
 
-@media only screen and (max-width: 768px) {
-	.galleryWrapper .gallery li {
-		width: 200px;
-		height: 200px;
-	}
+.thumb-gallery li {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+  opacity: 0;
+  animation: fadeInUp 0.5s ease forwards;
 }
 
-@media only screen and (max-width: 576px) {
-	.galleryWrapper .gallery li {
-		width: 160px;
-		height: 160px;
-		margin: 5px;
-	}
+/* stagger the fade-in a bit for extra polish */
+.thumb-gallery li:nth-child(1) { animation-delay: 0.02s; }
+.thumb-gallery li:nth-child(2) { animation-delay: 0.06s; }
+.thumb-gallery li:nth-child(3) { animation-delay: 0.10s; }
+.thumb-gallery li:nth-child(4) { animation-delay: 0.14s; }
+.thumb-gallery li:nth-child(5) { animation-delay: 0.18s; }
+.thumb-gallery li:nth-child(n+6) { animation-delay: 0.22s; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.galleryWrapper .gallery li div {
-	overflow: hidden;
-	width: 100%;
-	height: 100%;
-	text-align: center;
-	align-items: center;
-	display: grid;
-	gap: 5px;
+.thumb-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
-.galleryWrapper .gallery li div img {
-	display: block;
-	margin: auto;
-	min-width: 100%;
-	min-height: 100%;
-	border: none;
-	cursor: pointer;
+.thumb-wrap:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22), 0 4px 8px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px);
 }
 
-.galleryWrapper .gallery li div img:hover {
-	opacity: 1;
-	animation: flash 1.5s;
+.thumb-gallery img {
+  width: 100%;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.4s ease;
 }
 
-@media only screen and (max-width: 576px) {
-	.galleryWrapper {
-		width: 100%;
-		margin: 0;
-	}
+.thumb-wrap:hover img {
+  transform: scale(1.08);
+}
+
+.thumb-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0);
+  opacity: 0;
+  transition: background 0.3s ease, opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.thumb-wrap:hover .thumb-overlay {
+  background: rgba(0, 0, 0, 0.25);
+  opacity: 1;
+}
+
+/* --- Centering when there are few thumbnails --- */
+.thumb-gallery.few-items ul {
+  column-count: unset;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.thumb-gallery.few-items li {
+  margin-bottom: 0;
+  width: 220px; /* tweak to taste, or use max-width */
+  flex: 0 1 220px;
 }

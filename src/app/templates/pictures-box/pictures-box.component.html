@@ -24,14 +24,23 @@
 	</div>
 </ng-template>
 
-<div class="galleryWrapper">
-    <ul class="gallery">
+<div class="thumb-gallery" [class.few-items]="figures.length <= 3">
+  <ul>
     @for (figure of figures; track $index) {
-        <li>
-            <div>
-                <img [src]="figure.thumb" (click)="openFullscreen(content, $index)" />
-            </div>
-        </li>
+      <li>
+        <div class="thumb-wrap">
+          <img
+            [src]="figure.thumb"
+            (click)="openFullscreen(content, $index)"
+          />
+          <div class="thumb-overlay">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="white" stroke-width="2">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+        </div>
+      </li>
     }
-    </ul>
+  </ul>
 </div>

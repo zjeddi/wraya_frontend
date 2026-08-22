@@ -1,5 +1,4 @@
 import { DateService } from './../services/date.service';
-import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
 import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 import { PaginationComponent } from "../templates/pagination/pagination.component";
@@ -9,13 +8,18 @@ import { PaginationData } from '../models/pagination-data.model';
 import { RouterLink } from '@angular/router';
 import { SessionService } from '../services/session.service';
 import { DeviceService } from '../services/device.service';
-import { Info } from 'ng-bootstrap-icons/icons';
+import { SlicePipe } from '@angular/common';
 
 @Component({
     selector: 'app-news-page',
     templateUrl: './news-page.component.html',
     styleUrl: './news-page.component.css',
-    imports: [CommonModule, NoItemFoundComponent, PaginationComponent, RouterLink]
+    imports: [
+      NoItemFoundComponent, 
+      PaginationComponent, 
+      RouterLink,
+      SlicePipe
+    ]
 })
 export class NewsPageComponent implements OnChanges, AfterViewInit {
   @Input() type: string = "";

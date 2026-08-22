@@ -9,7 +9,10 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-faq-page',
-  imports: [NgbModule, HtmBoxComponent],
+  imports: [
+    NgbModule, 
+    HtmBoxComponent
+  ],
   templateUrl: './faq-page.component.html',
   styleUrl: './faq-page.component.css'
 })

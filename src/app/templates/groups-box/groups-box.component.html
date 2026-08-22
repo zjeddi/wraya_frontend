@@ -2,14 +2,22 @@
     @for (item of groups; track item) {
         @if (item.web > 0) {
             <div class="GroupBox">
-                <div *ngIf="item.web != 1 && !authService.authenticated" class="DisabledGroup">
-                    <img *ngIf="item.icon" [src]="iconPath(item.icon)" [alt]="item.alt" />
-                    <span>{{item.title}}</span>
-                </div>
-                <div *ngIf="item.web == 1 || authService.authenticated" class="Group">
-                    <img [routerLink]="['/group/' + item.id]" *ngIf="item.icon" [src]="iconPath(item.icon)" [alt]="item.alt" />
-                    <a aria-label="صفحه گروه" [routerLink]="['/group/' + item.id]" hreflang="fa-ir">{{item.title}}</a>
-                </div>
+                @if (item.web != 1 && !authService.authenticated) {
+                    <div class="DisabledGroup" [title]="'برای مشاهده ابتدا بايد وارد سايت شويد'">
+                        @if (item.icon) {
+                            <img [src]="iconPath(item.icon)" [alt]="item.alt" />
+                        }
+                        <span>{{item.title}}</span>
+                    </div>
+                }
+                @if (item.web == 1 || authService.authenticated) {
+                    <div class="Group">
+                        @if (item.icon) {
+                            <img [routerLink]="['/group/' + item.id]" [src]="iconPath(item.icon)" [alt]="item.alt" />
+                        }
+                        <a aria-label="صفحه گروه" [routerLink]="['/group/' + item.id]" hreflang="fa-ir">{{item.title}}</a>
+                    </div>
+                }
             </div>
         }
     }
