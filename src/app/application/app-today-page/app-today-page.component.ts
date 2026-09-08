@@ -4,7 +4,6 @@ import { IconsModule } from '../../templates/icons/icons.module';
 import { SessionService } from '../../services/session.service';
 import { SessionData } from '../../models/common/session-data.model';
 import { LigBartarComponent } from "../../templates/lig-bartar/lig-bartar.component";
-import { ToolIconComponent } from "../../templates/tool-icon/tool-icon.component";
 import { AyehBoxComponent } from "../../templates/ayeh-box/ayeh-box.component";
 import { HadisBoxComponent } from "../../templates/hadis-box/hadis-box.component";
 import { VerboseBoxComponent } from "../../templates/verbose-box/verbose-box.component";
@@ -17,7 +16,7 @@ import { WeatherBoxComponent } from "../../templates/weather-box/weather-box.com
 
 @Component({
   selector: 'app-app-today-page',
-  imports: [CommonModule, IconsModule, LigBartarComponent, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, VerboseBoxComponent, JokeBoxComponent, PrayBoxComponent, QuotationBoxComponent, WeatherBoxComponent],
+  imports: [CommonModule, IconsModule, LigBartarComponent, AyehBoxComponent, HadisBoxComponent, VerboseBoxComponent, JokeBoxComponent, PrayBoxComponent, QuotationBoxComponent, WeatherBoxComponent],
   templateUrl: './app-today-page.component.html',
   styleUrl: './app-today-page.component.css'
 })

@@ -1,9 +1,697 @@
-.Ligbartar .Plays {
-	display: none;
+/* =========================================================
+   FOOTBALL LEAGUE TABLE
+   No forced background or font colors
+========================================================= */
+
+.FootballLeague {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
-@media only screen and (max-width: 576px) {
-	.Ligbartar .Plays {
-		display: inherit;
-	}
+
+/* =========================================================
+   LEAGUE HEADER
+========================================================= */
+
+.LeagueHero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    padding: 14px 20px;
+    margin-bottom: 18px;
+
+    border-bottom: 2px solid currentColor;
+
+    border-radius: 0 0 28px 28px;
+}
+
+
+/* decorative lines */
+
+.LeagueHero::before,
+.LeagueHero::after {
+    content: "";
+
+    position: absolute;
+    bottom: -2px;
+
+    width: 55px;
+    height: 10px;
+
+    border-top: 2px solid currentColor;
+}
+
+.LeagueHero::before {
+    right: 0;
+    transform: skewX(-35deg);
+}
+
+.LeagueHero::after {
+    left: 0;
+    transform: skewX(35deg);
+}
+
+
+.LeagueBall,
+.LeagueTrophy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    font-size: 2rem;
+
+    border: 2px solid currentColor;
+    border-radius: 50%;
+
+    box-shadow:
+        inset 0 0 0 4px transparent,
+        0 5px 15px rgba(0, 0, 0, .12);
+
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease;
+}
+
+
+.LeagueBall {
+    animation: ballFloat 3s ease-in-out infinite;
+}
+
+.LeagueTrophy {
+    animation: trophyFloat 3s ease-in-out infinite;
+}
+
+
+.LeagueHero:hover .LeagueBall {
+    transform: rotate(360deg) scale(1.1);
+}
+
+.LeagueHero:hover .LeagueTrophy {
+    transform: translateY(-5px) scale(1.1);
+}
+
+
+.LeagueHeading {
+    text-align: center;
+}
+
+
+.LeagueHeading h3 {
+    margin: 0;
+
+    font-size: 1.45rem;
+    font-weight: 800;
+}
+
+
+
+/* =========================================================
+   TABLE FRAME
+========================================================= */
+
+.FootballTableFrame {
+    position: relative;
+
+    padding: 12px;
+
+    border: 2px solid currentColor;
+    border-radius: 22px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, .08);
+}
+
+
+/* football field inspired lines */
+
+.FootballTableFrame::before,
+.FootballTableFrame::after {
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+
+    width: 55px;
+    height: 110px;
+
+    transform: translateY(-50%);
+
+    border: 2px solid currentColor;
+
+    opacity: .12;
+
+    pointer-events: none;
+}
+
+
+.FootballTableFrame::before {
+    right: -2px;
+
+    border-right: 0;
+
+    border-radius:
+        60px 0 0 60px;
+}
+
+
+.FootballTableFrame::after {
+    left: -2px;
+
+    border-left: 0;
+
+    border-radius:
+        0 60px 60px 0;
+}
+
+
+/* =========================================================
+   PITCH LINES
+========================================================= */
+
+.PitchLine {
+    width: 70px;
+    height: 3px;
+
+    margin: 0 auto;
+
+    border-radius: 20px;
+
+    border-top: 2px solid currentColor;
+
+    opacity: .3;
+}
+
+
+.PitchTop {
+    margin-bottom: 10px;
+}
+
+.PitchBottom {
+    margin-top: 10px;
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.FootballTableWrapper {
+    overflow: hidden;
+
+    border-radius: 14px;
+}
+
+
+.LeagueTable {
+    width: 100%;
+    margin: 0;
+
+    border-collapse: separate;
+    border-spacing: 0 5px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.LeagueTable thead th {
+    padding: 10px;
+
+    font-size: .78rem;
+    font-weight: 800;
+
+    border: 0;
+
+    opacity: .7;
+
+    text-transform: uppercase;
+}
+
+
+.LeagueTable thead th:nth-child(2) {
+    text-align: right;
+}
+
+
+/* =========================================================
+   ROWS
+========================================================= */
+
+.LeagueTable tbody tr {
+    position: relative;
+
+    animation: teamEntrance .5s ease both;
+
+    transition:
+        transform .3s cubic-bezier(.2,.8,.2,1),
+        filter .3s ease;
+}
+
+
+.LeagueTable tbody tr:hover {
+    transform:
+        translateX(-7px)
+        scale(1.01);
+
+    filter:
+        drop-shadow(0 8px 10px rgba(0, 0, 0, .10));
+}
+
+
+/* entrance animation */
+
+.LeagueTable tbody tr:nth-child(1) {
+    animation-delay: .04s;
+}
+
+.LeagueTable tbody tr:nth-child(2) {
+    animation-delay: .08s;
+}
+
+.LeagueTable tbody tr:nth-child(3) {
+    animation-delay: .12s;
+}
+
+.LeagueTable tbody tr:nth-child(4) {
+    animation-delay: .16s;
+}
+
+.LeagueTable tbody tr:nth-child(5) {
+    animation-delay: .20s;
+}
+
+.LeagueTable tbody tr:nth-child(6) {
+    animation-delay: .24s;
+}
+
+.LeagueTable tbody tr:nth-child(7) {
+    animation-delay: .28s;
+}
+
+.LeagueTable tbody tr:nth-child(8) {
+    animation-delay: .32s;
+}
+
+
+/* =========================================================
+   CELLS
+========================================================= */
+
+.LeagueTable tbody td {
+    padding: 12px 10px;
+
+    border-top: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+
+    opacity: .9;
+
+    vertical-align: middle;
+}
+
+
+/* make each row look like one card */
+
+.LeagueTable tbody td:first-child {
+    border-right: 1px solid currentColor;
+
+    border-radius: 0 14px 14px 0;
+}
+
+
+.LeagueTable tbody td:last-child {
+    border-left: 1px solid currentColor;
+
+    border-radius: 14px 0 0 14px;
+}
+
+
+/* =========================================================
+   TEAM RANK
+========================================================= */
+
+.TeamRank {
+    width: 62px;
+
+    font-weight: 800;
+}
+
+
+.RankNumber {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    border: 1px solid currentColor;
+    border-radius: 50%;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+
+.LeagueTable tbody tr:hover .RankNumber {
+    transform: rotate(-10deg) scale(1.12);
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, .12);
+}
+
+
+.Medal {
+    font-size: 1.25rem;
+}
+
+
+/* =========================================================
+   TEAM NAME
+========================================================= */
+
+.TeamName {
+    text-align: right;
+
+    white-space: nowrap;
+
+    font-weight: 700;
+}
+
+
+.TeamBall {
+    display: inline-flex;
+
+    margin-left: 8px;
+
+    font-size: .9rem;
+
+    transition: transform .4s ease;
+}
+
+
+.LeagueTable tbody tr:hover .TeamBall {
+    transform:
+        rotate(360deg)
+        scale(1.25);
+}
+
+
+.TeamTitle {
+    vertical-align: middle;
+}
+
+
+/* =========================================================
+   MATCH COUNT
+========================================================= */
+
+.TeamPlays {
+    width: 80px;
+}
+
+
+.StatValue {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 34px;
+    height: 30px;
+
+    border-bottom: 2px solid currentColor;
+
+    font-weight: 600;
+
+    transition:
+        transform .3s ease;
+}
+
+
+.LeagueTable tbody tr:hover .StatValue {
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   SCORE
+========================================================= */
+
+.TeamScore {
+    width: 90px;
+
+    font-weight: 900;
+}
+
+
+.ScoreBox {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 40px;
+    height: 36px;
+
+    border: 2px solid currentColor;
+
+    border-radius: 10px;
+
+    font-size: 1.05rem;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+
+.LeagueTable tbody tr:hover .ScoreBox {
+    transform: scale(1.12);
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, .12);
+}
+
+
+/* =========================================================
+   TOP 3 SPECIAL EFFECTS
+========================================================= */
+
+.rank-1 .RankNumber {
+    transform: scale(1.08);
+}
+
+.rank-1 .TeamTitle {
+    font-size: 1.05em;
+}
+
+
+.rank-1:hover .RankNumber {
+    animation: championPulse 1s ease-in-out infinite;
+}
+
+
+.rank-1 .ScoreBox,
+.rank-2 .ScoreBox,
+.rank-3 .ScoreBox {
+    border-width: 2px;
+}
+
+
+/* small champion crown */
+
+.rank-1 .TeamName::before {
+    content: "♛";
+
+    display: inline-block;
+
+    margin-left: 7px;
+
+    font-size: .9rem;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes teamEntrance {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(15px)
+            scale(.97);
+    }
+
+    to {
+        opacity: .9;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+@keyframes ballFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+
+@keyframes trophyFloat {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(5deg) translateY(-4px);
+    }
+}
+
+
+@keyframes championPulse {
+
+    0%,
+    100% {
+        transform: scale(1.1);
+    }
+
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 576px) {
+
+    .LeagueHero {
+        gap: 10px;
+
+        padding: 10px;
+
+        margin-bottom: 12px;
+    }
+
+
+    .LeagueBall,
+    .LeagueTrophy {
+        width: 38px;
+        height: 38px;
+
+        font-size: 1.45rem;
+    }
+
+
+    .LeagueHeading h3 {
+        font-size: 1.15rem;
+    }
+
+
+
+    .FootballTableFrame {
+        padding: 7px;
+
+        border-radius: 16px;
+    }
+
+
+    .FootballTableFrame::before,
+    .FootballTableFrame::after {
+        display: none;
+    }
+
+
+    .LeagueTable {
+        border-spacing: 0 3px;
+    }
+
+
+    .LeagueTable thead th {
+        padding: 8px 5px;
+
+        font-size: .7rem;
+    }
+
+
+    .LeagueTable tbody td {
+        padding: 9px 5px;
+
+        font-size: .82rem;
+    }
+
+
+    .TeamRank {
+        width: 42px;
+    }
+
+
+    .RankNumber {
+        width: 28px;
+        height: 28px;
+
+        font-size: .75rem;
+    }
+
+
+    .Medal {
+        font-size: 1rem;
+    }
+
+
+    .TeamBall {
+        display: none;
+    }
+
+
+    .TeamPlays {
+        width: 52px;
+    }
+
+
+    .TeamScore {
+        width: 58px;
+    }
+
+
+    .ScoreBox {
+        min-width: 32px;
+        height: 30px;
+
+        font-size: .9rem;
+    }
+
+
+    .LeagueTable tbody tr:hover {
+        transform: none;
+    }
 }

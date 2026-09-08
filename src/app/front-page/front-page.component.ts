@@ -27,12 +27,38 @@ import { SchoolCounterComponent } from "../templates/school-counter/school-count
 import { ApplicationDownloadComponent } from "./application-download/application-download.component";
 import { TypingBoxComponent } from "../templates/typing-box/typing-box.component";
 import { SecurityService } from '../services/security.service';
+import { ChannelsBoxComponent } from "../templates/channels-box/channels-box.component";
+import { VoteBoxComponent } from "../templates/vote-box/vote-box.component";
 
 @Component({
     selector: 'app-first-page-items',
     templateUrl: './front-page.component.html',
     styleUrl: './front-page.component.css',
-    imports: [CommonModule, ToolIconComponent, AyehBoxComponent, HadisBoxComponent, MashahirBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, BirthDatesComponent, GroupsBoxComponent, LigBartarComponent, ComponentLinkComponent, FrontPageNewsComponent, ExternalNewsComponent, FacilitySlidesComponent, OccasionItemsComponent, HtmBoxComponent, PicSliderBoxComponent, SchoolCounterComponent, ApplicationDownloadComponent, TypingBoxComponent]
+    imports: [
+      CommonModule, 
+      ToolIconComponent, 
+      AyehBoxComponent, 
+      HadisBoxComponent, 
+      MashahirBoxComponent, 
+      QuotationBoxComponent, 
+      VerboseBoxComponent, 
+      JokeBoxComponent, 
+      BirthDatesComponent, 
+      GroupsBoxComponent, 
+      LigBartarComponent, 
+      ComponentLinkComponent, 
+      FrontPageNewsComponent, 
+      ExternalNewsComponent, 
+      FacilitySlidesComponent, 
+      OccasionItemsComponent, 
+      HtmBoxComponent, 
+      PicSliderBoxComponent, 
+      SchoolCounterComponent, 
+      ApplicationDownloadComponent, 
+      TypingBoxComponent, 
+      ChannelsBoxComponent, 
+      VoteBoxComponent
+    ]
 })
 
 export class FrontPageComponent implements OnInit, AfterViewInit {

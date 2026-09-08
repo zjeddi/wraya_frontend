@@ -117,6 +117,7 @@ export class SessionService {
     this.data.friends = this.tinfoService.getFriends(bootstrapData);
     this.data.libGroups = this.tinfoService.getLibGroups(bootstrapData);
     this.data.groups = this.tinfoService.getGroups(bootstrapData);
+    this.data.channels = this.tinfoService.getChannels(bootstrapData);
     this.data.calendarItems = this.tinfoService.getCalendarItems(bootstrapData);
     this.data.socialLinks = this.tinfoService.getSocialLinks(bootstrapData);
     this.data.fpnews = this.tinfoService.getFirstPageNews(bootstrapData);
@@ -238,9 +239,9 @@ export class SessionService {
         if (str === "نظرسنجی") {
           addItem = (this.data.vote.title !== "");
         } else if (str === "شعار سال") {
-          addItem = (deviceType !== DeviceType.MOBILE);
+          addItem = false;
         } else if (str === "فال حافظ") {
-          addItem = (deviceType !== DeviceType.MOBILE);
+          addItem = false;
         } else if (str === "تصاوير مناسبت روز") {
           addItem = (this.data.occasions.length > 0);
         } else if (str === "اخبار صفحه نخست") {
@@ -255,8 +256,10 @@ export class SessionService {
           addItem = (this.data.friends.length > 0);
         }  else if (str === "تبريک تولد") {
           addItem = (this.data.bdates.length > 0);
+        } else if (str === "دعاي فرج") {
+          addItem = false;
         } else if (str === "تبليغات") {
-          addItem = (this.data.advs.length > 0);
+          addItem = false;
         }  else if (str === "ليست گروهها") {
           addItem = (this.data.groups.length > 0);
         } else if (str === "اخبار قرآنی") {
@@ -295,17 +298,11 @@ export class SessionService {
           addItem = (this.data.teams.length > 0);
         } else if (str === "جمله موفقيت") {
           addItem = (this.data.successQuotation.sokhan !== ""); 
-        } else if (str === "سخني از بزرگان") {
-          addItem = (this.data.quotation.sokhan !== ""); 
         } else if (str === "مشاهير") {
           //addItem = (this.data.mashahir.title !== "");
           addItem = false; 
         } else if (str === "ساعت و تاريخ") {
-          if (deviceType === DeviceType.MOBILE) {
-            addItem = (this.data.calendarItems.length > 0);
-          } else {
-            addItem = true;
-          }
+          addItem = false;
         } else if (str === "جدول اختياري يک") {
           addItem = (this.data.config.arbitrarytables[1].length > 10); 
         } else if (str === "جدول اختياري دو") {

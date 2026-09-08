@@ -1,71 +1,111 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';
 import { NgxAnimatedCounterModule } from '@bugsplat/ngx-animated-counter';
 import { IconsModule } from '../icons/icons.module'
 
+export interface SchoolCounters {
+  yexperience?: number;
+  student?: number;
+  alumni?: number;
+  staff?: number;
+  tizhooshan?: number;
+  olympiad?: number;
+  olympiadgold?: number;
+  olympiadsilver?: number;
+  conquereonedigit?: number;
+  conqueretwodigit?: number;
+  conquerethreedigit?: number;
+  university?: number;
+  publicuniversity?: number;
+  privateuniversity?: number;
+  kharazmi?: number;
+  qurancompetition?: number;
+  mehrchallenge?: number;
+  researchcompetition?: number;
+  culturecompetition?: number;
+  sportcompetition?: number;
+  area?: number;
+}
+
+interface CounterParams {
+  start: number;
+  end: number;
+  interval: number;
+  increment: number;
+}
+
+/*
+ * Every stat animates over roughly the same total duration, regardless
+ * of how big the number is: large totals take bigger steps (increment)
+ * instead of taking longer to finish (interval).
+ *
+ * Previously only student/alumni/university/publicuniversity/
+ * privateuniversity/area scaled their step size for large values — the
+ * rest (staff, tizhooshan, olympiad*, conquere*digit, kharazmi,
+ * qurancompetition, mehrchallenge, researchcompetition,
+ * culturecompetition, sportcompetition) always counted up by 1 per
+ * tick, so e.g. staff = 50000 would take 50+ seconds to finish. And
+ * yexperience targeted half the total duration of everything else.
+ * This single formula, applied uniformly, removes both inconsistencies.
+ */
+const ANIMATION_DURATION_MS = 2500;
+const MIN_INTERVAL_MS = 16; // ~60fps: smooth, but still perceptible as "counting"
+
+const COUNTER_KEYS: (keyof SchoolCounters)[] = [
+  'yexperience', 'student', 'alumni', 'staff', 'tizhooshan',
+  'olympiad', 'olympiadgold', 'olympiadsilver',
+  'conquereonedigit', 'conqueretwodigit', 'conquerethreedigit',
+  'university', 'publicuniversity', 'privateuniversity',
+  'kharazmi', 'qurancompetition', 'mehrchallenge',
+  'researchcompetition', 'culturecompetition', 'sportcompetition',
+  'area',
+];
+
+function buildCounterParams(end: number | undefined): CounterParams {
+  const target = Number(end) || 0;
+  if (target <= 1) {
+    return { start: 1, end: target, interval: MIN_INTERVAL_MS, increment: 1 };
+  }
+  const steps = Math.max(1, Math.round(ANIMATION_DURATION_MS / MIN_INTERVAL_MS));
+  const increment = Math.max(1, Math.round(target / steps));
+  const interval = Math.max(MIN_INTERVAL_MS, Math.round(ANIMATION_DURATION_MS / (target / increment)));
+  return { start: 1, end: target, interval, increment };
+}
+
 @Component({
   selector: 'app-school-counter',
-  imports: [CommonModule, NgxAnimatedCounterModule, IconsModule],
+  imports: [
+    NgxAnimatedCounterModule,
+    IconsModule
+  ],
   templateUrl: './school-counter.component.html',
   styleUrl: './school-counter.component.css'
 })
-export class SchoolCounterComponent implements OnInit {
-  @Input() counters: any;
-  yinterval: number = 1;
-  sinterval: number = 1;
-  sincrement: number = 1;
-  ainterval: number = 1;
-  aincrement: number = 1;
-  pinterval: number = 1;
-  tzinterval: number = 1;
-  ointerval: number = 1;
-  oginterval: number = 1;
-  osinterval: number = 1;
-  uinterval: number = 1;
-  upbinterval: number = 1;
-  uprinterval: number = 1;
-  u1interval: number = 1;
-  u2interval: number = 1;
-  u3interval: number = 1;
-  uincrement: number = 1;
-  upbincrement: number = 1;
-  uprincrement: number = 1;
-  arinterval: number = 1;
-  arincrement: number = 1;
-  khinterval: number = 1;
-  qcinterval: number = 1;
-  mccinterval: number = 1;
-  rccinterval: number = 1;
-  acinterval: number = 1;
-  spinterval: number = 1;
+export class SchoolCounterComponent implements OnInit, OnChanges {
+  @Input() counters: SchoolCounters = {};
 
-  ngOnInit() {
-    this.yinterval = 5000 / this.counters.yexperience;
-    this.sinterval =  (this.counters.student > 5000) ? 1 : Math.round(10000 / this.counters.student);
-    this.sincrement = (this.counters.student > 5000) ? Math.round(this.counters.student / 2500) : 1;
-    this.ainterval = (this.counters.alumni > 5000) ? 1 : Math.round(10000 / this.counters.alumni);
-    this.aincrement = (this.counters.alumni > 5000) ? Math.round(this.counters.alumni / 2500) : 1;
-    this.pinterval = (this.counters.staff > 5000) ? 1 : Math.round(10000 / this.counters.staff);
-    this.tzinterval = (this.counters.tizhooshan > 5000) ? 1 : Math.round(10000 / this.counters.tizhooshan);
-    this.ointerval = (this.counters.olympiad > 5000) ? 1 : Math.round(10000 / this.counters.olympiad);
-    this.oginterval = (this.counters.olympiadgold > 5000) ? 1 : Math.round(10000 / this.counters.olympiadgold);
-    this.osinterval = (this.counters.olympiadsilver > 5000) ? 1 : Math.round(10000 / this.counters.olympiadsilver);
-    this.uinterval =  (this.counters.university > 5000) ? 1 : Math.round(10000 / this.counters.university);
-    this.uincrement = (this.counters.university > 5000) ? Math.round(this.counters.university / 2500) : 1;
-    this.upbinterval =  (this.counters.publicuniversity > 5000) ? 1 : Math.round(10000 / this.counters.publicuniversity);
-    this.upbincrement = (this.counters.publicuniversity > 5000) ? Math.round(this.counters.publicuniversity / 2500) : 1;
-    this.uprinterval =  (this.counters.privateuniversity > 5000) ? 1 : Math.round(10000 / this.counters.privateuniversity);
-    this.uprincrement = (this.counters.privateuniversity > 5000) ? Math.round(this.counters.privateuniversity / 2500) : 1;
-    this.u1interval =  (this.counters.conquereonedigit > 5000) ? 1 : Math.round(10000 / this.counters.conquereonedigit);
-    this.u2interval =  (this.counters.conqueretwodigit > 5000) ? 1 : Math.round(10000 / this.counters.conqueretwodigit);
-    this.u3interval =  (this.counters.conquerethreedigit > 5000) ? 1 : Math.round(10000 / this.counters.conquerethreedigit);
-    this.arinterval = (this.counters.area > 5000) ? 1 : Math.round(10000 / this.counters.area);
-    this.arincrement = (this.counters.area > 5000) ? Math.round(this.counters.area / 2500) : 1;
-    this.khinterval = (this.counters.kharazmi > 5000) ? 1 : Math.round(10000 / this.counters.kharazmi);
-    this.qcinterval = (this.counters.qurancompetition > 5000) ? 1 : Math.round(10000 / this.counters.qurancompetition);
-    this.mccinterval = (this.counters.mehrchallenge > 5000) ? 1 : Math.round(10000 / this.counters.mehrchallenge);
-    this.rccinterval = (this.counters.researchcompetition > 5000) ? 1 : Math.round(10000 / this.counters.researchcompetition);
-    this.acinterval = (this.counters.culturecompetition > 5000) ? 1 : Math.round(10000 / this.counters.culturecompetition);
-    this.spinterval = (this.counters.sportcompetition > 5000) ? 1 : Math.round(10000 / this.counters.sportcompetition);
+  // Populated with safe defaults immediately (not {}), so
+  // `counterParams.student` etc. is never undefined on first render —
+  // ngx-animated-counter has no null-check of its own around `params`.
+  counterParams: Record<keyof SchoolCounters, CounterParams> = this.buildAllParams();
+
+  ngOnInit(): void {
+    this.counterParams = this.buildAllParams();
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    // ngOnChanges only fires for inputs set via a template binding
+    // ([counters]="..."). ngOnInit above is the fallback for any other
+    // way `counters` might end up assigned on this component.
+    if (changes['counters']) {
+      this.counterParams = this.buildAllParams();
+    }
+  }
+
+  private buildAllParams(): Record<keyof SchoolCounters, CounterParams> {
+    const params = {} as Record<keyof SchoolCounters, CounterParams>;
+    for (const key of COUNTER_KEYS) {
+      params[key] = buildCounterParams(this.counters?.[key]);
+    }
+    return params;
   }
 }

@@ -29,7 +29,9 @@ import { House, HouseFill, Newspaper, Telephone, Check, CheckCircle, Exclamation
   Pencil,
   MenuUp,
   Chat,
-  CurrencyDollar} from 'ng-bootstrap-icons/icons';
+  CurrencyDollar,
+  Send,
+  BarChart} from 'ng-bootstrap-icons/icons';
 
 // Select some icons (use an object, not an array)
 const icons = {
@@ -81,6 +83,8 @@ const icons = {
   CalendarEvent,
   ArrowLeft,
   Eye,
+  Send,
+  BarChart,
   EyeSlash,
   QuestionSquare,
   Award,

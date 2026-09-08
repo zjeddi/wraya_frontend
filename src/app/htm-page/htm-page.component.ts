@@ -9,7 +9,7 @@ import { fadeInAnimation } from '../services/animations';
     selector: 'app-htm-page',
     imports: [HtmBoxComponent],
     templateUrl: './htm-page.component.html',
-    styles: ``,
+    styleUrl: './htm-page.component.css',
     animations: [fadeInAnimation]
 })
 export class HtmPageComponent implements OnChanges {

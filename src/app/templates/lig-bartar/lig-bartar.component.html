@@ -1,26 +1,111 @@
-<div class="Ligbartar">
-    <table class="table table-transparent" @tableanimation>
-        <tr>
-            <td scope="col">
-                #
-            </td>
-            <td scope="col">
-                تيـم
-            </td>
-            <td scope="col" [class]="className">
-                بازی
-            </td>
-            <td scope="col">
-                امتياز
-            </td>
-        </tr>
-        @for (team of teams; track $index) {
-            <tr>
-                <td>{{($index + 1)}}</td>
-                <td>{{team.name}}</td>
-                <td [class]="className">{{team.plays}}</td>
-                <td>{{team.score}}</td>
-            </tr>
-        }
-    </table>
+<div class="Ligbartar FootballLeague">
+
+    <div class="LeagueHero">
+
+        <div class="LeagueBall">
+            ⚽
+        </div>
+
+        <div class="LeagueHeading">
+            <h3>
+                جدول لیگ برتر
+            </h3>
+        </div>
+
+        <div class="LeagueTrophy">
+            🏆
+        </div>
+
+    </div>
+
+
+    <div class="FootballTableFrame">
+
+        <div class="PitchLine PitchTop"></div>
+
+        <div class="FootballTableWrapper">
+
+            <table class="table table-transparent LeagueTable" @tableanimation>
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>تیم</th>
+                        <th>بازی</th>
+                        <th>امتیاز</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for (team of teams; track $index) {
+
+                        <tr
+                            [class.rank-1]="$index === 0"
+                            [class.rank-2]="$index === 1"
+                            [class.rank-3]="$index === 2">
+
+                            <td class="TeamRank">
+
+                                <div class="RankNumber">
+
+                                    @if ($index === 0) {
+                                        <span class="Medal">🥇</span>
+                                    }
+                                    @else if ($index === 1) {
+                                        <span class="Medal">🥈</span>
+                                    }
+                                    @else if ($index === 2) {
+                                        <span class="Medal">🥉</span>
+                                    }
+                                    @else {
+                                        {{ $index + 1 }}
+                                    }
+
+                                </div>
+
+                            </td>
+
+
+                            <td class="TeamName">
+
+                                <span class="TeamBall">⚽</span>
+
+                                <span class="TeamTitle">
+                                    {{team.name}}
+                                </span>
+
+                            </td>
+
+
+                            <td class="TeamPlays">
+
+                                <span class="StatValue">
+                                    {{team.plays}}
+                                </span>
+
+                            </td>
+
+
+                            <td class="TeamScore">
+
+                                <div class="ScoreBox">
+                                    {{team.score}}
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="PitchLine PitchBottom"></div>
+
+    </div>
+
 </div>

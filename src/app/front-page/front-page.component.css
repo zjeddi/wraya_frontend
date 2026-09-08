@@ -3,69 +3,248 @@
 	text-align: center;
 }
 
-.FrontPage fieldset {
-	text-align: right;
-	margin: 40px 0;
-	padding: 10px;
+/* ==========================================
+   GENERIC FANCY SECTION
+========================================== */
+
+.FancySection {
+    position: relative;
+    max-width: 1000px;
+
+    width: 100%;
+    margin: 60px auto 40px auto;
+    padding: 28px 18px 18px;
+
+    border: 1px solid color-mix(
+        in srgb,
+        currentColor 15%,
+        transparent
+    );
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 28px rgba(0, 0, 0, .06);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
 }
 
-.FrontPage fieldset legend {
-	font-weight: bold;
-	text-align: right;
-	border-bottom: 1px solid silver;
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.FancySectionHeader {
+    position: absolute;
+
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 5px 12px 5px 7px;
+
+    border: 1px solid color-mix(
+        in srgb,
+        currentColor 15%,
+        transparent
+    );
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, .07);
 }
 
-.FrontPage .AyehBox img {
-	margin: inherit;
-	width: 100px;
+/* ==========================================
+   ICON
+========================================== */
+
+.FancySectionIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    border: 1px solid color-mix(
+        in srgb,
+        currentColor 18%,
+        transparent
+    );
+
+    border-radius: 50%;
+
+    font-size: 1.2rem;
+
+    transition:
+        transform .35s ease;
 }
 
-.FrontPage .HadisBox img {
-	margin: inherit;
-	width: 100px;
+
+.FancySection:hover .FancySectionIcon {
+    transform:
+        rotate(-8deg)
+        scale(1.1);
 }
 
-.FrontPage .VerboseBox .Icon {
-	width: 64px;
+
+/* ==========================================
+   TITLE
+========================================== */
+
+.FancySectionTitle {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+
+    padding-left: 4px;
+
+    font-size: 1.05rem;
+    font-weight: 800;
+
+    white-space: nowrap;
 }
 
-.FrontPage .VerboseBox img {
-	margin: inherit;
-	width: 100px;
+
+.FancySectionTitle i {
+    display: block;
+
+    width: 45%;
+
+    height: 2px;
+
+    border-radius: 10px;
+
+    background: currentColor;
+
+    opacity: .25;
+
+    transition:
+        width .35s ease;
 }
 
-.FrontPage .ManagerQouteBox {
-	margin: 30px 0;
-	text-align: center;
-	min-height: 100px;
-	line-height: 1.35;
+
+.FancySection:hover .FancySectionTitle i {
+    width: 100%;
 }
 
-.FrontPage .JokeBox .Icon {
-	width: 64px;
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.FancySectionContent {
+    width: 100%;
 }
 
-.FrontPage .MashahirBox .Icon {
-	width: 64px;
+
+/* ==========================================
+   DECORATIVE SIDE MARKS
+========================================== */
+
+.FancySection::before,
+.FancySection::after {
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+
+    width: 4px;
+    height: 45px;
+
+    border: 1px solid color-mix(
+        in srgb,
+        currentColor 20%,
+        transparent
+    );
+
+    border-radius: 10px;
+
+    transform: translateY(-50%);
+
+    opacity: .65;
 }
 
-.FrontPage .ExternalNewsContainerBox fieldset legend img {
-	width: 64px;
+
+.FancySection::before {
+    right: -2px;
 }
 
-@media only screen and (max-width: 768px) {
-	.FrontPage .ManagerQouteBox {
-		margin: 20px 0;
-		min-height: 110px;
-	}
+
+.FancySection::after {
+    left: -2px;
 }
 
-@media only screen and (max-width: 576px) {
-	.FrontPage .GroupsBox .GroupBox {
-		margin: 15px 10px;
-	}
 
-	.FrontPage .ExternalNewsContainerBox {
-		padding: 10px;
-	}
+/* ==========================================
+   HOVER
+========================================== */
+
+.FancySection:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 14px 35px rgba(0, 0, 0, .09);
+}
+
+
+/* ==========================================
+   TOOL ICON
+========================================== */
+
+.FancySectionIcon.ToolIcon {
+    padding: 5px;
+}
+
+.FancySectionIcon.ToolIcon app-tool-icon {
+    width: 30px !important;
+    height: 30px;
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 576px) {
+
+    .FancySection {
+        padding: 10px;
+        margin: 40px 0;
+
+        border-radius: 16px;
+    }
+
+    .FancySectionHeader {
+        right: 15px;
+
+        padding: 4px 10px 4px 6px;
+    }
+
+    .FancySectionIcon {
+        width: 32px;
+        height: 32px;
+
+        font-size: 1rem;
+    }
+
+    .FancySectionTitle {
+        font-size: .9rem;
+    }
+
+    .FancySection::before,
+    .FancySection::after {
+        height: 35px;
+    }
 }

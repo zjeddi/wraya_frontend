@@ -1,6 +1,5 @@
 import { SessionService } from './../services/session.service';
 import { UtilService } from './../services/util.service';
-import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
 import { LibResponse } from '../models/library/lib-response.model';
 import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
@@ -17,7 +16,13 @@ import { DeviceService } from '../services/device.service';
     selector: 'app-lib-page',
     templateUrl: './lib-page.component.html',
     styleUrl: './lib-page.component.css',
-    imports: [CommonModule, NoItemFoundComponent, FormsModule, PaginationComponent, IconsModule, RouterLink]
+    imports: [
+      NoItemFoundComponent, 
+      FormsModule, 
+      PaginationComponent, 
+      IconsModule, 
+      RouterLink
+    ]
 })
 
 export class LibPageComponent implements AfterViewInit, OnChanges {

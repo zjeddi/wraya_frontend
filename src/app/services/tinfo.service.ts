@@ -13,6 +13,7 @@ import { Counter } from '../models/counter.model';
 import { GroupItem } from '../models/group-item.model';
 import { VoteItem } from '../models/vote-item.model';
 import { ConstantService } from './constant.service';
+import { ChannelItem } from '../models/channel-item.model';
 
 @Injectable({
   providedIn: 'root'
@@ -67,6 +68,32 @@ export class TinfoService {
           gitem.icon = gicon;
           gitem.web = group.web;
           ret.push(gitem);
+        }
+        return ret;
+      } else {
+        return [];
+      }
+    } catch(ex) {
+      //console.log((ex as Error).message);
+      return [];
+    }
+  }
+
+  getChannels(tinfo: any): ChannelItem[] {
+    try {
+      if (tinfo.fpchannels) {
+        let ret = [];
+        for (let i = 0; i < tinfo.fpchannels.length; i++) {
+          let channel = tinfo.fpchannels[i];
+          let citem: ChannelItem = new ChannelItem();
+          citem.title = channel.title;
+          let cicon = channel.icon;
+          if (!cicon) {
+            cicon = "00000";
+          }
+          citem.icon = cicon;
+          citem.link = channel.link;
+          ret.push(channel);
         }
         return ret;
       } else {

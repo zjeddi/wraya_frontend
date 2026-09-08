@@ -1,6 +1,5 @@
-import { CommonModule } from '@angular/common';
 import { ToolIcon } from '../../models/tool-icon.model';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { ToolIconComponent } from "../tool-icon/tool-icon.component";
 import { BirthDate } from '../../models/birth-date.model';
 import { bdatesAnimation } from '../../services/animations';
@@ -9,16 +8,15 @@ import { bdatesAnimation } from '../../services/animations';
     selector: 'app-birth-dates',
     templateUrl: './birth-dates.component.html',
     styleUrl: './birth-dates.component.css',
-    imports: [ToolIconComponent, CommonModule],
+    imports: [
+      ToolIconComponent
+    ],
     animations: [bdatesAnimation]
 })
-export class BirthDatesComponent implements OnInit {
+export class BirthDatesComponent {
 
   icon : ToolIcon = {class: "Icon", title: "تبريک تولد", url: "baloon.webp"};
   @Input() bdates: Array<BirthDate> = [];
   @Input() className!: string;
 
- 
-  ngOnInit() {
-  }
 }

@@ -15,7 +15,6 @@ import { RouterLink } from '@angular/router';
 })
 export class GroupsBoxComponent implements OnChanges {
   @Input() groups: Array<GroupItem> = [];
-  @Input() className!: string;
 
   constructor(public authService: AuthService,
     private sessionService: SessionService, 

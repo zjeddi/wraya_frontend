@@ -1,0 +1,68 @@
+<div class="vote-box">
+
+    <div class="vote-header">
+        <div class="vote-icon">
+            <bi name="bar-chart"></bi>
+        </div>
+
+        <div class="VoteTitle">
+            {{vote.title}}
+        </div>
+    </div>
+
+    <form #voteForm="ngForm">
+
+        <div class="vote-options">
+            @for (answer of vote.answers; track $index) {
+
+                <label class="vote-option"
+                       [class.disabled]="vote.submited">
+
+                    <input
+                        name="svote"
+                        id="voteOption{{$index + 1}}"
+                        [type]="vote.maxAnswers == 1 ? 'radio' : 'checkbox'"
+                        [disabled]="vote.submited">
+
+                    <span class="vote-check"></span>
+
+                    <span class="vote-answer">
+                        {{answer}}
+                    </span>
+
+                </label>
+            }
+        </div>
+
+        <div class="vote-actions">
+
+            <button
+                aria-label="ارسال نظر"
+                class="vote-submit"
+                [disabled]="vote.submited"
+                type="submit"
+                (click)="sendVote()">
+
+                <bi name="send"></bi>
+                <span>ارسال نظر</span>
+
+            </button>
+
+            @if (vote.showResult) {
+
+                <button
+                    aria-label="نتيجه"
+                    class="vote-result"
+                    type="button"
+                    (click)="showVoteResult()">
+
+                    <bi name="bar-chart"></bi>
+                    <span>نتیجه</span>
+
+                </button>
+            }
+
+        </div>
+
+    </form>
+</div>

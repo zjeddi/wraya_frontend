@@ -376,7 +376,7 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
     besmFarsi: {class: "BesmFarsi", url: "besm2.svg", title: "به نام خدا"},
     salavat: {class: "Salavat", url: "salavat1.svg", title: "عبارت صلوات"},
     ayehIcon: {class: "Icon", url: "tadabbor_quran.webp", title: "تدبر در قرآن"},
-    farajPray: {class: "FarajPray", url: "doafaraj.webp", title: "دعای فرج"},
+    farajPray: {class: "FarajPray", url: "doafaraj.webp", title: "دعاي فرج"},
     hadisIcon: {class: "Icon", url: "hadis.webp", title: "حديث روز"},
     yearPoem: {class: "YearPoem", url: "yearpoem04.webp", title: "شعار سال"},
     jokeIcon: {class: "Icon", url: "joke.webp", title: "لطيفه روز"},

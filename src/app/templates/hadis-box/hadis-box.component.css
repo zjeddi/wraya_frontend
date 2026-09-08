@@ -1,19 +1,197 @@
 .Hadis {
-	margin: auto;
+    position: relative;
+    max-width: 1000px;
+    margin: 4.5rem auto 3.5rem;
+    padding: 4.5rem 2.25rem 1.75rem;
+
+    border: 1px solid rgba(128, 128, 128, .22);
+    border-radius: 24px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, .08),
+        0 2px 8px rgba(0, 0, 0, .04);
+
+    direction: rtl;
+
+    transition:
+        transform .35s cubic-bezier(.2, .8, .2, 1),
+        box-shadow .35s ease,
+        border-color .35s ease;
 }
 
-.Hadis .HadisRavi {
-	margin-top: 10px;
-	font-size: smaller;
+.Hadis:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, .12),
+        0 5px 15px rgba(0, 0, 0, .06);
+
+    border-color: rgba(128, 128, 128, .38);
 }
 
-.Hadis .HadisContent {
-	margin-top: 8px;
-	font-size: 1.2em;
+
+/* Subtle background decoration */
+.Hadis::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    border-radius: 24px;
+
+    background:
+        radial-gradient(
+            circle at 50% 0,
+            rgba(128, 128, 128, .08),
+            transparent 38%
+        );
 }
 
-.Hadis .HadisSource {
-	text-align: center;
-	margin-top: 20px;
-	font-size: smaller;
+
+/* Header */
+.HadisHeader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+
+    width: 100%;
+    text-align: center;
+}
+
+
+/* Hadith image */
+.HadisIcon {
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    z-index: 10;
+
+    width: 140px;
+    height: 75px;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    transition:
+        transform .4s cubic-bezier(.2, .8, .2, 1),
+        filter .4s ease;
+}
+
+.HadisIcon img {
+    display: block;
+
+    width: 140px;
+    height: auto;
+
+    object-fit: contain;
+
+    transition: transform .4s ease;
+}
+
+
+/* Image hover */
+.Hadis:hover .HadisIcon {
+    transform: translateX(-50%) translateY(-5px);
+
+    filter:
+        drop-shadow(0 8px 8px rgba(0, 0, 0, .12));
+}
+
+.Hadis:hover .HadisIcon img {
+    transform: scale(1.06) rotate(-1deg);
+}
+
+
+
+/* Narrator */
+.HadisRavi {
+    margin-top: 4rem;
+
+    font-size: .9rem;
+    opacity: .7;
+}
+
+
+/* Hadith text */
+.HadisContent {
+    position: relative;
+    z-index: 1;
+
+    padding: 1.5rem 1.25rem;
+
+    font-size: 1.2rem;
+    line-height: 2.1;
+
+    text-align: center;
+}
+
+
+/* Decorative quotation marks */
+.HadisContent::before {
+    content: "“";
+
+    display: block;
+
+    height: 25px;
+
+    font-family: Georgia, serif;
+    font-size: 3rem;
+    line-height: 1;
+
+    opacity: .18;
+}
+
+
+/* Source */
+.HadisSource {
+    position: relative;
+    z-index: 1;
+
+    margin-top: .5rem;
+    padding-top: .9rem;
+
+    border-top: 1px solid rgba(128, 128, 128, .15);
+
+    text-align: center;
+
+    font-size: .9rem;
+    opacity: .7;
+}
+
+.HadisSource span {
+    margin-left: .4rem;
+    opacity: .5;
+}
+
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .Hadis {
+        margin: 3rem .5rem 1rem;
+        padding: 4.25rem 1rem 1.25rem;
+
+        border-radius: 18px;
+    }
+
+    .HadisIcon {
+        width: 90px;
+        height: 68px;
+    }
+
+    .HadisIcon img {
+        width: 90px;
+    }
+
+    .HadisContent {
+        padding: 1rem .5rem;
+
+        font-size: 1.05rem;
+        line-height: 2;
+    }
 }

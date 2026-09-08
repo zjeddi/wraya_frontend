@@ -1,23 +1,10 @@
 import { SecurityService } from './../../services/security.service';
 import { SessionService } from './../../services/session.service';
 import { ConstantService } from '../../services/constant.service';
-import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { HadisBoxComponent } from "../hadis-box/hadis-box.component";
-import { QuotationBoxComponent } from "../quotation-box/quotation-box.component";
-import { VerboseBoxComponent } from "../verbose-box/verbose-box.component";
-import { JokeBoxComponent } from "../joke-box/joke-box.component";
-import { LigBartarComponent } from "../lig-bartar/lig-bartar.component";
-import { ExternalNewsComponent } from "../external-news/external-news.component";
-import { DateBoxComponent } from "../date-box/date-box.component";
-import { BirthDatesComponent } from "../birth-dates/birth-dates.component";
-import { GroupsBoxComponent } from "../groups-box/groups-box.component";
 import { ComponentLinkComponent } from "../component-link/component-link.component";
-import { ToolIconComponent } from "../tool-icon/tool-icon.component";
 import { ToolIcon } from '../../models/tool-icon.model';
 import { AdvBoxComponent } from "./adv-box/adv-box.component";
-import { VoteBoxComponent } from "./vote-box/vote-box.component"
-import { MashahirBoxComponent } from "../mashahir-box/mashahir-box.component";
 import { HtmBoxComponent } from "../htm-box/htm-box.component";
 import { SessionData } from '../../models/common/session-data.model';
 
@@ -25,7 +12,11 @@ import { SessionData } from '../../models/common/session-data.model';
     selector: 'app-side-items',
     templateUrl: './side-items.component.html',
     styleUrl: './side-items.component.css',
-    imports: [CommonModule, VoteBoxComponent, HadisBoxComponent, QuotationBoxComponent, VerboseBoxComponent, JokeBoxComponent, LigBartarComponent, ExternalNewsComponent, DateBoxComponent, BirthDatesComponent, GroupsBoxComponent, ComponentLinkComponent, ToolIconComponent, AdvBoxComponent, MashahirBoxComponent, HtmBoxComponent]
+    imports: [ 
+      ComponentLinkComponent,
+      AdvBoxComponent,
+      HtmBoxComponent
+    ]
 })
 
 export class SideItemsComponent implements OnInit {
@@ -49,14 +40,11 @@ export class SideItemsComponent implements OnInit {
     for (let i = 0; i < this.items.length; i++) {
       const item = this.items[i];
       let sitem = { title: item, type: item, content: "", visible: true};
-      if (item === "شعار سال") sitem.title = "سال ۱۴۰۵";
-      else if (item === "ساعت و تاريخ") sitem.title = this.data.date.today.detailedFormat;
-      else if (item === "لينک صفحه پيش ثبت نام") sitem.title = "پيش ثبت نام";
+      if (item === "لينک صفحه پيش ثبت نام") sitem.title = "پيش ثبت نام";
       else if (item === "لينک صفحه دعوت به همکاری") sitem.title = "دعوت به همکاری";
       else if (item === "لينک صفحه دستاوردها") sitem.title = "دستاوردها";
       else if (item === "لينک صفحه آلبوم") sitem.title = "آلبوم";
       else if (item === "لينک صفحه تماس با ما") sitem.title = "تماس با ما";
-      else if (item === "سايت دوستان") sitem.title = "سايتهای مرتبط";
       else if (item === "جدول اختياري يک") {
         sitem.title = this.data.config.arbitrarytables[0];
         sitem.content = this.securityService.decode_b64(this.data.config.arbitrarytables[1]);

@@ -1,7 +1,26 @@
 <div class="Verbose">
-    <div class="VerboseIcon" *ngIf="icon">
-        <app-tool-icon [ticon]="verbose.icon"></app-tool-icon>
+
+    <div class="VerboseHeader">
+
+        <div class="VerboseIcon">
+            <img
+                src="https://resource.webthinker.net/rayaSchool/Tools/verbose.webp"
+                alt=""
+            />
+        </div>
+
+        <div class="VerboseTitle">
+            ضرب‌المثل روز
+        </div>
+
     </div>
-    <div class="VerboseContent">{{verbose.verbose}}</div>
-    <div class="VerboseMeaning">{{verbose.meaning}}</div>
+
+    <div class="VerboseContent">
+        {{verbose.verbose}}
+    </div>
+
+    <div class="VerboseMeaning">
+        {{verbose.meaning}}
+    </div>
+
 </div>

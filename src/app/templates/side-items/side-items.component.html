@@ -7,52 +7,6 @@
             <div class="schMBodyContent">
                 @if (item.type === 'تبليغات') {
                     <app-adv-box [items]="data.advs"></app-adv-box>
-                } @else if (item.type === 'نظرسنجی') {
-                    <app-vote-box [vote]="data.vote"></app-vote-box>
-                } @else if (item.type === 'ليست گروهها') {
-                    <app-groups-box [groups]="data.groups" className="SideGroupsBox"></app-groups-box>
-                } @else if (item.type === 'تبريک تولد') {
-                    <app-birth-dates [bdates]="data.bdates" className="SideBirthdatesBox"></app-birth-dates>
-                } @else if (item.type === 'ساعت و تاريخ') {
-                    <app-date-box [items]="data.calendarItems"></app-date-box>
-                } @else if (item.type === 'اخبار قرآنی') {
-                    <app-external-news [news]="data.quranNews" [icon]="true" type="quranNews"></app-external-news>
-                } @else if (item.type === 'اخبار آموزش پرورش') {
-                    <app-external-news [news]="data.eduNews" [icon]="true" type="eduNews"></app-external-news>
-                } @else if (item.type === 'اخبار سازمان سنجش') {
-                    <app-external-news [news]="data.sanjeshNews" [icon]="true" type="sanjeshNews"></app-external-news>
-                } @else if (item.type === 'پژوهشهای دانش آموزی') {
-                    <app-external-news [news]="data.sresearchNews" [icon]="true" type="studentresearchNews"></app-external-news>
-                } @else if (item.type === 'اخبار ورزشي') {
-                    <app-external-news [news]="data.sportNews" [icon]="true" type="sportNews"></app-external-news>
-                } @else if (item.type === 'اخبار کودک و نوجوان') {
-                    <app-external-news [news]="data.kidNews" [icon]="true" type="kidNews"></app-external-news>
-                } @else if (item.type === 'اخبار تغذيه و آشپزی') {
-                    <app-external-news [news]="data.foodNews" [icon]="true" type="foodNews"></app-external-news>
-                } @else if (item.type === 'اخبار دنياي فن آوري') {
-                    <app-external-news [news]="data.itNews" [icon]="true" type="itNews"></app-external-news>
-                } @else if (item.type === 'اخبار هنري') {
-                    <app-external-news [news]="data.artNews" [icon]="true" type="artNews"></app-external-news>
-                } @else if (item.type === 'اخبار پزشکي و سلامت') {
-                    <app-external-news [news]="data.healthNews" [icon]="true" type="healthNews"></app-external-news>
-                } @else if (item.type === 'مشاهير') {
-                    <app-mashahir-box [mashahir]="data.mashahir"></app-mashahir-box>
-                } @else if (item.type === 'حديث روز') {
-                    <app-hadis-box [hadis]="data.hadis" [icon]="true"></app-hadis-box>
-                } @else if (item.type === 'ضرب المثل روز') {
-                    <app-verbose-box [verbose]="data.verbose" [icon]="true"></app-verbose-box>
-                } @else if (item.type === 'لطيفه روز') {
-                    <app-joke-box [joke]="data.joke" [icon]="true"></app-joke-box>
-                } @else if (item.type === 'سخني از بزرگان') {
-                    <app-quotation-box [quotation]="data.quotation"></app-quotation-box>
-                } @else if (item.type === 'جمله موفقيت') {
-                    <app-quotation-box [quotation]="data.successQuotation"></app-quotation-box>
-                } @else if (item.type === 'جدول ليگ برتر') {
-                    <app-lig-bartar [teams]="data.teams" className="Plays"></app-lig-bartar>
-                } @else if (item.type === 'شعار سال') {
-                    <app-tool-icon [ticon]="yearPoem"></app-tool-icon>
-                } @else if (item.type === 'دعاي فرج') {
-                    <app-tool-icon [ticon]="farajPray"></app-tool-icon>
                 } @else if (item.type === 'لينک صفحه تماس با ما') {
                     <app-component-link type="Contact" className="SideImageLink"></app-component-link>
                 } @else if (item.type === 'لينک صفحه پيش ثبت نام') {
@@ -63,8 +17,6 @@
                     <app-component-link type="Album" className="SideImageLink"></app-component-link>
                 } @else if (item.type === 'لينک صفحه دستاوردها') {
                     <app-component-link type="Success" className="SideImageLink"></app-component-link>
-                } @else if (item.type === 'فال حافظ') {
-                    <app-component-link type="FalHafez" className="SideImageLink"></app-component-link>
                 } @else if (item.type === 'جدول اختياري يک' && item.visible) {
                     <app-htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></app-htm-box>
                 } @else if (item.type === 'جدول اختياري دو' && item.visible) {

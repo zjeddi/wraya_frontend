@@ -13,7 +13,7 @@
                 }
             </div>
             <div class="Container" [style.max-height]="maxHeight">
-                <div *ngIf="spinnerService.visibility | async" class="Spinner">
+                <div class="Spinner" *ngIf="spinnerService.visibility | async">
                     <div class="SpinnerLoading"></div>
                 </div>
                 <router-outlet></router-outlet>
@@ -41,7 +41,9 @@
             <div class="bakTable2">
                 <div class="bakTable3">
                     <div class="bakTable4">
-                            <app-appreciation-link *ngIf="sessionService.data.appreciations.display"></app-appreciation-link>
+                        @if (sessionService.data.appreciations.display) {
+                            <app-appreciation-link></app-appreciation-link>
+                        }
                             <div class="MapPanelSeperator"></div>
                             <div class="table0">
                                 <div class="PUp"></div>
@@ -54,7 +56,9 @@
                                                 <app-page-header [theme]="sessionService.data.config.theme" [headerText]="sessionService.data.config.ftitle" [group]="false" id="headerRow"></app-page-header>
                                             }
                                         }
-                                        <div class="MapPanelSeperator" *ngIf="screenMode === 'xs'"></div>
+                                        @if (screenMode === 'xs') {
+                                            <div class="MapPanelSeperator"></div>
+                                        }
                                         <div class="defaultMainBody">
                                             @if (firstRowItems.length > 0) {
                                                 <app-row-items [pageItems]="firstRowItems" class="FirstRow" id="firstRow"></app-row-items>

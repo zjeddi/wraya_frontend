@@ -1,13 +1,11 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { HadisItem } from '../../models/hadis-item.model';
-import { ToolIconComponent } from "../tool-icon/tool-icon.component";
 
 @Component({
     selector: 'app-hadis-box',
     templateUrl: './hadis-box.component.html',
     styleUrl: './hadis-box.component.css',
-    imports: [CommonModule, ToolIconComponent]
+    imports: []
 })
 export class HadisBoxComponent {
   constructor() { }

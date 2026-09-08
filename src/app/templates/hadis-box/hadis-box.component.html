@@ -1,8 +1,27 @@
 <div class="Hadis">
-    <div class="HadisIcon" *ngIf="icon">
-        <app-tool-icon [ticon]="hadis.icon"></app-tool-icon>
+
+    <div class="HadisHeader">
+
+        <div class="HadisIcon">
+            <img
+                src="https://resource.webthinker.net/rayaSchool/Tools/hadis.webp"
+                alt=""
+            />
+        </div>
+
+        <div class="HadisRavi">
+            {{hadis.ravi}}
+        </div>
+
     </div>
-    <div class="HasisRavi">{{hadis.ravi}}</div>
-    <div class="HadisContent">{{hadis.hadis}}</div>
-    <div class="HadisSource">{{hadis.manba}}</div>
+
+    <div class="HadisContent">
+        {{hadis.hadis}}
+    </div>
+
+    <div class="HadisSource">
+        <span>—</span>
+        {{hadis.manba}}
+    </div>
+
 </div>

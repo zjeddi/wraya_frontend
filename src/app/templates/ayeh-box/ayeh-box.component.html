@@ -1,15 +1,119 @@
 <div class="Ayeh">
-    <div class="Sooreh FancyLink">
-        <a aria-label="مشاهده کامل اطلاعات آيه روز" [href]="getTadaborLink()" target="_blank" hreflang="fa-ir">سوره مبارکه {{ayeh.sooreh}}، آيه {{ayeh.ayeh}}</a>
+
+    <!-- Header -->
+    <div class="AyehHeader">
+        <div class="QuranIcon">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+                <circle cx="40" cy="40" r="35"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        opacity=".35" />
+
+                <!-- Left page -->
+                <path d="M40 25
+                        C34 20 25 19 17 22
+                        V55
+                        C25 52 34 53 40 58 Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linejoin="round" />
+
+                <!-- Right page -->
+                <path d="M40 25
+                        C46 20 55 19 63 22
+                        V55
+                        C55 52 46 53 40 58 Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linejoin="round" />
+
+                <!-- Center -->
+                <path d="M40 25V58"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round" />
+
+                <!-- Page lines -->
+                <path d="M23 29h11M23 34h11M23 39h8"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    opacity=".7" />
+
+                <path d="M46 29h11M46 34h11M49 39h8"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    opacity=".7" />
+
+                <!-- Ornament -->
+                <path d="M40 13l2 3-2 3-2-3z"
+                    fill="currentColor"
+                    opacity=".8" />
+            </svg>
+        </div>
+
+        <div class="QuranTitle">تدبر در قرآن</div>
+
+        <div class="AyehInfo FancyLink">
+            <a
+                aria-label="مشاهده کامل اطلاعات آيه روز"
+                [href]="getTadaborLink()"
+                target="_blank"
+                hreflang="fa-ir">
+
+                سوره مبارکه {{ayeh.sooreh}}
+                <span>•</span>
+                آیه {{ayeh.ayeh}}
+
+            </a>
+        </div>
     </div>
-    <a aria-label="مشاهده کامل اطلاعات آيه روز" class="Arabi" [href]="getTadaborLink()" target="_blank" hreflang="fa-ir">
-        <app-htm-box style="margin-top: 8px" [context]="ayeh.arabi"></app-htm-box>
-    </a>
-    <app-htm-box class="Farsi" [context]="ayeh.farsi"></app-htm-box>
-    <div class="Audio">
-        <audio controls>
-            <source [src]="getTafsirLink()" type="audio/mpeg">
-        </audio>
+
+    <!-- Content -->
+    <div class="AyehContent">
+
+        <!-- Arabic -->
+        <a
+            class="Arabic"
+            aria-label="مشاهده کامل اطلاعات آيه روز"
+            [href]="getTadaborLink()"
+            target="_blank"
+            hreflang="fa-ir">
+
+            <app-htm-box [context]="ayeh.arabi"></app-htm-box>
+
+        </a>
+
+        <!-- Persian -->
+        <div class="Persian">
+            <app-htm-box [context]="ayeh.farsi"></app-htm-box>
+        </div>
+
+        <!-- Audio -->
+        <div class="Audio">
+            <audio controls>
+                <source [src]="getTafsirLink()" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <!-- Tafsir -->
+        @if (ayeh.tafsir) {
+            <div class="Tafsir Shine">
+
+                <div class="TafsirTitle">
+                    <span>تفسیر آیه</span>
+                </div>
+
+                <app-htm-box [context]="ayeh.tafsir"></app-htm-box>
+
+            </div>
+        }
+
     </div>
-    <app-htm-box class="Tafsir Shine" *ngIf="ayeh.tafsir" [context]="ayeh.tafsir"></app-htm-box>
+
 </div>

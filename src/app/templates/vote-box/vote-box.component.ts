@@ -1,15 +1,18 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { VoteItem } from '../../../models/vote-item.model';
-import { WebService } from '../../../services/web.service';
-import { UtilService } from '../../../services/util.service';
-import { AuthService } from '../../../services/auth.service';
-import { ConstantService } from '../../../services/constant.service';
+import { VoteItem } from '../../models/vote-item.model';
+import { WebService } from '../../services/web.service';
+import { UtilService } from '../../services/util.service';
+import { AuthService } from '../../services/auth.service';
+import { ConstantService } from '../../services/constant.service';
 import { FormsModule, NgForm } from '@angular/forms';
+import { IconsModule } from '../icons/icons.module';
 
 @Component({
     selector: 'app-vote-box',
-    imports: [CommonModule, FormsModule],
+    imports: [
+      FormsModule,
+      IconsModule
+    ],
     templateUrl: './vote-box.component.html',
     styleUrl: './vote-box.component.css'
 })
@@ -72,7 +75,7 @@ export class VoteBoxComponent {
       let htm = "<table class='table'>";
       const pdata = response.entity;
       for (let i = 0; i < pdata.length; i++) {
-        if (i < this.vote.answers.length) {
+      if (i < this.vote.answers.length) {
           let option = this.vote.answers[i];
           if (option) {
             const val = pdata[i] + "%";

@@ -25,6 +25,7 @@ import { RegisterationData } from '../bootstrap/registeration-data.model';
 import { AppreciationItems } from '../appreciation/appreciation-items.model';
 import { TempData } from './temp-data.model';
 import { TempDataTypes } from '../enums/temp-data-types';
+import { ChannelItem } from '../channel-item.model';
 
 export class SessionData {
     tempData: TempData = new TempData();
@@ -60,6 +61,7 @@ export class SessionData {
     quotation: QuotationItem = new QuotationItem();
     successQuotation: QuotationItem = new QuotationItem();
     groups: Array<GroupItem> = [];
+    channels: Array<ChannelItem> = [];
     socialLinks: SocialLinks = new SocialLinks();
     occasions: Array<Occasion> = [];
     vote: VoteItem = new VoteItem();

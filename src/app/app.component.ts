@@ -3,7 +3,6 @@ import { SocialLinks } from './models/social-links.model';
 import { SessionService } from './services/session.service';
 import { ConstantService } from './services/constant.service';
 import { Component, HostBinding, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { ActivatedRoute, NavigationStart, Router, RouterOutlet } from '@angular/router';
 import { WebService } from './services/web.service';
 import { DeviceService } from './services/device.service';
@@ -25,12 +24,30 @@ import { ProfileBarComponent } from "./templates/application/profile-bar/profile
 import { AppreciationLinkComponent } from "./templates/appreciation/appreciation-link/appreciation-link.component";
 import { HomeLinkComponent } from "./templates/home-link/home-link.component";
 import { MournLinkComponent } from "./templates/mourn-link/mourn-link.component";
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrl: './app.component.css',
-    imports: [CommonModule, FormsModule, RouterOutlet, RowItemsComponent, MenuBarComponent, LoginBarComponent, PageHeaderComponent, SideItemsComponent, SocialLinksComponent, FooterMenuComponent, TitleBarComponent, BakBarComponent, ProfileBarComponent, AppreciationLinkComponent, HomeLinkComponent, MournLinkComponent]
+    imports: [
+      CommonModule,
+      FormsModule, 
+      RouterOutlet, 
+      RowItemsComponent, 
+      MenuBarComponent, 
+      LoginBarComponent, 
+      PageHeaderComponent, 
+      SideItemsComponent, 
+      SocialLinksComponent, 
+      FooterMenuComponent, 
+      TitleBarComponent, 
+      BakBarComponent, 
+      ProfileBarComponent, 
+      AppreciationLinkComponent, 
+      HomeLinkComponent, 
+      MournLinkComponent
+    ]
 })
 export class AppComponent implements OnInit {
   @HostBinding('attr.app-version') appVersionAttr = environment.appVersion;

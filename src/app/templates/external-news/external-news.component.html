@@ -1,14 +1,43 @@
 <div class="ExternalNewsBox">
-    @if (icon) {
-        <div class="Icon">
-            <img alt="لوگوی اخبار" [src]="getLogoUrl()" />
+
+    @if (icon || title) {
+        <div class="ExternalNewsHeader">
+            @if (icon) {
+                <div class="ExternalNewsIcon">
+                    <img alt="لوگوی اخبار" [src]="getLogoUrl()" />
+                </div>
+            }
+            @if (title) {
+                <div class="ExternalNewsTitle">
+                    {{getTitle()}}
+                </div>
+            }
         </div>
     }
-    <ul>
+
+    <div class="ExternalNewsList">
+
         @for (item of news; track $index) {
-            <li [class]="'item' + $index">
-               <a aria-label="مشاهده کامل خبر" [href]="item.link" hreflang="fa-ir" target="_blank">{{item.title}}</a>
-            </li>
+
+            <a
+                class="ExternalNewsItem"
+                [href]="item.link"
+                hreflang="fa-ir"
+                target="_blank"
+                aria-label="مشاهده کامل خبر">
+
+                <span class="NewsText">
+                    {{ item.title }}
+                </span>
+
+                <span class="NewsArrow">
+                    ↗
+                </span>
+
+            </a>
+
         }
-    </ul>
+
+    </div>
+
 </div>

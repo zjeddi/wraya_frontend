@@ -1,7 +1,217 @@
 .Joke {
-	margin: auto;
+    position: relative;
+    max-width: 1000px;
+    margin: 4.5rem auto 1.5rem;
+    padding: 4.5rem 2rem 2rem;
+
+    border: 1px solid rgba(128, 128, 128, .22);
+    border-radius: 24px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, .08),
+        0 2px 8px rgba(0, 0, 0, .04);
+
+    direction: rtl;
+
+    transition:
+        transform .35s cubic-bezier(.2, .8, .2, 1),
+        box-shadow .35s ease,
+        border-color .35s ease;
 }
 
-.Joke .JokeContent {
-	font-size: 1.2em;
+
+/* Card hover */
+.Joke:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, .12),
+        0 5px 15px rgba(0, 0, 0, .06);
+
+    border-color: rgba(128, 128, 128, .38);
+}
+
+
+/* Decorative background */
+.Joke::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    pointer-events: none;
+    border-radius: 24px;
+
+    background:
+        radial-gradient(
+            circle at 50% 0,
+            rgba(128, 128, 128, .08),
+            transparent 38%
+        );
+}
+
+
+/* Header */
+.JokeHeader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+
+    width: 100%;
+    text-align: center;
+}
+
+
+/* Colorful joke icon */
+.JokeIcon {
+    position: absolute;
+    top: -38px;
+    left: 50%;
+    z-index: 10;
+
+    width: 76px;
+    height: 76px;
+    padding: 8px;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: white;
+    border-radius: 50%;
+
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, .14);
+
+    transition:
+        transform .4s cubic-bezier(.2, .8, .2, 1),
+        box-shadow .4s ease;
+}
+
+
+/* SVG */
+.JokeIcon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    transition: transform .4s ease;
+}
+
+
+/* Icon hover */
+.Joke:hover .JokeIcon {
+    transform:
+        translateX(-50%)
+        translateY(-6px)
+        rotate(-5deg);
+
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, .18);
+}
+
+.Joke:hover .JokeIcon svg {
+    transform: scale(1.08);
+}
+
+
+/* Title */
+.JokeTitle {
+    display: inline-block;
+
+    margin-top: 42px;
+    padding: .35rem 1.5rem;
+
+    border-radius: 999px;
+
+    font-size: 1.15rem;
+    font-weight: 700;
+
+    transition:
+        transform .3s ease,
+        letter-spacing .3s ease;
+}
+
+
+/* Title hover */
+.Joke:hover .JokeTitle {
+    transform: translateY(-2px);
+    letter-spacing: .04em;
+}
+
+
+/* Joke content */
+.JokeContent {
+    position: relative;
+    z-index: 1;
+
+    padding: 1rem 1.25rem;
+
+    font-size: 1.2rem;
+    line-height: 2;
+
+    text-align: center;
+}
+
+
+/* Decorative symbols */
+.JokeContent::before,
+.JokeContent::after {
+    content: "✦";
+
+    display: inline-block;
+    margin: 0 .7rem;
+
+    font-size: .75rem;
+    opacity: .35;
+
+    transition:
+        transform .3s ease,
+        opacity .3s ease;
+}
+
+
+/* Decorative symbols hover */
+.Joke:hover .JokeContent::before {
+    transform: rotate(20deg) scale(1.2);
+    opacity: .6;
+}
+
+.Joke:hover .JokeContent::after {
+    transform: rotate(-20deg) scale(1.2);
+    opacity: .6;
+}
+
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .Joke {
+        margin: 4rem .5rem 1rem;
+        padding: 4.25rem 1rem 1.25rem;
+
+        border-radius: 18px;
+    }
+
+    .JokeIcon {
+        top: -34px;
+
+        width: 68px;
+        height: 68px;
+    }
+
+    .JokeTitle {
+        margin-top: 40px;
+        font-size: 1rem;
+    }
+
+    .JokeContent {
+        padding: .75rem .5rem;
+
+        font-size: 1.05rem;
+        line-height: 2;
+    }
 }

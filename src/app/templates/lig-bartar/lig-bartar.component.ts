@@ -14,5 +14,4 @@ export class LigBartarComponent {
   constructor() { }
 
   @Input() teams: Array<LeagueTeam> = [];
-  @Input() className!: string;
 }
