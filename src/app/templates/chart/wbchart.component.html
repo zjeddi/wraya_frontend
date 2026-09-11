@@ -1,0 +1,40 @@
+<div [class]="containerClass">
+    @if (type === "vbar" || type === "vbaravgline") {
+        <wb-bar-chart 
+            [average]="average"
+            [avgLine]="type === 'vbaravgline'"
+            [title]="title"
+            [toolbar]="toolbar"
+            [datalabel]="datalabel"
+            [legend]="legend"
+            [height]="height"
+            [sameColor]="sameColor"
+            [colorIndex]="colorIndex"
+            [colors]="colors"
+            [labels]="labels"
+            [data]="data"
+        ></wb-bar-chart>
+    } @else if (type === "pie" || type === "donut") {
+        <wb-donut-chart 
+            [type]="type"
+            [toolbar]="toolbar"
+            [datalabel]="datalabel"
+            [title]="title"
+            [data]="data"
+            [labels]="labels"
+            [colors]="colors"
+            [height]="height"
+        ></wb-donut-chart>
+    } @else if (type === "line" || type === "area") {
+        <wb-line-chart 
+            [type]="type"
+            [toolbar]="toolbar"
+            [datalabel]="datalabel"
+            [data]="data"
+            [labels]="labels"
+            [colors]="colors"
+            [title]="title"
+            [height]="height"
+        ></wb-line-chart>
+    }
+</div> 

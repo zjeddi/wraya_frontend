@@ -4,7 +4,7 @@ import { WebService } from '../../services/web.service';
 import { UtilService } from '../../services/util.service';
 import { AuthService } from '../../services/auth.service';
 import { ConstantService } from '../../services/constant.service';
-import { FormsModule, NgForm } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { IconsModule } from '../icons/icons.module';
 
 @Component({

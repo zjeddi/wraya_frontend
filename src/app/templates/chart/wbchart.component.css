@@ -1,0 +1,23 @@
+.shadowed-container {
+    padding: 20px 0;
+    border: 1px solid #eef2f7;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+.not-shadowed-container {
+    padding: 20px 0;
+    border: none;
+}
+
+@media print {
+  .apexcharts-legend {
+      display: none !important;
+  }
+
+  .shadowed-container {
+    border: none;
+    border-radius: unset;
+    box-shadow: unset;
+  }
+}
