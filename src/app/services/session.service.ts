@@ -228,7 +228,7 @@ export class SessionService {
 
   getRowItems(items: Array<any>, deviceType: DeviceType): Array<string> {
     let ret: Array<string> = [];
-    const appItems = ["ليست گروهها", "اخبار قرآنی", "اخبار سازمان سنجش", "پژوهشهای دانش آموزی", "اخبار پزشکي و سلامت",
+    const appItems = ["فهرست گروهها", "اخبار قرآنی", "اخبار سازمان سنجش", "پژوهشهای دانش آموزی", "اخبار پزشکي و سلامت",
       "اخبار تغذيه و آشپزی", "اخبار هنري", "اخبار دنياي فن آوري", "اخبار ورزشي", "نقشه سايت", "نمايش اوقات شرعي", "لطيفه روز",
       "ضرب المثل روز", "حديث روز", "آيه روز", "جدول ليگ برتر", "سخن مدير", "جمله موفقيت", "وضعيت آب و هوا"
     ];
@@ -238,10 +238,6 @@ export class SessionService {
         const str = items[i].trim();
         if (str === "نظرسنجی") {
           addItem = (this.data.vote.title !== "");
-        } else if (str === "شعار سال") {
-          addItem = false;
-        } else if (str === "فال حافظ") {
-          addItem = false;
         } else if (str === "تصاوير مناسبت روز") {
           addItem = (this.data.occasions.length > 0);
         } else if (str === "اخبار صفحه نخست") {
@@ -256,11 +252,9 @@ export class SessionService {
           addItem = (this.data.friends.length > 0);
         }  else if (str === "تبريک تولد") {
           addItem = (this.data.bdates.length > 0);
-        } else if (str === "دعاي فرج") {
-          addItem = false;
         } else if (str === "تبليغات") {
           addItem = false;
-        }  else if (str === "ليست گروهها") {
+        } else if (str === "فهرست گروهها") {
           addItem = (this.data.groups.length > 0);
         } else if (str === "اخبار قرآنی") {
           addItem = (this.data.quranNews.length > 0);
@@ -301,8 +295,6 @@ export class SessionService {
         } else if (str === "مشاهير") {
           //addItem = (this.data.mashahir.title !== "");
           addItem = false; 
-        } else if (str === "ساعت و تاريخ") {
-          addItem = false;
         } else if (str === "جدول اختياري يک") {
           addItem = (this.data.config.arbitrarytables[1].length > 10); 
         } else if (str === "جدول اختياري دو") {
@@ -321,8 +313,6 @@ export class SessionService {
           || this.data.config.schoolcounters.conquereonedigit || this.data.config.schoolcounters.conqueretwodigit || this.data.config.schoolcounters.conquerethreedigit 
           || this.data.config.schoolcounters.kharazmi || this.data.config.schoolcounters.qurancompetition || this.data.config.schoolcounters.mehrchallenge
           || this.data.config.schoolcounters.researchcompetition || this.data.config.schoolcounters.culturecompetition || this.data.config.schoolcounters.sportcompetition); 
-        } else if (str.startsWith("سخني از")) {
-          addItem = false;
         } else {
           addItem = true;
         }
