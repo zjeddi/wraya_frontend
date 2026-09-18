@@ -2,7 +2,6 @@ import { SessionService } from './../services/session.service';
 import { WebService } from './../services/web.service';
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { Message } from '../models/message.model';
-import { CommonModule } from '@angular/common';
 import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 import { UtilService } from '../services/util.service';
 import { PageControl } from '../models/common/page-control.model';
@@ -10,7 +9,10 @@ import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 
 @Component({
     selector: 'app-messages-page',
-    imports: [CommonModule, NoItemFoundComponent, HtmBoxComponent],
+    imports: [ 
+      NoItemFoundComponent, 
+      HtmBoxComponent
+    ],
     templateUrl: './messages-page.component.html',
     styleUrl: './messages-page.component.css'
 })

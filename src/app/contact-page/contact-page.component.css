@@ -1,104 +1,141 @@
-.ContactPage {
-  width: 90%;
-  max-width: none;
-  margin: 40px auto;
-  padding: 32px 28px;
-  background: transparent;
-  border-radius: 16px;
-  box-shadow: none;
-  font-family: inherit;
+.contact-form {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 24px;
+    box-sizing: border-box;
 }
 
 .contact-form .form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
 }
 
-.field {
-  position: relative;
-}
-
-.ContactPage .form-control {
-  width: 100%;
-  margin: 0;
-  padding: 14px 16px;
-  font-size: 15px;
-  color: inherit;
-  background: transparent;
-  border: 1.5px solid rgba(128, 128, 128, 0.35);
-  border-radius: 10px;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.ContactPage .form-control::placeholder {
-  color: rgba(128, 128, 128, 0.75);
-}
-
-.ContactPage .form-control:hover {
-  border-color: rgba(128, 128, 128, 0.55);
-}
-
-.ContactPage .form-control:focus {
-  border-color: #4f7cff;
-  box-shadow: 0 0 0 4px rgba(79, 124, 255, 0.12);
-}
-
-.ContactPage textarea.form-control {
-  resize: vertical;
-  min-height: 110px;
-  line-height: 1.6;
-}
-
-/* subtle invalid state, only after the user has interacted */
-.ContactPage .form-control.ng-invalid.ng-touched {
-  border-color: #e5555a;
-  background: #fff6f6;
-}
-
-.form-actions {
-  margin-top: 24px;
-  display: flex;
-  justify-content: flex-start;
-}
-
-.btn-send {
-  min-width: 140px;
-  padding: 13px 28px;
-  font-size: 15px;
-  font-weight: 600;
-  color: #fff;
-  background: linear-gradient(135deg, #4f7cff, #3a5cff);
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(79, 124, 255, 0.35);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-}
-
-.btn-send:hover {
-  filter: brightness(1.05);
-  box-shadow: 0 6px 18px rgba(79, 124, 255, 0.45);
-}
-
-.btn-send:active {
-  transform: translateY(1px);
-  box-shadow: 0 2px 8px rgba(79, 124, 255, 0.35);
-}
-
-@media only screen and (max-width: 576px) {
-  .ContactPage {
-    margin: 16px;
-    padding: 24px 20px;
-    border-radius: 12px;
-  }
-
-  .form-actions {
-    justify-content: stretch;
-  }
-
-  .btn-send {
+.contact-form .field {
     width: 100%;
-  }
+}
+
+/* Labels */
+.contact-form .field > label {
+    display: block;
+    margin: 0 0 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Custom component hosts */
+.contact-form .field > title-input,
+.contact-form .field > mobile-num,
+.contact-form .field > textarea-input {
+    display: block;
+    width: 100%;
+}
+
+/* All native/custom internal controls */
+.contact-form .field input,
+.contact-form .field textarea,
+.contact-form .field select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 18px;
+    border-radius: 9px;
+}
+
+/* Single-line controls */
+.contact-form .field input,
+.contact-form .field select {
+    min-height: 50px;
+}
+
+/* Textarea */
+.contact-form .field > textarea-input {
+    height: 100px;
+}
+
+.contact-form .field > textarea-input textarea {
+    width: 100%;
+    height: 100px !important;
+    min-height: 100px;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+/* Bootstrap form-control */
+.contact-form .form-control {
+    width: 100%;
+    min-height: 50px;
+    padding: 13px 18px;
+    border-radius: 9px;
+    box-sizing: border-box;
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+/* Focus */
+.contact-form .field input:focus,
+.contact-form .field textarea:focus,
+.contact-form .field select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, .06);
+}
+
+/* Submit area */
+.contact-form .form-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 20px;
+}
+
+button {
+  font-size: larger;
+  width: 150px;
+  margin-top: 20px;
+}
+
+bi {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-right: 5px;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .contact-form {
+        padding: 16px 10px;
+    }
+
+    .contact-form .form-group {
+        gap: 13px;
+    }
+
+    .contact-form .field input,
+    .contact-form .field textarea,
+    .contact-form .field select,
+    .contact-form .form-control {
+        padding: 14px 18px;
+    }
+
+    .contact-form .field input,
+    .contact-form .field select,
+    .contact-form .form-control {
+        min-height: 50px;
+    }
+
+    .contact-form .field > textarea-input,
+    .contact-form .field > textarea-input textarea {
+        height: 100px !important;
+        min-height: 100px;
+    }
+
+    .contact-form .form-actions {
+        margin-top: 16px;
+    }
+
+    button {
+      width: 100%;
+    }
 }

@@ -1,6 +1,5 @@
 import { JobApplication } from './../models/application/job-application.model';
 import { Component, Input, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { PageControl } from '../models/common/page-control.model';
 import { ButtonPanelComponent } from "../templates/button-panel/button-panel.component";
 import { StarTagComponent } from "../templates/star-tag/star-tag.component";
@@ -14,12 +13,33 @@ import { NgxImageCompressService } from 'ngx-image-compress';
 import { TitleTextComponent } from "../templates/title-text/title-text.component";
 import { AllowInputDirective } from '../services/directives/allow-input.directive';
 import { NgxMaskDirective } from 'ngx-mask';
+import { TitleInputComponent } from '../templates/input-fields/title-input.component';
+import { EducationSelectComponent } from '../templates/input-fields/education-select.component';
+import { ReligionSelectComponent } from '../templates/input-fields/religion-select.component';
+import { TextareaInputComponent } from '../templates/input-fields/textarea-input.component';
+import { MobileNumComponent } from '../templates/input-fields/mobile-num.component';
+import { NationalCodeComponent } from '../templates/input-fields/national-code.component';
+import { PhoneInputComponent } from '../templates/input-fields/phone-input.component';
 
 @Component({
     selector: 'app-job-application-page',
     templateUrl: './job-application-page.component.html',
     styleUrl: './job-application-page.component.css',
-    imports: [NgxMaskDirective, FormsModule, CommonModule, ButtonPanelComponent, StarTagComponent, TitleTextComponent, AllowInputDirective]
+    imports: [
+      NgxMaskDirective, 
+      FormsModule, 
+      ButtonPanelComponent, 
+      StarTagComponent, 
+      TitleTextComponent, 
+      AllowInputDirective,
+      TitleInputComponent,
+      EducationSelectComponent,
+      ReligionSelectComponent,
+      TextareaInputComponent,
+      MobileNumComponent,
+      NationalCodeComponent,
+      PhoneInputComponent
+    ]
 })
 export class JobApplicationPageComponent implements OnInit {
   @Input() op!: string;

@@ -1,9 +1,12 @@
 import { Component, Input } from '@angular/core';
 import { PageControl } from '../../models/common/page-control.model';
+import { IconsModule } from '../icons/icons.module';
 
 @Component({
-    selector: 'app-button-panel',
-    imports: [],
+    selector: 'button-panel',
+    imports: [
+      IconsModule
+    ],
     templateUrl: './button-panel.component.html',
     styleUrl: './button-panel.component.css'
 })

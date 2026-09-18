@@ -13,7 +13,7 @@
             } @else {
               <div class="form-group">
                 <label *ngIf="control.type !== 'check'" [for]="control.name" class="form-label">
-                  <app-star-tag *ngIf="control.required"></app-star-tag>
+                  <star-tag *ngIf="control.required"></star-tag>
                   {{ control.label }}
                   <span class="error" *ngIf="dynamicForm.controls[control.name]?.invalid && dynamicForm.controls[control.name]?.touched">!!!</span>
                 </label>
@@ -57,7 +57,7 @@
             }
           }
         </div>
-        <app-button-panel [info]="control"></app-button-panel>
+        <button-panel [info]="control"></button-panel>
       </form>
     </div>
   }

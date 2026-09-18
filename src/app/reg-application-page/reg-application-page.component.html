@@ -1,812 +1,1154 @@
 <div class="RegisterForm">
+
     <app-title-text [info]="control"></app-title-text>
+
     @if (!control.submitted) {
-        <form #regForm="ngForm" (submit)="submit(regForm)">
-            @if (control.config.showuserinfo) {
-                <div class="card InfoDiv">
-                    <div class="card-header wb-primary">مشخصات</div>
+        <form #regForm="ngForm" (ngSubmit)="submit(regForm)">
+
+            <!-- ===================================================== -->
+            <!-- WIZARD HEADER                                         -->
+            <!-- ===================================================== -->
+
+            <div class="wizard-header">
+                @for (step of steps; track step.id; let i = $index) {
+                    <button
+                        type="button"
+                        class="wizard-step"
+                        [class.active]="currentStep === i"
+                        [class.completed]="currentStep > i"
+                        [disabled]="i > currentStep"
+                        (click)="goToStep(i)">
+                        <span class="wizard-number">
+                            @if (currentStep > i) {
+                                ✓
+                            } @else {
+                                {{ i + 1 }}
+                            }
+                        </span>
+                        <span class="wizard-title">
+                            {{ step.title }}
+                        </span>
+                    </button>
+                }
+            </div>
+
+            <!-- ===================================================== -->
+            <!-- STEP 1 : STUDENT                                      -->
+            <!-- ===================================================== -->
+
+            @if (steps[currentStep]?.id === 'student') {
+                <div class="card">
+                    <div class="card-header wb-primary">
+                        مشخصات
+                    </div>
                     <div class="card-body">
                         @if (op === 'edit') {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                            <div class="mb-3">
                                 <label>کد رهگيری</label>
-                                <label>{{reg.ensue}}</label>
+                                <label>{{ reg.ensue }}</label>
                             </div>
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                            <div class="mb-3">
                                 <label>تاريخ پيش ثبت نام</label>
-                                <label>{{reg.regdate}}</label>
+                                <label>{{ reg.regdate }}</label>
                             </div>
                         }
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <button aria-label="انتخاب تصوير پرسنلی" type="button" class="btn btn-info" (click)="compressFile()">تصوير پرسنلی</button>
-                            @if (imgResultAfterCompression) {
-                                <img [src]="imgResultAfterCompression" />
-                            }
+
+                        @if (control.config.showpic > 0) {
+                            <!-- عکس -->
+                            <div class="mb-3">
+                                <button
+                                    aria-label="انتخاب تصوير پرسنلی"
+                                    type="button"
+                                    class="btn personely-select-image"
+                                    (click)="compressFile()">
+                                    تصوير پرسنلی
+                                    <bi name="person-fill"></bi>
+                                </button>
+                                @if (imgResultAfterCompression) {
+                                    <img [src]="imgResultAfterCompression" class="personely-image" />
+                                }
+                            </div>
+                        }
+
+                        <!-- نام -->
+                        <div class="mb-3">
+                            <label><star-tag></star-tag>نام</label>
+                            <title-input ngDefaultControl name="name" [(ngModel)]="reg.name" [required]="true" [disabled]="op === 'edit'"></title-input>
                         </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label><app-star-tag></app-star-tag>نام</label>
-                            <input type="text" appSafePersian maxlength="25" class="form-control" name="name" [(ngModel)]="reg.name" [required]="true" [disabled]="op === 'edit'" />
+
+                        <!-- نام خانوادگی -->
+                        <div class="mb-3">
+                            <label><star-tag></star-tag>نام خانوادگي</label>
+                            <title-input ngDefaultControl name="family" [(ngModel)]="reg.family" [required]="true" [disabled]="op === 'edit'"></title-input>
                         </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label><app-star-tag></app-star-tag>نام خانوادگي</label>
-                            <input type="text" appSafePersian maxlength="25" class="form-control" name="family" [(ngModel)]="reg.family" [required]="true" [disabled]="op === 'edit'" />
+
+                        <!-- کد ملی -->
+                        <div class="mb-3">
+                            <label><star-tag></star-tag>شماره کد ملی</label>
+                            <national-code name="ncode" [(ngModel)]="reg.ncode" [required]="true" [disabled]="op === 'edit'"></national-code>
                         </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label><app-star-tag></app-star-tag>شماره کد ملی</label>
-                            <input type="text" [showMaskTyped]="true" mask="0000000000" class="form-control eobj" name="ncode" [(ngModel)]="reg.ncode" [required]="true" [disabled]="op === 'edit'" />
-                        </div>
+
+                        <!-- کد دانش آموزی -->
                         @if (control.config.showscode > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                            <div class="mb-3">
                                 <label>
                                     @if (control.config.showscode > 1) {
-                                        <app-star-tag></app-star-tag>
+                                        <star-tag></star-tag>
                                     }
                                     کد دانش آموزی
                                 </label>
-                                <input type="text" class="form-control eobj" name="scode" [(ngModel)]="reg.scode" maxlength="10" [required]="control.config.showscode > 1" />
+                                <national-code name="scode" [(ngModel)]="reg.scode" [required]="true" [required]="control.config.showscode > 1"></national-code>
                             </div>
                         }
+
                         @if (control.config.showsissue > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                            <div class="mb-3">
                                 <label>
                                     @if (control.config.showsissue > 1) {
-                                        <app-star-tag></app-star-tag>
+                                        <star-tag></star-tag>
                                     }
                                     محل صدور شناسنامه
                                 </label>
-                                <input type="text" appSafePersian maxlength="25" class="form-control" name="sissue" [(ngModel)]="reg.sissue" [required]="control.config.showsissue > 1" />
+                                <title-input name="sissue" [(ngModel)]="reg.sissue" [required]="control.config.showsissue > 1"></title-input>
                             </div>
                         }
+
                         @if (control.config.showsserial > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                            <div class="mb-3">
                                 <label>
                                     @if (control.config.showsserial > 1) {
-                                        <app-star-tag></app-star-tag>
+                                        <star-tag></star-tag>
                                     }
                                     شماره سريال شناسنامه
                                 </label>
-                                <input type="text" class="form-control" name="sserial" [(ngModel)]="reg.sserial" maxlength="20" [required]="control.config.showsserial > 1" />
+                                <title-input name="sserial" [(ngModel)]="reg.sserial" [maxlength]="20" [required]="control.config.showsserial > 1"></title-input>
                             </div>
                         }
+
                         @if (control.config.showbdate > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                            <div class="mb-3">
                                 <label>
                                     @if (control.config.showbdate > 1) {
-                                        <app-star-tag></app-star-tag>
+                                        <star-tag></star-tag>
                                     }
                                     تاريخ تولد
                                 </label>
-                                <input [showMaskTyped]="true" [leadZeroDateTime]="true" [dropSpecialCharacters]="false" mask="0000/M0/d0" type="text" class="form-control eobj" name="bdate" [(ngModel)]="reg.bdate" [required]="control.config.showbdate > 1" />
+                                <date-input name="bdate" [(ngModel)]="reg.bdate" [required]="control.config.showbdate > 1"></date-input>
                             </div>
                         }
+
                         @if (control.config.showgender > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                            <div class="mb-3">
                                 <label>
                                     @if (control.config.showgender > 1) {
-                                        <app-star-tag></app-star-tag>
+                                        <star-tag></star-tag>
                                     }
                                     جنسيت
                                 </label>
-                                <select class="form-control form-select" name="gender" [(ngModel)]="reg.gender" [required]="control.config.showgender > 1">
+                                <select
+                                    class="form-control form-select"
+                                    name="gender"
+                                    [(ngModel)]="reg.gender"
+                                    [required]="control.config.showgender > 1">
                                     <option></option>
                                     <option>آقا</option>
                                     <option>خانم</option>
                                 </select>
                             </div>
                         }
-                        @if ((control.config.showsemester > 0) && ((originalcourses.length > 1) || (originalsemesters.length > 1))) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
+
+                        @if (control.config.showsemester > 0 && (originalcourses.length > 1 || originalsemesters.length > 1)) {
+                            <div class="mb-3">
                                 <label>
                                     @if (control.config.showsemester > 1) {
-                                        <app-star-tag></app-star-tag>
+                                        <star-tag></star-tag>
                                     }
                                     داوطلب ثبت نام در
                                 </label>
+
                                 @if (originalcourses.length > 1) {
-                                    <select name="groupSelect" class="form-control form-select" name="course" [(ngModel)]="reg.course" required>
+                                    <select
+                                        class="form-control form-select"
+                                        name="course"
+                                        [(ngModel)]="reg.course"
+                                        required>
                                         @for (course of courses; track course) {
-                                            <option>{{course}}</option>
+                                            <option>
+                                                {{ course }}
+                                            </option>
                                         }
                                     </select>
                                 }
+
                                 @if (originalsemesters.length > 1) {
-                                    <select name="semesterSelect" class="form-control form-select" name="semester" [(ngModel)]="reg.semester" required>
+                                    <select
+                                        class="form-control form-select"
+                                        name="semester"
+                                        [(ngModel)]="reg.semester"
+                                        required>
                                         @for (semester of semesters; track semester.code) {
-                                            <option [value]="semester.code">{{semester.title}}</option>
+                                            <option [value]="semester.code">
+                                                {{ semester.title }}
+                                            </option>
                                         }
                                     </select>
                                 }
                             </div>
                         }
+
                         @if (control.config.showintroducer > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                            <div class="mb-3">
                                 <label>
                                     @if (control.config.showintroducer > 1) {
-                                        <app-star-tag></app-star-tag>
+                                        <star-tag></star-tag>
                                     }
                                     نحوه آشنايی با مدرسه
                                 </label>
-                                <input type="text" class="form-control" list="ashnayeeOptions" name="ashnaayee" [(ngModel)]="reg.ashnaayee" maxlength="100" [required]="control.config.showintroducer > 1"><app-ashnayee-options></app-ashnayee-options>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    list="ashnayeeOptions"
+                                    name="ashnaayee"
+                                    [(ngModel)]="reg.ashnaayee"
+                                    maxlength="100"
+                                    [required]="control.config.showintroducer > 1">
+                                <app-ashnayee-options></app-ashnayee-options>
                             </div>
                         }
+
                         @if (control.config.showreligion > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                            <div class="mb-3">
                                 <label>دين و مذهب</label>
-                                <select class="form-control form-select" name="religion" [(ngModel)]="reg.religion">
-                                    <option>اسلام-تشيع</option>
-                                    <option>اسلام-تسنن</option>
-                                    <option>مسيحی</option>
-                                    <option>کليمی</option>
-                                    <option>زرتشتی</option>
-                                    <option>ساير</option>
-                                </select>
+                                <religion-select name="religion" [(ngModel)]="reg.religion"></religion-select>
                             </div>
                         }
+
                         @if (control.config.showmobile > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                            <div class="mb-3">
                                 <label>
                                     @if (control.config.showmobile > 1) {
-                                        <app-star-tag></app-star-tag>
+                                        <star-tag></star-tag>
                                     }
                                     شماره همراه
                                 </label>
-                                <input [showMaskTyped]="true" prefix="09" mask="000000000" [dropSpecialCharacters]="false" type="text" class="form-control eobj" name="mobile" [(ngModel)]="reg.mobile" [required]="control.config.showmobile > 1" />
+                                <mobile-num name="mobile" [(ngModel)]="reg.mobile" [required]="control.config.showmobile > 1"></mobile-num>
                             </div>
                         }
+
                         @if (control.config.showinterviewdate > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                            <div class="mb-3">
                                 <label>
                                     @if (control.config.showinterviewdate > 1) {
-                                        <app-star-tag></app-star-tag>
+                                        <star-tag></star-tag>
                                     }
                                     تاريخ پيشنهادی مصاحبه
                                 </label>
-                                <input [showMaskTyped]="true" [leadZeroDateTime]="true" [dropSpecialCharacters]="false"  mask="0000/M0/d0" type="text" class="form-control eobj" name="interviewdate" [(ngModel)]="reg.interviewdate" [required]="control.config.showinterviewdate > 1" />
+                                <date-input name="interviewdate" [(ngModel)]="reg.interviewdate" [required]="control.config.showinterviewdate > 1"></date-input>
                             </div>
                         }
                     </div>
                 </div>
             }
-            <div>
+
+            <!-- ===================================================== -->
+            <!-- STEP 2 : SCHOOL + GRADES                              -->
+            <!-- ===================================================== -->
+
+            @if (steps[currentStep]?.id === 'school') {
                 @if (control.config.showschoolinfo) {
-                    <div class="card SchoolDiv">
-                        <div class="card-header wb-primary">{{control.config.schooltitle}}</div>
+
+                    <div class="card">
+                        <div class="card-header wb-primary">
+                            {{ control.config.schooltitle }}
+                        </div>
                         <div class="card-body">
                             @if (control.config.showschooltype > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                                <div class="mb-3">
                                     <label>
                                         @if (control.config.showschooltype > 1) {
-                                            <app-star-tag></app-star-tag>
+                                            <star-tag></star-tag>
                                         }
                                         نوع
                                     </label>
-                                    <select class="form-control form-select" name="schoolType" [(ngModel)]="reg.schooltype" [required]="control.config.showschooltype > 1">
+                                    <select
+                                        class="form-control form-select"
+                                        name="schoolType"
+                                        [(ngModel)]="reg.schooltype"
+                                        [required]="control.config.showschooltype > 1">
                                         <option value="">---</option>
                                         @for (schooltype of control.config.schooltypes; track schooltype.code) {
-                                            <option value="{{schooltype.code}}">{{schooltype.title}}</option>
+                                            <option [value]="schooltype.code">
+                                                {{ schooltype.title }}
+                                            </option>
                                         }
                                     </select>
                                 </div>
                             }
+
                             @if (control.config.showschoolname > 0 && (control.config.showschooltype == '0' || reg.schooltype == '0' || reg.schooltype == '1')) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                                <div class="mb-3">
                                     <label>
                                         @if (control.config.showschoolname > 1) {
-                                            <app-star-tag></app-star-tag>
+                                            <star-tag></star-tag>
                                         }
                                         نام مجموعه
                                     </label>
-                                    <input type="text" class="form-control" name="schoolname" [(ngModel)]="reg.schoolname" maxlength="50" [required]="control.config.showschoolname > 1" />
+                                    <title-input name="schoolname" [(ngModel)]="reg.schoolname" [maxlength]="50" [required]="control.config.showschoolname > 1"></title-input>
                                 </div>
                             }
+
                             @if (control.config.showschooladdress > 0 && (control.config.showschooltype == '0' || reg.schooltype == '0' || reg.schooltype == '1')) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                                <div class="mb-3">
                                     <label>
                                         @if (control.config.showschooladdress > 1) {
-                                            <app-star-tag></app-star-tag>
+                                            <star-tag></star-tag>
                                         }
                                         آدرس مجموعه
                                     </label>
-                                    <input type="text" class="form-control" name="schooladdress" [(ngModel)]="reg.schooladdress" maxlength="100" [required]="control.config.showschooladdress > 1" />
+                                    <title-input name="schooladdress" [(ngModel)]="reg.schooladdress" [maxlength]="100" [required]="control.config.showschooladdress > 1"></title-input>
                                 </div>
                             }
                         </div>
                     </div>
                 }
+
                 @if (control.config.showgradeinfo) {
-                    <div class="card GradeDiv">
-                        <div class="card-header wb-primary">نمره ها</div>
+                    <div class="card">
+                        <div class="card-header wb-primary">
+                            نمره ها
+                        </div>
                         <div class="card-body">
                             @for (lesson of control.config.lessons; track $index) {
                                 @if (lesson.show > 0) {
-                                    <div class="form-group d-flex flex-row align-items-center flex-wrap">
+                                    <div class="mb-3">
                                         <label>
                                             @if (lesson.show > 1) {
-                                                <app-star-tag></app-star-tag>
+                                                <star-tag></star-tag>
                                             }
-                                            {{lesson.title}}
+                                            {{ lesson.title }}
                                         </label>
-                                        <input type="text" class="form-control" name="grade{{$index}}" [(ngModel)]="reg.grades[$index]" maxlength="20" [required]="lesson.show > 1" />
+                                        <title-input name="grade{{$index}}" [(ngModel)]="reg.grades[$index]" [maxlength]="20" [required]="lesson.show > 1"></title-input>
                                     </div>
                                 }
                             }
                         </div>
                     </div>
                 }
+
                 @if (control.config.showolympiad > 0) {
-                    <div class="card GradeDiv">
-                        <div class="card-body form-group d-flex flex-row align-items-center flex-wrap">
+                    <div class="card">
+                        <div class="card-body mb-3">
                             <label>
                                 @if (control.config.showolympiad > 1) {
-                                    <app-star-tag></app-star-tag>
+                                    <star-tag></star-tag>
                                 }
                                 توانایی و استعداد خاص
                             </label>
-                            <input class="form-control" type="text" name="olympiad" [(ngModel)]="reg.olympiad" maxlength="100" [required]="control.config.showolympiad > 1" />
+                            <title-input name="olympiad" [(ngModel)]="reg.olympiad" [maxlength]="100" [required]="control.config.showolympiad > 1"></title-input>
                         </div>
                     </div>
                 }
+
                 @if (control.config.showmedals > 0) {
-                    <div class="card GradeDiv">
-                        <div class="card-body form-group d-flex flex-row align-items-center flex-wrap">
+                    <div class="card">
+                        <div class="card-body mb-3">
                             <label>
                                 @if (control.config.showmedals > 1) {
-                                    <app-star-tag></app-star-tag>
+                                    <star-tag></star-tag>
                                 }
                                 مقامها و مدالهای کسب شده
                             </label>
-                            <textarea appSafePersian maxlength="200" class="form-control" name="medals" [(ngModel)]="reg.medals" rows="3" [required]="control.config.showmedals > 1"></textarea>
+                            <textarea-input [maxlength]="200" name="medals" [(ngModel)]="reg.medals" [required]="control.config.showmedals > 1"></textarea-input>
                         </div>
                     </div>
                 }
-            </div>
-            <div id="parentifodiv">
-                @if (control.config.showfinfo) {
-                    <div class="card FatherDiv">
-                        <div class="card-header wb-primary">مشخصات پدر</div>
-                        <div class="card-body">
-                            @if (control.config.showfname > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if (control.config.showfname > 1) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        نام
-                                    </label>
-                                    <input type="text" appSafePersian maxlength="25" class="form-control" name="fname" [(ngModel)]="reg.fname" [required]="control.config.showfname > 1" />
-                                </div>
-                            }
-                            @if (control.config.showfdied > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label for="fdied">مرحوم شده اند؟</label>
-                                    <input type="checkbox" name="fdied" [(ngModel)]="reg.fdied" />
-                                </div>
-                            }
-                            @if (control.config.showfbdate > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if (control.config.showfbdate > 1) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        تاريخ تولد
-                                    </label>
-                                    <input [showMaskTyped]="true" [leadZeroDateTime]="true" [dropSpecialCharacters]="false"  mask="0000/M0/d0" type="text" class="form-control eobj" name="fbdate" [(ngModel)]="reg.fbdate" [required]="control.config.showfbdate > 1" />
-                                </div>
-                            }
-                            @if (control.config.showfncode > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if (control.config.showfncode > 1) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        شماره کد ملی
-                                    </label>
-                                    <input [showMaskTyped]="true" mask="0000000000" type="text" class="form-control eobj" name="fncode" [(ngModel)]="reg.fncode" [required]="control.config.showfncode > 1" />
-                                </div>
-                            }
-                            @if (control.config.showfedu > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if (control.config.showfedu > 1) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        سطح تحصيلات
-                                    </label>
-                                    <select class="form-control form-select" name="fedu" [(ngModel)]="reg.fedu">
-                                        <option></option>
-                                        <option>پنجم ابتدايی</option>
-                                        <option>سيکل</option>
-                                        <option>ديپلم</option>
-                                        <option>فوق ديپلم</option>
-                                        <option>ليسانس</option>
-                                        <option>فوق ليسانس</option>
-                                        <option>دکترا</option>
-                                        <option>فوق دکترا</option>
-                                    </select>
-                                </div>
-                            }
-                            @if (control.config.showfmajor > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if (control.config.showfmajor > 1) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        رشته تحصيلی
-                                    </label>
-                                    <input type="text" class="form-control" name="fmajor" [(ngModel)]="reg.fmajor" maxlength="50" [required]="control.config.showfmajor > 1" />
-                                </div>
-                            }
-                            @if (control.config.showfpcommunity > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>سابقه عضويت در انجمن اوليا</label>
-                                    <select class="form-control form-select" name="fpcommunityyears" [(ngModel)]="reg.fpcommunityyears">
-                                        <option value="0">سابقه نداشته است</option>
-                                        <option value="1">يک سال</option>
-                                        <option value="2">دو سال</option>
-                                        <option value="3">سه سال</option>
-                                        <option value="4">چهار سال</option>
-                                        <option value="5">پنج سال</option>
-                                        <option value="6">شش سال</option>
-                                        <option value="7">هفت سال</option>
-                                        <option value="8">هشت سال</option>
-                                        <option value="9">نه سال</option>
-                                        <option value="10">ده سال</option>
-                                    </select>
-                                </div>
-                            }
-                            @if (control.config.showfpcommunity > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label for="fpcommunitycandidate">داوطلب عضويت در انجمن اوليا</label>
-                                    <input type="checkbox" name="fpcommunitycandidate" [(ngModel)]="reg.fpcommunitycandidate" [disabled]="reg.fdied" />
-                                </div>
-                            }
-                            @if (control.config.showfjob > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if ((control.config.showfjob > 1) && !reg.fdied) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        شغل (به طور دقیق)
-                                    </label>
-                                    <input  type="text"class="form-control" name="fjob" [(ngModel)]="reg.fjob" maxlength="25" [required]="(control.config.showfjob > 1) && !reg.fdied" [disabled]="reg.fdied" />
-                                </div>
-                            }
-                            @if (control.config.showfphone > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if ((control.config.showfphone > 1) && !reg.fdied) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        تلفن محل کار
-                                    </label>
-                                    <input type="text" [showMaskTyped]="true" mask="00000000" class="form-control eobj" name="fphone" [(ngModel)]="reg.fphone" [required]="(control.config.showfphone > 1) && !reg.fdied" [disabled]="reg.fdied" />
-                                </div>
-                            }
-                            @if (control.config.showfmobile > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if ((control.config.showfmobile > 1) && !reg.fdied) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        شماره همراه
-                                    </label>
-                                    <input [showMaskTyped]="true" prefix="09" mask="000000000" [dropSpecialCharacters]="false" type="text" class="form-control eobj" name="fmobile" [(ngModel)]="reg.fmobile" [required]="(control.config.showfmobile > 1) && !reg.fdied" [disabled]="reg.fdied" />
-                                </div>
-                            }
-                            @if (control.config.showfemail > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if ((control.config.showfemail > 1) && !reg.fdied) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        آدرس رايانامه
-                                    </label>
-                                    <input type="text" appAllowInput [allowNumber]="true" [allowLetter]="true" allowSpecialCharacter="@_." maxLength="60" class="form-control eobj" name="femail" [(ngModel)]="reg.femail" [required]="(control.config.showfemail > 1) && !reg.fdied" [disabled]="reg.fdied" />
-                                </div>
-                            }
+            }
+
+            <!-- ===================================================== -->
+            <!-- STEP 3 : PARENTS                                      -->
+            <!-- ===================================================== -->
+
+            @if (steps[currentStep]?.id === 'parents') {
+                <div id="parentifodiv">
+                    <!-- ===================== FATHER ===================== -->
+                    @if (control.config.showfinfo) {
+                        <div class="card">
+                            <div class="card-header wb-primary">
+                                مشخصات پدر
+                            </div>
+                            <div class="card-body">
+                                @if (control.config.showfname > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if (control.config.showfname > 1) {
+                                                <star-tag></star-tag>
+                                            }
+                                            نام
+                                        </label>
+                                        <title-input name="fname" [(ngModel)]="reg.fname" [required]="control.config.showfname > 1"></title-input>
+                                    </div>
+                                }
+
+                                @if (control.config.showfdied > 0) {
+                                    <div class="mb-3">
+                                        <label for="fdied">
+                                            مرحوم شده اند؟
+                                        </label>
+                                        <input
+                                            type="checkbox"
+                                            class="form-check-input"
+                                            id="fdied"
+                                            name="fdied"
+                                            [(ngModel)]="reg.fdied" />
+
+                                    </div>
+                                }
+
+                                @if (control.config.showfbdate > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if (control.config.showfbdate > 1) {
+                                                <star-tag></star-tag>
+                                            }
+                                            تاريخ تولد
+                                        </label>
+                                        <date-input name="fbdate" [(ngModel)]="reg.fbdate" [required]="control.config.showfbdate > 1"></date-input>
+                                    </div>
+                                }
+
+                                @if (control.config.showfncode > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if (control.config.showfncode > 1) {
+                                                <star-tag></star-tag>
+                                            }
+                                            شماره کد ملی
+                                        </label>
+                                        <national-code name="fncode" [(ngModel)]="reg.fncode" [required]="control.config.showfncode > 1"></national-code>
+                                    </div>
+                                }
+
+                                @if (control.config.showfedu > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if (control.config.showfedu > 1) {
+                                                <star-tag></star-tag>
+                                            }
+                                            سطح تحصيلات
+                                        </label>
+                                        <education-select name="fedu" [(ngModel)]="reg.fedu"></education-select>
+                                    </div>
+                                }
+
+                                @if (control.config.showfmajor > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if (control.config.showfmajor > 1) {
+                                                <star-tag></star-tag>
+                                            }
+                                            رشته تحصيلی
+                                        </label>
+                                        <title-input name="fmajor" [(ngModel)]="reg.fmajor" [maxlength]="50" [required]="control.config.showfmajor > 1"></title-input>
+                                    </div>
+                                }
+
+                                @if (control.config.showfpcommunity > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            سابقه عضويت در انجمن اوليا
+                                        </label>
+                                        <select
+                                            class="form-control form-select"
+                                            name="fpcommunityyears"
+                                            [(ngModel)]="reg.fpcommunityyears">
+                                            <option value="0">سابقه نداشته است</option>
+                                            <option value="1">يک سال</option>
+                                            <option value="2">دو سال</option>
+                                            <option value="3">سه سال</option>
+                                            <option value="4">چهار سال</option>
+                                            <option value="5">پنج سال</option>
+                                            <option value="6">شش سال</option>
+                                            <option value="7">هفت سال</option>
+                                            <option value="8">هشت سال</option>
+                                            <option value="9">نه سال</option>
+                                            <option value="10">ده سال</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="fpcommunitycandidate">
+                                            داوطلب عضويت در انجمن اوليا
+                                        </label>
+                                        <input
+                                            type="checkbox"
+                                            class="form-check-input"
+                                            id="fpcommunitycandidate"
+                                            name="fpcommunitycandidate"
+                                            [(ngModel)]="reg.fpcommunitycandidate"
+                                            [disabled]="reg.fdied" />
+                                    </div>
+                                }
+
+
+                                @if (control.config.showfjob > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if ((control.config.showfjob > 1) && !reg.fdied) {
+                                                <star-tag></star-tag>
+                                            }
+                                            شغل (به طور دقیق)
+                                        </label>
+                                        <title-input name="fjob" [(ngModel)]="reg.fjob" [required]="!reg.fdied && control.config.showfjob > 1" [disabled]="reg.fdied"></title-input>
+                                    </div>
+                                }
+
+                                @if (control.config.showfphone > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if ((control.config.showfphone > 1) && !reg.fdied) {
+                                                <star-tag></star-tag>
+                                            }
+                                            تلفن محل کار
+                                        </label>
+                                        <phone-input name="fphone" [(ngModel)]="reg.fphone" [required]="(control.config.showfphone > 1) && !reg.fdied" [disabled]="reg.fdied"></phone-input>
+                                    </div>
+                                }
+
+                                @if (control.config.showfmobile > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if ((control.config.showfmobile > 1) && !reg.fdied) {
+                                                <star-tag></star-tag>
+                                            }
+                                            شماره همراه
+                                        </label>
+                                        <mobile-num name="fmobile" [(ngModel)]="reg.fmobile" [required]="(control.config.showfmobile > 1) && !reg.fdied" [disabled]="reg.fdied"></mobile-num>
+                                    </div>
+                                }
+
+                                @if (control.config.showfemail > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if ((control.config.showfemail > 1) && !reg.fdied) {
+                                                <star-tag></star-tag>
+                                            }
+                                            آدرس رايانامه
+                                        </label>
+                                        <input
+                                            type="text"
+                                            appAllowInput
+                                            [allowNumber]="true"
+                                            [allowLetter]="true"
+                                            allowSpecialCharacter="@_."
+                                            maxLength="60"
+                                            class="form-control eobj"
+                                            name="femail"
+                                            [(ngModel)]="reg.femail"
+                                            [required]="(control.config.showfemail > 1) && !reg.fdied"
+                                            [disabled]="reg.fdied" />
+                                    </div>
+                                }
+                            </div>
                         </div>
-                    </div>
-                }
-                @if (control.config.showminfo) {
-                    <div class="card MotherDiv">
-                        <div class="card-header wb-primary">مشخصات مادر</div>
-                        <div class="card-body">
-                            @if (control.config.showmname > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if (control.config.showmname > 1) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        نام و نام خانوادگی
-                                    </label>
-                                    <input type="text" appSafePersian maxlength="25" class="form-control" name="mname" [(ngModel)]="reg.mname" [required]="control.config.showmname > 1" />
-                                </div>
-                            }
-                            @if (control.config.showmdied > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label for="mdied">مرحوم شده اند؟</label>
-                                    <input type="checkbox" name="mdied" [(ngModel)]="reg.mdied" />
-                                </div>
-                            }
-                            @if (control.config.showmbdate > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if (control.config.showmbdate > 1) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        تاريخ تولد
-                                    </label>
-                                    <input [showMaskTyped]="true" [leadZeroDateTime]="true" [dropSpecialCharacters]="false" mask="0000/M0/d0" [dropSpecialCharacters]="false" type="text" class="form-control eobj" name="mbdate" [(ngModel)]="reg.mbdate" [required]="control.config.showmbdate > 1" />
-                                </div>
-                            }
-                            @if (control.config.showmncode > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if (control.config.showmncode > 1) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        شماره کد ملی
-                                    </label>
-                                    <input [showMaskTyped]="true" mask="0000000000" type="text" class="form-control eobj" name="mncode" [(ngModel)]="reg.mncode" [required]="control.config.showmncode > 1" >
-                                </div>
-                            }
-                            @if (control.config.showmedu > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if (control.config.showmedu > 1) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        تحصيلات
-                                    </label>
-                                    <select class="form-control form-select" name="medu" [(ngModel)]="reg.medu">
-                                        <option></option>
-                                        <option>پنجم ابتدايی</option>
-                                        <option>سيکل</option>
-                                        <option>ديپلم</option>
-                                        <option>فوق ديپلم</option>
-                                        <option>ليسانس</option>
-                                        <option>فوق ليسانس</option>
-                                        <option>دکترا</option>
-                                        <option>فوق دکترا</option>
-                                    </select>
-                                </div>
-                            }
-                            @if (control.config.showmmajor > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if (control.config.showmmajor > 1) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        رشته تحصيلی
-                                    </label>
-                                    <input class="form-control" type="text" name="mmajor" [(ngModel)]="reg.mmajor" maxlength="50" [required]="control.config.showmmajor > 1" />
-                                </div>
-                            }
-                            @if (control.config.showmpcommunity > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>سابقه عضويت در انجمن اوليا</label>
-                                    <select class="form-control form-select" name="mpcommunityyears" [(ngModel)]="reg.mpcommunityyears">
-                                        <option value="0">سابقه نداشته است</option>
-                                        <option value="1">يک سال</option>
-                                        <option value="2">دو سال</option>
-                                        <option value="3">سه سال</option>
-                                        <option value="4">چهار سال</option>
-                                        <option value="5">پنج سال</option>
-                                        <option value="6">شش سال</option>
-                                        <option value="7">هفت سال</option>
-                                        <option value="8">هشت سال</option>
-                                        <option value="9">نه سال</option>
-                                        <option value="10">ده سال</option>
-                                    </select>
-                                </div>
-                            }
-                            @if (control.config.showmpcommunity > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label for="mpcommunitycandidate">داوطلب عضويت در انجمن اوليا</label>
-                                    <input type="checkbox" name="mpcommunitycandidate" [(ngModel)]="reg.mpcommunitycandidate" [disabled]="reg.mdied" />
-                                </div>
-                            }
-                            @if (control.config.showmjob > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if ((control.config.showmjob > 1) && !reg.mdied) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        شغل (به طور دقیق)
-                                    </label>
-                                    <input type="text" class="form-control" name="mjob" [(ngModel)]="reg.mjob" maxlength="25" [required]="(control.config.showmjob > 1) && !reg.mdied" [disabled]="reg.mdied" />
-                                </div>
-                            }
-                            @if (control.config.showmphone > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if ((control.config.showmphone > 1) && !reg.mdied) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        تلفن محل کار
-                                    </label>
-                                    <input type="text" [showMaskTyped]="true" mask="00000000" class="form-control eobj" name="mphone" [(ngModel)]="reg.mphone" [required]="(control.config.showmphone > 1) && !reg.mdied" [disabled]="reg.mdied" />
-                                </div>
-                            }
-                            @if (control.config.showmmobile > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if ((control.config.showmmobile > 1) && !reg.mdied) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        شماره همراه
-                                    </label>
-                                    <input [showMaskTyped]="true" prefix="09" mask="000000000" [dropSpecialCharacters]="false" type="text" class="form-control eobj" name="mmobile" [(ngModel)]="reg.mmobile" [required]="(control.config.showmmobile > 1) && !reg.mdied" [disabled]="reg.mdied" />
-                                </div>
-                            }
-                            @if (control.config.showmemail > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if ((control.config.showmemail > 1) && !reg.mdied) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        آدرس رايانامه
-                                    </label>
-                                    <input type="text" appAllowInput [allowNumber]="true" [allowLetter]="true" allowSpecialCharacter="@_." maxLength="60" class="form-control eobj" name="memail" [(ngModel)]="reg.memail" [required]="(control.config.showmemail > 1) && !reg.mdied" [disabled]="reg.mdied">
-                                </div>
-                            }
+                    }
+
+                    <!-- ===================== MOTHER ===================== -->
+                    @if (control.config.showminfo) {
+                        <div class="card">
+                            <div class="card-header wb-primary">
+                                مشخصات مادر
+                            </div>
+                            <div class="card-body">
+                                @if (control.config.showmname > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if (control.config.showmname > 1) {
+                                                <star-tag></star-tag>
+                                            }
+                                            نام و نام خانوادگی
+                                        </label>
+                                        <title-input name="mname" [(ngModel)]="reg.mname" [required]="control.config.showmname > 1"></title-input>
+                                    </div>
+                                }
+
+                                @if (control.config.showmdied > 0) {
+                                    <div class="mb-3">
+                                        <label for="mdied">
+                                            مرحوم شده اند؟
+                                        </label>
+                                        <input
+                                            type="checkbox"
+                                            class="form-check-input"
+                                            id="mdied"
+                                            name="mdied"
+                                            [(ngModel)]="reg.mdied" />
+                                    </div>
+                                }
+
+                                @if (control.config.showmbdate > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if (control.config.showmbdate > 1) {
+                                                <star-tag></star-tag>
+                                            }
+                                            تاريخ تولد
+                                        </label>
+                                        <date-input name="mbdate" [(ngModel)]="reg.mbdate" [required]="control.config.showmbdate > 1"></date-input>
+                                    </div>
+                                }
+
+                                @if (control.config.showmncode > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if (control.config.showmncode > 1) {
+                                                <star-tag></star-tag>
+                                            }
+
+                                            شماره کد ملی
+
+                                        </label>
+                                        <national-code name="mncode" [(ngModel)]="reg.mncode" [required]="control.config.showmncode > 1"></national-code>
+                                    </div>
+                                }
+
+
+                                @if (control.config.showmedu > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if (control.config.showmedu > 1) {
+                                                <star-tag></star-tag>
+                                            }
+                                            تحصيلات
+                                        </label>
+                                        <education-select name="medu" [(ngModel)]="reg.medu"></education-select>
+                                    </div>
+                                }
+
+                                @if (control.config.showmmajor > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if (control.config.showmmajor > 1) {
+                                                <star-tag></star-tag>
+                                            }
+                                            رشته تحصيلی
+                                        </label>
+                                        <title-input name="mmajor" [(ngModel)]="reg.mmajor" [maxlength]="50" [required]="control.config.showmmajor > 1"></title-input>
+                                    </div>
+                                }
+
+                                @if (control.config.showmpcommunity > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            سابقه عضويت در انجمن اوليا
+                                        </label>
+                                        <select
+                                            class="form-control form-select"
+                                            name="mpcommunityyears"
+                                            [(ngModel)]="reg.mpcommunityyears">
+                                            <option value="0">سابقه نداشته است</option>
+                                            <option value="1">يک سال</option>
+                                            <option value="2">دو سال</option>
+                                            <option value="3">سه سال</option>
+                                            <option value="4">چهار سال</option>
+                                            <option value="5">پنج سال</option>
+                                            <option value="6">شش سال</option>
+                                            <option value="7">هفت سال</option>
+                                            <option value="8">هشت سال</option>
+                                            <option value="9">نه سال</option>
+                                            <option value="10">ده سال</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="mpcommunitycandidate">
+                                            داوطلب عضويت در انجمن اوليا
+                                        </label>
+                                        <input
+                                            type="checkbox"
+                                            class="form-check-input"
+                                            id="mpcommunitycandidate"
+                                            name="mpcommunitycandidate"
+                                            [(ngModel)]="reg.mpcommunitycandidate"
+                                            [disabled]="reg.mdied" />
+                                    </div>
+                                }
+
+                                @if (control.config.showmjob > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if ((control.config.showmjob > 1) && !reg.mdied) {
+                                                <star-tag></star-tag>
+                                            }
+                                            شغل (به طور دقیق)
+                                        </label>
+                                        <title-input name="mjob" [(ngModel)]="reg.mjob" [required]="(control.config.showmjob > 1) && !reg.mdied" [disabled]="reg.mdied"></title-input>
+                                    </div>
+                                }
+
+                                @if (control.config.showmphone > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if ((control.config.showmphone > 1) && !reg.mdied) {
+                                                <star-tag></star-tag>
+                                            }
+                                            تلفن محل کار
+                                        </label>
+                                        <phone-input name="mphone" [(ngModel)]="reg.mphone" [required]="(control.config.showmphone > 1) && !reg.mdied" [disabled]="reg.mdied"></phone-input>
+                                    </div>
+                                }
+
+                                @if (control.config.showmmobile > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if ((control.config.showmmobile > 1) && !reg.mdied) {
+                                                <star-tag></star-tag>
+                                            }
+                                            شماره همراه
+                                        </label>
+                                        <mobile-num name="mmobile" [(ngModel)]="reg.mmobile" [required]="(control.config.showmmobile > 1) && !reg.mdied" [disabled]="reg.mdied"></mobile-num>
+                                    </div>
+                                }
+
+                                @if (control.config.showmemail > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if ((control.config.showmemail > 1) && !reg.mdied) {
+                                                <star-tag></star-tag>
+                                            }
+                                            آدرس رايانامه
+                                        </label>
+                                        <input
+                                            type="text"
+                                            appAllowInput
+                                            [allowNumber]="true"
+                                            [allowLetter]="true"
+                                            allowSpecialCharacter="@_."
+                                            maxLength="60"
+                                            class="form-control eobj"
+                                            name="memail"
+                                            [(ngModel)]="reg.memail"
+                                            [required]="(control.config.showmemail > 1) && !reg.mdied"
+                                            [disabled]="reg.mdied">
+                                    </div>
+                                }
+                            </div>
                         </div>
-                    </div>
-                }
-            </div>
-            @if (control.config.showhomeinfo) {
-                <div class="card FamilyDiv">
-                    <div class="card-header wb-primary">خانواده</div>
-                    <div class="card-body" id="familyifodiv">
-                        @if (control.config.showuniversityhistory > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label>
-                                    @if (control.config.showuniversityhistory > 1) {
-                                        <app-star-tag></app-star-tag>
-                                    }
-                                    دانشگاه و رشته تحصيلی فرزند دانشگاهی
-                                </label>
-                                <input type="text" appSafePersian maxlength="50" class="form-control" name="familyuniversity" [(ngModel)]="reg.familyuniversity" [required]="control.config.showuniversityhistory > 1" />
-                            </div>
-                        }
-                        @if (control.config.showfamilyhome > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label>
-                                    @if (control.config.showfamilyhome > 1) {
-                                        <app-star-tag></app-star-tag>
-                                    }
-                                    وضعيت مسکن خانواده
-                                </label>
-                                <select class="form-control form-select" name="homestatus" [(ngModel)]="reg.homestatus">
-                                    <option></option>
-                                    <option value="شخصي">شخصي</option>
-                                    <option value="اجاره">اجاره</option>
-                                    <option value="رهني">رهني</option>
-                                    <option value="سازماني">سازماني</option>
-                                    <option value="هيچکدام">هيچکدام</option>
-                                </select>
-                            </div>
-                        }
-                        @if (reg.homestatus === "اجاره") {
-                            @if (control.config.showrentalcode > 0) {
-                                <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                    <label>
-                                        @if (control.config.showrentalcode > 1) {
-                                            <app-star-tag></app-star-tag>
-                                        }
-                                        کد رهگيری اجاره
-                                    </label>
-                                    <input type="text" appSafePersian maxlength="50" class="form-control eobj" name="rentalcode" [(ngModel)]="reg.rentalcode" [required]="control.config.showrentalcode > 1" />
-                                </div>
-                            }
-                        }
-                        @if (control.config.showfamilystatus > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label>
-                                    @if (control.config.showfamilystatus > 1) {
-                                        <app-star-tag></app-star-tag>
-                                    }
-                                    وضعيت خانواده
-                                </label>
-                                <select class="form-control form-select" name="familystatus" [(ngModel)]="reg.familystatus">
-                                    <option></option>
-                                    <option value="شهدا">شهدا</option>
-                                    <option value="جانباز">جانباز</option>
-                                    <option value="جاويدالاثر">جاويدالاثر</option>
-                                    <option value="آزاده">آزاده</option>
-                                    <option value="فرهنگی">فرهنگی</option>
-                                    <option value="هيچکدام">هيچکدام</option>
-                                </select>
-                            </div>
-                        }
-                        @if (control.config.showsayyed > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label>خانواده سيد؟</label>
-                                <select class="form-control form-select" name="sayyed" [(ngModel)]="reg.sayyed">
-                                    <option value="0">-</option>
-                                    <option value="2">پدر سيد</option>
-                                    <option value="1">مادر سيد</option>
-                                    <option value="3">پدر و مادر سيد</option>
-                                </select>
-                            </div>
-                        }
-                        @if (control.config.showparentsdivorced > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label>پدر و مادر طلاق گرفته اند؟</label>
-                                <input type="checkbox" name="parentsdivorced" [(ngModel)]="reg.parentsdivorced" />
-                            </div>
-                        }
-                        @if (control.config.showlivingwith > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label>
-                                    @if (control.config.showlivingwith > 1) {
-                                        <app-star-tag></app-star-tag>
-                                    }
-                                    دانش آموز با چه کسی زندگی ميکند؟
-                                </label>
-                                <input type="text" appSafePersian maxlength="50" class="form-control" list="livingwithOptions" name="livingwith" [(ngModel)]="reg.livingwith" [required]="control.config.showlivingwith > 1" /><app-living-with-options></app-living-with-options>
-                            </div>
-                        }
-                        @if (control.config.showbirthseq > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label>
-                                    @if (control.config.showbirthseq > 1) {
-                                        <app-star-tag></app-star-tag>
-                                    }
-                                    فرزند چندم خانواده می باشد؟
-                                </label>
-                                <select class="form-control form-select" name="birthseq" [(ngModel)]="reg.birthseq">
-                                    <option value="1">فرزند اول</option>
-                                    <option value="2">فرزند دوم</option>
-                                    <option value="3">فرزند سوم</option>
-                                    <option value="4">فرزند چهارم</option>
-                                    <option value="5">فرزند پنجم</option>
-                                    <option value="6">فرزند ششم</option>
-                                    <option value="7">فرزند هفتم</option>
-                                    <option value="8">فرزند هشتم</option>
-                                    <option value="9">فرزند نهم</option>
-                                    <option value="10">فرزند دهم</option>
-                                </select>
-                            </div>
-                        }
-                        @if (control.config.showaddress > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label>
-                                    @if (control.config.showaddress > 1) {
-                                        <app-star-tag></app-star-tag>
-                                    }
-                                    آدرس منزل
-                                </label>
-                                <input type="text" appSafePersian maxlength="100" class="form-control" name="address" [(ngModel)]="reg.address" [required]="control.config.showaddress > 1" />
-                            </div>
-                        }
-                        @if (control.config.showzip > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label>
-                                    @if (control.config.showzip > 1) {
-                                        <app-star-tag></app-star-tag>
-                                    }
-                                    کد پستی
-                                </label>
-                                <input type="text" [showMaskTyped]="true" mask="0000000000" class="form-control eobj" name="zip" [(ngModel)]="reg.zip" [required]="control.config.showzip > 1" />
-                            </div>
-                        }
-                        @if (control.config.showphone > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label>
-                                    @if (control.config.showphone > 1) {
-                                        <app-star-tag></app-star-tag>
-                                    }
-                                    شماره تلفن
-                                </label>
-                                <input type="text" [showMaskTyped]="true" mask="00000000" class="form-control eobj" name="phone" [(ngModel)]="reg.phone" [required]="control.config.showphone > 1" />
-                            </div>
-                        }
-                    </div>
+                    }
                 </div>
             }
-            @if (control.config.showotherinfo) {
-                <div class="card OtherInfoDiv">
-                    <div class="card-header wb-primary">موارد ديگر</div>
-                    <div class="card-body" id="otherifodiv">
-                        @if (control.config.showlefthanded > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label for="lefthanded">چپ دست</label>
-                                <input type="checkbox" name="lefthanded" [(ngModel)]="reg.lefthanded" />
-                            </div>
-                        }
-                        @if (control.config.showphysicalcondition > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label>
-                                    @if (control.config.showphysicalcondition > 1) {
-                                        <app-star-tag></app-star-tag>
-                                    }
-                                    وضعيت جسمی و فيزيکی
-                                </label>
-                                <input type="text" class="form-control" name="physicalcondition" [(ngModel)]="reg.physicalcondition" maxlength="50" [required]="control.config.showphysicalcondition > 1" />
-                            </div>
-                        }
-                        @if (control.config.showillness > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label>
-                                    @if (control.config.showillness > 1) {
-                                        <app-star-tag></app-star-tag>
-                                    }
-                                    بیماری یا حساسيت خاص
-                                </label>
-                                <input type="text" class="form-control" name="illness" [(ngModel)]="reg.illness" maxlength="50" [required]="control.config.showillness > 1" />
-                            </div>
-                        }
-                        @if (control.config.showdisorder > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label>
-                                    @if (control.config.showdisorder > 1) {
-                                        <app-star-tag></app-star-tag>
-                                    }
-                                    اختلالات حرکتی و کلامی
-                                </label>
-                                <input type="text" class="form-control" name="disorder" [(ngModel)]="reg.disorder" maxlength="50" [required]="control.config.showdisorder > 1" />
-                            </div>
-                        }
-                        @if (control.config.showmedicine > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label>
-                                    @if (control.config.showmedicine > 1) {
-                                        <app-star-tag></app-star-tag>
-                                    }
-                                    مصرف داروی خاص
-                                </label>
-                                <input type="text" class="form-control" name="medicine" [(ngModel)]="reg.medicine" maxlength="50" [required]="control.config.showmedicine > 1" />
-                            </div>
-                        }
-                        @if (control.config.showschoolbuysbooks > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label for="schoolbuysbooks">خريد کتابها توسط مدرسه</label>
-                                <input type="checkbox" name="schoolbuysbooks" [(ngModel)]="reg.schoolbuysbooks" />
-                            </div>
-                        }
-                        @if (control.config.showcomment > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label>
-                                    @if (control.config.showcomment > 1) {
-                                        <app-star-tag></app-star-tag>
-                                    }
-                                    توضيحات
-                                </label>
-                                <textarea class="form-control" name="comment" [(ngModel)]="reg.comment" rows="3" maxlength="200" [required]="control.config.showcomment > 1"></textarea>
-                            </div>
-                        }
-                        @if (control.config.showdocumentfile > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label>
-                                    @if (control.config.showdocumentfile > 1) {
-                                        <app-star-tag></app-star-tag>
-                                    }
-                                    {{control.config.documenttitle}}
-                                </label>
-                                <input type="file" accept=".zip,.jpg,.png,.pdf" class="file-input" (change)="onChange($event)" #fileUpload />
-                            </div>
-                        }
-                        @if (control.config.showsignature > 0) {
-                            <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                                <label style="vertical-align: top">
-                                    @if (control.config.showsignature > 1) {
-                                        <app-star-tag></app-star-tag>
-                                    }
-                                    امضا
-                                </label>
-                                <canvas id="canvas" style="border-radius: 5px; border: 1px solid #ccc" width="200" height="120"></canvas>
-                                <bi name="x-lg" (click)="clear()"></bi>
-                            </div>
-                        }
+
+            <!-- ===================================================== -->
+            <!-- STEP 4 : FAMILY                                       -->
+            <!-- ===================================================== -->
+            @if (steps[currentStep]?.id === 'family') {
+                @if (control.config.showhomeinfo) {
+                    <div class="card">
+                        <div class="card-header wb-primary">
+                            خانواده
+                        </div>
+                        <div class="card-body" id="familyifodiv">
+                            @if (control.config.showuniversityhistory > 0) {
+                                <div class="mb-3">
+                                    <label>
+                                        @if (control.config.showuniversityhistory > 1) {
+                                            <star-tag></star-tag>
+                                        }
+                                        دانشگاه و رشته تحصيلی فرزند دانشگاهی
+                                    </label>
+                                    <title-input name="familyuniversity" [(ngModel)]="reg.familyuniversity" [required]="control.config.showuniversityhistory > 1"></title-input>
+                                </div>
+                            }
+
+                            @if (control.config.showfamilyhome > 0) {
+                                <div class="mb-3">
+                                    <label>
+                                        @if (control.config.showfamilyhome > 1) {
+                                            <star-tag></star-tag>
+                                        }
+                                        وضعيت مسکن خانواده
+                                    </label>
+                                    <select
+                                        class="form-control form-select"
+                                        name="homestatus"
+                                        [(ngModel)]="reg.homestatus">
+                                        <option></option>
+                                        <option value="شخصي">شخصي</option>
+                                        <option value="اجاره">اجاره</option>
+                                        <option value="رهني">رهني</option>
+                                        <option value="سازماني">سازماني</option>
+                                        <option value="هيچکدام">هيچکدام</option>
+                                    </select>
+                                </div>
+                            }
+
+                            @if (reg.homestatus === "اجاره") {
+                                @if (control.config.showrentalcode > 0) {
+                                    <div class="mb-3">
+                                        <label>
+                                            @if (control.config.showrentalcode > 1) {
+                                                <star-tag></star-tag>
+                                            }
+                                            کد رهگيری اجاره
+                                        </label>
+                                        <title-input [maxlength]="50" name="rentalcode" [(ngModel)]="reg.rentalcode" [required]="control.config.showrentalcode > 1"></title-input>
+                                    </div>
+                                }
+                            }
+
+                            @if (control.config.showfamilystatus > 0) {
+                                <div class="mb-3">
+                                    <label>
+                                        @if (control.config.showfamilystatus > 1) {
+                                            <star-tag></star-tag>
+                                        }
+                                        وضعيت خانواده
+                                    </label>
+                                    <select
+                                        class="form-control form-select"
+                                        name="familystatus"
+                                        [(ngModel)]="reg.familystatus">
+                                        <option></option>
+                                        <option value="شهدا">شهدا</option>
+                                        <option value="جانباز">جانباز</option>
+                                        <option value="جاويدالاثر">جاويدالاثر</option>
+                                        <option value="آزاده">آزاده</option>
+                                        <option value="فرهنگی">فرهنگی</option>
+                                        <option value="هيچکدام">هيچکدام</option>
+                                    </select>
+                                </div>
+                            }
+
+                            @if (control.config.showsayyed > 0) {
+                                <div class="mb-3">
+                                    <label>خانواده سيد؟</label>
+                                    <select
+                                        class="form-control form-select"
+                                        name="sayyed"
+                                        [(ngModel)]="reg.sayyed">
+                                        <option value="0">-</option>
+                                        <option value="2">پدر سيد</option>
+                                        <option value="1">مادر سيد</option>
+                                        <option value="3">پدر و مادر سيد</option>
+                                    </select>
+                                </div>
+                            }
+
+                            @if (control.config.showparentsdivorced > 0) {
+                                <div class="mb-3">
+                                    <label for="parentsdivorced">
+                                        پدر و مادر طلاق گرفته اند؟
+                                    </label>
+                                    <input
+                                        type="checkbox"
+                                        class="form-check-input"
+                                        id="parentsdivorced"
+                                        name="parentsdivorced"
+                                        [(ngModel)]="reg.parentsdivorced" />
+                                </div>
+                            }
+                            @if (control.config.showlivingwith > 0) {
+                                <div class="mb-3">
+                                    <label>
+                                        @if (control.config.showlivingwith > 1) {
+                                            <star-tag></star-tag>
+                                        }
+                                        دانش آموز با چه کسی زندگی ميکند؟
+                                    </label>
+                                    <input
+                                        type="text"
+                                        appSafePersian
+                                        maxlength="50"
+                                        class="form-control"
+                                        list="livingwithOptions"
+                                        name="livingwith"
+                                        [(ngModel)]="reg.livingwith"
+                                        [required]="control.config.showlivingwith > 1" />
+                                    <app-living-with-options></app-living-with-options>
+                                </div>
+                            }
+
+                            @if (control.config.showbirthseq > 0) {
+                                <div class="mb-3">
+                                    <label>
+                                        @if (control.config.showbirthseq > 1) {
+                                            <star-tag></star-tag>
+                                        }
+                                        فرزند چندم خانواده می باشد؟
+                                    </label>
+                                    <select class="form-control form-select" name="birthseq" [(ngModel)]="reg.birthseq">
+                                        <option value="1">فرزند اول</option>
+                                        <option value="2">فرزند دوم</option>
+                                        <option value="3">فرزند سوم</option>
+                                        <option value="4">فرزند چهارم</option>
+                                        <option value="5">فرزند پنجم</option>
+                                        <option value="6">فرزند ششم</option>
+                                        <option value="7">فرزند هفتم</option>
+                                        <option value="8">فرزند هشتم</option>
+                                        <option value="9">فرزند نهم</option>
+                                        <option value="10">فرزند دهم</option>
+                                    </select>
+                                </div>
+                            }
+
+                            @if (control.config.showaddress > 0) {
+                                <div class="mb-3">
+                                    <label>
+                                        @if (control.config.showaddress > 1) {
+                                            <star-tag></star-tag>
+                                        }
+                                        آدرس منزل
+                                    </label>
+                                    <title-input [maxlength]="100" name="address" [(ngModel)]="reg.address" [required]="control.config.showaddress > 1"></title-input>
+                                </div>
+                            }
+
+                            @if (control.config.showzip > 0) {
+                                <div class="mb-3">
+                                    <label>
+                                        @if (control.config.showzip > 1) {
+                                            <star-tag></star-tag>
+                                        }
+                                        کد پستی
+                                    </label>
+                                    <national-code name="zip" [(ngModel)]="reg.zip" [required]="control.config.showzip > 1"></national-code>
+                                </div>
+                            }
+
+                            @if (control.config.showphone > 0) {
+                                <div class="mb-3">
+                                    <label>
+                                        @if (control.config.showphone > 1) {
+                                            <star-tag></star-tag>
+                                        }
+                                        شماره تلفن
+                                    </label>
+                                    <phone-input name="phone" [(ngModel)]="reg.phone" [required]="control.config.showphone > 1"></phone-input>
+                                </div>
+                            }
+                        </div>
                     </div>
+                }
+            }
+
+            <!-- ===================================================== -->
+            <!-- STEP 5 : OTHER INFORMATION                            -->
+            <!-- ===================================================== -->
+            @if (steps[currentStep]?.id === 'other') {
+                @if (control.config.showotherinfo) {
+                    <div class="card">
+                        <div class="card-header wb-primary">
+                            موارد ديگر
+                        </div>
+                        <div class="card-body" id="otherifodiv">
+                            @if (control.config.showlefthanded > 0) {
+                                <div class="mb-3">
+                                    <label for="lefthanded">
+                                        چپ دست
+                                    </label>
+                                    <input
+                                        type="checkbox"
+                                        class="form-check-input"
+                                        id="lefthanded"
+                                        name="lefthanded"
+                                        [(ngModel)]="reg.lefthanded" />
+                                </div>
+                            }
+
+                            @if (control.config.showphysicalcondition > 0) {
+                                <div class="mb-3">
+                                    <label>
+                                        @if (control.config.showphysicalcondition > 1) {
+                                            <star-tag></star-tag>
+                                        }
+                                        وضعيت جسمی و فيزيکی
+                                    </label>
+                                    <title-input name="physicalcondition" [(ngModel)]="reg.physicalcondition" [maxlength]="50" [required]="control.config.showphysicalcondition > 1"></title-input>
+                                </div>
+                            }
+
+                            @if (control.config.showillness > 0) {
+                                <div class="mb-3">
+                                    <label>
+                                        @if (control.config.showillness > 1) {
+                                            <star-tag></star-tag>
+                                        }
+                                        بیماری یا حساسيت خاص
+                                    </label>
+                                    <title-input name="illness" [(ngModel)]="reg.illness" [maxlength]="50" [required]="control.config.showillness > 1"></title-input>
+                                </div>
+                            }
+
+                            @if (control.config.showdisorder > 0) {
+                                <div class="mb-3">
+                                    <label>
+                                        @if (control.config.showdisorder > 1) {
+                                            <star-tag></star-tag>
+                                        }
+                                        اختلالات حرکتی و کلامی
+                                    </label>
+                                    <title-input name="disorder" [(ngModel)]="reg.disorder" [maxlength]="50" [required]="control.config.showdisorder > 1"></title-input>
+                                </div>
+                            }
+
+                            @if (control.config.showmedicine > 0) {
+                                <div class="mb-3">
+                                    <label>
+                                        @if (control.config.showmedicine > 1) {
+                                            <star-tag></star-tag>
+                                        }
+                                        مصرف داروی خاص
+                                    </label>
+                                    <title-input name="medicine" [(ngModel)]="reg.medicine" [maxlength]="50" [required]="control.config.showmedicine > 1"></title-input>
+                                </div>
+                            }
+
+                            @if (control.config.showschoolbuysbooks > 0) {
+                                <div class="mb-3">
+                                    <label for="schoolbuysbooks">
+                                        خريد کتابها توسط مدرسه
+                                    </label>
+                                    <input
+                                        type="checkbox"
+                                        class="form-check-input"
+                                        id="schoolbuysbooks"
+                                        name="schoolbuysbooks"
+                                        [(ngModel)]="reg.schoolbuysbooks" />
+                                </div>
+                            }
+
+                            @if (control.config.showcomment > 0) {
+                                <div class="mb-3">
+                                    <label>
+                                        @if (control.config.showcomment > 1) {
+                                            <star-tag></star-tag>
+                                        }
+                                        توضيحات
+                                    </label>
+                                    <textarea-input name="comment" [(ngModel)]="reg.comment" [maxlength]="200" [required]="control.config.showcomment > 1"></textarea-input>
+                                </div>
+                            }
+
+                            @if (control.config.showdocumentfile > 0) {
+                                <div class="mb-3">
+                                    <label>
+                                        @if (control.config.showdocumentfile > 1) {
+                                            <star-tag></star-tag>
+                                        }
+                                        {{ control.config.documenttitle }}
+                                    </label>
+                                    <input
+                                        type="file"
+                                        accept=".zip,.jpg,.png,.pdf"
+                                        class="form-control"
+                                        (change)="onChange($event)"
+                                        #fileUpload />
+                                </div>
+                            }
+
+                            @if (control.config.showsignature > 0) {
+                                <div class="mb-3">
+                                    <label class="align-top">
+                                        @if (control.config.showsignature > 1) {
+                                            <star-tag></star-tag>
+                                        }
+                                        امضا
+                                    </label>
+                                    <canvas id="canvas" width="200" height="120"></canvas>
+                                    <bi name="x-lg" class="align-top" (click)="clearSignature()"></bi>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+
+            <!-- ===================================================== -->
+            <!-- STEP 6 : CONFIRM                                      -->
+            <!-- ===================================================== -->
+            @if (steps[currentStep]?.id === 'confirm') {
+                <div class="confirm-step">
+
+                    <div class="card InfoDiv">
+                        <div class="card-header wb-primary">
+                            تأیید اطلاعات
+                        </div>
+
+                        <div class="card-body confirm-content">
+                            <div class="confirm-icon">
+                                <bi name="check2-circle"></bi>
+                            </div>
+                            <div class="confirm-text">
+                                <div class="confirm-title">
+                                    بررسی و تأیید نهایی
+                                </div>
+                                <div class="confirm-description">
+                                    لطفاً اطلاعات وارد شده را بررسی کنید.
+                                    در صورت صحیح بودن، تأیید نهایی را انجام دهید.
+                                </div>
+                            </div>
+                            <label class="confirm-check">
+                                <input
+                                    type="checkbox"
+                                    class="form-check-input"
+                                    id="confirmCheck"
+                                    name="confirmCheck"
+                                    [(ngModel)]="control.enabled" />
+
+                                <span>تأیید می‌کنم که تمامی اطلاعات وارد شده صحیح است</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <input type="text" id="paymentBox" name="payment" [(ngModel)]="reg.payment" />
                 </div>
             }
-            <input type="text" id="paymentBox" name="payment" [(ngModel)]="reg.payment" />
-            <div class="card-body ConfirmDiv" [hidden]="control.submitting">
-                <input type="checkbox" id="confirmCheck" name="confirmCheck" [(ngModel)]="control.enabled" />&nbsp;
-                <label style="width:inherit" class="text-primary" for="confirmCheck">تاييد می شود که تمامی اطلاعات وارد شده صحيح است</label>
+
+            <!-- Payment - keep outside wizard steps -->
+            <input
+                type="text"
+                id="paymentBox"
+                class="payment-box"
+                name="payment"
+                [(ngModel)]="reg.payment" />
+
+            <!-- ===================================================== -->
+            <!-- NAVIGATION                                             -->
+            <!-- ===================================================== -->
+            <div class="wizard-navigation" [hidden]="control.submitting">
+                <!-- Previous: right side in RTL -->
+                <button
+                    type="button"
+                    class="btn btn-secondary wizard-nav-btn"
+                    [disabled]="currentStep === 0"
+                    (click)="previousStep()">
+
+                    <bi name="arrow-right"></bi>
+                    <span>قبلی</span>
+                </button>
+
+                <!-- Next / Final action: left side -->
+                <div class="wizard-next-area">
+                    @if (currentStep < lastStep) {
+                        <button
+                            type="button"
+                            class="btn btn-primary wizard-nav-btn"
+                            (click)="nextStep(regForm)">
+
+                            <span>بعدی</span>
+                            <bi name="arrow-left"></bi>
+                        </button>
+                    } @else if (currentStep === lastStep) {
+                        <button
+                            type="submit"
+                            class="btn btn-primary wizard-nav-btn">
+
+                            <span>ارسال</span>
+                            <bi name="send"></bi>
+                        </button>
+                    }
+                </div>
+
             </div>
-            <app-button-panel [info]="control"></app-button-panel>
         </form>
     }
 </div>

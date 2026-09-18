@@ -1,129 +1,759 @@
-.ApplicationContent {
-	padding: 10px;
-}
-
-.ApplicationContent button {
-	margin: 15px;
-	min-width: 200px;
-	font-size: larger;
-}
-
-@media only screen and (max-width: 576px) {
-	.ApplicationContent {
-		padding: 5px;
-	}
-
-	.ApplicationContent button {
-		width: 90%;
-		margin: 15px auto;
-	}
-}
-
 .RegisterForm {
-	margin: 10px 5px 60px 5px;
+    width: 100%;
+    padding: 12px 16px 60px;
 }
 
-.RegisterForm label {
-	width: 200px;
+.payment-box {
+    display: none !important;
 }
 
-.RegisterForm input,
-.RegisterForm select,
-.RegisterForm textarea,
-.RegisterForm button {
-	margin-top: 5px;
-	margin-bottom: 10px;
+bi {
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+    margin: 0 4px;
 }
 
-.RegisterForm input[type="checkbox"] {
-	margin-top: 15px;
-	margin-bottom: 15px;
-	border-radius: 5px;
-	width: 20px;
-	height: 20px;
+input[type=checkbox] {
+    margin-right: 20px;
+    width: 18px;
+    height: 18px;
 }
 
-.RegisterForm img {
-	border-radius: 5px;
-	margin-bottom: 10px;
+label {
+    margin-bottom: 2px;
 }
 
-.RegisterForm .MsgDiv {
-	text-align: center;
-	margin: 30px 0;
+canvas {
+    margin-right: 12px;
+    border-radius: 5px; 
+    border: 1px solid #ccc;
+}
+/* =========================================================
+   WIZARD STEPS
+========================================================= */
+
+.wizard-steps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: auto;
+    padding: 20px 8px;
+    width: 100%;
 }
 
-@media only screen and (max-width: very_small_screen) {
-	.RegisterForm .MsgDiv {
-		font-size: smaller;
-	}
+.wizard-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 0;
+    background: transparent;
+    padding: 4px;
+    cursor: pointer;
+    white-space: nowrap;
 }
 
-.RegisterForm .InfoDiv button {
-	width: 200px;
-	margin-left: 10px;
+.wizard-step:disabled {
+    cursor: default;
+    opacity: .55;
 }
 
-.RegisterForm .InfoDiv input[type=text],
-.RegisterForm .InfoDiv select,
-.RegisterForm .InfoDiv textarea {
-	width: 250px;
+.wizard-number {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid currentColor;
 }
 
-.RegisterForm .SchoolDiv input[type=text],
-.RegisterForm .SchoolDiv select,
-.RegisterForm .SchoolDiv textarea {
-	width: 250px;
+.wizard-title {
+    font-size: 14px;
 }
 
-.RegisterForm .GradeDiv input[type=text],
-.RegisterForm .GradeDiv select,
-.RegisterForm .GradeDiv textarea {
-	width: 250px;
+/* Current step */
+.wizard-step.active {
+    font-weight: 600;
 }
 
-.RegisterForm .FatherDiv input[type=text],
-.RegisterForm .FatherDiv select,
-.RegisterForm .FatherDiv textarea {
-	width: 250px;
+/* Completed steps */
+.wizard-step.completed {
+    font-weight: 500;
 }
 
-.RegisterForm .MotherDiv input[type=text],
-.RegisterForm .MotherDiv select,
-.RegisterForm .MotherDiv textarea {
-	width: 250px;
+.wizard-step.active .wizard-number {
+    font-weight: 700;
 }
 
-.RegisterForm .FamilyDiv input[type=text],
-.RegisterForm .FamilyDiv select,
-.RegisterForm .FamilyDiv textarea {
-	width: 250px;
+/* Better wrapping on small screens */
+@media (max-width: 576px) {
+    .wizard-steps {
+        gap: 6px;
+        padding: 6px;
+    }
+
+    .wizard-step {
+        gap: 5px;
+        padding: 3px 5px;
+    }
+
+    .wizard-number {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        font-size: 13px;
+    }
+
+    .wizard-title {
+        font-size: 13px;
+    }
 }
 
-.RegisterForm .OtherInfoDiv input[type=text],
-.RegisterForm .OtherInfoDiv select,
-.RegisterForm .OtherInfoDiv textarea {
-	width: 250px;
+/* =========================================================
+   MAIN CARD
+========================================================= */
+
+.wizard-card {
+    width: 90%;
+    border: 1px solid rgba(0, 0, 0, .12);
+    border-radius: 12px;
+    overflow: hidden;
 }
 
-.RegisterForm .OtherInfoDiv bi {
-	width: 40px;
-	height: 40px;
-	display: inline-block;
-	cursor: pointer;
+
+/* =========================================================
+   SECTION HEADER
+========================================================= */
+
+.section-header {
+    padding: 20px 22px;
+    border-bottom: 1px solid rgba(0, 0, 0, .1);
 }
 
-.RegisterForm .ConfirmDiv {
-	margin-top: 20px;
-	font-size: larger;
+.section-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
 }
 
-@media only screen and (max-width: 576px) {
-	.RegisterForm .ConfirmDiv {
-		font-size: inherit;
-	}
+.section-header p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    opacity: .7;
 }
 
-.RegisterForm #paymentBox {
-	display: none;
+
+/* =========================================================
+   FORM GRID
+========================================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+    padding: 22px;
+}
+
+.form-field {
+    min-width: 0;
+}
+
+.form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-field label {
+    display: block;
+    width: auto;
+    margin: 6px 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.form-control {
+    width: 100%;
+    min-height: 42px;
+    margin: 0 !important;
+    border-radius: 7px;
+}
+
+textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.card {
+    margin-top: 12px;
+    border-radius: 12px;
+}
+
+.card-header {
+    padding: 12px;
+    font-size: larger;
+}
+
+/* =========================================================
+   INFORMATION BOX
+========================================================= */
+.personely-select-image {
+    display: block;
+    width: 60%;
+    margin: 12px auto;
+    padding: 8px;
+    font-size: larger;
+    background-color: #ffa07a;
+}
+
+.personely-image {
+    margin: 8px auto;
+    border-radius: 12px;
+    display: block;
+}
+
+.info-box {
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid rgba(0, 0, 0, .1);
+    border-radius: 7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.info-box span {
+    font-size: 13px;
+    opacity: .7;
+}
+
+.info-box strong {
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   SUBSECTIONS
+========================================================= */
+
+.subsection {
+    padding: 20px 22px;
+    border-bottom: 1px solid rgba(0, 0, 0, .08);
+}
+
+.subsection:last-child {
+    border-bottom: 0;
+}
+
+.subsection > .form-grid {
+    padding: 0;
+}
+
+.subsection h3,
+.subsection-title {
+    margin: 0 0 18px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   PARENTS
+========================================================= */
+
+.parent-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.parent-section {
+    padding: 22px;
+    min-width: 0;
+}
+
+.parent-section + .parent-section {
+    border-right: 1px solid rgba(0, 0, 0, .1);
+}
+
+.parent-section .form-grid {
+    padding: 0;
+}
+
+
+/* =========================================================
+   CHECKBOX
+========================================================= */
+
+.checkbox-field {
+    min-height: 42px;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding-top: 22px;
+}
+
+.checkbox-field input[type="checkbox"],
+.ConfirmDiv input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    flex: 0 0 auto;
+    cursor: pointer;
+}
+
+.checkbox-field label,
+.ConfirmDiv label {
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   PHOTO
+========================================================= */
+
+.photo-upload {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.student-photo {
+    width: 90px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, .12);
+}
+
+.photo-placeholder {
+    width: 90px;
+    height: 110px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    font-size: 11px;
+
+    border: 1px dashed rgba(0, 0, 0, .25);
+    border-radius: 8px;
+    opacity: .65;
+}
+
+
+/* =========================================================
+   SIGNATURE
+========================================================= */
+
+.signature-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.signature-box canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+
+    border: 1px solid rgba(0, 0, 0, .2);
+    border-radius: 6px;
+}
+
+.signature-clear {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(0, 0, 0, .15);
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   CONFIRMATION
+========================================================= */
+
+.confirmation-box {
+    margin: 22px;
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    border: 1px solid rgba(0, 0, 0, .1);
+    border-radius: 9px;
+}
+
+.confirmation-icon {
+    width: 42px;
+    height: 42px;
+
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid currentColor;
+    border-radius: 50%;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.confirmation-box h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+
+.confirmation-box p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.ConfirmDiv {
+    margin: 0 22px 22px;
+    padding: 15px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    border: 1px solid rgba(0, 0, 0, .1);
+    border-radius: 8px;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.wizard-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 24px auto 5px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0, 0, 0, .08);
+}
+
+.wizard-next-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wizard-nav-btn {
+    min-width: 130px;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: transform .15s ease, opacity .15s ease;
+}
+
+.wizard-nav-btn:not(:disabled):hover {
+    transform: translateY(-1px);
+}
+
+.wizard-nav-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 576px) {
+    .personely-select-image {
+        width: 100%;
+    }
+
+    .wizard-navigation {
+        margin-top: 20px;
+        padding-top: 14px;
+    }
+
+    .wizard-nav-btn {
+        min-width: 120px;
+        height: 46px;
+        padding: 0 18px;
+        font-size: 15px;
+    }
+
+    .wizard-next-area {
+        gap: 6px;
+    }
+}
+
+/* =========================================================
+   FINAL CONFIRM
+========================================================= */
+
+.confirm-step {
+    width: 100%;
+}
+
+.confirm-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    padding: 28px 20px;
+}
+
+.confirm-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    font-size: 32px;
+}
+
+.confirm-text {
+    max-width: 550px;
+}
+
+.confirm-title {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.confirm-description {
+    font-size: 14px;
+    line-height: 1.9;
+    opacity: .75;
+}
+
+.confirm-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 8px 0 0;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.confirm-check input {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    flex: 0 0 auto;
+    cursor: pointer;
+}
+
+.confirm-check span {
+    font-size: 1.5em;
+    color: navy;
+    font-weight: bold;
+}
+
+#paymentBox {
+    display: none;
+}
+
+@media (max-width: 576px) {
+    .confirm-content {
+        padding: 24px 14px;
+        gap: 14px;
+    }
+
+    .confirm-icon {
+        width: 56px;
+        height: 56px;
+        font-size: 28px;
+    }
+
+    .confirm-title {
+        font-size: 17px;
+    }
+
+    .confirm-description {
+        font-size: 13px;
+    }
+
+    .confirm-check {
+        font-size: 14px;
+        text-align: right;
+    }
+}
+
+/* =========================================================
+   FILE INPUT
+========================================================= */
+
+.file-input {
+    width: 100%;
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   HIDDEN PAYMENT FIELD
+========================================================= */
+
+.payment-box {
+    display: none !important;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .RegisterForm {
+        padding: 8px 8px 40px;
+    }
+
+    .wizard-steps {
+        margin: 12px 0 16px;
+    }
+
+    .wizard-step {
+        min-width: 70px;
+    }
+
+    .wizard-number {
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+
+    .wizard-title {
+        font-size: 11px;
+    }
+
+    .wizard-line {
+        min-width: 12px;
+        margin-top: 14px;
+    }
+
+    .section-header {
+        padding: 16px;
+    }
+
+    .section-header h2 {
+        font-size: 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 16px;
+    }
+
+    .form-field.full-width {
+        grid-column: auto;
+    }
+
+    .subsection {
+        padding: 16px;
+    }
+
+    .parent-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .parent-section {
+        padding: 16px;
+    }
+
+    .parent-section + .parent-section {
+        border-right: 0;
+        border-top: 1px solid rgba(0, 0, 0, .1);
+    }
+
+    .parent-section .form-grid {
+        padding: 0;
+    }
+
+    .checkbox-field {
+        padding-top: 0;
+    }
+
+    .confirmation-box {
+        margin: 16px;
+        padding: 15px;
+    }
+
+    .ConfirmDiv {
+        margin: 0 16px 16px;
+    }
+
+    .wizard-navigation {
+        padding: 12px 16px;
+    }
+
+    .navigation-button {
+        min-width: 100px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .wizard-step {
+        min-width: 60px;
+    }
+
+    .wizard-title {
+        font-size: 10px;
+    }
+
+    .wizard-line {
+        min-width: 8px;
+    }
+
+    .photo-upload {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .wizard-navigation {
+        gap: 8px;
+    }
+
+    .navigation-button {
+        min-width: 150px;
+    }
+
 }

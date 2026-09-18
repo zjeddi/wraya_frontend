@@ -1,19 +1,28 @@
 import { SessionService } from './../services/session.service';
 import { WebService } from './../services/web.service';
-import { CommonModule } from '@angular/common';
 import { Component, Input, OnChanges } from '@angular/core';
 import { AuthService } from '../services/auth.service';
 import { DeviceService } from '../services/device.service';
 import { UtilService } from '../services/util.service';
 import { FormsModule, NgForm } from '@angular/forms';
 import { AllowInputDirective } from '../services/directives/allow-input.directive';
-import { NgxMaskDirective } from 'ngx-mask';
+import { TextareaInputComponent } from "../templates/input-fields/textarea-input.component";
+import { TitleInputComponent } from '../templates/input-fields/title-input.component';
+import { MobileNumComponent } from '../templates/input-fields/mobile-num.component';
+import { IconsModule } from '../templates/icons/icons.module';
 
 @Component({
     selector: 'app-contact-page',
     templateUrl: './contact-page.component.html',
     styleUrl: './contact-page.component.css',
-    imports: [CommonModule, FormsModule, AllowInputDirective, NgxMaskDirective]
+    imports: [
+        FormsModule, 
+        AllowInputDirective,
+        TitleInputComponent,
+        MobileNumComponent, 
+        TextareaInputComponent,
+        IconsModule
+    ]
 })
 
 export class ContactPageComponent implements OnChanges {

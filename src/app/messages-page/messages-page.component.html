@@ -1,17 +1,21 @@
 <div class="UserMessages">
     @if (messages.length > 0) {
-        <div class="UserMessage" *ngFor="let msg of messages; index as i">
-            <div class="card" [hidden]="msg.hidden">
-                <div clas="card-header" style="padding: 5px 8px 0 8px">
-                    <label style="width: 150px"> از طرف : {{msg.sender}}</label>
-                    <label> {{msg.date}}</label>
-                    <button aria-label="پاک کردن پيام" type="button" class="btn btn-danger btn-sm float-end" *ngIf="msg.deletable" (click)="deleteMessage(msg.id, i)">حذف پيام</button>
-                </div>
-                <div class="card-body">
-                    <app-htm-box [class]="msg.class" [context]="msg.content"></app-htm-box>
+        @for (msg of messages; track $index) {
+            <div class="UserMessage">
+                <div class="card" [hidden]="msg.hidden">
+                    <div clas="card-header" style="padding: 5px 8px 0 8px">
+                        <label style="width: 150px"> از طرف : {{msg.sender}}</label>
+                        <label> {{msg.date}}</label>
+                        @if (msg.deletable) {
+                            <button aria-label="پاک کردن پيام" type="button" class="btn btn-danger btn-sm float-end" (click)="deleteMessage(msg.id, $index)">حذف پيام</button>
+                        }
+                    </div>
+                    <div class="card-body">
+                        <app-htm-box [class]="msg.class" [context]="msg.content"></app-htm-box>
+                    </div>
                 </div>
             </div>
-        </div>
+        }
     } @else if (control.itemsreceived) {
         <app-no-item-found subject="پيام"></app-no-item-found>
     }

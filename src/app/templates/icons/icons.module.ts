@@ -31,7 +31,9 @@ import { House, HouseFill, Newspaper, Telephone, Check, CheckCircle, Exclamation
   Chat,
   CurrencyDollar,
   Send,
-  BarChart} from 'ng-bootstrap-icons/icons';
+  BarChart,
+  ArrowRight,
+  PencilFill} from 'ng-bootstrap-icons/icons';
 
 // Select some icons (use an object, not an array)
 const icons = {
@@ -68,6 +70,7 @@ const icons = {
   List,
   XLg,
   MenuUp,
+  ArrowRight,
   ArrowRightCircle,
   ArrowLeftCircle,
   BookHalf,
@@ -75,6 +78,7 @@ const icons = {
   ChevronLeft,
   BarChartLineFill,
   Pencil,
+  PencilFill,
   PencilSquare,
   Building,
   Images,

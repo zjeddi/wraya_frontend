@@ -1,21 +1,61 @@
-<div class="ContactPage" dir="rtl">
-    <form #commentfrm="ngForm" (ngSubmit)="submitComment(commentfrm)" class="contact-form">
-        <div class="form-group">
-            <div class="field">
-                <input type="text" class="form-control" placeholder="نام" required name="uname" [(ngModel)]="uname" maxlength="30" />
-            </div>
-            <div class="field">
-                <input type="text" appAllowInput [allowNumber]="true" [allowLetter]="true" allowSpecialCharacter="_@." maxLength="60" class="form-control eobj" placeholder="رايانامه" name="uemail" [(ngModel)]="uemail" />
-            </div>
-            <div class="field">
-                <input [showMaskTyped]="true" prefix="09" mask="000000000" type="text" class="form-control eobj" name="umobile" [(ngModel)]="umobile" placeholder="شماره همراه" />
-            </div>
-            <div class="field">
-                <textarea class="form-control" placeholder="پيام" required name="umessage" [(ngModel)]="umessage" rows="5" maxlength="200"></textarea>
-            </div>
+<form #commentfrm="ngForm" (ngSubmit)="submitComment(commentfrm)" class="contact-form">
+
+    <div class="form-group">
+
+        <div class="field">
+            <label for="uname">نام</label>
+            <title-input
+                name="uname"
+                [(ngModel)]="uname"
+                [required]="true"
+                [maxlength]="30">
+            </title-input>
         </div>
-        <div class="form-actions">
-            <button aria-label="ارسال پيام" class="btn-send" type="submit" id="sendBtn">ارسال</button>
+
+        <div class="field">
+            <label for="uemail">رایانامه</label>
+            <input
+                id="uemail"
+                type="text"
+                appAllowInput
+                [allowNumber]="true"
+                [allowLetter]="true"
+                allowSpecialCharacter="_@."
+                maxlength="60"
+                class="form-control eobj"
+                name="uemail"
+                [(ngModel)]="uemail" />
         </div>
-    </form>
-</div>
+
+        <div class="field">
+            <label for="umobile">شماره همراه</label>
+            <mobile-num
+                name="umobile"
+                [(ngModel)]="umobile">
+            </mobile-num>
+        </div>
+
+        <div class="field">
+            <label for="umessage">پیام</label>
+            <textarea-input
+                name="umessage"
+                [(ngModel)]="umessage"
+                [required]="true"
+                [maxlength]="200">
+            </textarea-input>
+        </div>
+
+    </div>
+
+    <div class="form-actions">
+        <button
+            aria-label="ارسال پیام"
+            class="btn btn-primary"
+            type="submit"
+            id="sendBtn">
+            ارسال
+            <bi name="send"></bi>
+        </button>
+    </div>
+
+</form>
