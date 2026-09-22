@@ -1138,16 +1138,13 @@
                             <bi name="arrow-left"></bi>
                         </button>
                     } @else if (currentStep === lastStep) {
-                        <button
-                            type="submit"
-                            class="btn btn-primary wizard-nav-btn">
+                        <button type="submit" class="btn btn-primary wizard-nav-btn" [disabled]="!control.enabled">
 
                             <span>ارسال</span>
                             <bi name="send"></bi>
                         </button>
                     }
                 </div>
-
             </div>
         </form>
     }

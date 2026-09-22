@@ -1,383 +1,710 @@
 <div class="JAppForm">
     <app-title-text [info]="control"></app-title-text>
     @if (!control.submitted) {
-        <form #jappfrm="ngForm" (submit)="submit(jappfrm)">
-            @if (control.config.showuserinfo) {
-                <div class="card InfoDiv">
-                    <div class="card-header wb-primary">مشخصات</div>
-                    <div class="card-body">
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <button aria-label="ارسال تصوير پرسنلی" type="button" class="btn btn-info" (click)="compressFile()">تصوير پرسنلی</button>
-                            @if (imgResultAfterCompression) {
-                                <img [src]="imgResultAfterCompression"/>
-                            }
+        <form #jappfrm="ngForm" (ngSubmit)="submit(jappfrm)">
+            @if (steps.length > 1) {
+                <div class="wizard-steps">
+                    @for (step of steps; track step.id; let i = $index) {
+                        <button
+                            type="button"
+                            class="wizard-step"
+                            [class.active]="currentStep === i"
+                            [class.completed]="currentStep > i"
+                            [disabled]="i > currentStep"
+                            (click)="goToStep(i)">
+                            <span class="wizard-number">
+                                {{ i + 1 }}
+                            </span>
+                            <span class="wizard-title">
+                                {{ step.title }}
+                            </span>
+                        </button>
+                    }
+                </div>
+            }
+
+            <!-- =====================================================
+                 STEP 1 - PERSONAL INFORMATION
+                 ===================================================== -->
+
+                @if (steps[currentStep]?.id === 'personal') {
+                @if (control.config.showuserinfo) {
+                    <div class="card InfoDiv">
+                        <div class="card-header wb-primary">
+                            مشخصات
                         </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label><star-tag></star-tag>نام</label>
-                            <title-input name="uname" [(ngModel)]="japp.name" [required]="true"></title-input>
-                            <label><star-tag></star-tag>نام خانوادگي</label>
-                            <title-input name="family" [(ngModel)]="japp.family" [required]="true"></title-input>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <button
+                                    type="button"
+                                    aria-label="ارسال تصوير پرسنلی"
+                                    class="btn personely-select-image"
+                                    (click)="compressFile()">
+                                    تصوير پرسنلی
+                                </button>
+                                @if (imgResultAfterCompression) {
+                                    <img [src]="imgResultAfterCompression" class="personely-image" />
+                                }
+                            </div>
+                            <div class="mb-3">
+                                <label>
+                                    <star-tag></star-tag>نام
+                                </label>
+                                <title-input
+                                    name="uname"
+                                    [(ngModel)]="japp.name"
+                                    [required]="true">
+                                </title-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>
+                                    <star-tag></star-tag>نام خانوادگي
+                                </label>
+                                <title-input name="family" [(ngModel)]="japp.family" [required]="true">
+                                </title-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>
+                                    <star-tag></star-tag>کد ملی
+                                </label>
+                                <national-code name="ncode" [(ngModel)]="japp.ncode" [required]="true">
+                                </national-code>
+                            </div>
+                            <div class="mb-3">
+                                <label>
+                                    <star-tag></star-tag>محل صدور شناسنامه
+                                </label>
+                                <title-input name="issue" [(ngModel)]="japp.sissue" [required]="true">
+                                </title-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>
+                                    <star-tag></star-tag>تاريخ تولد
+                                </label>
+                                <date-input
+                                    name="bdate"
+                                    [(ngModel)]="japp.bdate"
+                                    [required]="true">
+                                </date-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>دين و مذهب</label>
+                                <religion-select
+                                    name="religion"
+                                    [(ngModel)]="japp.religion">
+                                </religion-select>
+                            </div>
+                            <div class="mb-3">
+                                <label>تلفن</label>
+                                <phone-input
+                                    name="phone"
+                                    [(ngModel)]="japp.phone">
+                                </phone-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>
+                                    <star-tag></star-tag>تلفن همراه
+                                </label>
+                                <mobile-num
+                                    name="mobile"
+                                    [(ngModel)]="japp.mobile"
+                                    [required]="true">
+                                </mobile-num>
+                            </div>
+                            <div class="mb-3">
+                                <label>
+                                    <star-tag></star-tag>آدرس
+                                </label>
+                                <title-input
+                                    name="address"
+                                    [(ngModel)]="japp.address"
+                                    [maxlength]="100"
+                                    [required]="true">
+                                </title-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>آدرس ايميل</label>
+                                <input type="email" class="form-control eobj" maxlength="60" name="email" [(ngModel)]="japp.email" />
+                            </div>
+                            <div class="mb-3">
+                                <label>معرف</label>
+                                <title-input
+                                    name="introducer"
+                                    [(ngModel)]="japp.introducer"
+                                    [maxlength]="70">
+                                </title-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>ديگر توضيحات</label>
+                                <textarea-input
+                                    name="comments"
+                                    [(ngModel)]="japp.comments"
+                                    [maxlength]="200">
+                                </textarea-input>
+                            </div>
                         </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label><star-tag></star-tag>کد ملی</label>
-                            <national-code name="ncode" [(ngModel)]="japp.ncode" [required]="true"></national-code>
-                            <label><star-tag></star-tag>محل صدور شناسنامه</label>
-                            <title-input name="issue" [(ngModel)]="japp.sissue" [required]="true"></title-input>
+                    </div>
+                }
+            }
+
+            <!-- =====================================================
+                 STEP 2 - FAMILY
+                 ===================================================== -->
+
+            @if (steps[currentStep]?.id === 'family') {
+                @if (control.config.showfamilyinfo) {
+                    <div class="card">
+                        <div class="card-header wb-primary">
+                            خانواده
                         </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label><star-tag></star-tag>تاريخ تولد</label>
-                            <date-input name="bdate" [(ngModel)]="japp.bdate" [required]="true"></date-input>
-                            <label>دين و مذهب</label>
-                            <religion-select name="religion" [(ngModel)]="japp.religion"></religion-select>
+                        <div class="card-body FamilyDiv">
+                            <div class="mb-3">
+                                <label>
+                                    <star-tag></star-tag>نام پدر
+                                </label>
+                                <title-input
+                                    name="fname"
+                                    [(ngModel)]="japp.fname"
+                                    [required]="true">
+                                </title-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>تحصيلات پدر</label>
+                                <education-select
+                                    name="fedu"
+                                    [(ngModel)]="japp.fedu">
+                                </education-select>
+                            </div>
+                            <div class="mb-3">
+                                <label>شغل پدر</label>
+                                <title-input
+                                    name="fjob"
+                                    [(ngModel)]="japp.fjob">
+                                </title-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>
+                                    <star-tag></star-tag>نام و فاميلی مادر
+                                </label>
+                                <title-input
+                                    [maxlength]="50"
+                                    name="mname"
+                                    [(ngModel)]="japp.mname"
+                                    [required]="true">
+                                </title-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>تحصيلات مادر</label>
+                                <education-select
+                                    name="medu"
+                                    [(ngModel)]="japp.medu">
+                                </education-select>
+                            </div>
+                            <div class="mb-3">
+                                <label>شغل مادر</label>
+                                <title-input
+                                    name="mjob"
+                                    [(ngModel)]="japp.mjob">
+                                </title-input>
+                            </div>
+                            <div class="form-group">
+                                <label>متاهل</label>
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    name="mariage"
+                                    [(ngModel)]="japp.mariage" />
+                            </div>
+                            <div class="mb-3" [hidden]="!japp.mariage">
+                                <label>نام و فاميلی همسر</label>
+                                <title-input name="spname" [(ngModel)]="japp.spname"></title-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>تحصيلات همسر</label>
+                                <education-select name="spedu" [(ngModel)]="japp.spedu"></education-select>
+                            </div>
+                            <div class="mb-3">
+                                <label>شغل همسر</label>
+                                <title-input name="spjob" [(ngModel)]="japp.spjob"></title-input>
+                            </div>
                         </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>تلفن</label>
-                            <phone-input name="phone" [(ngModel)]="japp.phone"></phone-input>
-                            <label><star-tag></star-tag>تلفن همراه</label>
-                            <mobile-num name="mobile" [(ngModel)]="japp.mobile" [required]="true"></mobile-num>
+                    </div>
+                }
+            }
+
+            <!-- =====================================================
+                 STEP 3 - JOB EXPERIENCE
+                 ===================================================== -->
+
+            @if (steps[currentStep]?.id === 'job') {
+                @if (control.config.showexperienceinfo) {
+                    <div class="card">
+                        <div class="card-header wb-primary">
+                            زمينه همکاری و سابقه کار
                         </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label><star-tag></star-tag>آدرس</label>
-                            <title-input name="address" [(ngModel)]="japp.address" [maxlength]="100" [required]="true"></title-input>
-                            <label>آدرس ايميل</label>
-                            <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" [allowLetter]="true" allowSpecialCharacter="_@." maxLength="60" name="email" [(ngModel)]="japp.email" />
+                        <div class="card-body JobDiv">
+                            <div class="wb-3">
+                                <label>
+                                    <star-tag></star-tag>
+                                    مايل به همکاری در زمينه
+                                </label>
+                                <label style="width:62px">آموزش<input class="form-check-input" type="checkbox" name="eduinterest" [(ngModel)]="japp.eduinterest" />
+                                </label>
+                                <label style="width:60px">اجرايی<input class="form-check-input" type="checkbox" name="executiveinterest" [(ngModel)]="japp.executiveinterest" />
+                                </label>
+                                <label style="width:60px">دفتری<input class="form-check-input" type="checkbox" name="officialinterest" [(ngModel)]="japp.officialinterest" />
+                                </label>
+                                <label style="width:60px">مشاوره<input class="form-check-input" type="checkbox" name="cosultinterest" [(ngModel)]="japp.cosultinterest" />
+                                </label>
+                                <label style="width:73px">انتشارات<input class="form-check-input" type="checkbox" name="publishinterest" [(ngModel)]="japp.publishinterest" />
+                                </label>
+                                <label style="width:65px">پژوهش<input class="form-check-input" type="checkbox" name="researchinterest" [(ngModel)]="japp.researchinterest" />
+                                </label>
+                            </div>
+                            <div class="mb-3">
+                                <label style="width:90px">
+                                    ميزان همکاری
+                                </label>
+                                <select class="form-control input-sm form-select" name="dwork" [(ngModel)]="japp.dwork" style="display:inline-block; width:60px">
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                    <option>4</option>
+                                    <option>5</option>
+                                    <option>6</option>
+                                </select>
+                                <label style="width:140px">
+                                    روز در هفته، هر روز
+                                </label>
+                                <select class="form-control input-sm form-select" name="hwork" [(ngModel)]="japp.hwork" style="display:inline-block; width:60px">
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                    <option>4</option>
+                                    <option>5</option>
+                                    <option>6</option>
+                                    <option>7</option>
+                                    <option>8</option>
+                                </select>
+                                &nbsp;ساعت
+                            </div>
+                            <div class="mb-3">
+                                <label>
+                                    در صورت تمايل به تدريس، کدام درسها و پايه ها را مهارت داريد؟
+                                </label>
+                                <textarea-input
+                                    [maxlength]="500"
+                                    name="lessoninterest"
+                                    [(ngModel)]="japp.lessoninterest">
+                                </textarea-input>
+                            </div>
+                            <div class="wb-3">
+                                <label>
+                                    حقوق درخواستی (ريال)
+                                </label>
+                                <input
+                                    mask="separator"
+                                    thousandSeparator=","
+                                    type="text"
+                                    class="form-control eobj"
+                                    name="askedsalary"
+                                    [(ngModel)]="japp.askedsalary" />
+                            </div>
+                            <div class="wb-3">
+                                <label>
+                                    مشغول به کار
+                                    <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        name="employed"
+                                        [(ngModel)]="japp.employed">
+                                </label>
+                            </div>
+                            <div class="mb-3">
+                                <label>
+                                    استخدام آموزش و پرورش
+                                    <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        name="eduemployee"
+                                        [(ngModel)]="japp.eduemployee" />
+                                </label>
+                            </div>
+                            <div class="wb-3">
+                                <label>
+                                    <star-tag></star-tag>
+                                    شرح سوابق (نوع و محل خدمت، مدت زمان فعاليت، علت ترک کار)
+                                </label>
+                                <textarea-input
+                                    [maxlength]="500"
+                                    name="previouswork"
+                                    [(ngModel)]="japp.previouswork"
+                                    [required]="true">
+                                </textarea-input>
+                            </div>
                         </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>معرف</label>
-                            <title-input name="introducer" [(ngModel)]="japp.introducer" [maxlength]="70"></title-input>
-                            <label>ديگر توضيحات</label>
-                            <textarea-input name="comments" [(ngModel)]="japp.comments" [maxlength]="200"></textarea-input>
+                    </div>
+                }
+            }
+
+            <!-- =====================================================
+                 STEP 4 - EDUCATION
+                 ===================================================== -->
+
+            @if (steps[currentStep]?.id === 'education') {
+                @if (control.config.showeduinfo) {
+                    <div class="card">
+                        <div class="card-header wb-primary">
+                            تحصيلات
+                        </div>
+                        <div class="card-body EduDiv">
+                            <!-- KEEP YOUR EXISTING EDUCATION TABLE EXACTLY AS IT IS -->
+                            <table class="table table-hover table-condensed">
+                                <thead>
+                                    <tr>
+                                        <td></td>
+                                        <td>رشته تحصيلی</td>
+                                        <td>محل تحصيل</td>
+                                        <td>سال اخذ مدرک</td>
+                                        <td>حدود معدل</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>ديپلم</td>
+                                        <td>
+                                            <title-input name="diploma" [(ngModel)]="japp.diploma"></title-input>
+                                        </td>
+                                        <td>
+                                            <title-input [maxlength]="50" name="diplomaplace" [(ngModel)]="japp.diplomaplace"></title-input>
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="diplomayear" [(ngModel)]="japp.diplomayear" />
+                                        </td>
+                                        <td>
+                                            <input class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="." maxLength="5" type="text" name="diplomaavg" [(ngModel)]="japp.diplomaavg" />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>کاردانی</td>
+                                        <td>
+                                            <title-input name="ad" [(ngModel)]="japp.ad"></title-input>
+                                        </td>
+                                        <td>
+                                            <title-input [maxlength]="50" name="adplace" [(ngModel)]="japp.adplace"></title-input>
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="adyear" [(ngModel)]="japp.adyear" />
+                                        </td>
+                                        <td>
+                                            <input class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="." maxLength="5" type="text" name="adavg" [(ngModel)]="japp.adavg" />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>کارشناسی</td>
+                                        <td>
+                                            <title-input name="bs" [(ngModel)]="japp.bs"></title-input>
+                                        </td>
+                                        <td>
+                                            <title-input [maxlength]="50" name="bsplace" [(ngModel)]="japp.bsplace"></title-input>
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="bsyear" [(ngModel)]="japp.bsyear" />
+                                        </td>
+                                        <td>
+                                            <input class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="." maxLength="5" type="text" name="bsavg" [(ngModel)]="japp.bsavg" />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>کارشناسی ارشد</td>
+                                        <td>
+                                            <title-input name="ms" [(ngModel)]="japp.ms"></title-input>
+                                        </td>
+                                        <td>
+                                            <title-input [maxlength]="50" name="msplace" [(ngModel)]="japp.msplace"></title-input>
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="msyear" [(ngModel)]="japp.msyear" />
+                                        </td>
+                                        <td>
+                                            <input class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="." maxLength="5" type="text" name="msavg" [(ngModel)]="japp.msavg" />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>دکترا</td>
+                                        <td>
+                                            <title-input name="phd" [(ngModel)]="japp.phd"></title-input>
+                                        </td>
+                                        <td>
+                                            <title-input [maxlength]="50" name="phdplace" [(ngModel)]="japp.phdplace"></title-input>
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="phdyear" [(ngModel)]="japp.phdyear" />
+                                        </td>
+                                        <td>
+                                            <input class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="." maxLength="5" type="text" name="phdavg" [(ngModel)]="japp.phdavg" />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                }
+            }
+
+            <!-- =====================================================
+                 STEP 5 - LANGUAGES
+                 ===================================================== -->
+
+            @if (steps[currentStep]?.id === 'language') {
+                @if (control.config.showlanginfo) {
+                    <div class="card">
+                        <div class="card-header wb-primary">
+                            زبانهای خارجی
+                        </div>
+                        <div class="card-body LangDiv">
+                            <div class="mb-3">
+                                <label>محاوره انگليسی</label>
+                                <select class="form-control form-select" name="engs" [(ngModel)]="japp.engs">
+                                    <option value="0">ضعيف</option>
+                                    <option value="1">متوسط</option>
+                                    <option value="2">خوب</option>
+                                    <option value="3">عالی</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label>درک مفاهيم عمومی</label>
+                                <select class="form-control form-select" name="engr" [(ngModel)]="japp.engr">
+                                    <option value="0">ضعيف</option>
+                                    <option value="1">متوسط</option>
+                                    <option value="2">خوب</option>
+                                    <option value="3">عالی</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label>نوشتن</label>
+                                <select class="form-control form-select" name="engw" [(ngModel)]="japp.engw">
+                                    <option value="0">ضعيف</option>
+                                    <option value="1">متوسط</option>
+                                    <option value="2">خوب</option>
+                                    <option value="3">عالی</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label>درک مفاهيم تخصصی</label>
+                                <select class="form-control form-select" name="engpr" [(ngModel)]="japp.engpr">
+                                    <option value="0">ضعيف</option>
+                                    <option value="1">متوسط</option>
+                                    <option value="2">خوب</option>
+                                    <option value="3">عالی</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label>مدرک يا دوره های زبان انگليسی</label>
+                                <textarea-input [maxlength]="100" name="engdegree" [(ngModel)]="japp.engdegree"></textarea-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>آشنايی با ديگر زبانها؟</label>
+                                <textarea-input [maxlength]="200" name="otherlangs" [(ngModel)]="japp.otherlangs"></textarea-input>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+
+            <!-- =====================================================
+                 STEP 6 - COMPUTER
+                 ===================================================== -->
+            @if (steps[currentStep]?.id === 'computer') {
+                @if (control.config.showcomputerinfo) {
+                    <div class="card">
+                        <div class="card-header wb-primary">
+                            مهارتهای رايانه
+                        </div>
+                        <div class="card-body ItDiv">
+                            <div class="mb-3">
+                                <label>سيستم عامل windows</label>
+                                <select class="form-control form-select" name="windowsos" [(ngModel)]="japp.windowsos">
+                                    <option value="0">ضعيف</option>
+                                    <option value="1">متوسط</option>
+                                    <option value="2">خوب</option>
+                                    <option value="3">عالی</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label>سيستم عامل Linux</label>
+                                <select class="form-control form-select" name="linuxos" [(ngModel)]="japp.linuxos">
+                                    <option value="0">ضعيف</option>
+                                    <option value="1">متوسط</option>
+                                    <option value="2">خوب</option>
+                                    <option value="3">عالی</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label>
+                                    نرم افزارهای اداری (Word,Excell,...)
+                                </label>
+                                <select class="form-control form-select" name="msoffice" [(ngModel)]="japp.msoffice">
+                                    <option value="0">ضعيف</option>
+                                    <option value="1">متوسط</option>
+                                    <option value="2">خوب</option>
+                                    <option value="3">عالی</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label>اينترنت</label>
+                                <select class="form-control form-select" name="internet" [(ngModel)]="japp.internet">
+                                    <option value="0">ضعيف</option>
+                                    <option value="1">متوسط</option>
+                                    <option value="2">خوب</option>
+                                    <option value="3">عالی</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label>هوش مصنوعی</label>
+                                <select class="form-control form-select" name="ai" [(ngModel)]="japp.ai">
+                                    <option value="0">ضعيف</option>
+                                    <option value="1">متوسط</option>
+                                    <option value="2">خوب</option>
+                                    <option value="3">عالی</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+
+            <!-- =====================================================
+                 STEP 7 - EXTRA
+                 ===================================================== -->
+
+            @if (steps[currentStep]?.id === 'extra') {
+                @if (control.config.showotherinfo) {
+                    <div class="card">
+                        <div class="card-header wb-primary">
+                            فعاليتهای جانبی
+                        </div>
+                        <div class="card-body ExtraDiv">
+                            <div class="mb-3">
+                                <label>مشاوره</label>
+                                <title-input name="consultactivity" [(ngModel)]="japp.consultactivity" [maxlength]="100">
+                                </title-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>پژوهش</label>
+                                <title-input
+                                    name="researchactivity"
+                                    [(ngModel)]="japp.researchactivity"
+                                    [maxlength]="100">
+                                </title-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>تاليف</label>
+                                <title-input
+                                    name="compilationactivity"
+                                    [(ngModel)]="japp.compilationactivity"
+                                    [maxlength]="100">
+                                </title-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>ترجمه</label>
+                                <title-input
+                                    name="translateactivity"
+                                    [(ngModel)]="japp.translateactivity"
+                                    [maxlength]="100">
+                                </title-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>ورزشی</label>
+                                <title-input
+                                    name="sportactivity"
+                                    [(ngModel)]="japp.sportactivity"
+                                    [maxlength]="100">
+                                </title-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>هنری</label>
+                                <title-input
+                                    name="artactivity"
+                                    [(ngModel)]="japp.artactivity"
+                                    [maxlength]="100">
+                                </title-input>
+                            </div>
+                            <div class="mb-3">
+                                <label>ديگر فعاليتها</label>
+                                <title-input
+                                    name="otheractivity"
+                                    [(ngModel)]="japp.otheractivity"
+                                    [maxlength]="100">
+                                </title-input>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+
+            <!-- =====================================================
+                 FINAL STEP
+                 ===================================================== -->
+
+            @if (steps[currentStep]?.id === 'confirm') {
+                <div class="card-body ConfirmDiv" [hidden]="control.submitting">
+                    <div class="card InfoDiv">
+                        <div class="card-header wb-primary">
+                            تأیید اطلاعات
+                        </div>
+
+                        <div class="card-body confirm-content">
+                            <div class="confirm-icon">
+                                <bi name="check2-circle"></bi>
+                            </div>
+                            <div class="confirm-text">
+                                <div class="confirm-title">
+                                    بررسی و تأیید نهایی
+                                </div>
+                                <div class="confirm-description">
+                                    لطفاً اطلاعات وارد شده را بررسی کنید.
+                                    در صورت صحیح بودن، تأیید نهایی را انجام دهید.
+                                </div>
+                            </div>
+                            <label class="confirm-check">
+                                <input
+                                    type="checkbox"
+                                    class="form-check-input"
+                                    id="confirmCheck"
+                                    name="confirmCheck"
+                                    [(ngModel)]="control.enabled" />
+
+                                <span>تأیید می‌کنم که تمامی اطلاعات وارد شده صحیح است</span>
+                            </label>
                         </div>
                     </div>
                 </div>
             }
-            @if (control.config.showfamilyinfo) {
-                <div class="card">
-                    <div class="card-header wb-primary">خانواده</div>
-                    <div class="card-body FamilyDiv">
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label><star-tag></star-tag>نام پدر</label>
-                            <title-input name="fname" [(ngModel)]="japp.fname" [required]="true" />
-                            <label>تحصيلات پدر</label>
-                            <education-select name="fedu" [(ngModel)]="japp.fedu"></education-select>
-                            <label>شغل پدر</label>
-                            <title-input name="fjob" [(ngModel)]="japp.fjob"></title-input>
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label><star-tag></star-tag>نام و فاميلی مادر</label>
-                            <title-input [maxlength]="50" name="mname" [(ngModel)]="japp.mname" [required]="true"></title-input>
-                            <label>تحصيلات مادر</label>
-                            <education-select name="medu" [(ngModel)]="japp.medu"></education-select>
-                            <label>شغل مادر</label>
-                            <title-input name="mjob" [(ngModel)]="japp.mjob"></title-input>
-                        </div>
-                        <div class="form-group">
-                            <label>متاهل</label><input class="form-check-input" type="checkbox" name="mariage" [(ngModel)]="japp.mariage" />
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap" [hidden]="!japp.mariage">
-                            <label>نام و فاميلی همسر</label>
-                            <title-input name="spname" [(ngModel)]="japp.spname"></title-input>
-                            <label>تحصيلات همسر</label>
-                            <education-select name="spedu" [(ngModel)]="japp.spedu"></education-select>
-                            <label>شغل همسر</label>
-                            <title-input name="spjob" [(ngModel)]="japp.spjob"></title-input>
-                        </div>
-                    </div>
+
+            <!-- =====================================================
+                 WIZARD NAVIGATION
+                 ===================================================== -->
+            <div class="wizard-navigation" [hidden]="control.submitting">
+                <button type="button" class="btn btn-secondary wizard-nav-btn" [disabled]="currentStep === 0" (click)="previousStep()">
+                    <bi name="arrow-right"></bi>
+                    <span>قبلی</span>
+                </button>
+                <!-- Next / Final action: left side -->
+                <div class="wizard-next-area">
+                    @if (currentStep < lastStep) {
+                        <button type="button" class="btn btn-primary wizard-nav-btn" (click)="nextStep(jappfrm)">
+                            <span>بعدی</span>
+                            <bi name="arrow-left"></bi>
+                        </button>
+                    } @else if (currentStep === lastStep) {
+                        <button type="submit" class="btn btn-primary wizard-nav-btn" [disabled]="!control.enabled">
+                            <span>ارسال</span>
+                            <bi name="send"></bi>
+                        </button>
+                    }
                 </div>
-            }
-            @if (control.config.showexperienceinfo) {
-                <div class="card">
-                    <div class="card-header wb-primary">زمينه همکاری و سابقه کار</div>
-                    <div class="card-body JobDiv">
-                        <div class="form-group">
-                            <label style="width: 100%"><star-tag></star-tag>مايل به همکاری در زمينه </label><br />
-                            <label style="width: 62px">آموزش <input class="form-check-input" type="checkbox" name="eduinterest" [(ngModel)]="japp.eduinterest" /></label>
-                            <label style="width: 60px">اجرايی <input class="form-check-input" type="checkbox" name="executiveinterest" [(ngModel)]="japp.executiveinterest" /></label>
-                            <label style="width: 60px">دفتری <input class="form-check-input" type="checkbox" name="officialinterest" [(ngModel)]="japp.officialinterest" /></label>
-                            <label style="width: 60px">مشاوره <input class="form-check-input" type="checkbox" name="cosultinterest" [(ngModel)]="japp.cosultinterest" /></label>
-                            <label style="width: 73px">انتشارات <input class="form-check-input" type="checkbox" name="publishinterest" [(ngModel)]="japp.publishinterest" /></label>
-                            <label style="width: 65px">پژوهش <input class="form-check-input" type="checkbox" name="researchinterest" [(ngModel)]="japp.researchinterest" /></label>
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label style="width:90px">ميزان همکاری</label>
-                            <select class="form-control input-sm form-select" name="dwork" [(ngModel)]="japp.dwork" style="width: 60px">
-                                <option>1</option>
-                                <option>2</option>
-                                <option>3</option>
-                                <option>4</option>
-                                <option>5</option>
-                                <option>6</option>
-                            </select>
-                            <label style="width:140px">روز در هفته، هر روز</label>
-                            <select class="form-control input-sm form-select" name="hwork" [(ngModel)]="japp.hwork" style="width: 60px">
-                                <option>1</option>
-                                <option>2</option>
-                                <option>3</option>
-                                <option>4</option>
-                                <option>5</option>
-                                <option>6</option>
-                                <option>7</option>
-                                <option>8</option>
-                            </select>
-                            &nbsp;ساعت
-                        </div>
-                        <div class="form-group">
-                            <label style="width:100%">در صورت تمايل به تدريس، کدام درسها و پايه ها را مهارت داريد؟</label>
-                            <textarea-input [maxlength]="500" name="lessoninterest" [(ngModel)]="japp.lessoninterest"></textarea-input>
-                        </div>
-                        <div class="form-group">
-                            <label style="width:140px">حقوق درخواستی (ريال)</label>
-                            <input mask="separator" thousandSeparator="," type="text" class="form-control eobj" name="askedsalary" [(ngModel)]="japp.askedsalary" />
-                        </div>
-                        <div class="form-group">
-                            <label style="width: 120px">مشغول به کار<input class="form-check-input" type="checkbox" name="employed" [(ngModel)]="japp.employed"></label>
-                            <label style="width: 180px">استخدام آموزش و پرورش<input class="form-check-input" type="checkbox" name="eduemployee" [(ngModel)]="japp.eduemployee" /></label>
-                        </div>
-                        <div class="form-group">
-                            <label style="width:100%"><star-tag></star-tag>شرح سوابق (نوع و محل خدمت، مدت زمان فعاليت، علت ترک کار)</label>
-                            <textarea-input [maxlength]="500" name="previouswork" [(ngModel)]="japp.previouswork" [required]="true"></textarea-input>
-                        </div>
-                    </div>
-                </div>
-            }
-            @if (control.config.showeduinfo) {
-                <div class="card">
-                    <div class="card-header wb-primary">تحصيلات</div>
-                    <div class="card-body EduDiv">
-                        <table class="table table-hover table-condensed">
-                            <thead>
-                                <tr>
-                                    <td></td>
-                                    <td>رشته تحصيلی</td>
-                                    <td>محل تحصيل</td>
-                                    <td>سال اخذ مدرک</td>
-                                    <td>حدود معدل</td>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>ديپلم</td>
-                                    <td>
-                                        <title-input name="diploma" [(ngModel)]="japp.diploma"></title-input>
-                                    </td>
-                                    <td>
-                                        <title-input [maxlength]="50" name="diplomaplace" [(ngModel)]="japp.diplomaplace"></title-input>
-                                    </td>
-                                    <td>
-                                        <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="diplomayear" [(ngModel)]="japp.diplomayear" />
-                                    </td>
-                                    <td>
-                                        <input class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="." maxLength="5" type="text" name="diplomaavg" [(ngModel)]="japp.diplomaavg" />
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>کاردانی</td>
-                                    <td>
-                                        <title-input name="ad" [(ngModel)]="japp.ad"></title-input>
-                                    </td>
-                                    <td>
-                                        <title-input [maxlength]="50" name="adplace" [(ngModel)]="japp.adplace"></title-input>
-                                    </td>
-                                    <td>
-                                        <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="adyear" [(ngModel)]="japp.adyear" />
-                                    </td>
-                                    <td>
-                                        <input class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="." maxLength="5" type="text" name="adavg" [(ngModel)]="japp.adavg" />
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>کارشناسی</td>
-                                    <td>
-                                        <title-input name="bs" [(ngModel)]="japp.bs"></title-input>
-                                    </td>
-                                    <td>
-                                        <title-input [maxlength]="50" name="bsplace" [(ngModel)]="japp.bsplace"></title-input>
-                                    </td>
-                                    <td>
-                                        <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="bsyear" [(ngModel)]="japp.bsyear" />
-                                    </td>
-                                    <td>
-                                        <input class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="." maxLength="5" type="text" name="bsavg" [(ngModel)]="japp.bsavg" />
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>کارشناسی ارشد</td>
-                                    <td>
-                                        <title-input name="ms" [(ngModel)]="japp.ms"></title-input>
-                                    </td>
-                                    <td>
-                                        <title-input [maxlength]="50" name="msplace" [(ngModel)]="japp.msplace"></title-input>
-                                    </td>
-                                    <td>
-                                        <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="msyear" [(ngModel)]="japp.msyear" />
-                                    </td>
-                                    <td>
-                                        <input class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="." maxLength="5" type="text" name="msavg" [(ngModel)]="japp.msavg" />
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>دکترا</td>
-                                    <td>
-                                        <title-input name="phd" [(ngModel)]="japp.phd"></title-input>
-                                    </td>
-                                    <td>
-                                        <title-input [maxlength]="50" name="phdplace" [(ngModel)]="japp.phdplace"></title-input>
-                                    </td>
-                                    <td>
-                                        <input type="text" class="form-control eobj" appAllowInput [allowNumber]="true" maxLength="4" name="phdyear" [(ngModel)]="japp.phdyear" />
-                                    </td>
-                                    <td>
-                                        <input class="form-control eobj" appAllowInput [allowNumber]="true" allowSpecialCharacter="." maxLength="5" type="text" name="phdavg" [(ngModel)]="japp.phdavg" />
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            }
-            @if (control.config.showlanginfo) {
-                <div class="card">
-                    <div class="card-header wb-primary">زبانهای خارجی</div>
-                    <div class="card-body LangDiv">
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>محاوره انگليسی</label>
-                            <select class="form-control form-select" name="engs" [(ngModel)]="japp.engs">
-                                <option value="0">ضعيف</option>
-                                <option value="1">متوسط</option>
-                                <option value="2">خوب</option>
-                                <option value="3">عالی</option>
-                            </select>
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>درک مفاهيم عمومی</label>
-                            <select class="form-control form-select" name="engr" [(ngModel)]="japp.engr">
-                                <option value="0">ضعيف</option>
-                                <option value="1">متوسط</option>
-                                <option value="2">خوب</option>
-                                <option value="3">عالی</option>
-                            </select>
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>نوشتن</label>
-                            <select class="form-control form-select" name="engw" [(ngModel)]="japp.engw">
-                                <option value="0">ضعيف</option>
-                                <option value="1">متوسط</option>
-                                <option value="2">خوب</option>
-                                <option value="3">عالی</option>
-                            </select>
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>درک مفاهيم تخصصی</label>
-                            <select class="form-control form-select" name="engr" [(ngModel)]="japp.engpr">
-                                <option value="0">ضعيف</option>
-                                <option value="1">متوسط</option>
-                                <option value="2">خوب</option>
-                                <option value="3">عالی</option>
-                            </select>
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>مدرک يا دوره های زبان انگليسی</label>
-                            <textarea-input [maxlength]="100" name="engdegree" [(ngModel)]="japp.engdegree"></textarea-input>
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>آشنايی با ديگر زبانها؟</label>
-                            <textarea-input [maxlength]="200" name="otherlangs" [(ngModel)]="japp.otherlangs"></textarea-input>
-                        </div>
-                    </div>
-                </div>
-            }
-            @if (control.config.showcomputerinfo) {
-                <div class="card">
-                    <div class="card-header wb-primary">مهارتهای رايانه</div>
-                    <div class="card-body ItDiv">
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>سيستم عامل windows</label>
-                            <select class="form-control form-select" name="windowsos" [(ngModel)]="japp.windowsos">
-                                <option value="0">ضعيف</option>
-                                <option value="1">متوسط</option>
-                                <option value="2">خوب</option>
-                                <option value="3">عالی</option>
-                            </select>
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>سيستم عامل Linux</label>
-                            <select class="form-control form-select" name="linuxos" [(ngModel)]="japp.linuxos">
-                                <option value="0">ضعيف</option>
-                                <option value="1">متوسط</option>
-                                <option value="2">خوب</option>
-                                <option value="3">عالی</option>
-                            </select>
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>نرم افزارهای اداری<br />(Word,Excell,...)</label>
-                            <select class="form-control form-select" name="msoffice" [(ngModel)]="japp.msoffice">
-                                <option value="0">ضعيف</option>
-                                <option value="1">متوسط</option>
-                                <option value="2">خوب</option>
-                                <option value="3">عالی</option>
-                            </select>
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>اينترنت</label>
-                            <select class="form-control form-select" name="internet" [(ngModel)]="japp.internet">
-                                <option value="0">ضعيف</option>
-                                <option value="1">متوسط</option>
-                                <option value="2">خوب</option>
-                                <option value="3">عالی</option>
-                            </select>
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>هوش مصنوعی</label>
-                            <select class="form-control form-select" name="ai" [(ngModel)]="japp.ai">
-                                <option value="0">ضعيف</option>
-                                <option value="1">متوسط</option>
-                                <option value="2">خوب</option>
-                                <option value="3">عالی</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-            }
-            @if (control.config.showotherinfo) {
-                <div class="card">
-                    <div class="card-header wb-primary">فعاليتهای جانبی</div>
-                    <div class="card-body ExtraDiv">
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>مشاوره</label>
-                            <title-input name="consultactivity" [(ngModel)]="japp.consultactivity" [maxlength]="100"></title-input>
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>پژوهش</label>
-                            <title-input name="researchactivity" [(ngModel)]="japp.researchactivity" [maxlength]="100"></title-input>
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>تاليف</label>
-                            <title-input name="compilationactivity" [(ngModel)]="japp.compilationactivity" [maxlength]="100"></title-input>
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>ترجمه</label>
-                            <title-input name="translateactivity" [(ngModel)]="japp.translateactivity" [maxlength]="100"></title-input>
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>ورزشی</label>
-                            <title-input name="sportactivity" [(ngModel)]="japp.sportactivity" [maxlength]="100"></title-input>
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>هنری</label>
-                            <title-input name="artactivity" [(ngModel)]="japp.artactivity" [maxlength]="100"></title-input>
-                        </div>
-                        <div class="form-group d-flex flex-row align-items-center flex-wrap">
-                            <label>ديگر فعاليتها</label>
-                            <title-input name="otheractivity" [(ngModel)]="japp.otheractivity" [maxlength]="100"></title-input>
-                        </div>
-                    </div>
-                </div>
-            }
-            <div class="card-body ConfirmDiv" [hidden]="control.submitting">
-                <input class="form-check-input" type="checkbox" name="confirmCheck" [(ngModel)]="control.enabled" />&nbsp;
-                <label style="width:inherit" class="text-primary" for="confirmCheck">تاييد می شود که تمامی اطلاعات وارد شده صحيح است</label>
             </div>
-                <button-panel [info]="control"></button-panel>
         </form>
     }
 </div>

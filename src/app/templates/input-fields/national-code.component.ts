@@ -1,14 +1,16 @@
 import { Component, forwardRef, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import {
+  ControlValueAccessor,
+  NG_VALUE_ACCESSOR
+} from '@angular/forms';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 
 @Component({
   selector: 'national-code',
   standalone: true,
   imports: [
-    CommonModule, 
-    FormsModule,
+    CommonModule,
     NgxMaskDirective
   ],
   providers: [
@@ -20,28 +22,28 @@ import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
     }
   ],
   template: `
-    <input 
+    <input
       mask="0000000000"
       [showMaskTyped]="showMaskTyped"
       [dropSpecialCharacters]="false"
       [class.is-invalid]="showError && !isValid && (touched || dirty)"
-      class="form-control eobj" 
-      type="text" 
+      class="form-control eobj"
+      type="text"
       [required]="required"
       [readonly]="readonly"
       [disabled]="disabled"
-      [name]="name"
-      [(ngModel)]="value"
-      (ngModelChange)="onInputChange($event)"
+      [value]="value"
+      (input)="onInput($event)"
       (blur)="onBlur()"
     />
   `
 })
 export class NationalCodeComponent implements ControlValueAccessor {
+
   @Input() disabled = false;
   @Input() name!: string;
-  @Input() required: boolean = false;
-  @Input() readonly: boolean = false;
+  @Input() required = false;
+  @Input() readonly = false;
   @Input() showMaskTyped = true;
   @Input() showError = true;
 
@@ -51,37 +53,46 @@ export class NationalCodeComponent implements ControlValueAccessor {
 
   private _value = '';
 
-  onChange: (value: string) => void = () => {};
-  onTouched: () => void = () => {};
+  private onChange: (value: string) => void = () => {};
+  private onTouched: () => void = () => {};
 
-  ngOnInit() {
-    const randomValue = Math.floor(1000 + Math.random() * 9000);
+  writeValue(value: string | null): void {
+    this._value = this.normalizeDigits(value || '');
+    this.isValid = this.validateNumber(this._value);
   }
 
-  writeValue(value: any): void {
-    this.value = value || '';
-  }
-
-  registerOnChange(fn: any): void {
+  registerOnChange(fn: (value: string) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: any): void {
+  registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 
-  onInputChange(value: string): void {
-    let cleaned = value.replace(/[^0-9]/g, '');
-    
-    if (cleaned.length > 10) {
-      cleaned = cleaned.slice(0, 10);
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled = isDisabled;
+  }
+
+  onInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+
+    let value = this.normalizeDigits(input.value);
+
+    value = value.replace(/[^0-9]/g, '');
+
+    if (value.length > 10) {
+      value = value.substring(0, 10);
     }
-    
-    this.value = cleaned;
-    this.onChange(cleaned);
+
+    this._value = value;
+    this.dirty = true;
+    this.isValid = this.validateNumber(value);
+
+    this.onChange(value);
   }
 
   onBlur(): void {
+    this.touched = true;
     this.onTouched();
   }
 
@@ -89,24 +100,14 @@ export class NationalCodeComponent implements ControlValueAccessor {
     return this._value;
   }
 
-  set value(val: string) {
-    this._value = this.normalizeDigits(val || '');
-    this.isValid = this.validateNumber(this._value);
-  }
-
-  /**
-   * Converts Persian and Arabic digits to English digits.
-   *
-   * ۰۰۱۲۳۴۵۶۷۸ -> 0012345678
-   */
   normalizeDigits(value: string): string {
     return value
       .replace(/[۰-۹]/g, d =>
         String(d.charCodeAt(0) - '۰'.charCodeAt(0))
       )
       .replace(/[٠-٩]/g, d =>
-        String(d.charCodeAt(0) - '٠'.charCodeAt(0))
-      );
+        String(d.charCodeAt(0) - '٠'.charCodeAt(0)
+      ));
   }
 
   validateNumber(value: string): boolean {
@@ -114,8 +115,6 @@ export class NationalCodeComponent implements ControlValueAccessor {
       return !this.required;
     }
 
-    const normalized = this.normalizeDigits(value);
-
-    return /^d{9}$/.test(normalized);
+    return /^\d{10}$/.test(this.normalizeDigits(value));
   }
 }

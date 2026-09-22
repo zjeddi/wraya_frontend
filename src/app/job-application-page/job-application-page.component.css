@@ -1,102 +1,350 @@
 .JAppForm {
-	margin: 10px 5px 60px 5px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 10px auto 60px;
+    padding: 0 16px;
+    box-sizing: border-box;
 }
 
+bi {
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+    margin: 0 4px;
+}
+
+/* Cards */
+.JAppForm .card {
+    margin-bottom: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.JAppForm .card-header {
+    padding: 12px 16px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.JAppForm .card-body {
+    padding: 20px;
+}
+
+/* Form rows */
+.JAppForm .form-group {
+    margin-bottom: 14px;
+}
+
+.JAppForm .form-group:last-child {
+    margin-bottom: 0;
+}
+
+/* Labels */
 .JAppForm label {
-	width: 110px;
-	margin-right: 10px;
+    width: 100%;
+    margin: 0 10px 0 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
 }
 
-.JAppForm input,
+/* Native controls */
+.JAppForm input:not([type="checkbox"]),
 .JAppForm select,
-.JAppForm textarea,
-.JAppForm button {
-	margin-top: 5px;
-	margin-bottom: 10px;
+.JAppForm textarea {
+    box-sizing: border-box;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 4px;
+    margin-bottom: 8px;
 }
+
+/* Custom controls */
+.JAppForm .form-group > title-input,
+.JAppForm .form-group > national-code,
+.JAppForm .form-group > date-input,
+.JAppForm .form-group > religion-select,
+.JAppForm .form-group > phone-input,
+.JAppForm .form-group > mobile-num,
+.JAppForm .form-group > education-select,
+.JAppForm .form-group > textarea-input {
+    display: inline-block;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+/* Make sure custom controls don't overflow */
+.JAppForm title-input,
+.JAppForm national-code,
+.JAppForm date-input,
+.JAppForm religion-select,
+.JAppForm phone-input,
+.JAppForm mobile-num,
+.JAppForm education-select,
+.JAppForm textarea-input {
+    max-width: 100%;
+}
+
+/* Bootstrap/custom form controls */
+.JAppForm .form-control {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.JAppForm .form-control:focus,
+.JAppForm input:focus,
+.JAppForm select:focus,
+.JAppForm textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, .06);
+}
+
+/* =========================================================
+   Checkboxes
+   ========================================================= */
 
 .JAppForm input[type="checkbox"] {
-	margin-top: 15px;
-	margin-bottom: 15px;
-	border-radius: 5px;
-	width: 20px;
-	height: 20px;
+    width: 20px;
+    height: 20px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    vertical-align: middle;
 }
 
-.JAppForm img {
-	border-radius: 5px;
-	margin-bottom: 10px;
+
+/* =========================================================
+   FINAL CONFIRM
+========================================================= */
+
+.confirm-step {
+    width: 100%;
 }
 
-.JAppForm table th,
-.JAppForm table td {
-	padding: 8px;
+.confirm-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    padding: 28px 20px;
 }
 
-@media only screen and (max-width: very_small_screen) {
-	.JAppForm table th,
-  .JAppForm table td {
-		padding: 3px;
-	}
+.confirm-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    font-size: 32px;
 }
 
-.JAppForm .InfoDiv label {
-	width: 110px;
+.confirm-text {
+    max-width: 550px;
 }
 
-.JAppForm .InfoDiv button {
-	width: 150px;
-	margin-left: 10px;
+.confirm-title {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 7px;
 }
 
-.JAppForm .InfoDiv input[type=text],
-.JAppForm .InfoDiv select,
-.JAppForm .InfoDiv textarea {
-	width: 250px;
+.confirm-description {
+    font-size: 14px;
+    line-height: 1.9;
+    opacity: .75;
 }
 
-@media only screen and (max-width: very_small_screen) {
-	.JAppForm .InfoDiv textarea {
-		width: 90%;
-	}
-
-	.JAppForm .InfoDiv input[type=text] {
-		width: 90%;
-	}
-
-	.JAppForm .InfoDiv select {
-		width: 90%;
-	}
+.confirm-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 8px 0 0;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
 }
 
-.JAppForm .FamilyDiv div label:nth-of-type(1) {
-	width: 120px;
+.confirm-check input {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    flex: 0 0 auto;
+    cursor: pointer;
 }
 
-.JAppForm .FamilyDiv div label:nth-of-type(2) {
-	width: 95px;
+.confirm-check span {
+    font-size: 1.5em;
+    color: navy;
+    font-weight: bold;
 }
 
-.JAppForm .FamilyDiv div label:nth-of-type(3) {
-	width: 70px;
+@media (max-width: 576px) {
+    .confirm-content {
+        padding: 24px 14px;
+        gap: 14px;
+    }
+
+    .confirm-icon {
+        width: 56px;
+        height: 56px;
+        font-size: 28px;
+    }
+
+    .confirm-title {
+        font-size: 17px;
+    }
+
+    .confirm-description {
+        font-size: 13px;
+    }
+
+    .confirm-check {
+        font-size: 14px;
+        text-align: right;
+    }
 }
 
-.JAppForm .FamilyDiv input[type=text] {
-	width: 110px;
+/* =========================================================
+   Tablet / Mobile
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .JAppForm {
+        margin-top: 5px;
+        padding: 0 10px;
+    }
+
+    .JAppForm .card {
+        margin-bottom: 14px;
+    }
+
+    .JAppForm .card-header {
+        padding: 11px 13px;
+    }
+
+    .JAppForm .card-body {
+        padding: 15px 12px;
+    }
+
+    /*
+     * Stack normal form rows on smaller screens.
+     * The education table is intentionally NOT changed.
+     */
+    .JAppForm .InfoDiv .d-flex,
+    .JAppForm .FamilyDiv .d-flex,
+    .JAppForm .JobDiv .d-flex,
+    .JAppForm .LangDiv .d-flex,
+    .JAppForm .ItDiv .d-flex,
+    .JAppForm .ExtraDiv .d-flex {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .JAppForm label {
+        width: 100%;
+        margin: 0 0 5px;
+    }
+
+    .JAppForm .InfoDiv input[type="text"],
+    .JAppForm .InfoDiv select,
+    .JAppForm .InfoDiv textarea,
+    .JAppForm .FamilyDiv input[type="text"],
+    .JAppForm .FamilyDiv select,
+    .JAppForm .JobDiv input[type="text"],
+    .JAppForm .JobDiv textarea,
+    .JAppForm .ItDiv select,
+    .JAppForm .LangDiv input[type="text"],
+    .JAppForm .LangDiv select,
+    .JAppForm .LangDiv textarea,
+    .JAppForm .ExtraDiv input[type="text"],
+    .JAppForm .ExtraDiv textarea {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .JAppForm title-input,
+    .JAppForm national-code,
+    .JAppForm date-input,
+    .JAppForm religion-select,
+    .JAppForm phone-input,
+    .JAppForm mobile-num,
+    .JAppForm education-select,
+    .JAppForm textarea-input {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .JAppForm .InfoDiv button {
+        width: 150px;
+        max-width: 100%;
+        margin-left: 0;
+    }
+
+    .JAppForm .JobDiv label {
+        width: auto;
+    }
+
+    .JAppForm .ConfirmDiv {
+        font-size: inherit;
+    }
 }
 
-.JAppForm .FamilyDiv select {
-	width: 110px;
-}
 
-@media only screen and (max-width: very_small_screen) {
-	.JAppForm .FamilyDiv input[type=text] {
-		width: 90%;
-	}
+/* =========================================================
+   Small Mobile
+   ========================================================= */
 
-	.JAppForm .FamilyDiv select {
-		width: 90%;
-	}
+@media (max-width: 480px) {
+
+    .JAppForm {
+        padding: 0 7px;
+        margin-bottom: 40px;
+    }
+
+    .JAppForm .card {
+        margin-bottom: 12px;
+        border-radius: 8px;
+    }
+
+    .JAppForm .card-header {
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+
+    .JAppForm .card-body {
+        padding: 12px 10px;
+    }
+
+    .JAppForm .form-group {
+        margin-bottom: 11px;
+    }
+
+    .JAppForm input:not([type="checkbox"]),
+    .JAppForm select,
+    .JAppForm textarea,
+    .JAppForm .form-control {
+        min-height: 48px;
+        padding: 11px 13px;
+    }
+
+    .JAppForm .InfoDiv button {
+        width: 100%;
+    }
+
+    .JAppForm .ConfirmDiv {
+        margin-top: 15px;
+    }
 }
 
 .JAppForm .EduDiv input,
@@ -106,49 +354,223 @@
 	margin-bottom: 0px;
 }
 
-.JAppForm .JobDiv label {
-	width: 120px;
+.wizard-steps {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    margin: 0 auto 30px;
+    padding: 8px 20px;
+    box-sizing: border-box;
 }
 
-.JAppForm .JobDiv input[type=text],
-.JAppForm .JobDiv textarea {
-	width: 250px;
+.wizard-step {
+    position: relative;
+    display: flex;
+    flex: 1;
+    max-width: 150px;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    color: inherit;
 }
 
-.JAppForm .ItDiv label {
-	width: 180px;
+.wizard-step::before {
+    content: '';
+    position: absolute;
+    top: 19px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: currentColor;
+    opacity: .2;
+    z-index: 0;
 }
 
-.JAppForm .ItDiv select {
-	width: 160px;
+.wizard-step:first-child::before {
+    left: 50%;
 }
 
-.JAppForm .LangDiv label {
-	width: 150px;
+.wizard-step:last-child::before {
+    right: 50%;
 }
 
-.JAppForm .LangDiv input[type=text],
-.JAppForm .LangDiv select,
-.JAppForm .LangDiv textarea {
-	width: 180px;
+.wizard-number {
+    position: relative;
+    z-index: 1;
+
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid currentColor;
+    border-radius: 50%;
+
+    background: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+
+    transition: transform .2s ease, box-shadow .2s ease;
 }
 
-.JAppForm .ExtraDiv label {
-	width: 100px;
+.wizard-title {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
 }
 
-.JAppForm .ExtraDiv input[type=text],
-.JAppForm .ExtraDiv textarea {
-	width: 250px;
+.wizard-step.active .wizard-number {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, .06);
 }
 
-.JAppForm .ConfirmDiv {
-	margin-top: 20px;
-	font-size: larger;
+.wizard-step.active .wizard-title {
+    font-weight: 600;
 }
 
-@media only screen and (max-width: very_small_screen) {
-	.JAppForm .ConfirmDiv {
-		font-size: inherit;
-	}
+.wizard-step.completed .wizard-number {
+    font-weight: 700;
 }
+
+.wizard-step:disabled {
+    cursor: default;
+    opacity: .5;
+}
+
+.wizard-step:not(:disabled):hover .wizard-number {
+    transform: scale(1.08);
+}
+
+.wizard-step.active:not(:disabled) .wizard-number {
+    transform: scale(1.12);
+}
+
+.personely-select-image {
+    display: block;
+    width: 60%;
+    margin: 12px auto;
+    padding: 8px;
+    font-size: larger;
+    background-color: #ffa07a;
+}
+
+.personely-image {
+    margin: 8px auto;
+    border-radius: 12px;
+    display: block;
+}
+
+@media (max-width: 576px) {
+    .wizard-steps {
+        padding: 6px 0;
+        margin-bottom: 22px;
+    }
+
+    .wizard-step {
+        max-width: 110px;
+        gap: 5px;
+    }
+
+    .wizard-number {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        font-size: 13px;
+    }
+
+    .wizard-step::before {
+        top: 16px;
+    }
+
+    .wizard-title {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .wizard-title {
+        font-size: 10px;
+    }
+
+    .wizard-number {
+        width: 29px;
+        height: 29px;
+        min-width: 29px;
+    }
+
+    .wizard-step::before {
+        top: 14.5px;
+    }
+}
+
+.wizard-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 24px auto 5px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0, 0, 0, .08);
+}
+
+.wizard-next-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wizard-nav-btn {
+    min-width: 130px;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: transform .15s ease, opacity .15s ease;
+}
+
+.wizard-nav-btn:not(:disabled):hover {
+    transform: translateY(-1px);
+}
+
+.wizard-nav-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 576px) {
+    .personely-select-image {
+        width: 100%;
+    }
+
+    .wizard-navigation {
+        margin-top: 20px;
+        padding-top: 14px;
+    }
+
+    .wizard-nav-btn {
+        min-width: 120px;
+        height: 46px;
+        padding: 0 18px;
+        font-size: 15px;
+    }
+
+    .wizard-next-area {
+        gap: 6px;
+    }
+}
+

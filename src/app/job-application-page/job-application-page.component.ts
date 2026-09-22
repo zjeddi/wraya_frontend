@@ -1,7 +1,6 @@
 import { JobApplication } from './../models/application/job-application.model';
 import { Component, Input, OnInit } from '@angular/core';
 import { PageControl } from '../models/common/page-control.model';
-import { ButtonPanelComponent } from "../templates/button-panel/button-panel.component";
 import { StarTagComponent } from "../templates/star-tag/star-tag.component";
 import { FormsModule, NgForm } from '@angular/forms';
 import { WebService } from '../services/web.service';
@@ -20,6 +19,9 @@ import { TextareaInputComponent } from '../templates/input-fields/textarea-input
 import { MobileNumComponent } from '../templates/input-fields/mobile-num.component';
 import { NationalCodeComponent } from '../templates/input-fields/national-code.component';
 import { PhoneInputComponent } from '../templates/input-fields/phone-input.component';
+import { WizardStep } from '../models/application/wizard-step.model';
+import { IconsModule } from '../templates/icons/icons.module';
+import { DateInputComponent } from '../templates/input-fields/date-input.component';
 
 @Component({
     selector: 'app-job-application-page',
@@ -28,7 +30,6 @@ import { PhoneInputComponent } from '../templates/input-fields/phone-input.compo
     imports: [
       NgxMaskDirective, 
       FormsModule, 
-      ButtonPanelComponent, 
       StarTagComponent, 
       TitleTextComponent, 
       AllowInputDirective,
@@ -38,7 +39,9 @@ import { PhoneInputComponent } from '../templates/input-fields/phone-input.compo
       TextareaInputComponent,
       MobileNumComponent,
       NationalCodeComponent,
-      PhoneInputComponent
+      PhoneInputComponent,
+      DateInputComponent,
+      IconsModule
     ]
 })
 export class JobApplicationPageComponent implements OnInit {
@@ -50,6 +53,92 @@ export class JobApplicationPageComponent implements OnInit {
   imgResultBeforeCompression: string = "";
   setting: number = 0;
   japp: JobApplication = new JobApplication();
+
+  currentStep = 0;
+
+  get steps(): WizardStep[] {
+      const c = this.control?.config;
+      if (!c) return [];
+      const steps: WizardStep[] = [];
+      if (c.showuserinfo)
+          steps.push({ id: 'personal', title: 'مشخصات' });
+      if (c.showfamilyinfo)
+          steps.push({ id: 'family', title: 'خانواده' });
+      if (c.showexperienceinfo)
+          steps.push({ id: 'job', title: 'همکاری و سابقه' });
+      if (c.showeduinfo)
+          steps.push({ id: 'education', title: 'تحصیلات' });
+      if (c.showlanginfo)
+          steps.push({ id: 'language', title: 'زبان' });
+      if (c.showcomputerinfo)
+          steps.push({ id: 'computer', title: 'مهارت رایانه' });
+      if (c.showotherinfo)
+          steps.push({ id: 'extra', title: 'فعالیت‌های جانبی' });
+      steps.push({ id: 'confirm', title: 'تأیید' });
+      return steps;
+  }
+
+  getStepControls(stepId: string): string[] {
+    switch (stepId) {
+        case 'personal':
+            return [
+                'uname',
+                'family',
+                'ncode',
+                'issue',
+                'bdate',
+                'mobile',
+                'address'
+            ];
+        case 'family':
+            return [
+                'fname',
+                'mname'
+            ];
+        case 'job':
+            return [
+                'previouswork'
+            ];
+        case 'education':
+            return [];
+        case 'language':
+            return [];
+        case 'computer':
+            return [];
+        case 'extra':
+            return [];
+        case 'confirm':
+            return [
+                'confirmCheck'
+            ];
+        default:
+            return [];
+    }
+  }
+
+  validateCurrentStep(form: NgForm): boolean {
+    const stepId = this.steps[this.currentStep]?.id;
+    if (!stepId) {
+        return true;
+    }
+    const controlNames = this.getStepControls(stepId);
+    let valid = true;
+    for (const name of controlNames) {
+        const control = form.controls[name];
+        if (!control) {
+            continue;
+        }
+        control.markAsTouched();
+        if (control.invalid) {
+            valid = false;
+        }
+    }
+    return valid;
+  }
+
+  get lastStep(): number {
+      return this.steps.length - 1;
+  }
 
   constructor(private imageCompress: NgxImageCompressService,
     private constantService: ConstantService,
@@ -145,5 +234,46 @@ export class JobApplicationPageComponent implements OnInit {
     if (!this.japp.hwork) {
       this.japp.hwork = "0";
     }
+  }
+
+  private activateStep(index: number): void {
+      this.currentStep = index;
+      window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+      });
+  }
+
+  nextStep(form: NgForm): void {
+      if (!this.validateCurrentStep(form)) {
+          return;
+      }
+      if (this.currentStep < this.lastStep) {
+          this.activateStep(this.currentStep + 1);
+      }
+  }
+
+  previousStep(): void {
+      if (this.currentStep > 0) {
+          this.activateStep(this.currentStep - 1);
+      }
+  }
+
+  goToStep(index: number): void {
+      if (index <= this.currentStep) {
+          this.activateStep(index);
+      }
+  }
+
+  onFormSubmit(form: NgForm): void {
+      if (this.currentStep < this.lastStep) {
+          this.nextStep(form);
+          return;
+      }
+      if (!this.validateCurrentStep(form)) {
+          return;
+      }
+
+      this.submit(form);
   }
 }
