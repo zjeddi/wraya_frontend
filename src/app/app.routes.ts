@@ -20,7 +20,7 @@ import { ContentPageComponent } from './content-page/content-page.component';
 import { RegPageComponent } from './reg-page/reg-page.component';
 import { RegApplicationPageComponent } from './reg-application-page/reg-application-page.component';
 import { HtmPageComponent } from './htm-page/htm-page.component';
-import { JobApplicationPageComponent } from './job-application-page/job-application-page.component';
+import { JobApplicationPageComponent } from './japp-page/job-application-page/job-application-page.component';
 import { StaffPageComponent } from './staff-page/staff-page.component';
 import { LibPageComponent } from './lib-page/lib-page.component';
 import { FinancePageComponent } from './finance-page/finance-page.component';

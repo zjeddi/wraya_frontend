@@ -1,27 +1,27 @@
-import { JobApplication } from './../models/application/job-application.model';
+import { JobApplication } from '../../models/application/job-application.model';
 import { Component, Input, OnInit } from '@angular/core';
-import { PageControl } from '../models/common/page-control.model';
-import { StarTagComponent } from "../templates/star-tag/star-tag.component";
+import { PageControl } from '../../models/common/page-control.model';
+import { StarTagComponent } from "../../templates/star-tag/star-tag.component";
 import { FormsModule, NgForm } from '@angular/forms';
-import { WebService } from '../services/web.service';
-import { UtilService } from '../services/util.service';
-import { DeviceService } from '../services/device.service';
-import { SessionService } from '../services/session.service';
-import { ConstantService } from '../services/constant.service';
+import { WebService } from '../../services/web.service';
+import { UtilService } from '../../services/util.service';
+import { DeviceService } from '../../services/device.service';
+import { SessionService } from '../../services/session.service';
+import { ConstantService } from '../../services/constant.service';
 import { NgxImageCompressService } from 'ngx-image-compress';
-import { TitleTextComponent } from "../templates/title-text/title-text.component";
-import { AllowInputDirective } from '../services/directives/allow-input.directive';
+import { TitleTextComponent } from "../../templates/title-text/title-text.component";
+import { AllowInputDirective } from '../../services/directives/allow-input.directive';
 import { NgxMaskDirective } from 'ngx-mask';
-import { TitleInputComponent } from '../templates/input-fields/title-input.component';
-import { EducationSelectComponent } from '../templates/input-fields/education-select.component';
-import { ReligionSelectComponent } from '../templates/input-fields/religion-select.component';
-import { TextareaInputComponent } from '../templates/input-fields/textarea-input.component';
-import { MobileNumComponent } from '../templates/input-fields/mobile-num.component';
-import { NationalCodeComponent } from '../templates/input-fields/national-code.component';
-import { PhoneInputComponent } from '../templates/input-fields/phone-input.component';
-import { WizardStep } from '../models/application/wizard-step.model';
-import { IconsModule } from '../templates/icons/icons.module';
-import { DateInputComponent } from '../templates/input-fields/date-input.component';
+import { TitleInputComponent } from '../../templates/input-fields/title-input.component';
+import { EducationSelectComponent } from '../../templates/input-fields/education-select.component';
+import { ReligionSelectComponent } from '../../templates/input-fields/religion-select.component';
+import { TextareaInputComponent } from '../../templates/input-fields/textarea-input.component';
+import { MobileNumComponent } from '../../templates/input-fields/mobile-num.component';
+import { NationalCodeComponent } from '../../templates/input-fields/national-code.component';
+import { PhoneInputComponent } from '../../templates/input-fields/phone-input.component';
+import { WizardStep } from '../../models/application/wizard-step.model';
+import { IconsModule } from '../../templates/icons/icons.module';
+import { DateInputComponent } from '../../templates/input-fields/date-input.component';
 
 @Component({
     selector: 'app-job-application-page',
