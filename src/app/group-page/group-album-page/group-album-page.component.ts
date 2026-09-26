@@ -1,9 +1,9 @@
 import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { WebService } from '../services/web.service';
-import { UtilService } from '../services/util.service';
-import { SessionService } from '../services/session.service';
-import { PicturesBoxComponent } from "../templates/pictures-box/pictures-box.component";
+import { WebService } from '../../services/web.service';
+import { UtilService } from '../../services/util.service';
+import { SessionService } from '../../services/session.service';
+import { PicturesBoxComponent } from "../../templates/pictures-box/pictures-box.component";
 
 @Component({
     selector: 'app-group-album-page',

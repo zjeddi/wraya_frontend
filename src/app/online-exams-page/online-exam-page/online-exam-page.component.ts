@@ -1,14 +1,14 @@
-import { DeviceService } from './../services/device.service';
-import { SecurityService } from './../services/security.service';
-import { SessionService } from './../services/session.service';
-import { UtilService } from './../services/util.service';
-import { ConstantService } from './../services/constant.service';
-import { WebService } from '../services/web.service';
-import { DateService } from '../services/date.service';
+import { DeviceService } from '../../services/device.service';
+import { SecurityService } from '../../services/security.service';
+import { SessionService } from '../../services/session.service';
+import { UtilService } from '../../services/util.service';
+import { ConstantService } from '../../services/constant.service';
+import { WebService } from '../../services/web.service';
+import { DateService } from '../../services/date.service';
 import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
-import { ExamInfo } from '../models/exam/exam-info.model';
+import { ExamInfo } from '../../models/exam/exam-info.model';
 import { SafeUrl } from '@angular/platform-browser';
 
 @Component({
