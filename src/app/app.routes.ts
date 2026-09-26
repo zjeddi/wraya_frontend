@@ -18,7 +18,7 @@ import { JappPageComponent } from './japp-page/japp-page.component';
 import { FoodReservePageComponent } from './food-reserve-page/food-reserve-page.component';
 import { ContentPageComponent } from './content-page/content-page.component';
 import { RegPageComponent } from './reg-page/reg-page.component';
-import { RegApplicationPageComponent } from './reg-application-page/reg-application-page.component';
+import { RegApplicationPageComponent } from './reg-page/reg-application-page/reg-application-page.component';
 import { HtmPageComponent } from './htm-page/htm-page.component';
 import { JobApplicationPageComponent } from './japp-page/job-application-page/job-application-page.component';
 import { StaffPageComponent } from './staff-page/staff-page.component';
