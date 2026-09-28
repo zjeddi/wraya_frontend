@@ -1,33 +1,120 @@
 .ApplicationDownload {
-	text-align: center;
-	font-size: larger;
+    width: 100%;
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 0 15px;
+    text-align: center;
+    font-size: larger;
+}
+
+.ApplicationDownload .DownloadCard {
+    padding: 25px 20px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 18px;
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.06),
+        0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .ApplicationDownload .AndroidLogo {
-	display: block;
-	margin: 10px;
-	max-width: 256px;
-	margin: 10px auto;
+    display: block;
+    width: 120px;
+    max-width: 45%;
+    height: auto;
+    margin: 0 auto 10px;
 }
 
-.ApplicationDownload div {
-	padding: 20px;
+.ApplicationDownload .DownloadTitle {
+    margin-bottom: 20px;
+    font-size: 1.15rem;
+    font-weight: 600;
 }
 
-.ApplicationDownload a {
-	display: inline-block;
-	margin: 5px;
-	transition: all 0.3s;
-	box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
+.ApplicationDownload .DownloadLinks {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-.ApplicationDownload a:hover {
-	animation: swing 1s ease;
-	animation-iteration-count: 1;
+.ApplicationDownload .DownloadLinks a {
+    display: block;
+    margin: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.ApplicationDownload .DownloadLinks a:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.14);
+}
+
+.ApplicationDownload .DownloadLinks a:active {
+    transform: translateY(0);
+}
+
+.ApplicationDownload .DownloadLinks img {
+    display: block;
+    max-width: 180px;
+    height: auto;
+}
+
+.ApplicationDownload .DownloadDescription {
+    margin-top: 25px;
+    padding: 18px 15px;
+    line-height: 2;
+    text-align: center;
 }
 
 .ApplicationDownload .SchoolId {
-	font-size: larger;
-	font-weight: bold;
-	margin: 0 10px;
+    display: inline-block;
+    margin: 0 6px;
+    padding: 2px 10px;
+    border-radius: 7px;
+    font-size: 1.15em;
+    font-weight: 700;
+    direction: ltr;
+}
+
+@media (max-width: 576px) {
+
+    .ApplicationDownload {
+        margin: 15px auto;
+        padding: 0 10px;
+        font-size: 1rem;
+    }
+
+    .ApplicationDownload .DownloadCard {
+        padding: 20px 12px;
+        border-radius: 14px;
+    }
+
+    .ApplicationDownload .AndroidLogo {
+        width: 100px;
+    }
+
+    .ApplicationDownload .DownloadTitle {
+        margin-bottom: 15px;
+    }
+
+    .ApplicationDownload .DownloadLinks {
+        gap: 8px;
+    }
+
+    .ApplicationDownload .DownloadLinks img {
+        max-width: 145px;
+    }
+
+    .ApplicationDownload .DownloadDescription {
+        margin-top: 20px;
+        padding: 12px 5px;
+        line-height: 2;
+    }
 }
