@@ -3,7 +3,9 @@
         <table class="table table-transparent">
             <thead>
                 <tr>
-                    <td *ngIf="screenmode !== 'xs'">رديف</td>
+                    @if (screenmode !== 'xs') {
+                        <td>رديف</td>
+                    }
                     <td>عنوان</td>
                     <td>...</td>
                 </tr>
@@ -11,7 +13,9 @@
             <tbody>
                 @for (exam of exams; track $index) {
                     <tr>
-                        <td *ngIf="screenmode !== 'xs'">{{$index + 1}}</td>
+                        @if (screenmode !== 'xs') {
+                            <td>{{$index + 1}}</td>
+                        }
                         <td>{{exam.title}}</td>
                         <td>
                             <button aria-label="آزمون" (click)="loadExam(exam)" [class]="(screenmode === 'xs') ? 'float-end btn btn-primary' : 'btn btn-primary'" style="min-width:100px">{{linkTitle(exam)}}</button>
@@ -21,6 +25,6 @@
             </tbody>
         </table>
     } @else if (itemsreceived) {
-        <app-no-item-found [subject]="etype"></app-no-item-found>
+        <no-item-found [subject]="etype"></no-item-found>
     }
 </div>

@@ -34,14 +34,14 @@
 	margin: auto;
 }
 
-.schContainer .schMBody .schMBodyContent app-hadis-box {
+.schContainer .schMBody .schMBodyContent hadis-box {
 	text-align: center;
 }
 
-.schContainer .schMBody .schMBodyContent app-verbose-box {
+.schContainer .schMBody .schMBodyContent verbose-box {
 	text-align: center;
 }
 
-.schContainer .schMBody .schMBodyContent app-joke-box {
+.schContainer .schMBody .schMBodyContent joke-box {
 	text-align: center;
 }

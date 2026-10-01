@@ -1,27 +1,29 @@
-<div class="UserExercises" *ngIf="control.itemsreceived">
-    @if (noexercise.length > 0) {
-        <app-title-text [info]="control"></app-title-text>
-        <table class="table bg-body table-transparent">
-            <thead class="table-light">
-                <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">تاريخ</th>
-                    <th scope="col">نام درس</th>
-                    <th scope="col">توضيحات</th>
-                </tr>
-            </thead>
-            <tbody>
-                @for (item of noexercise; track $index) {
-                    <tr scope="row">
-                        <td>{{($index + 1)}}</td>
-                        <td><span dir='ltr'>{{item.date}}</span></td>
-                        <td>{{item.lesson}}</td>
-                        <td>{{item.comment}}</td>
+@if (control.itemsreceived) {
+    <div class="UserExercises">
+        @if (noexercise.length > 0) {
+            <title-text [info]="control"></title-text>
+            <table class="table bg-body table-transparent">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">تاريخ</th>
+                        <th scope="col">نام درس</th>
+                        <th scope="col">توضيحات</th>
                     </tr>
-                }
-            </tbody>
-        </table>
-    } @else {
-        <app-no-item-found></app-no-item-found>
-    }
-</div>
+                </thead>
+                <tbody>
+                    @for (item of noexercise; track $index) {
+                        <tr scope="row">
+                            <td>{{($index + 1)}}</td>
+                            <td><span dir='ltr'>{{item.date}}</span></td>
+                            <td>{{item.lesson}}</td>
+                            <td>{{item.comment}}</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        } @else {
+            <no-item-found></no-item-found>
+        }
+    </div>
+}

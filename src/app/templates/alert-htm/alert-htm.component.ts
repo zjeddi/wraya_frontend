@@ -3,7 +3,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { HtmBoxComponent } from "../htm-box/htm-box.component";
 
 @Component({
-    selector: 'app-alert-htm',
+    selector: 'alert-htm',
     imports: [HtmBoxComponent],
     templateUrl: './alert-htm.component.html',
     styles: ``

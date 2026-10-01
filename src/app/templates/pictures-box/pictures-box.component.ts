@@ -1,12 +1,13 @@
 import { Component, inject, Input, TemplateRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { SessionService } from '../../services/session.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IconsModule } from '../../templates/icons/icons.module';
 
 @Component({
-    selector: 'app-pictures-box',
-    imports: [CommonModule, IconsModule],
+    selector: 'pictures-box',
+    imports: [
+      IconsModule
+    ],
     templateUrl: './pictures-box.component.html',
     styleUrl: './pictures-box.component.css'
 })

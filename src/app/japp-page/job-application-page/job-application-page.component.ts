@@ -24,7 +24,7 @@ import { IconsModule } from '../../templates/icons/icons.module';
 import { DateInputComponent } from '../../templates/input-fields/date-input.component';
 
 @Component({
-    selector: 'app-job-application-page',
+    selector: 'job-application-page',
     templateUrl: './job-application-page.component.html',
     styleUrl: './job-application-page.component.css',
     imports: [
@@ -65,13 +65,13 @@ export class JobApplicationPageComponent implements OnInit {
       if (c.showfamilyinfo)
           steps.push({ id: 'family', title: 'خانواده' });
       if (c.showexperienceinfo)
-          steps.push({ id: 'job', title: 'همکاری و سابقه' });
+          steps.push({ id: 'job', title: 'سابقه' });
       if (c.showeduinfo)
           steps.push({ id: 'education', title: 'تحصیلات' });
       if (c.showlanginfo)
           steps.push({ id: 'language', title: 'زبان' });
       if (c.showcomputerinfo)
-          steps.push({ id: 'computer', title: 'مهارت رایانه' });
+          steps.push({ id: 'computer', title: 'رایانه' });
       if (c.showotherinfo)
           steps.push({ id: 'extra', title: 'فعالیت‌های جانبی' });
       steps.push({ id: 'confirm', title: 'تأیید' });

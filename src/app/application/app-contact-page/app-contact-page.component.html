@@ -10,21 +10,28 @@
 </div>
 <hr/>
 <div class="Social">
-    <div (onclick)="mapUri()" class="Address" *ngIf="(contactInfo.address)">
-        <span class="Icon"></span>
-        <div class="Title">{{contactInfo.address}}</div>
-    </div>
-    <div class="Phone" *ngIf="(contactInfo.phone)">
-        <span class="Icon"></span>
-        <div class="Title">{{contactInfo.mainPhone}}</div>
-    </div>
-    <div class="Sms" *ngIf="(contactInfo.sms)">
-        <span class="Icon"></span>
-        <div class="Title">{{contactInfo.sms}}</div>
-    </div>
-    <div class="Email" *ngIf="(contactInfo.email)">
-        <span class="Icon"></span>
-        <div class="Title">{{contactInfo.email}}</div>
-    </div>
+    @if (contactInfo.address) {
+        <div (onclick)="mapUri()" class="Address">
+            <span class="Icon"></span>
+            <div class="Title">{{contactInfo.address}}</div>
+        </div>
+    }
+    @if (contactInfo.phone) {
+        <div class="Phone">
+            <span class="Icon"></span>
+            <div class="Title">{{contactInfo.mainPhone}}</div>
+        </div>
+    }
+    @if (contactInfo.sms) {
+        <div class="Sms">
+            <span class="Icon"></span>
+            <div class="Title">{{contactInfo.sms}}</div>
+        </div>
+    }
+    @if (contactInfo.email) {
+        <div class="Email">
+            <span class="Icon"></span>
+            <div class="Title">{{contactInfo.email}}</div>
+        </div>
+    }
 </div>
-

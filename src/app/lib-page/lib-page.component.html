@@ -65,14 +65,14 @@
           }
         </div>
       } @else if (itemsreceived) {
-        <app-no-item-found></app-no-item-found>
+        <no-item-found></no-item-found>
       }
     </div>
   </div>
 
   @if (paging.count > 1) {
     <div class="paging">
-      <app-pagination [info]="paging"></app-pagination>
+      <pagination [info]="paging"></pagination>
     </div>
   }
 </div>

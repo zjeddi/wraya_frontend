@@ -9,14 +9,23 @@ import { HadisBoxComponent } from "../../templates/hadis-box/hadis-box.component
 import { VerboseBoxComponent } from "../../templates/verbose-box/verbose-box.component";
 import { JokeBoxComponent } from "../../templates/joke-box/joke-box.component";
 import { ToolIcon } from '../../models/tool-icon.model';
-import { CommonModule } from '@angular/common';
 import { PrayBoxComponent } from "../../templates/pray-box/pray-box.component";
 import { QuotationBoxComponent } from "../../templates/quotation-box/quotation-box.component";
 import { WeatherBoxComponent } from "../../templates/weather-box/weather-box.component";
 
 @Component({
-  selector: 'app-app-today-page',
-  imports: [CommonModule, IconsModule, LigBartarComponent, AyehBoxComponent, HadisBoxComponent, VerboseBoxComponent, JokeBoxComponent, PrayBoxComponent, QuotationBoxComponent, WeatherBoxComponent],
+  selector: 'app-today-page',
+  imports: [
+    IconsModule, 
+    LigBartarComponent, 
+    AyehBoxComponent, 
+    HadisBoxComponent, 
+    VerboseBoxComponent, 
+    JokeBoxComponent, 
+    PrayBoxComponent, 
+    QuotationBoxComponent, 
+    WeatherBoxComponent
+  ],
   templateUrl: './app-today-page.component.html',
   styleUrl: './app-today-page.component.css'
 })

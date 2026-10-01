@@ -1,13 +1,19 @@
 <div class="modal-header bg-{{msgType}}" [hidden]="entered">
-    <h5 *ngIf="message">{{message}}</h5>
+    @if (message) {
+        <h5>{{message}}</h5>
+    }
     <button aria-label="بستن" type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('close')"></button>
 </div>
 <div class="modal-body">
     @if (entered) {
         <div class="card">
-            <div class="card-header" *ngIf="showPrint">
-                <button aria-label="چاپ کارت آزمون" class="btn btn-primary float-end" *ngIf="showPrint" (click)="printCart()">چاپ کارت آزمون</button>
-            </div>
+            @if (showPrint) {
+                <div class="card-header">
+                    @if (showPrint) {
+                        <button aria-label="چاپ کارت آزمون" class="btn btn-primary float-end" (click)="printCart()">چاپ کارت آزمون</button>
+                    }
+                </div>
+            }
             <div class="card-body">
                 <table class="table">
                     <tr style="vertical-align:top;">
@@ -21,22 +27,26 @@
                     </tr>
                 </table>
             </div>
-            <div class="card-body" *ngIf="(messages.length > 0)">
-                <table class="table table-hover table-condensed">
-                    <thead>
-                        <tr>
-                            <td>#</td>
-                            <td>تاريخ</td>
-                            <td>متن پيام</td>
-                        </tr>
-                    </thead>
-                    <tr *ngFor="let msg of messages; index as i">
-                        <td>{{(i + 1)}}</td>
-                        <td><span dir='ltr'>{{msg.date}}</span></td>
-                        <td [innerHTML]="msg.content"></td>
-                    </tr>
-                </table>
-            </div>
+            @if (messages.length > 0) {
+                <div class="card-body">
+                    <table class="table table-hover table-condensed">
+                        <thead>
+                            <tr>
+                                <td>#</td>
+                                <td>تاريخ</td>
+                                <td>متن پيام</td>
+                            </tr>
+                        </thead>
+                        @for (msg of messages; track $index; let i = $index) {
+                            <tr>
+                                <td>{{(i + 1)}}</td>
+                                <td><span dir='ltr'>{{msg.date}}</span></td>
+                                <td [innerHTML]="msg.content"></td>
+                            </tr>
+                        }
+                    </table>
+                </div>
+            }
         </div>
     } @else {
         <div style="min-height:100px">

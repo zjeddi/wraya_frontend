@@ -20,7 +20,7 @@
 
     @if (content.context || content.file || content.hasImage) {
       <div class="NewsBody">
-        <app-htm-box [context]="content.context" @fadeIn></app-htm-box>
+        <htm-box [context]="content.context" @fadeIn></htm-box>
 
         @if (content.file) {
           <div class="AttachmentBox" @fadeIn>

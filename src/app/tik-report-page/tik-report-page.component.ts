@@ -9,8 +9,12 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 
 @Component({
-  selector: 'app-tik-report-page',
-  imports: [TitleTextComponent, NgbModule, NoItemFoundComponent],
+  selector: 'tik-report-page',
+  imports: [
+    TitleTextComponent, 
+    NgbModule, 
+    NoItemFoundComponent
+  ],
   templateUrl: './tik-report-page.component.html',
   styleUrl: './tik-report-page.component.css'
 })

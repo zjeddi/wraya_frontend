@@ -13,7 +13,7 @@ import { LibGroup } from '../models/lib-group.model';
 import { DeviceService } from '../services/device.service';
 
 @Component({
-    selector: 'app-lib-page',
+    selector: 'lib-page',
     templateUrl: './lib-page.component.html',
     styleUrl: './lib-page.component.css',
     imports: [

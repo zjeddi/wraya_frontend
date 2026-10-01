@@ -3,7 +3,7 @@ import { SafeHtml } from '@angular/platform-browser';
 import { SecurityService } from '../../services/security.service';
 
 @Component({
-    selector: 'app-htm-box',
+    selector: 'htm-box',
     imports: [],
     templateUrl: './htm-box.component.html',
     styleUrl: './htm-box.component.css'

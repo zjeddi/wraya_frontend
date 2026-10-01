@@ -1,5 +1,4 @@
 import { UtilService } from './../../services/util.service';
-import { CommonModule } from '@angular/common';
 import { Component, inject, Input } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { User } from '../../models/user.model';
@@ -11,10 +10,15 @@ import { ConstantService } from '../../services/constant.service';
 import { AllowInputDirective } from '../../services/directives/allow-input.directive';
 
 @Component({
-    selector: 'app-login-bar',
+    selector: 'login-bar',
     templateUrl: './login-bar.component.html',
     styleUrl: './login-bar.component.css',
-    imports: [CommonModule, FormsModule, IconsModule, NgbModule, AllowInputDirective]
+    imports: [
+      FormsModule, 
+      IconsModule, 
+      NgbModule, 
+      AllowInputDirective
+    ]
 })
 export class LoginBarComponent {
   @Input() loginTitle!: string;

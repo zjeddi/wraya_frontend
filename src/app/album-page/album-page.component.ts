@@ -8,7 +8,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { PicturesBoxComponent } from "../templates/pictures-box/pictures-box.component";
 
 @Component({
-    selector: 'app-album-page',
+    selector: 'album-page',
     imports: [
       NgbModule, 
       RouterLink, 

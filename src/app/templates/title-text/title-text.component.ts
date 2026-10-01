@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { PageControl } from '../../models/common/page-control.model';
 
 @Component({
-    selector: 'app-title-text',
+    selector: 'title-text',
     imports: [],
     templateUrl: './title-text.component.html',
     styleUrl: './title-text.component.css'

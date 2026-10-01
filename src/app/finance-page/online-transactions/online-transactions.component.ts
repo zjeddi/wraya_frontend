@@ -1,15 +1,17 @@
-import { TempData } from '../../models/common/temp-data.model';
 import { SessionService } from '../../services/session.service';
 import { Component, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { UtilService } from '../../services/util.service';
 import { WebService } from '../../services/web.service';
 import { NgbActiveModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { TempDataTypes } from '../../models/enums/temp-data-types';
+import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-online-transactions',
-  imports: [CommonModule, NgbModule],
+  selector: 'online-transactions',
+  imports: [
+    CommonModule,
+    NgbModule
+  ],
   templateUrl: './online-transactions.component.html',
   styleUrl: './online-transactions.component.css'
 })

@@ -3,7 +3,7 @@ import { Component, Input, OnChanges } from '@angular/core';
 import { ConstantService } from '../../services/constant.service';
 
 @Component({
-    selector: 'app-tool-icon',
+    selector: 'tool-icon',
     imports: [],
     templateUrl: './tool-icon.component.html',
     styleUrl: './tool-icon.component.css'

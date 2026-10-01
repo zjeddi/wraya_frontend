@@ -8,7 +8,7 @@ import { FormsModule } from '@angular/forms';
 import { IconsModule } from '../icons/icons.module';
 
 @Component({
-    selector: 'app-vote-box',
+    selector: 'vote-box',
     imports: [
       FormsModule,
       IconsModule

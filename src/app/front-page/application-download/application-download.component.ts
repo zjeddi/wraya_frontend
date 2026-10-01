@@ -2,7 +2,7 @@ import { Component, Input, OnChanges } from '@angular/core';
 import { SessionService } from '../../services/session.service';
 
 @Component({
-  selector: 'app-application-download',
+  selector: 'application-download',
   imports: [],
   templateUrl: './application-download.component.html',
   styleUrl: './application-download.component.css',

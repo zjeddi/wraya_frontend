@@ -21,7 +21,7 @@
                     <div ngbAccordionCollapse>
                         <div ngbAccordionBody class="AppreciationsModal">
                             <ng-template>
-                                <app-appreciation-page [title]="appreciation.title" [context]="appreciation.context" [signature]="signature"></app-appreciation-page>
+                                <appreciation-page [title]="appreciation.title" [context]="appreciation.context" [signature]="signature"></appreciation-page>
                             </ng-template>
                         </div>
                     </div>
@@ -29,7 +29,7 @@
             }
             </div>
         } @else {
-            <app-appreciation-page [title]="appreciations[0].title" [context]="appreciations[0].context" [signature]="signature"></app-appreciation-page>
+            <appreciation-page [title]="appreciations[0].title" [context]="appreciations[0].context" [signature]="signature"></appreciation-page>
         }
     </div>
 </div>

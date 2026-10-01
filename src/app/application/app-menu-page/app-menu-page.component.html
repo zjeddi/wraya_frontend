@@ -4,107 +4,145 @@
             <div class="AppMenu" (click)="messagesClick()">
                 <div class="Icon Messages"></div>
                 <label>پيامها</label>
-                <div class="Notification" *ngIf="this.sessionService.data.notifications.message"></div>
+                @if (this.sessionService.data.notifications.message) {
+                    <div class="Notification"></div>
+                }
             </div>
         } @else if (item === 'گزارش سالانه' && report) {
             <div class="AppMenu" (click)="yreportsClick()">
                 <div class="Icon Report"></div>
                 <label>گزارش سالانه</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.yreport"></div>
+                @if (this.sessionService.data.notifications.yreport) {
+                    <div class="Notification"></div>
+                }
             </div>
         } @else if (item === 'گزارش ماهانه' && report) {
             <div class="AppMenu" (click)="mreportsClick()">
                 <div class="Icon Report"></div>
                 <label>گزارش ماهانه</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.mreport"></div>
+                @if (this.sessionService.data.notifications.mreport) {
+                    <div class="Notification"></div>
+                }
             </div>
             <div class="AppMenu" (click)="mtreportsClick()">
                 <div class="Icon Reports"></div>
                 <label>تجمعی ماهانه</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.mtreport"></div>
+                @if (this.sessionService.data.notifications.mtreport) {
+                    <div class="Notification"></div>
+                }
             </div>
         } @else if (item === 'گزارش دوره ای' && report) {
             <div class="AppMenu" (click)="preportsClick()">
                 <div class="Icon Report"></div>
                 <label>گزارش دوره ای</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.preport"></div>
+                @if (this.sessionService.data.notifications.preport) {
+                    <div class="Notification"></div>
+                }
             </div>
             <div class="AppMenu" (click)="ptreportsClick()">
                 <div class="Icon Reports"></div>
                 <label>تجمعی دوره ای</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.ptreport"></div>
+                @if (this.sessionService.data.notifications.ptreport) {
+                    <div class="Notification"></div>
+                }
             </div>
         } @else if (item === 'گزارش توصيفی ماهانه' && report) {
             <div class="AppMenu" (click)="dreportsClick()">
                 <div class="Icon Report"></div>
                 <label>توصيفی ماهانه</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.dreport"></div>
+                @if (this.sessionService.data.notifications.dreport) {
+                    <div class="Notification"></div>
+                }
             </div>
         } @else if (item === 'گزارش توصيفی دوره ای' && report) {
             <div class="AppMenu" (click)="pdreportsClick()">
                 <div class="Icon Report"></div>
                 <label>توصيفی دوره ای</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.pdreport"></div>
+                @if (this.sessionService.data.notifications.pdreport) {
+                    <div class="Notification"></div>
+                }
             </div>
         } @else if (item === 'گزارش تکاليف' && homework) {
             <div class="AppMenu" (click)="homeworkClick()">
                 <div class="Icon Homework"></div>
                 <label>تکليف درسی</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.homework"></div>
+                @if (this.sessionService.data.notifications.homework) {
+                    <div class="Notification"></div>
+                }
             </div>
             <div class="AppMenu" (click)="noExcerciseClick()">
                 <div class="Icon NoExcercise"></div>
                 <label>عدم انجام تکليف</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.noexercise"></div>
+                @if (this.sessionService.data.notifications.noexercise) {
+                    <div class="Notification"></div>
+                }
             </div>
         } @else if (item === 'گزارش انضباطی' && principal) {
             <div class="AppMenu" (click)="applauseClick()">
                 <div class="Icon Applause"></div>
                 <label>تشويق انضباطی</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.applause"></div>
+                @if (this.sessionService.data.notifications.applause) {
+                    <div class="Notification"></div>
+                }
             </div>
             <div class="AppMenu" (click)="absenceClick()">
                 <div class="Icon Absence"></div>
                 <label>{{this.sessionService.data.config.prtitles[0]}} ها</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.absence"></div>
+                @if (this.sessionService.data.notifications.absence) {
+                    <div class="Notification"></div>
+                }
             </div>
             <div class="AppMenu" (click)="latenessClick()">
                 <div class="Icon Lateness"></div>
                 <label>{{this.sessionService.data.config.prtitles[1]}} ها</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.lateness"></div>
+                @if (this.sessionService.data.notifications.lateness) {
+                    <div class="Notification"></div>
+                }
             </div>
             <div class="AppMenu" (click)="diciplinaryClick()">
                 <div class="Icon Absence"></div>
                 <label>{{this.sessionService.data.config.prtitles[2]}}</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.diciplinary"></div>
+                @if (this.sessionService.data.notifications.diciplinary) {
+                    <div class="Notification"></div>
+                }
             </div>
             <div class="AppMenu" (click)="outestClick()">
                 <div class="Icon Outest"></div>
                 <label>{{this.sessionService.data.config.prtitles[3]}}</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.outest"></div>
+                @if (this.sessionService.data.notifications.outest) {
+                    <div class="Notification"></div>
+                }
             </div>
             <div class="AppMenu" (click)="fightClick()">
                 <div class="Icon Absence"></div>
                 <label>{{this.sessionService.data.config.prtitles[7]}}</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.fight"></div>
+                @if (this.sessionService.data.notifications.fight) {
+                    <div class="Notification"></div>
+                }
             </div>
         } @else if (item === 'آزمون چندگزينه ای' && texam) {
             <div class="AppMenu" (click)="examClick()">
                 <div class="Icon Exam"></div>
                 <label>آزمون چندگزينه ای</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.exam"></div>
+                @if (this.sessionService.data.notifications.exam) {
+                    <div class="Notification"></div>
+                }
             </div>
         } @else if (item === 'آزمون تشريحی' && dexam) {
             <div class="AppMenu" (click)="dexamClick()">
                 <div class="Icon Dexam"></div>
                 <label>آزمون تشريحی</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.dexam"></div>
+                @if (this.sessionService.data.notifications.dexam) {
+                    <div class="Notification"></div>
+                }
             </div>
         } @else if (item === 'نظرسنجی' && vote) {
             <div class="AppMenu" (click)="voteClick()">
                 <div class="Icon Vote"></div>
                 <label>نظرسنجی</label>
-                <div class="Notification" class="Notification" *ngIf="this.sessionService.data.notifications.vote"></div>
+                @if (this.sessionService.data.notifications.vote) {
+                    <div class="Notification"></div>
+                }
             </div>
         } @else if (item === 'ليست گروهها') {
             <div class="AppMenu" (click)="groupsClick()">
@@ -114,4 +152,3 @@
         }
     }
 </div>
-

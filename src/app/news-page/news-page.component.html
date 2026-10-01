@@ -28,9 +28,9 @@
             </div>
         }
         @if (pagination) {
-            <app-pagination [info]="paging"></app-pagination>
+            <pagination [info]="paging"></pagination>
         }
     </div>
 } @else if (itemsreceived) {
-    <app-no-item-found></app-no-item-found>
+    <no-item-found></no-item-found>
 }

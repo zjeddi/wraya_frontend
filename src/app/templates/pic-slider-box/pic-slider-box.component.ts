@@ -7,7 +7,7 @@ import { register } from 'swiper/element/bundle';
 register();
 
 @Component({
-  selector: 'app-pic-slider-box',
+  selector: 'pic-slider-box',
   imports: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './pic-slider-box.component.html',

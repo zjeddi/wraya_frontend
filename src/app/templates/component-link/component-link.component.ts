@@ -7,10 +7,14 @@ import { RouterLink } from '@angular/router';
 import { IconsModule } from './../icons/icons.module';
 
 @Component({
-    selector: 'app-component-link',
+    selector: 'component-link',
     templateUrl: './component-link.component.html',
     styleUrl: './component-link.component.css',
-    imports: [ToolIconComponent, RouterLink, IconsModule]
+    imports: [
+      ToolIconComponent, 
+      RouterLink, 
+      IconsModule
+    ]
 })
 export class ComponentLinkComponent {
   @Input() className: string = "";

@@ -4,7 +4,7 @@ import { ChangePasswordComponent } from '../../templates/login-bar/change-passwo
 import { AuthService } from '../../services/auth.service';
 
 @Component({
-  selector: 'app-app-user-page',
+  selector: 'app-user-page',
   imports: [],
   templateUrl: './app-user-page.component.html',
   styleUrl: './app-user-page.component.css'

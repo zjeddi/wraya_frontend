@@ -1,6 +1,6 @@
 @if (this.sessionService.data.loaded) {
     @if (sessionService.data.config.showMournLine) {
-        <app-mourn-link></app-mourn-link>
+        <mourn-link></mourn-link>
     }
     @if (sessionService.data.app) {
         <div class="AppPage" app-disable-right-click>
@@ -24,25 +24,25 @@
         <div class="MapPanel">
             <div class="MapPanelContent">
                 @if (sessionService.groupData.menus.length > 0) {
-                    <app-menu-bar class="float-start" [main]="false" [info]="sessionService.groupData.menus" [mapLinks]="sessionService.data.config.maplinks"></app-menu-bar>
+                    <menu-bar class="float-start" [main]="false" [info]="sessionService.groupData.menus" [mapLinks]="sessionService.data.config.maplinks"></menu-bar>
                 }
                 @else if (sessionService.data.config.menus.length > 0) {
-                    <app-menu-bar class="float-start" [main]="true" [info]="sessionService.data.config.menus" [mapLinks]="sessionService.data.config.maplinks"></app-menu-bar>
+                    <menu-bar class="float-start" [main]="true" [info]="sessionService.data.config.menus" [mapLinks]="sessionService.data.config.maplinks"></menu-bar>
                 }
                 @if (sessionService.data.config.logintitle) {
-                    <app-login-bar class="float-end" [loginTitle]="sessionService.data.config.logintitle"></app-login-bar>
+                    <login-bar class="float-end" [loginTitle]="sessionService.data.config.logintitle"></login-bar>
                 }
             </div>
         </div>
         @if (topRowItems.length > 0) {
-            <app-row-items [pageItems]="topRowItems" className="PageHeader" id="topRow"></app-row-items>
+            <row-items [pageItems]="topRowItems" className="PageHeader" id="topRow"></row-items>
         }
         <div class="bakTable" id="bakTable">
             <div class="bakTable2">
                 <div class="bakTable3">
                     <div class="bakTable4">
                         @if (sessionService.data.appreciations.display) {
-                            <app-appreciation-link></app-appreciation-link>
+                            <appreciation-link></appreciation-link>
                         }
                             <div class="MapPanelSeperator"></div>
                             <div class="table0">
@@ -51,9 +51,9 @@
                                     <div class="table1">
                                         @if (!sessionService.data.config.hideHeader) {
                                             @if (sessionService.groupData.id) {
-                                                <app-page-header [theme]="sessionService.groupData.theme" [headerText]="sessionService.groupData.ftitle" [group]="true" id="headerRow"></app-page-header>
+                                                <page-header [theme]="sessionService.groupData.theme" [headerText]="sessionService.groupData.ftitle" [group]="true" id="headerRow"></page-header>
                                             } @else {
-                                                <app-page-header [theme]="sessionService.data.config.theme" [headerText]="sessionService.data.config.ftitle" [group]="false" id="headerRow"></app-page-header>
+                                                <page-header [theme]="sessionService.data.config.theme" [headerText]="sessionService.data.config.ftitle" [group]="false" id="headerRow"></page-header>
                                             }
                                         }
                                         @if (screenMode === 'xs') {
@@ -61,7 +61,7 @@
                                         }
                                         <div class="defaultMainBody">
                                             @if (firstRowItems.length > 0) {
-                                                <app-row-items [pageItems]="firstRowItems" class="FirstRow" id="firstRow"></app-row-items>
+                                                <row-items [pageItems]="firstRowItems" class="FirstRow" id="firstRow"></row-items>
                                             }
                                             @if (litems.length > 0) {
                                                 <aside class="leftTD"  id="leftRow">
@@ -69,7 +69,7 @@
                                                         <!-- -->
                                                     </div>
                                                     <div class="leftTDBody">
-                                                        <app-side-items [items]="litems" direction="L"></app-side-items>
+                                                        <side-items [items]="litems" direction="L"></side-items>
                                                     </div>
                                                     <div class="leftTDBtm">
                                                         <!-- -->
@@ -99,7 +99,7 @@
                                                         <!-- -->
                                                     </div>
                                                     <div class="rightTDBody">
-                                                        <app-side-items [items]="ritems" direction="R"></app-side-items>
+                                                        <side-items [items]="ritems" direction="R"></side-items>
                                                     </div>
                                                     <div class="rightTDBtm">
                                                         <!-- -->
@@ -107,7 +107,7 @@
                                                 </aside>
                                             }
                                             @if (lastRowItems.length > 0) {
-                                                <app-row-items [pageItems]="lastRowItems" class="LastRow" id="lastRow"></app-row-items>
+                                                <row-items [pageItems]="lastRowItems" class="LastRow" id="lastRow"></row-items>
                                             }
                                         </div>
                                         <div class="btmMenuTD">
@@ -127,7 +127,7 @@
             </div>
         </div>
         @if (btmRowItems.length > 0) {
-            <app-row-items [pageItems]="btmRowItems" className="PageFooter" id="btmRow"></app-row-items>
+            <row-items [pageItems]="btmRowItems" className="PageFooter" id="btmRow"></row-items>
         }
         @if (sessionService.data.config.slogan) {
             <div class="Slogan" id="sloganRow">
@@ -135,10 +135,10 @@
             </div>
         }
         <div class="SocialPanel" id="socialRow">
-            <app-social-links [socialLinks]="socialLinks"></app-social-links>
+            <social-links [socialLinks]="socialLinks"></social-links>
         </div>
         @if (!sessionService.data.homepage && screenMode !== 'xs' && !sessionService.data.config.hideHomeLink) {
-            <app-home-link></app-home-link>
+            <home-link></home-link>
         }
     }
 }

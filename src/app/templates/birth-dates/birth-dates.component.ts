@@ -5,7 +5,7 @@ import { BirthDate } from '../../models/birth-date.model';
 import { bdatesAnimation } from '../../services/animations';
 
 @Component({
-    selector: 'app-birth-dates',
+    selector: 'birth-dates',
     templateUrl: './birth-dates.component.html',
     styleUrl: './birth-dates.component.css',
     imports: [

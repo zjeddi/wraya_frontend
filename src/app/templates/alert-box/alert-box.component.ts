@@ -3,7 +3,7 @@ import { IconsModule } from '../icons/icons.module'
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-    selector: 'app-alert-box',
+    selector: 'alert-box',
     imports: [IconsModule],
     templateUrl: './alert-box.component.html',
     styles: `bi { width: 40px; height: 40px; display: inline-block }`

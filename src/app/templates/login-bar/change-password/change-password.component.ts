@@ -9,7 +9,7 @@ import { NgForm, FormsModule } from '@angular/forms';
 import { IconsModule } from '../../icons/icons.module';
 
 @Component({
-    selector: 'app-change-password',
+    selector: 'change-password',
     imports: [
       NgbModule, 
       FormsModule, 

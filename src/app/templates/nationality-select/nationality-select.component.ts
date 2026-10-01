@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-nationality-select',
+  selector: 'nationality-select',
   standalone: true,
   imports: [],
   templateUrl: './nationality-select.component.html',

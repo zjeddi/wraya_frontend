@@ -13,12 +13,14 @@
             </tr>
         </thead>
         <tbody>
-            <tr *ngFor="let food of purchasedFood; index as i">
-                <td class="hidden-s">{{(i + 1)}}</td>
-                <td>{{food.date}}</td>
-                <td>{{food.title}}</td>
-                <td>{{food.price | number}} ريال</td>
-            </tr>
+            @for (food of purchasedFood; track $index; let i = $index) {
+                <tr>
+                    <td class="hidden-s">{{(i + 1)}}</td>
+                    <td>{{food.date}}</td>
+                    <td>{{food.title}}</td>
+                    <td>{{food.price | number}} ريال</td>
+                </tr>
+            }
         </tbody>
     </table>
 </div>

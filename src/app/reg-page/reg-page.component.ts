@@ -1,5 +1,4 @@
 import { AfterViewInit, Component, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { DeviceService } from '../services/device.service';
 import { SessionService } from '../services/session.service';
 import { Router } from '@angular/router';
@@ -9,8 +8,10 @@ import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 import { fadeInAnimation, slideInUpAnimation } from '../services/animations';
 
 @Component({
-    selector: 'app-reg-page',
-    imports: [CommonModule, HtmBoxComponent],
+    selector: 'reg-page',
+    imports: [
+      HtmBoxComponent
+    ],
     templateUrl: './reg-page.component.html',
     styleUrl: './reg-page.component.css',
     animations: [fadeInAnimation, slideInUpAnimation]

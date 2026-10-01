@@ -1,15 +1,14 @@
 import { SessionService } from './../../services/session.service';
-import { CommonModule } from '@angular/common';
 import { Component, Input, OnChanges } from '@angular/core';
 import { ConstantService } from '../../services/constant.service';
 import { DeviceService } from '../../services/device.service';
 import { ScreenMode } from '../../models/enums/ScreenMode';
 
 @Component({
-    selector: 'app-page-header',
+    selector: 'page-header',
     templateUrl: './page-header.component.html',
     styleUrl: './page-header.component.css',
-    imports: [CommonModule]
+    imports: []
 })
 export class PageHeaderComponent implements OnChanges {
   @Input() headerText!: string;

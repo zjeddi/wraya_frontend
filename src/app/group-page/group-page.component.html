@@ -1,25 +1,25 @@
 <div class="GroupPage">
     @if (showbesmarabic) {
-        <app-tool-icon [ticon]="besmArabi"></app-tool-icon>
+        <tool-icon [ticon]="besmArabi"></tool-icon>
     }
     @if (showbesmfarsi) {
-        <app-tool-icon [ticon]="besmFarsi"></app-tool-icon>
+        <tool-icon [ticon]="besmFarsi"></tool-icon>
     }
     @for (porder of pageorder; track $index) {
         @if (porder === 'آيه روز') {
-            <app-ayeh-box [ayeh]="sessionService.data.ayeh"></app-ayeh-box>
+            <ayeh-box [ayeh]="sessionService.data.ayeh"></ayeh-box>
         }
         @else if (porder === 'عبارت صلوات') {
-            <app-tool-icon [ticon]="salavat"></app-tool-icon>
+            <tool-icon [ticon]="salavat"></tool-icon>
         }
         @else if (porder === 'متن صفحه نخست') {
-            <app-htm-box [context]="fphtm"></app-htm-box>
+            <htm-box [context]="fphtm"></htm-box>
         }
         @else if (porder === 'اخبار صفحه نخست' && fpnews.length > 0) {
-            <app-front-page-news [news]="fpnews" [count]="10" [tid]="tid"></app-front-page-news>
+            <front-page-news [news]="fpnews" [count]="10" [tid]="tid"></front-page-news>
         }
         @else if (porder === 'جديدترين مطالب' && newItems.length > 0) {
-            <app-groups-news [info]="newItems"></app-groups-news>
+            <groups-news [info]="newItems"></groups-news>
         }
     }
 </div>

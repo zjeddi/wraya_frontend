@@ -10,8 +10,11 @@ import { TempDataTypes } from '../models/enums/temp-data-types';
 import { PaymentEvents } from '../models/enums/payment-events';
 
 @Component({
-    selector: 'app-finance-page',
-    imports: [CommonModule, NgbModule],
+    selector: 'finance-page',
+    imports: [
+      CommonModule, 
+      NgbModule
+    ],
     templateUrl: './finance-page.component.html',
     styleUrl: './finance-page.component.css'
 })

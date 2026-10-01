@@ -31,7 +31,7 @@ import { PhoneInputComponent } from '../../templates/input-fields/phone-input.co
 import SignaturePad from "signature_pad";
 
 @Component({
-    selector: 'app-reg-application-page',
+    selector: 'reg-application-page',
     templateUrl: './reg-application-page.component.html',
     styleUrl: './reg-application-page.component.css',
     providers: [NgxImageCompressService],
@@ -93,7 +93,7 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
   cost: number = 0;
   readonly allSteps: WizardStep[] = [
       { id: 'student', title: 'مشخصات' },
-      { id: 'school', title: 'مدرسه و نمرات' },
+      { id: 'school', title: 'نمرات' },
       { id: 'parents', title: 'والدین' },
       { id: 'family', title: 'خانواده' },
       { id: 'other', title: 'موارد دیگر' },

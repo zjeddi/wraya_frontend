@@ -4,10 +4,12 @@ import { map } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 
 @Component({
-  selector: 'app-typing-box',
+  selector: 'typing-box',
   templateUrl: './typing-box.component.html',
   styleUrl: './typing-box.component.css',
-  imports: [AsyncPipe]
+  imports: [
+    AsyncPipe
+  ]
 })
 export class TypingBoxComponent implements OnChanges {
   @Input() notes!: Array<string>;

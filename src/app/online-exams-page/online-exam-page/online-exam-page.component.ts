@@ -6,14 +6,15 @@ import { ConstantService } from '../../services/constant.service';
 import { WebService } from '../../services/web.service';
 import { DateService } from '../../services/date.service';
 import { Component, Input, OnChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { ExamInfo } from '../../models/exam/exam-info.model';
 import { SafeUrl } from '@angular/platform-browser';
 
 @Component({
-    selector: 'app-online-exam-page',
-    imports: [CommonModule, FormsModule],
+    selector: 'online-exam-page',
+    imports: [
+      FormsModule
+    ],
     templateUrl: './online-exam-page.component.html',
     styleUrl: './online-exam-page.component.css'
 })

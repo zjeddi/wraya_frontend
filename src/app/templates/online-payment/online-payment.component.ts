@@ -1,13 +1,14 @@
 import { Component, inject, Input, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { UtilService } from '../../services/util.service';
 import { WebService } from '../../services/web.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-    selector: 'app-online-payment',
-    imports: [CommonModule, FormsModule],
+    selector: 'online-payment',
+    imports: [
+      FormsModule
+    ],
     templateUrl: './online-payment.component.html',
     styleUrl: "./online-payment.component.css"
 })

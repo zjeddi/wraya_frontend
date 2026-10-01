@@ -72,7 +72,7 @@ function buildCounterParams(end: number | undefined): CounterParams {
 }
 
 @Component({
-  selector: 'app-school-counter',
+  selector: 'school-counter',
   imports: [
     NgxAnimatedCounterModule,
     IconsModule

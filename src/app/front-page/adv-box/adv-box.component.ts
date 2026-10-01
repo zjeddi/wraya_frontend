@@ -1,11 +1,12 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { AdvItem } from '../../../models/adv-item.model';
+import { AdvItem } from '../../models/adv-item.model';
 import { RouterLink } from '@angular/router';
 
 @Component({
-    selector: 'app-adv-box',
-    imports: [CommonModule, RouterLink],
+    selector: 'adv-box',
+    imports: [
+      RouterLink
+    ],
     templateUrl: './adv-box.component.html',
     styleUrl: './adv-box.component.css'
 })

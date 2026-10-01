@@ -1,12 +1,13 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { Occasion } from '../../models/bootstrap/occasion.model';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { SessionService } from '../../services/session.service';
 
 @Component({
-    selector: 'app-occasion-items',
-    imports: [CommonModule, NgbModule],
+    selector: 'occasion-items',
+    imports: [
+      NgbModule
+    ],
     templateUrl: './occasion-items.component.html',
     styleUrl: './occasion-items.component.css'
 })

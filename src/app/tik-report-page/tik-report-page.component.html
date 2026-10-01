@@ -1,6 +1,6 @@
 <div class="UserReports">
     @if (reports.length > 0) {
-        <app-title-text [info]="control"></app-title-text>
+        <title-text [info]="control"></title-text>
         <div ngbAccordion [closeOthers]="true">
             @for (report of reports; track $index) {
                 <div ngbAccordionItem [collapsed]="($index > 0)">
@@ -39,6 +39,6 @@
             }
         </div>
     } @else if (control.itemsreceived) {
-        <app-no-item-found subject="گزارش"></app-no-item-found>
+        <no-item-found subject="گزارش"></no-item-found>
     }
 </div>

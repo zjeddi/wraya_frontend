@@ -1,5 +1,5 @@
 <div class="JAppForm">
-    <app-title-text [info]="control"></app-title-text>
+    <title-text [info]="control"></title-text>
     @if (!control.submitted) {
         <form #jappfrm="ngForm" (ngSubmit)="submit(jappfrm)">
             @if (steps.length > 1) {

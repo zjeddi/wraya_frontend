@@ -5,28 +5,26 @@
         </div>
         <div class="schMBody">
             <div class="schMBodyContent">
-                @if (item.type === 'تبليغات') {
-                    <app-adv-box [items]="data.advs"></app-adv-box>
-                } @else if (item.type === 'لينک صفحه تماس با ما') {
-                    <app-component-link type="Contact" className="SideImageLink"></app-component-link>
+                @if (item.type === 'لينک صفحه تماس با ما') {
+                    <component-link type="Contact" className="SideImageLink"></component-link>
                 } @else if (item.type === 'لينک صفحه پيش ثبت نام') {
-                    <app-component-link type="Reg" className="SideImageLink"></app-component-link>
+                    <component-link type="Reg" className="SideImageLink"></component-link>
                 } @else if (item.type === 'لينک صفحه دعوت به همکاری') {
-                    <app-component-link type="Japp" className="SideImageLink"></app-component-link>
+                    <component-link type="Japp" className="SideImageLink"></component-link>
                 } @else if (item.type === 'لينک صفحه آلبوم') {
-                    <app-component-link type="Album" className="SideImageLink"></app-component-link>
+                    <component-link type="Album" className="SideImageLink"></component-link>
                 } @else if (item.type === 'لينک صفحه دستاوردها') {
-                    <app-component-link type="Success" className="SideImageLink"></app-component-link>
+                    <component-link type="Success" className="SideImageLink"></component-link>
                 } @else if (item.type === 'جدول اختياري يک' && item.visible) {
-                    <app-htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></app-htm-box>
+                    <htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></htm-box>
                 } @else if (item.type === 'جدول اختياري دو' && item.visible) {
-                    <app-htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></app-htm-box>
+                    <htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></htm-box>
                 } @else if (item.type === 'جدول اختياري سه' && item.visible) {
-                    <app-htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></app-htm-box>
+                    <htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></htm-box>
                 } @else if (item.type === 'جدول اختياري چهار' && item.visible) {
-                    <app-htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></app-htm-box>
+                    <htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></htm-box>
                 } @else if (item.type === 'جدول اختياري پنج' && item.visible) {
-                    <app-htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></app-htm-box>
+                    <htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></htm-box>
                 }
             </div>
         </div>

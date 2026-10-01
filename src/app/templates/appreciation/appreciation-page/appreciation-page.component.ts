@@ -4,8 +4,10 @@ import { SessionService } from '../../../services/session.service';
 import { HtmBoxComponent } from "../../htm-box/htm-box.component";
 
 @Component({
-  selector: 'app-appreciation-page',
-  imports: [HtmBoxComponent],
+  selector: 'appreciation-page',
+  imports: [
+    HtmBoxComponent
+  ],
   templateUrl: './appreciation-page.component.html',
   styleUrl: './appreciation-page.component.css'
 })

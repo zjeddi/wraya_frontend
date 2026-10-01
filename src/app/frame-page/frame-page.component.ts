@@ -5,7 +5,7 @@ import { SafeUrl } from '@angular/platform-browser';
 import { SessionService } from '../services/session.service';
 
 @Component({
-    selector: 'app-frame',
+    selector: 'frame',
     imports: [],
     templateUrl: './frame-page.component.html',
     styles: ``

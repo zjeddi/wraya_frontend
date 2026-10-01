@@ -1,4 +1,4 @@
-<div app-disable-right-click class="OnlineExam">
+<div disable-right-click class="OnlineExam">
     @if (introduction) {
         <div class="container OnlineExamInfo">
             <div class="card">
@@ -6,33 +6,41 @@
                     به هيچ وجه قبل از ارسال پاسخها صفحه را نبنديد.
                 </div>
             </div>
-            <div class="card" *ngIf="penalty === '1'">
-                <div class="card-header bg-danger">
-                    در نظر داشته باشيد که پاسخ نادرست نمره منفی دارد.
+            @if (penalty === '1') {
+                <div class="card">
+                    <div class="card-header bg-danger">
+                        در نظر داشته باشيد که پاسخ نادرست نمره منفی دارد.
+                    </div>
                 </div>
-            </div>
-            <div class="card" *ngIf="emptynotallowed === '1'">
-                <div class="card-header bg-danger">
-                    در نظر داشته باشيد که پاسخ به همه سوالات اجباری است.
+            }
+            @if (emptynotallowed === '1') {
+                <div class="card">
+                    <div class="card-header bg-danger">
+                        در نظر داشته باشيد که پاسخ به همه سوالات اجباری است.
+                    </div>
                 </div>
-            </div>
+            }
             <div class="card">
                 <div class="card-header bg-warning">
                     ممکن است بارگذاری سوالات کمی طول بکشد. به همين دليل تا بارگزاری کامل سوالات صبر کنيد و پنجره را نبنديد.
                 </div>
             </div>
-            <div class="card" *ngIf="!app">
-                <div class="card-header bg-danger">
-                    در مدت پاسخگويی هرگز از کليد F5 يا refresh که صفحه را دوباره بارگذاری می کنند استفاده نکنيد.
+            @if (!app) {
+                <div class="card">
+                    <div class="card-header bg-danger">
+                        در مدت پاسخگويی هرگز از کليد F5 يا refresh که صفحه را دوباره بارگذاری می کنند استفاده نکنيد.
+                    </div>
                 </div>
-            </div>
+            }
             <button aria-label="شروع آزمون" (click)="startExam()" class="StartBtn btn btn-lg btn-primary float-end"> شروع </button>
         </div>
     } @else {
         <div>
             <div [hidden]="!warningBox" class="card">
                 <div class="WarningPanel card-body">
-                    <div *ngIf="warningType === 'waiting'" class="Loading">&nbsp;</div>
+                    @if (warningType === 'waiting') {
+                        <div class="Loading">&nbsp;</div>
+                    }
                     <div class="WarningText text-{{warningType}}">{{warning}}</div>
                     <button aria-label="ارسال پاسخها" [hidden]="warningType !== 'warning' && warningType !== 'success'" class="WarningBtn btn btn-{{warningType}}" (click)="closeWarningBox()">تاييد</button>
                 </div>
@@ -49,71 +57,113 @@
             <div [hidden]="confirmBox || warningBox">
                 <form #tesexamForm="ngForm">
                     <div id="Wrapper">
-                        <div *ngIf="msg">
-                            <h2 class="HeaderMessage text-danger">{{msg}}</h2>
-                        </div>
-                        <div id="answerDiv" *ngIf="showOptionsPanel">
-                            <div *ngIf="exam.submitDate"><label> تاريخ ارسال : {{exam.submitDate}}</label></div>
-                            <div *ngIf="answerTime"><label> مدت پاسخ : {{answerTime}}</label></div>
-                            <div *ngIf="exam.t >= 0"><label>پاسخ صحيح : {{exam.t}}</label></div>
-                            <div *ngIf="exam.f >= 0"><label>پاسخ غلط : {{exam.f}}</label></div>
-                            <div *ngIf="exam.n >= 0"><label>بدون پاسخ : {{exam.n}}</label></div>
-                            <div *ngIf="exam.grade">
-                                <label>نمره : </label>
-                                <label class="GradeLabel">{{exam.grade}} %</label>
+                        @if (msg) {
+                            <div>
+                                <h2 class="HeaderMessage text-danger">{{msg}}</h2>
                             </div>
-                            <table class="AnswerTable">
-                                <thead>
-                                    <tr>
-                                        <td></td>
-                                        <td class="OptionHeaderCell" *ngFor="let option1 of exam.options">
-                                            <div>گزينه{{option1}}</div>
-                                        </td>
-                                    </tr>
-                                </thead>
-                                <tr *ngFor="let question of exam.questions" [style]="('background-color:' + question.bgcolor)">
-                                    <td>
-                                        <span>سوال {{question.num}}</span>
-                                        <input *ngIf="(exam.status === 'Active')" title="عدم انتخاب" name="q{{question.num}}option" type="radio" class="NoOptionRadio float-end" [disabled]="disableOptions" value="0" (change)="markOptionRow(question.num, '0')" [(ngModel)]="question.val">
-                                    </td>
-                                    <td class="OptionCell" *ngFor="let option2 of exam.options" [style]="((question.TAnswer == option2) && (!question.answered)) ? 'background-color:green' : ''">
-                                        <input type="radio" [disabled]="disableOptions" class="OptionRadio" name="q{{question.num}}option" [value]="option2" [checked]="(option2 == 0)" (change)="markOptionRow(question.num, '1')" [(ngModel)]="question.val">
-                                    </td>
-                                </tr>
-                            </table>
-                            <button aria-label="ارسال پاسخها" class="SubmitAnswerBtn btn btn-primary float-end" *ngIf="(exam.status === 'Active')" [disabled]="disableSubmit" (click)="openConfirmBox()">ارسال پاسخها</button>
-                        </div>
-                        <div id="questionDiv" *ngIf="showQuestionPanel">
-                            <div class="ExamTitle">{{exam.title}}</div>
-                            <div *ngIf="(exam.status === 'Active')">
-                                <div class="ExamComment">{{exam.comment}}</div>
-                                <div class="TimerContainer">
-                                    <div class="RemainingTime" [style.color]="reminderSpanColor">زمان باقيمانده : {{reminderSpan}}</div>
-                                </div>
-                                <div style="display: none">
-                                    <input name="spanedTime" [(ngModel)]="exam.spanedTime" type="text" value="0" />
-                                    <input name="time" [(ngModel)]="exam.time" type="text" />
-                                    <input name="startTime" [(ngModel)]="exam.startTime" type="text" />
-                                </div>
+                        }
+                        @if (showOptionsPanel) {
+                            <div id="answerDiv">
+                                @if (exam.submitDate) {
+                                    <div><label> تاريخ ارسال : {{exam.submitDate}}</label></div>
+                                }
+                                @if (answerTime) {
+                                    <div><label> مدت پاسخ : {{answerTime}}</label></div>
+                                }
+                                @if (exam.t >= 0) {
+                                    <div><label>پاسخ صحيح : {{exam.t}}</label></div>
+                                }
+                                @if (exam.f >= 0) {
+                                    <div><label>پاسخ غلط : {{exam.f}}</label></div>
+                                }
+                                @if (exam.n >= 0) {
+                                    <div><label>بدون پاسخ : {{exam.n}}</label></div>
+                                }
+                                @if (exam.grade) {
+                                    <div>
+                                        <label>نمره : </label>
+                                        <label class="GradeLabel">{{exam.grade}} %</label>
+                                    </div>
+                                }
+                                <table class="AnswerTable">
+                                    <thead>
+                                        <tr>
+                                            <td></td>
+                                            @for (option1 of exam.options; track option1) {
+                                                <td class="OptionHeaderCell">
+                                                    <div>گزينه{{option1}}</div>
+                                                </td>
+                                            }
+                                        </tr>
+                                    </thead>
+                                    @for (question of exam.questions; track question) {
+                                        <tr [style]="('background-color:' + question.bgcolor)">
+                                            <td>
+                                                <span>سوال {{question.num}}</span>
+                                                @if (exam.status === 'Active') {
+                                                    <input title="عدم انتخاب" name="q{{question.num}}option" type="radio" class="NoOptionRadio float-end" [disabled]="disableOptions" value="0" (change)="markOptionRow(question.num, '0')" [(ngModel)]="question.val">
+                                                }
+                                            </td>
+                                            @for (option2 of exam.options; track option2) {
+                                                <td class="OptionCell" [style]="((question.TAnswer == option2) && (!question.answered)) ? 'background-color:green' : ''">
+                                                    <input type="radio" [disabled]="disableOptions" class="OptionRadio" name="q{{question.num}}option" [value]="option2" [checked]="(option2 == 0)" (change)="markOptionRow(question.num, '1')" [(ngModel)]="question.val">
+                                                </td>
+                                            }
+                                        </tr>
+                                    }
+                                </table>
+                                @if (exam.status === 'Active') {
+                                    <button aria-label="ارسال پاسخها" class="SubmitAnswerBtn btn btn-primary float-end" [disabled]="disableSubmit" (click)="openConfirmBox()">ارسال پاسخها</button>
+                                }
                             </div>
-                            <div *ngIf="(exam.status !== 'Active')">
-                                <button aria-label="نمايش پاسخها" class="ShowQuestionsBtn btn btn-primary" (click)="showQuestions()">دريافت سوالها</button>
-                                <a aria-label="مشاهده پاسخنامه" *ngIf="exam.answerFile" class="ShowTrueAnswersBtn btn btn-success" role="button" [href]="exam.answerFile" target="_blank">پاسخنـامه</a>
+                        }
+                        @if (showQuestionPanel) {
+                            <div id="questionDiv">
+                                <div class="ExamTitle">{{exam.title}}</div>
+                                @if (exam.status === 'Active') {
+                                    <div>
+                                        <div class="ExamComment">{{exam.comment}}</div>
+                                        <div class="TimerContainer">
+                                            <div class="RemainingTime" [style.color]="reminderSpanColor">زمان باقيمانده : {{reminderSpan}}</div>
+                                        </div>
+                                        <div style="display: none">
+                                            <input name="spanedTime" [(ngModel)]="exam.spanedTime" type="text" value="0" />
+                                            <input name="time" [(ngModel)]="exam.time" type="text" />
+                                            <input name="startTime" [(ngModel)]="exam.startTime" type="text" />
+                                        </div>
+                                    </div>
+                                }
+                                @if (exam.status !== 'Active') {
+                                    <div>
+                                        <button aria-label="نمايش پاسخها" class="ShowQuestionsBtn btn btn-primary" (click)="showQuestions()">دريافت سوالها</button>
+                                        @if (exam.answerFile) {
+                                            <a aria-label="مشاهده پاسخنامه" class="ShowTrueAnswersBtn btn btn-success" role="button" [href]="exam.answerFile" target="_blank">پاسخنـامه</a>
+                                        }
+                                    </div>
+                                }
+                                @if (showQuestionsPanel) {
+                                    <div class="QuestionContainer">
+                                        @if (exam.questionFileType === 'mp3') {
+                                            <div class="AudioQuestionContainer">
+                                                <audio controls>
+                                                    <source src="{{exam.questionFile}}" type="audio/mpeg">
+                                                </audio>
+                                            </div>
+                                        }
+                                        @if (exam.questionFileType === 'jpg') {
+                                            <div class="JpgQuestionContainer">
+                                                <img src="{{exam.questionFile}}" />
+                                            </div>
+                                        }
+                                        @if (exam.questionFileType === 'pdf') {
+                                            <div class="PdfQuestionContainer">
+                                                <iframe [src]="qfileUrl" [style.height]="questionFileFrameHeight" frameborder="0"></iframe>
+                                            </div>
+                                        }
+                                    </div>
+                                }
                             </div>
-                            <div class="QuestionContainer" *ngIf="showQuestionsPanel">
-                                <div class="AudioQuestionContainer" *ngIf="(exam.questionFileType === 'mp3')">
-                                    <audio controls>
-                                        <source src="{{exam.questionFile}}" type="audio/mpeg">
-                                    </audio>
-                                </div>
-                                <div class="JpgQuestionContainer" *ngIf="(exam.questionFileType === 'jpg')">
-                                    <img src="{{exam.questionFile}}" />
-                                </div>
-                                <div class="PdfQuestionContainer" *ngIf="(exam.questionFileType === 'pdf')">
-                                    <iframe [src]="qfileUrl" [style.height]="questionFileFrameHeight" frameborder="0"></iframe>
-                                </div>
-                            </div>
-                        </div>
+                        }
                     </div>
                 </form>
             </div>

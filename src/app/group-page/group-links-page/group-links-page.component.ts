@@ -1,13 +1,12 @@
 import { Component, Input, OnChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { PageControl } from '../../models/common/page-control.model';
 import { UtilService } from '../../services/util.service';
 import { SessionService } from '../../services/session.service';
 import { WebService } from '../../services/web.service';
 
 @Component({
-    selector: 'app-group-links-page',
-    imports: [CommonModule],
+    selector: 'group-links-page',
+    imports: [],
     templateUrl: './group-links-page.component.html',
     styleUrl: './group-links-page.component.css'
 })

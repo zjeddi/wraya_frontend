@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
 import { ReportList } from '../models/report/report-list.model';
 import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
@@ -13,10 +12,14 @@ import { SessionService } from '../services/session.service';
 import { ReportData } from '../models/report/report-data.model';
 
 @Component({
-    selector: 'app-report-page',
+    selector: 'report-page',
     templateUrl: './reports-page.component.html',
     styleUrl: './reports-page.component.css',
-    imports: [CommonModule, NoItemFoundComponent, TitleTextComponent, NgbModule]
+    imports: [
+      NoItemFoundComponent, 
+      TitleTextComponent, 
+      NgbModule
+    ]
 })
 export class ReportsPageComponent implements OnChanges, AfterViewInit {
   reports: Array<ReportList> = [];

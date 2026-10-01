@@ -1,16 +1,12 @@
 import { Component, Input } from '@angular/core';
 import { WbBarChartComponent } from './wb-bar-chart/wb-bar-chart.component';
-import { WbBarsChartComponent } from './wb-bars-chart/wb-bars-chart.component';
 import { WbDonutChartComponent } from './wb-donut-chart/wb-donut-chart.component';
 import { WbLineChartComponent } from './wb-line-chart/wb-line-chart.component';
-import { WbBarLinesChartComponent } from "./wb-bar-lines-chart/wb-bar-lines-chart.component";
 
 @Component({
   selector: 'wbchart',
   imports: [
     WbBarChartComponent,
-    WbBarsChartComponent,
-    WbBarLinesChartComponent,
     WbDonutChartComponent,
     WbLineChartComponent,
 ],

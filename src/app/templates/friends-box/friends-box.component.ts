@@ -1,11 +1,12 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { FriendItem } from '../../models/friend-item.model';
 import { RouterLink } from '@angular/router';
 
 @Component({
-    selector: 'app-friends-box',
-    imports: [CommonModule, RouterLink],
+    selector: 'friends-box',
+    imports: [
+      RouterLink
+    ],
     templateUrl: './friends-box.component.html',
     styleUrl: './friends-box.component.css'
 })

@@ -1,4 +1,3 @@
-import { MathService } from './../../../services/math.service';
 import { Component, inject, Input, OnInit } from '@angular/core';
 import { ApexChart, ApexDataLabels, ApexPlotOptions, ApexTitleSubtitle, ApexXAxis, ChartComponent } from 'ng-apexcharts';
 import { ChartService } from '../../../services/chart.service';
@@ -14,7 +13,6 @@ import { ApexLegend } from 'ng-apexcharts';
 })
 export class WbBarChartComponent implements OnInit {
   chartService = inject(ChartService);
-  mathService = inject(MathService);
 
   @Input() average = undefined;
   @Input() legend: boolean = false;

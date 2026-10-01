@@ -1,5 +1,4 @@
 import { UtilService } from './../services/util.service';
-import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { CalenderResponse } from '../models/calendar/calender-response.model';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -13,8 +12,10 @@ import { CalenderResponseDay } from '../models/calendar/calender-response-day.mo
 import { SessionService } from '../services/session.service';
 
 @Component({
-    selector: 'app-calendar-page',
-    imports: [CommonModule, NgbModule],
+    selector: 'calendar-page',
+    imports: [
+      NgbModule
+    ],
     templateUrl: './calendar-page.component.html',
     styleUrl: './calendar-page.component.css'
 })

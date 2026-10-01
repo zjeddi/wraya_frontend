@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { VerboseItem } from '../../models/verbose-item.model';
 
 @Component({
-    selector: 'app-verbose-box',
+    selector: 'verbose-box',
     imports: [],
     templateUrl: './verbose-box.component.html',
     styleUrl: './verbose-box.component.css'

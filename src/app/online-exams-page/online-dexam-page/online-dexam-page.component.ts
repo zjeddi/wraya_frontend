@@ -3,7 +3,6 @@ import { ExamInfo } from '../../models/exam/exam-info.model';
 import { ConstantService } from '../../services/constant.service';
 import { UtilService } from '../../services/util.service';
 import { Component, Input, OnChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { DateService } from '../../services/date.service';
 import { WebService } from '../../services/web.service';
 import { FormsModule, NgForm } from '@angular/forms';
@@ -13,8 +12,10 @@ import { NgxImageCompressService } from 'ngx-image-compress';
 import { SafeUrl } from '@angular/platform-browser';
 
 @Component({
-    selector: 'app-online-dexam-page',
-    imports: [CommonModule, FormsModule],
+    selector: 'online-dexam-page',
+    imports: [
+      FormsModule
+    ],
     templateUrl: './online-dexam-page.component.html',
     styleUrl: './online-dexam-page.component.css'
 })
@@ -100,8 +101,7 @@ export class OnlineDexamPageComponent implements OnChanges {
           this.msg = "گزينه ارسال تکليف فعال نيست";
         }
         return;
-      }
-      else {
+      } else {
         this.exam.title = pdata.title;
         this.showQuestionPanel = true;
         this.showQuestionsPanel = true;
@@ -115,6 +115,7 @@ export class OnlineDexamPageComponent implements OnChanges {
         this.exam.questionFileType = pdata.questionFileType;
         this.exam.questionFile = decodeURIComponent(pdata.questionFile);
         this.exam.questionFile = this.sessionService.getStgPath(this.exam.questionFile, "exam", "");
+        this.exam.comment = pdata.comment;
 
         this.qfileUrl = this.securityService.getSafeUrl(this.utilService.getFilePath("../Scripts/ViewerJS/viewer.html?file=" + this.exam.questionFile));
 
@@ -138,7 +139,6 @@ export class OnlineDexamPageComponent implements OnChanges {
             this.disableOptionsPanel();
           }
           else {
-              this.exam.comment = this.securityService.decode_b64(pdata.comment);
               this.exam.time = pdata.ttime;
               this.exam.timeToAnswer = this.exam.time;
               this.exam.start = pdata.start;

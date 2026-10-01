@@ -6,20 +6,20 @@
             </a>
         }
         @else if (pageItem === 'اسلايد امکانات مدرسه') {
-            <app-facility-slides [info]="islides"></app-facility-slides>
+            <facility-slides [info]="islides"></facility-slides>
         }
         @else if (pageItem === 'تصاوير مناسبت روز') {
-            <app-occasion-items [info]="occasions" [showtitle]="false"></app-occasion-items>
+            <occasion-items [info]="occasions" [showtitle]="false"></occasion-items>
         }
         @else if (pageItem === 'شمارنده افتخارات مدرسه') {
-            <app-school-counter [counters]="schoolcounters"></app-school-counter>
+            <school-counter [counters]="schoolcounters"></school-counter>
         }
         @else if (pageItem === 'سايت دوستان') {
             <div class="PageFooterItem schContainer">
                 <div style="padding: 10px">
                     <fieldset>
                         <legend>{{friendsTitle}}</legend>
-                        <app-friends-box [friends]="friends"></app-friends-box>
+                        <friends-box [friends]="friends"></friends-box>
                     </fieldset>
                 </div>
             </div>
@@ -29,7 +29,7 @@
                 <div style="padding: 10px">
                     <fieldset>
                         <legend>بازديدکنندگان</legend>
-                        <app-counter-info [counter]="counter"></app-counter-info>
+                        <counter-info [counter]="counter"></counter-info>
                     </fieldset>
                 </div>
             </div>
@@ -39,7 +39,7 @@
                 <div style="padding: 10px">
                     <fieldset>
                         <legend>اوقات شرعي</legend>
-                        <app-pray-box [pray]="pray"></app-pray-box>
+                        <pray-box [pray]="pray"></pray-box>
                     </fieldset>
                 </div>
             </div>
@@ -49,7 +49,7 @@
                 <div style="padding: 10px">
                     <fieldset>
                         <legend>وضعيت آب و هوا</legend>
-                        <app-weather-box [weather]="weather"></app-weather-box>
+                        <weather-box [weather]="weather"></weather-box>
                     </fieldset>
                 </div>
             </div>   
@@ -59,7 +59,7 @@
                 <div style="padding: 10px">
                     <fieldset>
                         <legend>تماس با ما</legend>
-                        <app-contact-info [contactInfo]="contactInfo"></app-contact-info>
+                        <contact-info [contactInfo]="contactInfo"></contact-info>
                     </fieldset>
                 </div>
             </div>

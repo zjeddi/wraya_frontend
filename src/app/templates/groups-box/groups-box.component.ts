@@ -6,7 +6,7 @@ import { GroupItem } from '../../models/group-item.model';
 import { RouterLink } from '@angular/router';
 
 @Component({
-    selector: 'app-groups-box',
+    selector: 'groups-box',
     imports: [
       RouterLink
     ],

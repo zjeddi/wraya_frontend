@@ -4,17 +4,15 @@ import { ConstantService } from '../../services/constant.service';
 import { Component, Input, OnInit } from '@angular/core';
 import { ComponentLinkComponent } from "../component-link/component-link.component";
 import { ToolIcon } from '../../models/tool-icon.model';
-import { AdvBoxComponent } from "./adv-box/adv-box.component";
 import { HtmBoxComponent } from "../htm-box/htm-box.component";
 import { SessionData } from '../../models/common/session-data.model';
 
 @Component({
-    selector: 'app-side-items',
+    selector: 'side-items',
     templateUrl: './side-items.component.html',
     styleUrl: './side-items.component.css',
     imports: [ 
       ComponentLinkComponent,
-      AdvBoxComponent,
       HtmBoxComponent
     ]
 })

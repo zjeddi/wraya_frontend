@@ -11,7 +11,7 @@ import { DeviceService } from '../services/device.service';
 import { SlicePipe } from '@angular/common';
 
 @Component({
-    selector: 'app-news-page',
+    selector: 'news-page',
     templateUrl: './news-page.component.html',
     styleUrl: './news-page.component.css',
     imports: [

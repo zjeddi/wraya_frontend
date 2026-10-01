@@ -15,8 +15,12 @@ import { TempDataTypes } from '../models/enums/temp-data-types';
 import { PaymentEvents } from '../models/enums/payment-events';
 
 @Component({
-    selector: 'app-food-reserve-page',
-    imports: [CommonModule, NgbModule, FormsModule],
+    selector: 'food-reserve-page',
+    imports: [
+        CommonModule, 
+        NgbModule, 
+        FormsModule
+    ],
     templateUrl: './food-reserve-page.component.html',
     styleUrl: './food-reserve-page.component.css'
 })

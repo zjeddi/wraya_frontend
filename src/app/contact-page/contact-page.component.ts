@@ -12,7 +12,7 @@ import { MobileNumComponent } from '../templates/input-fields/mobile-num.compone
 import { IconsModule } from '../templates/icons/icons.module';
 
 @Component({
-    selector: 'app-contact-page',
+    selector: 'contact-page',
     templateUrl: './contact-page.component.html',
     styleUrl: './contact-page.component.css',
     imports: [

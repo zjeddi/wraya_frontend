@@ -1,5 +1,4 @@
 import { SessionService } from '../../services/session.service';
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { LeafletModule } from '@asymmetrik/ngx-leaflet';
 import { Icon, icon, latLng, marker, tileLayer } from 'leaflet';
@@ -12,18 +11,28 @@ import { Counter } from '../../models/counter.model';
 import { PrayInfo } from '../../models/pray-info.model';
 import { Weather } from '../../models/weather.model';
 import { PrayBoxComponent } from "../pray-box/pray-box.component";
-import { CounterInfoComponent } from "./counter-info/counter-info.component";
 import { WeatherBoxComponent } from "../weather-box/weather-box.component";
-import { ContactInfoComponent } from "./contact-info/contact-info.component";
 import { FriendsBoxComponent } from "../friends-box/friends-box.component";
-import { SchoolCounterComponent } from "../school-counter/school-counter.component";
 import { DeviceType } from '../../models/enums/DeviceType';
+import { SchoolCounterComponent } from "../school-counter/school-counter.component";
+import { CounterInfoComponent } from "./counter-info/counter-info.component";
+import { ContactInfoComponent } from "./contact-info/contact-info.component";
 
 @Component({
-    selector: 'app-row-items',
+    selector: 'row-items',
     templateUrl: './row-items.component.html',
     styleUrl: './row-items.component.css',
-    imports: [CommonModule, LeafletModule, FacilitySlidesComponent, OccasionItemsComponent, PrayBoxComponent, CounterInfoComponent, WeatherBoxComponent, ContactInfoComponent, FriendsBoxComponent, SchoolCounterComponent]
+    imports: [
+    LeafletModule,
+    FacilitySlidesComponent,
+    OccasionItemsComponent,
+    PrayBoxComponent,
+    WeatherBoxComponent,
+    FriendsBoxComponent,
+    SchoolCounterComponent,
+    CounterInfoComponent,
+    ContactInfoComponent
+]
 })
 export class RowItemsComponent {
   @Input() className: string = "";

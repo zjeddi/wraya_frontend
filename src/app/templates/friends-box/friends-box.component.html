@@ -1,9 +1,11 @@
 <div class="FriendBox">
-    <div *ngFor="let friend of friends">
-        @if (friend.route) {
-            <a aria-label="صفحه سايت" [routerLink]="friend.url" hreflang="fa-ir">{{friend.ftitle}}</a>
-        } @else {
-            <a aria-label="صفحه سايت" target="_blank" [href]="friend.url" hreflang="fa-ir">{{friend.ftitle}}</a>
-        }
-    </div>
+    @for (friend of friends; track $index) {
+        <div>
+            @if (friend.route) {
+                <a aria-label="صفحه سايت" [routerLink]="friend.url" hreflang="fa-ir">{{friend.ftitle}}</a>
+            } @else {
+                <a aria-label="صفحه سايت" target="_blank" [href]="friend.url" hreflang="fa-ir">{{friend.ftitle}}</a>
+            }
+        </div>
+    }
 </div>

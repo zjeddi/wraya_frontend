@@ -3,11 +3,12 @@ import { SessionService } from '../../../services/session.service';
 import { IconsModule } from './../../icons/icons.module';
 import { Router } from '@angular/router';
 import { ConstantService } from '../../../services/constant.service';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-footer-menu',
-  imports: [IconsModule, CommonModule],
+  imports: [
+    IconsModule, 
+  ],
   templateUrl: './footer-menu.component.html',
   styleUrl: './footer-menu.component.css'
 })

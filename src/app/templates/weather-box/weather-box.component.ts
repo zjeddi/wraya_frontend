@@ -1,11 +1,10 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { Weather } from '../../models/weather.model';
 import { ConstantService } from '../../services/constant.service';
 
 @Component({
-    selector: 'app-weather-box',
-    imports: [CommonModule],
+    selector: 'weather-box',
+    imports: [],
     templateUrl: './weather-box.component.html',
     styleUrl: './weather-box.component.css'
 })

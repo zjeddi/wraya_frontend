@@ -1,6 +1,5 @@
 import { SessionService } from '../services/session.service';
 import { ConstantService } from '../services/constant.service';
-import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { ToolIconComponent } from "../templates/tool-icon/tool-icon.component";
 import { ToolIcon } from '../models/tool-icon.model';
@@ -29,36 +28,37 @@ import { TypingBoxComponent } from "../templates/typing-box/typing-box.component
 import { SecurityService } from '../services/security.service';
 import { ChannelsBoxComponent } from "../templates/channels-box/channels-box.component";
 import { VoteBoxComponent } from "../templates/vote-box/vote-box.component";
+import { AdvBoxComponent } from "./adv-box/adv-box.component";
 
 @Component({
-    selector: 'app-first-page-items',
+    selector: 'first-page-items',
     templateUrl: './front-page.component.html',
     styleUrl: './front-page.component.css',
     imports: [
-      CommonModule, 
-      ToolIconComponent, 
-      AyehBoxComponent, 
-      HadisBoxComponent, 
-      MashahirBoxComponent, 
-      QuotationBoxComponent, 
-      VerboseBoxComponent, 
-      JokeBoxComponent, 
-      BirthDatesComponent, 
-      GroupsBoxComponent, 
-      LigBartarComponent, 
-      ComponentLinkComponent, 
-      FrontPageNewsComponent, 
-      ExternalNewsComponent, 
-      FacilitySlidesComponent, 
-      OccasionItemsComponent, 
-      HtmBoxComponent, 
-      PicSliderBoxComponent, 
-      SchoolCounterComponent, 
-      ApplicationDownloadComponent, 
-      TypingBoxComponent, 
-      ChannelsBoxComponent, 
-      VoteBoxComponent
-    ]
+    ToolIconComponent,
+    AyehBoxComponent,
+    HadisBoxComponent,
+    MashahirBoxComponent,
+    QuotationBoxComponent,
+    VerboseBoxComponent,
+    JokeBoxComponent,
+    BirthDatesComponent,
+    GroupsBoxComponent,
+    LigBartarComponent,
+    ComponentLinkComponent,
+    FrontPageNewsComponent,
+    ExternalNewsComponent,
+    FacilitySlidesComponent,
+    OccasionItemsComponent,
+    HtmBoxComponent,
+    PicSliderBoxComponent,
+    SchoolCounterComponent,
+    ApplicationDownloadComponent,
+    TypingBoxComponent,
+    ChannelsBoxComponent,
+    VoteBoxComponent,
+    AdvBoxComponent
+]
 })
 
 export class FrontPageComponent implements OnInit, AfterViewInit {

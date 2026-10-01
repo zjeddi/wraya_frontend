@@ -1,7 +1,7 @@
 <div [class]="className">
 
         <a aria-label="هدايت به صفحه" [routerLink]="getLink()" hreflang='fa-ir'>
-            <app-tool-icon [ticon]="getIcon()"></app-tool-icon>
+            <tool-icon [ticon]="getIcon()"></tool-icon>
             @if (className === "ImageLink" || className === "FeaturedLink") {
                 @if (title) {
                     <div>

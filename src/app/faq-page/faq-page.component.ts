@@ -8,7 +8,7 @@ import { UtilService } from '../services/util.service';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-  selector: 'app-faq-page',
+  selector: 'faq-page',
   imports: [
     NgbModule, 
     HtmBoxComponent

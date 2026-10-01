@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { QuotationItem } from '../../models/quotation-item.model';
 
 @Component({
-    selector: 'app-quotation-box',
+    selector: 'quotation-box',
     imports: [],
     templateUrl: './quotation-box.component.html',
     styleUrl: './quotation-box.component.css'

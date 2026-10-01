@@ -1,16 +1,19 @@
 import { ConstantService } from './../services/constant.service';
 import { WebService } from './../services/web.service';
 import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { AuthService } from '../services/auth.service';
 import { UtilService } from '../services/util.service';
 import { StaffItem } from '../models/staff-item.model';
 import { SessionService } from '../services/session.service';
 import { Router, RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
 
 @Component({
-    selector: 'app-staff-page',
-    imports: [CommonModule, RouterLink],
+    selector: 'staff-page',
+    imports: [
+      CommonModule,
+      RouterLink
+    ],
     templateUrl: './staff-page.component.html',
     styleUrl: './staff-page.component.css'
 })

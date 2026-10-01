@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 
 @Component({
-    selector: 'app-no-item-found',
+    selector: 'no-item-found',
     imports: [],
     template: `
         <div class="NoItemFound">

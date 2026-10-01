@@ -9,10 +9,12 @@
                     <div ngbAccordionBody>
                         <ng-template>
                             <ul>
-                                <li *ngFor="let item of entity.items">
-                                    <span style="margin:0px 15px">{{item.date}}</span>
-                                    <a aria-label="صفحه مطلب" [routerLink]="item.link" hreflang="fa-ir">{{item.title}}</a>
-                                </li>
+                                @for (item of entity.items; track $index) {
+                                    <li>
+                                        <span style="margin:0px 15px">{{item.date}}</span>
+                                        <a aria-label="صفحه مطلب" [routerLink]="item.link" hreflang="fa-ir">{{item.title}}</a>
+                                    </li>
+                                }
                             </ul>
                         </ng-template>
                     </div>

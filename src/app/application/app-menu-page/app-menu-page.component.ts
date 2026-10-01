@@ -3,11 +3,10 @@ import { Component, OnInit } from '@angular/core';
 import { SessionData } from '../../models/common/session-data.model';
 import { Router } from '@angular/router';
 import { SessionService } from '../../services/session.service';
-import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-app-menu-page',
-  imports: [CommonModule],
+  selector: 'app-menu-page',
+  imports: [],
   templateUrl: './app-menu-page.component.html',
   styleUrl: './app-menu-page.component.css'
 })

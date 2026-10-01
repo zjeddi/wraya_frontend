@@ -6,7 +6,7 @@ import { register } from 'swiper/element/bundle';
 register();
 
 @Component({
-    selector: 'app-facility-slides',
+    selector: 'facility-slides',
     imports: [
       NgbModule
     ],

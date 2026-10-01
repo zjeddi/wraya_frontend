@@ -1,10 +1,12 @@
-import { Component, inject, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Component, inject, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-  selector: 'app-purchase-list',
-  imports: [CommonModule],
+  selector: 'purchase-list',
+  imports: [
+    CommonModule
+  ],
   templateUrl: './purchase-list.component.html',
   styleUrl: './purchase-list.component.css'
 })

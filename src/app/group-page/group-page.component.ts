@@ -9,7 +9,6 @@ import { ConstantService } from '../services/constant.service';
 import { DeviceService } from '../services/device.service';
 import { SessionService } from '../services/session.service';
 import { UtilService } from '../services/util.service';
-import { CommonModule } from '@angular/common';
 import { NewsItem } from '../models/news/news-item.model';
 import { MapLinks } from '../models/bootstrap/maplink/map-links.model';
 import { GroupsNewsComponent } from "./groups-news/groups-news.component";
@@ -17,8 +16,14 @@ import { AyehBoxComponent } from "../templates/ayeh-box/ayeh-box.component";
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 
 @Component({
-    selector: 'app-group-page',
-    imports: [CommonModule, ToolIconComponent, FrontPageNewsComponent, GroupsNewsComponent, AyehBoxComponent, HtmBoxComponent],
+    selector: 'group-page',
+    imports: [
+      ToolIconComponent, 
+      FrontPageNewsComponent, 
+      GroupsNewsComponent, 
+      AyehBoxComponent, 
+      HtmBoxComponent
+    ],
     templateUrl: './group-page.component.html',
     styleUrl: './group-page.component.css'
 })

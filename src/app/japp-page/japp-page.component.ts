@@ -1,5 +1,4 @@
 import { AfterViewInit, Component, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { DeviceService } from '../services/device.service';
 import { SessionService } from '../services/session.service';
@@ -9,8 +8,10 @@ import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 import { fadeInAnimation, slideInUpAnimation } from '../services/animations';
 
 @Component({
-    selector: 'app-japp-page',
-    imports: [CommonModule, HtmBoxComponent],
+    selector: 'japp-page',
+    imports: [
+      HtmBoxComponent
+    ],
     templateUrl: './japp-page.component.html',
     styleUrl: './japp-page.component.css',
     animations: [fadeInAnimation, slideInUpAnimation]

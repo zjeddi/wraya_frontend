@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
 import { TitleTextComponent } from "../templates/title-text/title-text.component";
 import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
@@ -10,10 +9,13 @@ import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
 
 @Component({
-    selector: 'app-discipline-page',
+    selector: 'discipline-page',
     templateUrl: './discipline-page.component.html',
     styles: ``,
-    imports: [CommonModule, TitleTextComponent, NoItemFoundComponent]
+    imports: [
+      TitleTextComponent, 
+      NoItemFoundComponent
+    ]
 })
 export class DisciplinePageComponent implements OnChanges, AfterViewInit {
   disipline: Array<PrincipalData> = [];

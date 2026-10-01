@@ -4,7 +4,7 @@ import { SessionService } from '../../../services/session.service';
 import { AppreciationPageComponent } from "../appreciation-page/appreciation-page.component";
 
 @Component({
-  selector: 'app-appreciations-page',
+  selector: 'appreciations-page',
   imports: [NgbModule, AppreciationPageComponent],
   templateUrl: './appreciations-page.component.html',
   styleUrl: './appreciations-page.component.css'

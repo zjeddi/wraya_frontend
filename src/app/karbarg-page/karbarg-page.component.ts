@@ -1,5 +1,4 @@
 import { WebService } from './../services/web.service';
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { KarbargList } from '../models/report/karbarg-list.model';
 import { TitleTextComponent } from "../templates/title-text/title-text.component";
@@ -12,10 +11,14 @@ import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
 
 @Component({
-    selector: 'app-karbarg-page',
+    selector: 'karbarg-page',
     templateUrl: './karbarg-page.component.html',
     styles: ``,
-    imports: [CommonModule, TitleTextComponent, NoItemFoundComponent, NgbModule]
+    imports: [
+      TitleTextComponent, 
+      NoItemFoundComponent, 
+      NgbModule
+    ]
 })
 export class KarbargPageComponent {
 

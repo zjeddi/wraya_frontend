@@ -1,6 +1,5 @@
 import { UtilService } from './../services/util.service';
 import { PageControl } from './../models/common/page-control.model';
-import { CommonModule } from '@angular/common';
 import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 import { TitleTextComponent } from "../templates/title-text/title-text.component";
@@ -9,10 +8,13 @@ import { WebService } from '../services/web.service';
 import { SessionService } from '../services/session.service';
 
 @Component({
-    selector: 'app-noexercise-page',
+    selector: 'noexercise-page',
     templateUrl: './noexercise-page.component.html',
     styles: ``,
-    imports: [CommonModule, NoItemFoundComponent, TitleTextComponent]
+    imports: [
+      NoItemFoundComponent, 
+      TitleTextComponent
+    ]
 })
 export class NoexercisePageComponent implements OnInit, AfterViewInit {
   noexercise: Array<ExerciseData> = [];

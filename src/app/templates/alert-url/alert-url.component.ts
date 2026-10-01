@@ -3,7 +3,7 @@ import { SafeUrl } from '@angular/platform-browser';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-    selector: 'app-alert-url',
+    selector: 'alert-url',
     imports: [],
     templateUrl: './alert-url.component.html',
     styles: ``

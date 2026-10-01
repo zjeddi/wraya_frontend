@@ -10,7 +10,7 @@ import { IconsModule } from './../icons/icons.module';
 import { MapLinks } from '../../models/bootstrap/maplink/map-links.model';
 
 @Component({
-    selector: 'app-menu-bar',
+    selector: 'menu-bar',
     templateUrl: './menu-bar.component.html',
     styleUrl: './menu-bar.component.css',
     imports: [

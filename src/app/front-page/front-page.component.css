@@ -207,7 +207,7 @@
     padding: 5px;
 }
 
-.FancySectionIcon.ToolIcon app-tool-icon {
+.FancySectionIcon.ToolIcon tool-icon {
     width: 30px !important;
     height: 30px;
 }

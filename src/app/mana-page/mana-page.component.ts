@@ -6,7 +6,7 @@ import { ConstantService } from '../services/constant.service';
 import { AuthService } from '../services/auth.service';
 
 @Component({
-  selector: 'app-mana-page',
+  selector: 'mana-page',
   imports: [],
   templateUrl: './mana-page.component.html',
   styleUrl: './mana-page.component.css'

@@ -1,7 +1,10 @@
 <div class="modal-header">
     <img align="middle" src="https://resource.webthinker.net/Images/Finance/{{bank}}.webp" />
-    <span *ngIf="bank === 'Pasargad'">پرداخت از طريق سامانه امن بانک پاسارگاد</span>
-    <span *ngIf="bank === 'Parsian'">پرداخت از طريق سامانه امن تجارت الکترونيک پارسيان</span>
+    @if (bank === "Pasargad") {
+        <span>پرداخت از طريق سامانه امن بانک پاسارگاد</span>
+    } @else if (bank === "Parsian") {
+        <span>پرداخت از طريق سامانه امن تجارت الکترونيک پارسيان</span>
+    }
     <button aria-label="بستن" type="button" class="btn-close text-light" aria-label="Close" (click)="activeModal.dismiss('close')"></button>
 </div>
 <div class="modal-body OnlinePaymentContainer">

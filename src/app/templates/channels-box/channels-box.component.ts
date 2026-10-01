@@ -5,7 +5,7 @@ import { ConstantService } from '../../services/constant.service';
 import { IconsModule } from '../icons/icons.module';
 
 @Component({
-  selector: 'app-channels-box',
+  selector: 'channels-box',
   imports: [
     IconsModule
   ],

@@ -3,8 +3,10 @@ import { IconsModule } from './../icons/icons.module';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-home-link',
-  imports: [IconsModule],
+  selector: 'home-link',
+  imports: [
+    IconsModule
+  ],
   templateUrl: './home-link.component.html',
   styleUrl: './home-link.component.css'
 })

@@ -1,10 +1,9 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { MashahirItem } from '../../models/mashahir-item.model';
 
 @Component({
-    selector: 'app-mashahir-box',
-    imports: [CommonModule],
+    selector: 'mashahir-box',
+    imports: [],
     templateUrl: './mashahir-box.component.html',
     styleUrl: './mashahir-box.component.css'
 })

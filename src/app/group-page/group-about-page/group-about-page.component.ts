@@ -3,8 +3,10 @@ import { SessionService } from '../../services/session.service';
 import { HtmBoxComponent } from "../../templates/htm-box/htm-box.component";
 
 @Component({
-    selector: 'app-group-about-page',
-    imports: [HtmBoxComponent],
+    selector: 'group-about-page',
+    imports: [
+      HtmBoxComponent
+    ],
     templateUrl: './group-about-page.component.html',
     styles: ``
 })

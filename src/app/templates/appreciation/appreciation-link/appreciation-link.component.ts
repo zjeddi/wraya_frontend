@@ -5,7 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AppreciationsPageComponent } from '../appreciations-page/appreciations-page.component';
 
 @Component({
-  selector: 'app-appreciation-link',
+  selector: 'appreciation-link',
   imports: [IconsModule],
   templateUrl: './appreciation-link.component.html',
   styleUrl: './appreciation-link.component.css'

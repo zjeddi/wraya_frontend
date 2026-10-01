@@ -5,7 +5,6 @@ import { WebService } from './../services/web.service';
 import { AfterViewChecked, AfterViewInit, Component, HostListener, inject, Input } from '@angular/core';
 import { SessionService } from '../services/session.service';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { CommonModule } from '@angular/common';
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 import { NgxMaskDirective } from 'ngx-mask';
 import { IconsModule } from "../templates/icons/icons.module";
@@ -20,9 +19,17 @@ import { TempDataTypes } from '../models/enums/temp-data-types';
 import SignaturePad from "signature_pad";
 
 @Component({
-  selector: 'app-form-page',
-  imports: [CommonModule, ReactiveFormsModule, HtmBoxComponent, NgxMaskDirective, IconsModule, AllowInputDirective, 
-    TitleTextComponent, ButtonPanelComponent, StarTagComponent],
+  selector: 'form-page',
+  imports: [
+    ReactiveFormsModule, 
+    HtmBoxComponent, 
+    NgxMaskDirective, 
+    IconsModule, 
+    AllowInputDirective, 
+    TitleTextComponent, 
+    ButtonPanelComponent, 
+    StarTagComponent
+  ],
   templateUrl: './form-page.component.html',
   styleUrl: './form-page.component.css'
 })

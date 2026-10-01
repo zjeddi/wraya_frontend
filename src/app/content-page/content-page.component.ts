@@ -1,6 +1,5 @@
 import { SecurityService } from './../services/security.service';
 import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { SessionService } from '../services/session.service';
 import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
@@ -10,8 +9,12 @@ import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 import { fadeInAnimation } from '../services/animations';
 
 @Component({
-    selector: 'app-content-page',
-    imports: [CommonModule, NgbModule, IconsModule, HtmBoxComponent],
+    selector: 'content-page',
+    imports: [
+      NgbModule, 
+      IconsModule, 
+      HtmBoxComponent
+    ],
     templateUrl: './content-page.component.html',
     styleUrl: './content-page.component.css',
     animations: [fadeInAnimation]

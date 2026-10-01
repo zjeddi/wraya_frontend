@@ -1,13 +1,11 @@
 import { ConstantService } from '../../services/constant.service';
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { Ayeh } from '../../models/ayeh.model';
 import { HtmBoxComponent } from "../htm-box/htm-box.component";
 
 @Component({
-    selector: 'app-ayeh-box',
+    selector: 'ayeh-box',
     imports: [
-      CommonModule, 
       HtmBoxComponent
     ],
     templateUrl: './ayeh-box.component.html',

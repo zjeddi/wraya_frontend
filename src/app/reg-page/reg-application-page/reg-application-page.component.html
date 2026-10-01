@@ -1,6 +1,6 @@
 <div class="RegisterForm">
 
-    <app-title-text [info]="control"></app-title-text>
+    <title-text [info]="control"></title-text>
 
     @if (!control.submitted) {
         <form #regForm="ngForm" (ngSubmit)="submit(regForm)">
@@ -212,7 +212,7 @@
                                     [(ngModel)]="reg.ashnaayee"
                                     maxlength="100"
                                     [required]="control.config.showintroducer > 1">
-                                <app-ashnayee-options></app-ashnayee-options>
+                                <ashnayee-options></ashnayee-options>
                             </div>
                         }
 
@@ -863,7 +863,7 @@
                                         name="livingwith"
                                         [(ngModel)]="reg.livingwith"
                                         [required]="control.config.showlivingwith > 1" />
-                                    <app-living-with-options></app-living-with-options>
+                                    <living-with-options></living-with-options>
                                 </div>
                             }
 

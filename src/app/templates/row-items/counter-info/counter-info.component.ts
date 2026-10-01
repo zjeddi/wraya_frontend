@@ -1,11 +1,10 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { Counter } from '../../../models/counter.model';
 
 @Component({
     preserveWhitespaces: false,
-    selector: 'app-counter-info',
-    imports: [CommonModule],
+    selector: 'counter-info',
+    imports: [],
     templateUrl: './counter-info.component.html',
     styleUrl: './counter-info.component.css'
 })

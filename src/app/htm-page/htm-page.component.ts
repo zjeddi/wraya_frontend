@@ -6,8 +6,10 @@ import { SessionService } from '../services/session.service';
 import { fadeInAnimation } from '../services/animations';
 
 @Component({
-    selector: 'app-htm-page',
-    imports: [HtmBoxComponent],
+    selector: 'htm-page',
+    imports: [
+      HtmBoxComponent
+    ],
     templateUrl: './htm-page.component.html',
     styleUrl: './htm-page.component.css',
     animations: [fadeInAnimation]

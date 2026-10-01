@@ -7,19 +7,25 @@
     @if (today) {
         <div>
             <bi name="calendar-check" (click)="todayClick()"></bi>
-            <span class="Notification" *ngIf="sessionService.data.notifications.today"></span>
+            @if (sessionService.data.notifications.today) {
+                <span class="Notification"></span>
+            }
         </div>
     }
     @if (news) {
         <div>
             <bi name="newspaper" (click)="newsClick()"></bi>
-            <span class="Notification" *ngIf="sessionService.data.notifications.news"></span>
+            @if (sessionService.data.notifications.news) {
+                <span class="Notification"></span>
+            }
         </div>
     }
     @if (album) {
         <div>
             <bi name="images" (click)="albumClick()"></bi>
-            <span class="Notification" *ngIf="sessionService.data.notifications.album"></span>
+            @if (sessionService.data.notifications.album) {
+                <span class="Notification"></span>
+            }
         </div>
     }
     @if (contact) {

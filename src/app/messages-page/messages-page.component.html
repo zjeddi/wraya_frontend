@@ -11,12 +11,12 @@
                         }
                     </div>
                     <div class="card-body">
-                        <app-htm-box [class]="msg.class" [context]="msg.content"></app-htm-box>
+                        <htm-box [class]="msg.class" [context]="msg.content"></htm-box>
                     </div>
                 </div>
             </div>
         }
     } @else if (control.itemsreceived) {
-        <app-no-item-found subject="پيام"></app-no-item-found>
+        <no-item-found subject="پيام"></no-item-found>
     }
 </div>

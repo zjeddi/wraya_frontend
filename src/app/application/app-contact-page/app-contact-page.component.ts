@@ -1,19 +1,18 @@
-import { latLng } from 'leaflet';
 import { UtilService } from './../../services/util.service';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { CommonModule } from '@angular/common';
 import { DeviceService } from '../../services/device.service';
 import { SessionService } from '../../services/session.service';
 import { AuthService } from '../../services/auth.service';
 import { WebService } from '../../services/web.service';
 import { ContactInfo } from '../../models/contact-info.model';
 import { SocialLinks } from '../../models/social-links.model';
-import { DeviceType } from '../../models/enums/DeviceType';
 
 @Component({
-  selector: 'app-app-contact-page',
-  imports: [FormsModule, CommonModule],
+  selector: 'app-contact-page',
+  imports: [
+    FormsModule
+  ],
   templateUrl: './app-contact-page.component.html',
   styleUrl: './app-contact-page.component.css'
 })

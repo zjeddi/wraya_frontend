@@ -1,5 +1,4 @@
 import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 import { WebService } from '../services/web.service';
 import { DeviceService } from '../services/device.service';
@@ -9,10 +8,12 @@ import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
 
 @Component({
-    selector: 'app-online-exam-page',
+    selector: 'online-exam-page',
     templateUrl: './online-exams-page.component.html',
     styleUrl: './online-exams-page.component.css',
-    imports: [CommonModule, NoItemFoundComponent]
+    imports: [
+      NoItemFoundComponent
+    ]
 })
 export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
   @Input() type!: string;

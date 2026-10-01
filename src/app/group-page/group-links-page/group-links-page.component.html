@@ -1,9 +1,15 @@
-<div class="GroupLinkPage card" *ngIf="control.itemsreceived">
-    <div class="card-body Links">
-        <div *ngFor="let item of items">
-            <a aria-label="هدايت به صفحه گروه" target="_blank" [href]="item.link">{{item.title}}</a>
-            <div *ngIf="(item.abstract)" style='margin-top:10px'>{{item.abstract}}</div>
-            <div class="groupsRowSeperator"></div>
+@if (control.itemsreceived) {
+    <div class="GroupLinkPage card">
+        <div class="card-body Links">
+            @for (item of items; track $index) {
+                <div>
+                    <a aria-label="هدايت به صفحه گروه" target="_blank" [href]="item.link">{{item.title}}</a>
+                    @if (item.abstract) {
+                        <div style='margin-top:10px'>{{item.abstract}}</div>
+                    }
+                    <div class="groupsRowSeperator"></div>
+                </div>
+            }
         </div>
     </div>
-</div>
+}

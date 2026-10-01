@@ -22,37 +22,45 @@
     }
 </div>
 <div class="AppTodayContent">
-    <div *ngIf="today">
-        <div class="TodayDate">{{data.date.today.detailedFormat}}</div>
-        @if (data.calendarItems.length > 0) {
-        <div style="margin: 10px auto">
-            @for (item of data.calendarItems; track $index) {
-                <div style="border-top:1px solid #aaa; text-align: center;">&bull; {{item}}</div>
+    @if (today) {
+        <div>
+            <div class="TodayDate">{{data.date.today.detailedFormat}}</div>
+            @if (data.calendarItems.length > 0) {
+                <div style="margin: 10px auto">
+                    @for (item of data.calendarItems; track $index) {
+                        <div style="border-top:1px solid #aaa; text-align: center;">&bull; {{item}}</div>
+                    }
+                </div>
             }
+            <hr/>
+            <div class="PrayBox">
+                @if (showPray) {
+                    <fieldset [class.float-start]="showPray && showWeather">
+                        <legend>اوقات شرعي</legend>
+                        <pray-box [pray]="data.pray"></pray-box>
+                    </fieldset>
+                }
+            </div>
+            <div class="WeatherBox">
+                @if (showWeather) {
+                    <fieldset [class.float-end]="showPray && showWeather">
+                        <legend>وضعيت آب و هوا</legend>
+                        <weather-box [weather]="data.weather"></weather-box>
+                    </fieldset>
+                }
+            </div>
         </div>
-        }
-        <hr/>
-        <div class="PrayBox">
-            <fieldset [class.float-start]="showPray && showWeather" *ngIf="showPray">
-                <legend>اوقات شرعي</legend>
-                <app-pray-box [pray]="data.pray"></app-pray-box>
-            </fieldset>
-        </div>
-        <div class="WeatherBox">
-            <fieldset [class.float-end]="showPray && showWeather" *ngIf="showWeather">
-                <legend>وضعيت آب و هوا</legend>
-                <app-weather-box [weather]="data.weather"></app-weather-box>
-            </fieldset>
-        </div>
-    </div>
+    }
 
-    <app-ayeh-box [ayeh]="data.ayeh"></app-ayeh-box>
-    <app-hadis-box [hadis]="data.hadis" [icon]="false"></app-hadis-box>
-    <app-verbose-box [verbose]="data.verbose" [icon]="false"></app-verbose-box>
-    <app-joke-box [joke]="data.joke" [icon]="false"></app-joke-box>
-    <app-quotation-box [quotation]="data.successQuotation"></app-quotation-box>
-    <fieldset class="FootbalLigBox" *ngIf="football">
-        <legend>جدول ليگ برتر</legend>
-        <app-lig-bartar [teams]="data.teams"></app-lig-bartar>
-    </fieldset>
+    <ayeh-box [ayeh]="data.ayeh"></ayeh-box>
+    <hadis-box [hadis]="data.hadis" [icon]="false"></hadis-box>
+    <verbose-box [verbose]="data.verbose" [icon]="false"></verbose-box>
+    <joke-box [joke]="data.joke" [icon]="false"></joke-box>
+    <quotation-box [quotation]="data.successQuotation"></quotation-box>
+    @if (football) {
+        <fieldset class="FootbalLigBox">
+            <legend>جدول ليگ برتر</legend>
+            <lig-bartar [teams]="data.teams"></lig-bartar>
+        </fieldset>
+    }
 </div>

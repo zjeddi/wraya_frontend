@@ -8,7 +8,7 @@ import { PageControl } from '../models/common/page-control.model';
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 
 @Component({
-    selector: 'app-messages-page',
+    selector: 'messages-page',
     imports: [ 
       NoItemFoundComponent, 
       HtmBoxComponent

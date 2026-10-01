@@ -1,14 +1,15 @@
 import { SessionService } from './../../services/session.service';
 import { Component, Input, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { NewsItem } from '../../models/news/news-item.model';
 import { ConstantService } from '../../services/constant.service';
 import { RouterLink } from '@angular/router';
 import { DeviceService } from '../../services/device.service';
 
 @Component({
-    selector: 'app-front-page-news',
-    imports: [CommonModule, RouterLink],
+    selector: 'front-page-news',
+    imports: [
+      RouterLink
+    ],
     templateUrl: './front-page-news.component.html',
     styleUrl: './front-page-news.component.css'
 })
