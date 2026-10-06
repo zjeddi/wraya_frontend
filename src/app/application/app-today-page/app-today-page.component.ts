@@ -14,7 +14,7 @@ import { QuotationBoxComponent } from "../../templates/quotation-box/quotation-b
 import { WeatherBoxComponent } from "../../templates/weather-box/weather-box.component";
 
 @Component({
-  selector: 'app-today-page',
+  selector: 'today-page',
   imports: [
     IconsModule, 
     LigBartarComponent, 
@@ -40,8 +40,8 @@ export class AppTodayPageComponent {
   showVerbose: boolean = false;
   joke: boolean = false;
   showJoke: boolean = false;
-  successQuotation: boolean = false;
-  showSuccessQuotation: boolean = false;
+  quotation: boolean = false;
+  showQuotation: boolean = false;
   football: boolean = false;
   showFootball: boolean = false;
   showPray: boolean = false;
@@ -66,7 +66,7 @@ export class AppTodayPageComponent {
     this.showPray = (this.data.appItems.indexOf("نمايش اوقات شرعي") >= 0);
     this.showWeather = (this.data.appItems.indexOf("وضعيت آب و هوا") >= 0);
     this.showManagerNote = (this.data.appItems.indexOf("سخن مدير") >= 0);
-    this.showSuccessQuotation = (this.data.appItems.indexOf("جمله موفقيت") >= 0);
+    this.showQuotation = (this.data.appItems.indexOf("جمله موفقيت") >= 0);
     this.setVisible(true, false, false, false, false, false, false);
   }
 
@@ -76,7 +76,7 @@ export class AppTodayPageComponent {
     this.hadith = b3;
     this.verbose = b4;
     this.joke = b5;
-    this.successQuotation = b6;
+    this.quotation = b6;
     this.football = b7;
   }
 

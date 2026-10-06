@@ -1,10 +1,38 @@
-<div style="width: 88%; margin: 10px 6%; padding: 10px">
+<div class="contact-page">
     <form #commentfrm="ngForm" (ngSubmit)="submitComment(commentfrm)">
-        <div class="form-group">
-            <textarea class="form-control" placeholder="پيام" required name="umessage" [(ngModel)]="umessage" rows="5" maxlength="200"></textarea>
-        </div>
-        <div [class.d-grid]="(screenMode === 'xs')" [class.gap-2]="(screenMode === 'xs')">
-            <button aria-label="ارسال پيام" class="btn btn-primary" type="submit" id="sendBtn">      ارسال      </button>
+        <div class="contact-card">
+
+            <div class="contact-title">
+                <span>ارسال پیام</span>
+                <small>پیام خود را برای ما ارسال کنید</small>
+            </div>
+
+            <div class="form-group">
+                <label for="umessage">پیام</label>
+
+                <textarea
+                    id="umessage"
+                    class="form-control"
+                    name="umessage"
+                    [(ngModel)]="umessage"
+                    placeholder="متن پیام خود را وارد کنید..."
+                    required
+                    maxlength="200"
+                    rows="5"></textarea>
+
+                <div class="message-hint">
+                    حداکثر ۲۰۰ کاراکتر
+                </div>
+            </div>
+
+            <button
+                aria-label="ارسال پیام"
+                class="btn btn-primary send-btn"
+                type="submit"
+                id="sendBtn">
+                ارسال پیام
+            </button>
+
         </div>
     </form>
 </div>

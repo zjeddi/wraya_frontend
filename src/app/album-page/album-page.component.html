@@ -1,42 +1,42 @@
 <div class="UserAlbum">
     @if (year === '0') {
-    <div ngbAccordion [closeOthers]="true">
-        @for (year of album.years; track $index) {
-        <div ngbAccordionItem [collapsed]="($index > 0)">
-            <h2 ngbAccordionHeader>
-                <button ngbAccordionButton>
-                    <span class="YearTitle">{{year.title}}</span>
-                </button>
-            </h2>
-            <div ngbAccordionCollapse>
-                <div ngbAccordionBody>
-                    <ng-template>
-                        <div class="AlbumsBox">
-                            @for (cat of year.children; track $index) {
-                                <div class="AlbumBox" [class.locked]="!(cat.setting == 1 || authService.authenticated)" [title]="(cat.setting == 1 || authService.authenticated) ? '' : 'برای مشاهده ابتدا بايد وارد سايت شويد'">
-                                    <a aria-label="نمايش آلبوم" class="Thumb" [routerLink]="(cat.setting == 1 || authService.authenticated) ? ('/' + cat.link) : ''">
-                                        <img [src]="cat.logo" [alt]="cat.alt" />
-                                        @if (!(cat.setting == 1 || authService.authenticated)) {
-                                        <div class="LockOverlay">
-                                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="white" stroke-width="2">
-                                                <rect x="5" y="11" width="14" height="9" rx="2"></rect>
-                                                <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke-linecap="round"></path>
-                                            </svg>
+        <div ngbAccordion [closeOthers]="true">
+            @for (year of album.years; track $index) {
+                <div ngbAccordionItem [collapsed]="($index > 0)">
+                    <h2 ngbAccordionHeader>
+                        <button ngbAccordionButton>
+                            <span class="YearTitle">{{year.title}}</span>
+                        </button>
+                    </h2>
+                    <div ngbAccordionCollapse>
+                        <div ngbAccordionBody>
+                            <ng-template>
+                                <div class="AlbumsBox">
+                                    @for (cat of year.children; track $index) {
+                                        <div class="AlbumBox" [class.locked]="!(cat.setting == 1 || authService.authenticated)" [title]="(cat.setting == 1 || authService.authenticated) ? '' : 'برای مشاهده ابتدا بايد وارد سايت شويد'">
+                                            <a aria-label="نمايش آلبوم" class="Thumb" [routerLink]="(cat.setting == 1 || authService.authenticated) ? ('/' + cat.link) : ''">
+                                                <img [src]="cat.logo" [alt]="cat.alt" />
+                                                @if (!(cat.setting == 1 || authService.authenticated)) {
+                                                <div class="LockOverlay">
+                                                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="white" stroke-width="2">
+                                                        <rect x="5" y="11" width="14" height="9" rx="2"></rect>
+                                                        <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke-linecap="round"></path>
+                                                    </svg>
+                                                </div>
+                                                }
+                                            </a>
+                                            <div class="caption">
+                                                <a aria-label="نمايش آلبوم" [routerLink]="(cat.setting == 1 || authService.authenticated) ? ('/' + cat.link) : ''">{{cat.title}}</a>
+                                            </div>
                                         </div>
-                                        }
-                                    </a>
-                                    <div class="caption">
-                                        <a aria-label="نمايش آلبوم" [routerLink]="(cat.setting == 1 || authService.authenticated) ? ('/' + cat.link) : ''">{{cat.title}}</a>
-                                    </div>
+                                    }
                                 </div>
-                            }
+                            </ng-template>
                         </div>
-                    </ng-template>
+                    </div>
                 </div>
-            </div>
+            }
         </div>
-        }
-    </div>
     } @else {
         <pictures-box [figures]="figures"></pictures-box>
     }

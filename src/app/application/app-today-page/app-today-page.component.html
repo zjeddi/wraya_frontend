@@ -14,7 +14,7 @@
     @if (showJoke) {
         <div class="Joke" (click)="jokeClick()"></div>
     }
-    @if (showSuccessQuotation) {
+    @if (showQuotation) {
         <div class="SuccessQuotation" (click)="successQuotationClick()"></div>
     }
     @if (showFootball) {
@@ -33,34 +33,41 @@
                 </div>
             }
             <hr/>
-            <div class="PrayBox">
-                @if (showPray) {
+            @if (showPray) {
+                <div class="PrayBox">
                     <fieldset [class.float-start]="showPray && showWeather">
                         <legend>اوقات شرعي</legend>
                         <pray-box [pray]="data.pray"></pray-box>
                     </fieldset>
-                }
-            </div>
-            <div class="WeatherBox">
-                @if (showWeather) {
+                </div>
+            }
+            @if (showWeather) {
+                <div class="WeatherBox">
                     <fieldset [class.float-end]="showPray && showWeather">
                         <legend>وضعيت آب و هوا</legend>
                         <weather-box [weather]="data.weather"></weather-box>
                     </fieldset>
-                }
-            </div>
+                </div>
+            }
         </div>
     }
 
-    <ayeh-box [ayeh]="data.ayeh"></ayeh-box>
-    <hadis-box [hadis]="data.hadis" [icon]="false"></hadis-box>
-    <verbose-box [verbose]="data.verbose" [icon]="false"></verbose-box>
-    <joke-box [joke]="data.joke" [icon]="false"></joke-box>
-    <quotation-box [quotation]="data.successQuotation"></quotation-box>
+    @if (quran) {
+        <ayeh-box [ayeh]="data.ayeh"></ayeh-box>
+    }
+    @if (hadith) {
+        <hadis-box [hadis]="data.hadis" [icon]="false"></hadis-box>
+    }
+    @if (verbose) {
+        <verbose-box [verbose]="data.verbose" [icon]="false"></verbose-box>
+    }
+    @if (joke) {
+        <joke-box [joke]="data.joke" [icon]="false"></joke-box>
+    }
+    @if (quotation) {
+        <quotation-box [quotation]="data.successQuotation"></quotation-box>
+    }
     @if (football) {
-        <fieldset class="FootbalLigBox">
-            <legend>جدول ليگ برتر</legend>
-            <lig-bartar [teams]="data.teams"></lig-bartar>
-        </fieldset>
+        <lig-bartar [teams]="data.teams"></lig-bartar>
     }
 </div>
