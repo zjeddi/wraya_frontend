@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { SessionService } from '../../../services/session.service';
-import { IconsModule } from './../../icons/icons.module';
+import { IconsModule } from '../../../templates/icons/icons.module';
 import { Router } from '@angular/router';
 import { ConstantService } from '../../../services/constant.service';
 
