@@ -4,12 +4,9 @@
 
             <div class="contact-title">
                 <span>ارسال پیام</span>
-                <small>پیام خود را برای ما ارسال کنید</small>
             </div>
 
             <div class="form-group">
-                <label for="umessage">پیام</label>
-
                 <textarea
                     id="umessage"
                     class="form-control"
@@ -29,6 +26,7 @@
                 aria-label="ارسال پیام"
                 class="btn btn-primary send-btn"
                 type="submit"
+                [disabled]="!commentfrm.valid"
                 id="sendBtn">
                 ارسال پیام
             </button>

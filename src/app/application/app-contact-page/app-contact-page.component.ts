@@ -30,18 +30,14 @@ export class AppContactPageComponent implements OnInit {
       private webService: WebService) { }
 
   async submitComment(form: NgForm) {
-    if (form.valid) {
-      const uname = this.authService.user.name + " " + this.authService.user.family;
-      const response = await this.webService.postComment("contact", "", uname, "", "", this.umessage);
-      if (response.entity) {
-          await this.utilService.modalAlert("پيام شما با موفقيت ارسال شد", "success", false);
-          this.umessage = "";
-      }
-      else {
-          await this.utilService.modalError(response.message, "danger", false);
-      }
-    } else {
-        await this.utilService.alertIncompleteForm();
+    const uname = this.authService.user.name + " " + this.authService.user.family;
+    const response = await this.webService.postComment("contact", "", uname, "", "", this.umessage);
+    if (response.entity) {
+        await this.utilService.modalAlert("پيام شما با موفقيت ارسال شد", "success", false);
+        this.umessage = "";
+    }
+    else {
+        await this.utilService.modalError(response.message, "danger", false);
     }
   }
 

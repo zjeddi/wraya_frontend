@@ -14,7 +14,7 @@ import { QuotationBoxComponent } from "../../templates/quotation-box/quotation-b
 import { WeatherBoxComponent } from "../../templates/weather-box/weather-box.component";
 
 @Component({
-  selector: 'today-page',
+  selector: 'app-today-page',
   imports: [
     IconsModule, 
     LigBartarComponent, 
