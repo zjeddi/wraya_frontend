@@ -8,6 +8,8 @@
 }
 
 .LoginDiv .Greeting {
+	display: flex;
+    justify-content: space-between;
 	text-align: left;
 	white-space: nowrap;
 	overflow: hidden;

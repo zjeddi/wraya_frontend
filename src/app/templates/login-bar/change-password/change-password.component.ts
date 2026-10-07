@@ -7,13 +7,15 @@ import { ConstantService } from '../../../services/constant.service';
 import { SecurityService } from '../../../services/security.service';
 import { NgForm, FormsModule } from '@angular/forms';
 import { IconsModule } from '../../icons/icons.module';
+import { PasswordInputComponent } from '../../input-fields/password-input.component';
 
 @Component({
     selector: 'change-password',
     imports: [
       NgbModule, 
       FormsModule, 
-      IconsModule
+      IconsModule,
+      PasswordInputComponent
     ],
     templateUrl: './change-password.component.html',
     styleUrl: './change-password.component.css'

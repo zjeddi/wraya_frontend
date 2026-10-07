@@ -1,191 +1,234 @@
 <div class="SchoolCounter">
+
     @if (counters.yexperience) {
-        <div>
-            <p>
-                <bi name='clock-history' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.yexperience"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="clock-history" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.yexperience">
+            </ngx-animated-counter>
             <span>سال سابقه</span>
         </div>
     }
+
     @if (counters.student) {
-        <div>
-            <p>
-                <bi name='person' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.student"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="person" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.student">
+            </ngx-animated-counter>
             <span>دانش آموز</span>
         </div>
     }
+
     @if (counters.alumni) {
-        <div>
-            <p>
-                <bi name='mortarboard' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.alumni"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="mortarboard" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.alumni">
+            </ngx-animated-counter>
             <span>فارغ التحصيل</span>
         </div>
     }
+
     @if (counters.staff) {
-        <div>
-            <p>
-                <bi name='person-video3' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.staff"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="person-video3" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.staff">
+            </ngx-animated-counter>
             <span>پرسنل</span>
         </div>
     }
+
     @if (counters.tizhooshan) {
-        <div>
-            <p>
-                <bi name='stars' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.tizhooshan"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="stars" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.tizhooshan">
+            </ngx-animated-counter>
             <span>قبولی تيزهوشان</span>
         </div>
     }
+
     @if (counters.olympiad) {
-        <div>
-            <p>
-                <bi name='stars' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.olympiad"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="stars" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.olympiad">
+            </ngx-animated-counter>
             <span>قبولی المپياد</span>
         </div>
     }
+
     @if (counters.olympiadgold) {
-        <div>
-            <p>
-                <bi name='award-fill' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.olympiadgold"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="award-fill" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.olympiadgold">
+            </ngx-animated-counter>
             <span>طلای المپياد</span>
         </div>
     }
+
     @if (counters.olympiadsilver) {
-        <div>
-            <p>
-                <bi name='award' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.olympiadsilver"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="award" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.olympiadsilver">
+            </ngx-animated-counter>
             <span>نقره و برنز المپياد</span>
         </div>
     }
+
     @if (counters.conquereonedigit) {
-        <div>
-            <p>
-                <bi name='stars' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.conquereonedigit"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="stars" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.conquereonedigit">
+            </ngx-animated-counter>
             <span>رتبه تک رقمی کنکور</span>
         </div>
     }
+
     @if (counters.conqueretwodigit) {
-        <div>
-            <p>
-                <bi name='star-fill' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.conqueretwodigit"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="star-fill" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.conqueretwodigit">
+            </ngx-animated-counter>
             <span>رتبه دو رقمی کنکور</span>
         </div>
     }
+
     @if (counters.conquerethreedigit) {
-        <div>
-            <p>
-                <bi name='star' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.conquerethreedigit"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="star" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.conquerethreedigit">
+            </ngx-animated-counter>
             <span>رتبه سه رقمی کنکور</span>
         </div>
     }
+
     @if (counters.university) {
-        <div>
-            <p>
-                <bi name='bank' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.university"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="bank" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.university">
+            </ngx-animated-counter>
             <span>قبولی دانشگاه</span>
         </div>
     }
+
     @if (counters.publicuniversity) {
-        <div>
-            <p>
-                <bi name='bank' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.publicuniversity"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="bank" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.publicuniversity">
+            </ngx-animated-counter>
             <span>قبولی دانشگاه دولتی</span>
         </div>
     }
+
     @if (counters.privateuniversity) {
-        <div>
-            <p>
-                <span class="AzadUniversity" aria-hidden="true"></span>
-                <ngx-animated-counter [params]="counterParams.privateuniversity"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <span class="AzadUniversity" aria-hidden="true"></span>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.privateuniversity">
+            </ngx-animated-counter>
             <span>قبولی دانشگاه آزاد</span>
         </div>
     }
+
     @if (counters.kharazmi) {
-        <div>
-            <p>
-                <bi name='star' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.kharazmi"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="star" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.kharazmi">
+            </ngx-animated-counter>
             <span>جشنواره خوارزمی</span>
         </div>
     }
+
     @if (counters.qurancompetition) {
-        <div>
-            <p>
-                <span class="Quran" aria-hidden="true"></span>
-                <ngx-animated-counter [params]="counterParams.qurancompetition"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <span class="Quran" aria-hidden="true"></span>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.qurancompetition">
+            </ngx-animated-counter>
             <span>مسابقات قرانی</span>
         </div>
     }
+
     @if (counters.mehrchallenge) {
-        <div>
-            <p>
-                <bi name='star' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.mehrchallenge"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="star" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.mehrchallenge">
+            </ngx-animated-counter>
             <span>پويش مهر</span>
         </div>
     }
+
     @if (counters.researchcompetition) {
-        <div>
-            <p>
-                <bi name='star' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.researchcompetition"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="star" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.researchcompetition">
+            </ngx-animated-counter>
             <span>مسابقات پژوهش سرا</span>
         </div>
     }
+
     @if (counters.culturecompetition) {
-        <div>
-            <p>
-                <bi name='star' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.culturecompetition"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="star" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.culturecompetition">
+            </ngx-animated-counter>
             <span>مسابقات فرهنگی هنری</span>
         </div>
     }
+
     @if (counters.sportcompetition) {
-        <div>
-            <p>
-                <bi name="dribbble" aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.sportcompetition"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="dribbble" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.sportcompetition">
+            </ngx-animated-counter>
             <span>مسابقات ورزشی</span>
         </div>
     }
+
     @if (counters.area) {
-        <div>
-            <p>
-                <bi name='fullscreen' aria-hidden="true"></bi>
-                <ngx-animated-counter [params]="counterParams.area"></ngx-animated-counter>
-            </p>
+        <div class="counter-item">
+            <bi name="fullscreen" aria-hidden="true"></bi>
+            <ngx-animated-counter
+                class="counter-number"
+                [params]="counterParams.area">
+            </ngx-animated-counter>
             <span>متر مربع زيربنا</span>
         </div>
     }
+
 </div>

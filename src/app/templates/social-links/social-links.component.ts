@@ -3,7 +3,6 @@ import { SocialLinks } from '../../models/social-links.model';
 import { SessionService } from '../../services/session.service';
 import { DeviceService } from '../../services/device.service';
 import { DeviceType } from '../../models/enums/DeviceType';
-import { IconsModule } from '../icons/icons.module';
 
 @Component({
     selector: 'social-links',

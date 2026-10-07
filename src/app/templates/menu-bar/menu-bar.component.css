@@ -1,113 +1,222 @@
 bi {
-	display: inline-block;
-	width: 28px;
-	height: 28px;
-	padding-left: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    flex-shrink: 0;
 }
 
-.offcanvas-header bi {
-	height: 36px;
-	width: 36px;
-	color: white;
-	cursor: pointer;
-}
+
+/* =========================
+   Menu button
+   ========================= */
 
 .MenuSelect button {
-	font-size: 1.1em;
-	font-weight: bold;
+    font-size: 1.1em;
+    font-weight: bold;
 }
 
 .MenuSelect button bi {
-	width: 40px;
-	height: 40px;
+    width: 40px;
+    height: 40px;
 }
 
 .MenuSelect .btn-link {
-	color: white;
-	text-shadow: 2px 2px 4px #000000;
+    color: white;
+    text-shadow: 2px 2px 4px #000000;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
 }
 
 @media only screen and (max-width: 576px) {
-	.MenuSelect .btn-link span {
-		display: none;
-	}
+    .MenuSelect .btn-link span {
+        display: none;
+    }
 }
+
+
+/* =========================
+   Offcanvas header
+   ========================= */
+
+.offcanvas-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 50px;
+    padding: 8px 12px;
+}
+
+.offcanvas-header bi {
+    width: 36px;
+    height: 36px;
+    color: white;
+    cursor: pointer;
+}
+
+
+/* =========================
+   Menu container
+   ========================= */
 
 .MobileMenuTD {
-	overflow-y: hidden;
-}
-
-.MobileMenuTD .MenuSelect {
-	cursor: pointer;
-	text-align: center;
-	height: auto;
-	padding: 10px 5px;
-	line-height: 25px;
-}
-
-.MobileMenuTD .MenuSelect span {
-	font-size: larger;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .MobileMenuTD .MobileMenu {
-	padding: 0;
-	margin: 0;
+    padding: 0;
+    margin: 0;
+    list-style: none;
 }
+
+
+/* =========================
+   Menu items
+   ========================= */
 
 .MobileMenuTD .MobileMenu li {
-	cursor: pointer;
-	display: block;
-	width: 100%;
-	padding: 5px 0;
-	box-shadow: inset 0 1px 0 #888888;
+    display: block;
+    width: 100%;
+    padding: 0;
+    cursor: pointer;
 }
 
-.MobileMenuTD .MobileMenu li > ul {
-	width: 100%;
-	border-radius: 5px;
-	padding: 5px;
-}
-
-.MobileMenuTD .MobileMenu li > ul > li {
-	display: block;
-	width: 100%;
-	border-radius: 4px;
-}
-
-.MobileMenuTD .MobileMenu li > ul > li a {
-	padding-right: 45px;
-}
-
-.MobileMenuTD .MobileMenu li > ul > li > ul {
-	width: 100%;
-	border-radius: 5px;
-	padding: 5px 0;
-}
-
-.MobileMenuTD .MobileMenu li > ul > li > ul > li {
-	display: block;
-	width: 100%;
-	border-radius: 4px;
-}
-
-.MobileMenuTD .MobileMenu li > ul > li > ul > li a {
-	padding-right: 70px;
-}
-
-.MobileMenuTD .MobileMenu li > ul > li > ul > a {
-	color: #555555;
-}
-
-.MobileMenuTD .MobileMenu li > ul > li > ul > li:last-child {
-	border-bottom: 0;
+.MobileMenuTD .MobileMenu > li {
+    border-top: 1px solid #888888;
 }
 
 .MobileMenuTD .MobileMenu > li:last-child {
-	border-bottom: 0;
+    border-bottom: 0;
 }
 
+
+/* =========================
+   All menu links
+   ========================= */
+
+.MobileMenuTD .MobileMenu li > a {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 46px;
+    padding: 7px 8px;
+    cursor: pointer;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   Menu icons
+   ========================= */
+
+.MobileMenuTD .MobileMenu li > a > bi:first-child {
+    width: 28px;
+    height: 28px;
+    margin-left: 8px;
+    padding: 0;
+    flex: 0 0 28px;
+}
+
+
+/* =========================
+   Menu title
+   ========================= */
+
+.MobileMenuTD .MobileMenu .menu-title {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   Submenu arrow
+   ========================= */
+
+.MobileMenuTD .MobileMenu .submenu-arrow {
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+    margin-left: 0;
+    padding: 0;
+    flex: 0 0 14px;
+}
+
+
+/* =========================
+   First level submenu
+   ========================= */
+
+.MobileMenuTD .MobileMenu li > ul {
+    width: 100%;
+    margin: 0;
+    padding: 4px 0;
+    border-radius: 5px;
+    list-style: none;
+    box-sizing: border-box;
+}
+
+.MobileMenuTD .MobileMenu li > ul > li {
+    width: 100%;
+    border-radius: 4px;
+}
+
+.MobileMenuTD .MobileMenu li > ul > li > a {
+    min-height: 42px;
+    padding-right: 42px;
+}
+
+
+/* =========================
+   First level submenu icons
+   ========================= */
+
+.MobileMenuTD .MobileMenu li > ul > li > a > bi:first-child {
+    width: 24px;
+    height: 24px;
+    margin-left: 7px;
+    padding: 0;
+    flex: 0 0 24px;
+}
+
+
+/* =========================
+   Second level submenu
+   ========================= */
+
+.MobileMenuTD .MobileMenu li > ul > li > ul {
+    width: 100%;
+    margin: 0;
+    padding: 3px 0;
+    border-radius: 5px;
+    list-style: none;
+    box-sizing: border-box;
+}
+
+.MobileMenuTD .MobileMenu li > ul > li > ul > li {
+    width: 100%;
+    border-radius: 4px;
+}
+
+.MobileMenuTD .MobileMenu li > ul > li > ul > li > a {
+    min-height: 40px;
+    padding-right: 68px;
+}
+
+
+/* =========================
+   Map links
+   ========================= */
+
 .MobileMenuTD .MobileMenu .MapLink {
-	font-size: 1.3em;
-	padding-bottom: 20px;
-	text-shadow: 2px 2px 4px #000000;
+    font-size: 1.3em;
+    padding-bottom: 16px;
+    text-shadow: 2px 2px 4px #000000;
 }

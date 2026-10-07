@@ -704,13 +704,15 @@ select:invalid {
 }
 
 .webthinker {
-	display: block;
-	padding: 20px 0;
-	text-align: center;
-	color: white;
-	font-size: 1.2em;
-	text-shadow: 2px 2px 4px #000000;
-	text-decoration: none;
+    display: block;
+    padding: 14px 10px;
+    text-align: center;
+    color: white;
+    font-size: 1.1em;
+    text-shadow: 2px 2px 4px #000000;
+    text-decoration: none;
+    line-height: 1.6;
+    cursor: pointer;
 }
 
 .Quran {
