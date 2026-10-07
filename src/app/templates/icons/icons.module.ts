@@ -38,7 +38,12 @@ import { House, HouseFill, Newspaper, Telephone, Check, CheckCircle, Exclamation
   ChatDots,
   PinMap,
   GeoAlt,
-  Envelope} from 'ng-bootstrap-icons/icons';
+  Envelope,
+  Instagram,
+  Telegram,
+  TelephoneFill,
+  PinMapFill,
+  CardChecklist} from 'ng-bootstrap-icons/icons';
 
 // Select some icons (use an object, not an array)
 const icons = {
@@ -48,6 +53,7 @@ const icons = {
   ChatDots,
   Newspaper,
   Telephone,
+  TelephoneFill,
   People,
   PeopleFill,
   Chat,
@@ -115,9 +121,13 @@ const icons = {
   ListCheck,
   Dribbble,
   PinMap,
+  PinMapFill,
   GeoAlt,
   Envelope,
+  Instagram,
+  Telegram,
   JournalRichtext,
+  CardChecklist,
   CurrencyDollar};
 
 @NgModule({

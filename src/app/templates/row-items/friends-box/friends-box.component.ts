@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { FriendItem } from '../../models/friend-item.model';
+import { FriendItem } from '../../../models/friend-item.model';
 import { RouterLink } from '@angular/router';
 
 @Component({

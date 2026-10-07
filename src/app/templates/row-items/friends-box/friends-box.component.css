@@ -1,8 +1,11 @@
 .FriendBox {
 	display: block;
+	padding: 0 10px;
 }
 
 .FriendBox a {
-	color: white;
+	color: unset;
+	text-align: center;
+	display: block;
 	text-decoration: none;
 }

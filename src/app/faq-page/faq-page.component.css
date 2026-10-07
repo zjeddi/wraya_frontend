@@ -38,7 +38,7 @@
   padding: 16px;
   text-align: right;
   font-weight: 600;
-  font-size: 0.85em;
+  font-size: 0.7em;
   background: transparent;
   border: none;
   box-shadow: none;
@@ -65,7 +65,7 @@
   border-top: 1px solid rgba(128, 128, 128, 0.15);
   padding-top: 16px;
   margin: 0 16px;
-  font-size: 1.2em;
+  font-size: 1.1em;
   line-height: 1.8;
   opacity: 0.85;
 }

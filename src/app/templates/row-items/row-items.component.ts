@@ -12,7 +12,7 @@ import { PrayInfo } from '../../models/pray-info.model';
 import { Weather } from '../../models/weather.model';
 import { PrayBoxComponent } from "../pray-box/pray-box.component";
 import { WeatherBoxComponent } from "../weather-box/weather-box.component";
-import { FriendsBoxComponent } from "../friends-box/friends-box.component";
+import { FriendsBoxComponent } from "./friends-box/friends-box.component";
 import { DeviceType } from '../../models/enums/DeviceType';
 import { SchoolCounterComponent } from "../school-counter/school-counter.component";
 import { CounterInfoComponent } from "./counter-info/counter-info.component";

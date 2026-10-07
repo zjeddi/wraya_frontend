@@ -83,7 +83,7 @@
     </a>
 </div>
 @if (address || geo) {
-    <div class="Zip" [ngbTooltip]="address">
+    <div class="Zip" [title]="address">
         @if (geo) {
             <a aria-label="مسيريابی" [target]="screenMode === 'xs' ? '' : '_blank'" [href]="mapLink()">
                 <span [class]="getSocialIcon()"></span>
