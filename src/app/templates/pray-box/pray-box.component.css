@@ -1,23 +1,12 @@
-pray-box {
-	display: block;
-}
-
 .Pray {
 	margin: auto;
+	min-width: 200px;
+	max-width: 80%;
+	font-size: 1.05em;
 }
 
-.Pray div label:first-of-type {
-	width: 125px;
-}
-
-.Pray div label:last-of-type {
-	text-align: left;
-	direction: ltr;
-}
-
-@media only screen and (max-width: 576) {
-	.Pray div {
-		display: inline-block;
-		width: 49%;
-	}
+.Pray div {
+	display: flex;
+    justify-content: space-between;
+	width: 100%;
 }

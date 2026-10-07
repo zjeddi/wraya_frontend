@@ -1,26 +1,17 @@
-weather-box {
-	display: block;
-}
-
 .Weather {
 	margin: auto;
+	min-width: 200px;
+	max-width: 80%;
+	font-size: 1.05em;
 }
 
-.Weather div label:first-of-type {
-	width: 125px;
-}
-
-.Weather div label:last-of-type {
-	text-align: left;
-}
-
-@media only screen and (max-width: 576) {
-	.Weather div {
-		display: inline-block;
-		width: 49%;
-	}
+.Weather div {
+	display: flex;
+    justify-content: space-between;
 }
 
 .Weather img {
 	width: 50px;
+	margin: 10px auto;
+	display: block;
 }

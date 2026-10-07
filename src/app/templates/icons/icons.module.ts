@@ -33,12 +33,19 @@ import { House, HouseFill, Newspaper, Telephone, Check, CheckCircle, Exclamation
   Send,
   BarChart,
   ArrowRight,
-  PencilFill} from 'ng-bootstrap-icons/icons';
+  PencilFill,
+  Printer,
+  ChatDots,
+  PinMap,
+  GeoAlt,
+  Envelope} from 'ng-bootstrap-icons/icons';
 
 // Select some icons (use an object, not an array)
 const icons = {
   House,
   HouseFill,
+  Printer,
+  ChatDots,
   Newspaper,
   Telephone,
   People,
@@ -107,6 +114,9 @@ const icons = {
   Fullscreen,
   ListCheck,
   Dribbble,
+  PinMap,
+  GeoAlt,
+  Envelope,
   JournalRichtext,
   CurrencyDollar};
 

@@ -1,49 +1,50 @@
 <address class="ContactBox">
     @if (contactInfo.address) {
         <div class="Address">
-            <span class="Icon"></span>
-            <div class="Title">{{contactInfo.address}}</div>
+            <bi name="geo-alt"></bi>
+            <label class="Title">{{contactInfo.address}}</label>
         </div>
     }
     @if (contactInfo.zip) {
         <div class="Zip">
-            <span class="Icon"></span>
-            <div class="Title">{{contactInfo.zip}}</div>
+            <bi name="pin-map"></bi>
+            <label class="Title">{{contactInfo.zip}}</label>
         </div>
     }
     @if (contactInfo.phone) {
         <div class="Phone">
             <a aria-label="تماس" href="tel:{{contactInfo.mainPhone}}">
-                <span class="Icon"></span>
-                <div class="Title">{{contactInfo.phone}}</div>
+                <bi name="telephone"></bi>
+            </a>
+            <a aria-label="تماس" href="tel:{{contactInfo.mainPhone}}">
+                <label class="Title">{{contactInfo.phone}}</label>
             </a>
         </div>
     }
     @if (contactInfo.fax) {
         <div class="Fax">
-            <span class="Icon"></span>
-            <div class="Title">{{contactInfo.fax}}</div>
+            <bi name="printer"></bi>
+            <label class="Title">{{contactInfo.fax}}</label>
         </div>
     }
     @if (contactInfo.sms) {
         <div class="Sms">
             <a aria-label="ارسال پيامک" href="sms:{{contactInfo.sms}}">
-                <span class="Icon"></span>
-                <div class="Title">{{contactInfo.sms}}</div>
+                <bi name="chat-dots"></bi>
+            </a>
+            <a aria-label="ارسال پيامک" href="sms:{{contactInfo.sms}}">
+                <label class="Title">{{contactInfo.sms}}</label>
             </a>
         </div>
     }
     @if (contactInfo.email) {
         <div class="Email">
             <a aria-label="ارسال پست الکترونيکی" href="mailto:{{contactInfo.email}}">
-                <span class="Icon"></span>
+                <bi name="envelope"></bi>
+            </a>
+            <a aria-label="ارسال پست الکترونيکی" href="mailto:{{contactInfo.email}}">
                 <div class="Title">{{ contactInfo.email }}</div>
             </a>
-        </div>
-    }
-    @if (contactInfo.comment) {
-        <div class="Comment">
-            <div class="Title">{{ contactInfo.comment }}</div>
         </div>
     }
 </address>

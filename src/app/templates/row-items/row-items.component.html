@@ -1,68 +1,105 @@
 <div [className]="className">
+
     @for (pageItem of pageItems; track $index) {
+
         @if (pageItem === 'نقشه سايت') {
-            <a aria-label="مسيريابی" [href]="mapLink()" [target]="screenMode === 'xs' ? '' : '_blank'">
-                <span style="display: block; height: 350px; width:100%" leaflet [leafletOptions]="mapOptions"></span>
+
+            <a aria-label="مسيريابی"
+               [href]="mapLink()"
+               [target]="screenMode === 'xs' ? '' : '_blank'">
+
+                <span
+                    style="display: block; height: 350px; width: 100%"
+                    leaflet
+                    [leafletOptions]="mapOptions">
+                </span>
             </a>
+
         }
+
         @else if (pageItem === 'اسلايد امکانات مدرسه') {
+
             <facility-slides [info]="islides"></facility-slides>
+
         }
+
         @else if (pageItem === 'تصاوير مناسبت روز') {
-            <occasion-items [info]="occasions" [showtitle]="false"></occasion-items>
+
+            <occasion-items
+                [info]="occasions"
+                [showtitle]="false">
+            </occasion-items>
+
         }
+
         @else if (pageItem === 'شمارنده افتخارات مدرسه') {
-            <school-counter [counters]="schoolcounters"></school-counter>
+
+            <school-counter
+                [counters]="schoolcounters">
+            </school-counter>
+
         }
+
         @else if (pageItem === 'سايت دوستان') {
+
             <div class="PageFooterItem schContainer">
-                <div style="padding: 10px">
-                    <fieldset>
-                        <legend>{{friendsTitle}}</legend>
-                        <friends-box [friends]="friends"></friends-box>
-                    </fieldset>
+                <div class="PageFooterTitle">
+                    {{ friendsTitle }}
                 </div>
+
+                <friends-box [friends]="friends"></friends-box>
             </div>
+
         }
+
         @else if (pageItem === 'بازديدکنندگان سايت') {
+
             <div class="PageFooterItem schContainer">
-                <div style="padding: 10px">
-                    <fieldset>
-                        <legend>بازديدکنندگان</legend>
-                        <counter-info [counter]="counter"></counter-info>
-                    </fieldset>
+                <div class="PageFooterTitle">
+                    بازديدکنندگان
                 </div>
+
+                <counter-info [counter]="counter"></counter-info>
             </div>
+
         }
+
         @else if (pageItem === 'نمايش اوقات شرعي') {
-            <div class="PageFooterItem schContainer">
-                <div style="padding: 10px">
-                    <fieldset>
-                        <legend>اوقات شرعي</legend>
-                        <pray-box [pray]="pray"></pray-box>
-                    </fieldset>
+
+            <div class="PageFooterItem schContainer PrayFooter">
+                <div class="PageFooterTitle">
+                    اوقات شرعي
                 </div>
+
+                <pray-box [pray]="pray"></pray-box>
             </div>
+
         }
+
         @else if (pageItem === 'وضعيت آب و هوا') {
+
             <div class="PageFooterItem schContainer">
-                <div style="padding: 10px">
-                    <fieldset>
-                        <legend>وضعيت آب و هوا</legend>
-                        <weather-box [weather]="weather"></weather-box>
-                    </fieldset>
+                <div class="PageFooterTitle">
+                    وضعيت آب و هوا
                 </div>
-            </div>   
-        }
-        @else if (pageItem === 'اطلاعات تماس') {
-            <div class="PageFooterItem schContainer">
-                <div style="padding: 10px">
-                    <fieldset>
-                        <legend>تماس با ما</legend>
-                        <contact-info [contactInfo]="contactInfo"></contact-info>
-                    </fieldset>
-                </div>
+
+                <weather-box [weather]="weather"></weather-box>
             </div>
+
         }
+
+        @else if (pageItem === 'اطلاعات تماس') {
+
+            <div class="PageFooterItem schContainer">
+                <div class="PageFooterTitle">
+                    تماس با ما
+                </div>
+
+                <contact-info [contactInfo]="contactInfo"></contact-info>
+            </div>
+
+        }
+
     }
+
 </div>
