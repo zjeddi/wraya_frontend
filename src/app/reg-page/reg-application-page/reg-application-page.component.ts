@@ -290,7 +290,7 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
       ) {
           steps.push({
               id: 'school',
-              title: 'مدرسه و نمرات'
+              title: 'نمرات'
           });
       }
 
