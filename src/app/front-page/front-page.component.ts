@@ -5,11 +5,11 @@ import { ToolIconComponent } from "../templates/tool-icon/tool-icon.component";
 import { ToolIcon } from '../models/tool-icon.model';
 import { AyehBoxComponent } from "../templates/ayeh-box/ayeh-box.component";
 import { HadisBoxComponent } from "../templates/hadis-box/hadis-box.component";
-import { MashahirBoxComponent } from "../templates/mashahir-box/mashahir-box.component";
+import { MashahirBoxComponent } from "./mashahir-box/mashahir-box.component";
 import { QuotationBoxComponent } from "../templates/quotation-box/quotation-box.component";
 import { VerboseBoxComponent } from "../templates/verbose-box/verbose-box.component";
 import { JokeBoxComponent } from "../templates/joke-box/joke-box.component";
-import { BirthDatesComponent } from "../templates/birth-dates/birth-dates.component";
+import { BirthDatesComponent } from "./birth-dates/birth-dates.component";
 import { GroupsBoxComponent } from "../templates/groups-box/groups-box.component";
 import { LigBartarComponent } from "../templates/lig-bartar/lig-bartar.component";
 import { ComponentLinkComponent } from "../templates/component-link/component-link.component";
@@ -24,10 +24,10 @@ import { SlideItem } from '../models/bootstrap/slide-item.model';
 import { PicSliderBoxComponent } from "../templates/pic-slider-box/pic-slider-box.component";
 import { SchoolCounterComponent } from "../templates/school-counter/school-counter.component";
 import { ApplicationDownloadComponent } from "./application-download/application-download.component";
-import { TypingBoxComponent } from "../templates/typing-box/typing-box.component";
+import { TypingBoxComponent } from "./typing-box/typing-box.component";
 import { SecurityService } from '../services/security.service';
 import { ChannelsBoxComponent } from "../templates/channels-box/channels-box.component";
-import { VoteBoxComponent } from "../templates/vote-box/vote-box.component";
+import { VoteBoxComponent } from "./vote-box/vote-box.component";
 import { AdvBoxComponent } from "./adv-box/adv-box.component";
 
 @Component({

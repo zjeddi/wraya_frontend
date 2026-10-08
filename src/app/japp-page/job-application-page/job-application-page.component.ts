@@ -1,7 +1,7 @@
 import { JobApplication } from '../../models/application/job-application.model';
 import { Component, Input, OnInit } from '@angular/core';
 import { PageControl } from '../../models/common/page-control.model';
-import { StarTagComponent } from "../../templates/star-tag/star-tag.component";
+import { StarTagComponent } from "../../templates/input-fields/star-tag.component";
 import { FormsModule, NgForm } from '@angular/forms';
 import { WebService } from '../../services/web.service';
 import { UtilService } from '../../services/util.service';

@@ -8,7 +8,7 @@ import { Router } from '@angular/router';
 import { ConstantService } from './../../services/constant.service';
 import { AfterViewInit, Component, HostListener, Input, OnInit } from '@angular/core';
 import { PageControl } from '../../models/common/page-control.model';
-import { StarTagComponent } from "../../templates/star-tag/star-tag.component";
+import { StarTagComponent } from "../../templates/input-fields/star-tag.component";
 import { TitleTextComponent } from "../../templates/title-text/title-text.component";
 import { NgxImageCompressService } from 'ngx-image-compress';
 import { FormsModule, NgForm } from '@angular/forms';

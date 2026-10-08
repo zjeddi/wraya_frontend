@@ -12,7 +12,7 @@ import { AllowInputDirective } from '../services/directives/allow-input.directiv
 import { PageControl } from '../models/common/page-control.model';
 import { TitleTextComponent } from "../templates/title-text/title-text.component";
 import { ButtonPanelComponent } from "../templates/button-panel/button-panel.component";
-import { StarTagComponent } from "../templates/star-tag/star-tag.component";
+import { StarTagComponent } from "../templates/input-fields/star-tag.component";
 import { ConstantService } from '../services/constant.service';
 import { PaymentEvents } from '../models/enums/payment-events';
 import { TempDataTypes } from '../models/enums/temp-data-types';

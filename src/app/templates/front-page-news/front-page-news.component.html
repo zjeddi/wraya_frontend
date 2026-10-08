@@ -2,19 +2,35 @@
     <div [class.NewsBox]="screenMode !== 'xs'" [class.container]="screenMode === 'xs'">
         @for (item of news; track $index) {
             @if ($index < count) {
-                <div [class.card]="screenMode !== 'xs'"  [class.row]="screenMode === 'xs'">
-                    <div [class.LogoDiv]="screenMode !== 'xs'" [class.col-md-auto]="screenMode === 'xs'">
-                        <a aria-label="مشاهده مطلب" [routerLink]="item.link" hreflang="fa-ir">
-                            <img [src]="item.img" [alt]="item.alt" />
-                        </a>
+                @if (screenMode === "xs") {
+                    <div class="row">
+                        <div class="col-md-auto">
+                            <a aria-label="مشاهده مطلب" [routerLink]="item.link" hreflang="fa-ir">
+                                <img [src]="item.img" [alt]="item.alt" />
+                            </a>
+                        </div>
+                        <div class="col">
+                            <h4 class="card-title">
+                                <a aria-label="مشاهده مطلب" [routerLink]="item.link" hreflang="fa-ir">{{item.title}}</a>
+                            </h4>
+                            <div class="card-text">{{item.abstract}}</div>
+                        </div>
                     </div>
-                    <div [class.card-body]="screenMode !== 'xs'" [class.col]="screenMode === 'xs'">
-                        <h4 class="card-title">
-                            <a aria-label="مشاهده مطلب" [routerLink]="item.link" hreflang="fa-ir">{{item.title}}</a>
-                        </h4>
-                        <div class="card-text">{{item.abstract}}</div>
+                } @else {
+                    <div class="card">
+                        <div class="LogoDiv">
+                            <a aria-label="مشاهده مطلب" [routerLink]="item.link" hreflang="fa-ir">
+                                <img [src]="item.img" [alt]="item.alt" />
+                            </a>
+                        </div>
+                        <div class="card-body">
+                            <h4 class="card-title">
+                                <a aria-label="مشاهده مطلب" [routerLink]="item.link" hreflang="fa-ir">{{item.title}}</a>
+                            </h4>
+                            <div class="card-text">{{item.abstract}}</div>
+                        </div>
                     </div>
-                </div>
+                }
             }
         }
         <br/>

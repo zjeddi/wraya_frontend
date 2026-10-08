@@ -6,7 +6,9 @@ import { AppreciationsPageComponent } from '../appreciations-page/appreciations-
 
 @Component({
   selector: 'appreciation-link',
-  imports: [IconsModule],
+  imports: [
+    IconsModule
+  ],
   templateUrl: './appreciation-link.component.html',
   styleUrl: './appreciation-link.component.css'
 })

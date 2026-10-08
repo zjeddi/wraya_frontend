@@ -5,7 +5,10 @@ import { AppreciationPageComponent } from "../appreciation-page/appreciation-pag
 
 @Component({
   selector: 'appreciations-page',
-  imports: [NgbModule, AppreciationPageComponent],
+  imports: [
+    NgbModule, 
+    AppreciationPageComponent
+  ],
   templateUrl: './appreciations-page.component.html',
   styleUrl: './appreciations-page.component.css'
 })
