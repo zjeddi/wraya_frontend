@@ -134,7 +134,9 @@
                 {{sessionService.data.config.slogan}}
             </div>
         }
-        <social-links [socialLinks]="socialLinks" class="SocialPanel" id="socialRow"></social-links>
+        <div class="SocialPanel" id="socialRow">
+            <social-links [socialLinks]="socialLinks"></social-links>
+        </div>
         @if (!sessionService.data.homepage && screenMode !== 'xs' && !sessionService.data.config.hideHomeLink) {
             <home-link></home-link>
         }

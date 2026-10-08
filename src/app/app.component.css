@@ -117,13 +117,18 @@ aside {
 }
 
 .SocialPanel {
-	display: flex;
-	justify-content: center;
+	max-width: 100%;
+	text-align: center;
 	padding: 20px 10px;
+	margin: auto;
 }
 
 .SocialPanel:empty {
 	display: none;
+}
+
+social-links {
+	margin: auto;
 }
 
 .FirstRow {
