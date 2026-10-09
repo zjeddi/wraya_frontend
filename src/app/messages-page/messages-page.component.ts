@@ -6,12 +6,14 @@ import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.c
 import { UtilService } from '../services/util.service';
 import { PageControl } from '../models/common/page-control.model';
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
+import { IconsModule } from '../templates/icons/icons.module';
 
 @Component({
     selector: 'messages-page',
     imports: [ 
       NoItemFoundComponent, 
-      HtmBoxComponent
+      HtmBoxComponent,
+      IconsModule
     ],
     templateUrl: './messages-page.component.html',
     styleUrl: './messages-page.component.css'

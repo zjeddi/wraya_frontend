@@ -1,22 +1,58 @@
 <div class="UserMessages">
     @if (messages.length > 0) {
         @for (msg of messages; track $index) {
-            <div class="UserMessage">
-                <div class="card" [hidden]="msg.hidden">
-                    <div clas="card-header" style="padding: 5px 8px 0 8px">
-                        <label style="width: 150px"> از طرف : {{msg.sender}}</label>
-                        <label> {{msg.date}}</label>
+            @if (!msg.hidden) {
+                <article class="UserMessage">
+                    <div class="UserMessageHeader">
+                        <div class="UserMessageInfo">
+                            <div class="UserMessageSender">
+                                <bi name="person-circle"></bi>
+                                <span>{{ msg.sender }}</span>
+                            </div>
+
+                            <div class="UserMessageDate">
+                                <bi name="clock"></bi>
+                                <span>{{ msg.date }}</span>
+                            </div>
+                        </div>
+
                         @if (msg.deletable) {
-                            <button aria-label="پاک کردن پيام" type="button" class="btn btn-danger btn-sm float-end" (click)="deleteMessage(msg.id, $index)">حذف پيام</button>
+                            <button
+                                type="button"
+                                class="btn btn-outline-danger btn-sm UserMessageDelete"
+                                aria-label="پاک کردن پیام"
+                                (click)="deleteMessage(msg.id, $index)">
+                                <bi name="trash2"></bi>
+                                حذف
+                            </button>
                         }
                     </div>
-                    <div class="card-body">
-                        <htm-box [class]="msg.class" [context]="msg.content"></htm-box>
+
+                    <div class="UserMessageBody">
+                        <div
+                            #messageContent
+                            class="UserMessageContent"
+                            [class.UserMessageCollapsed]="!msg.expanded"
+                            [class.UserMessageExpanded]="msg.expanded">
+                            <htm-box
+                                [class]="msg.class"
+                                [context]="msg.content">
+                            </htm-box>
+                        </div>
+
+                        @if (msg.expanded || messageContent.scrollHeight > 120) {
+                            <button
+                                type="button"
+                                class="UserMessageToggle"
+                                (click)="msg.expanded = !msg.expanded">
+                                {{ msg.expanded ? 'کمتر' : 'بیشتر' }}
+                            </button>
+                        }
                     </div>
-                </div>
-            </div>
+                </article>
+            }
         }
     } @else if (control.itemsreceived) {
-        <no-item-found subject="پيام"></no-item-found>
+        <no-item-found subject="پیام"></no-item-found>
     }
 </div>

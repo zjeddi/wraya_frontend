@@ -18,7 +18,7 @@
                       <star-tag></star-tag>
                     }
                     {{ control.label }}
-                    @if (dynamicForm.controls[control.name]?.invalid && dynamicForm.controls[control.name]?.touched) {
+                    @if (dynamicForm.controls[control.name].invalid && dynamicForm.controls[control.name].touched) {
                       <span class="error">!!!</span>
                     }
                   </label>

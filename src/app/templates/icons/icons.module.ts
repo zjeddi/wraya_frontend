@@ -12,8 +12,10 @@ import { House, HouseFill, Newspaper, Telephone, Check, CheckCircle, Exclamation
   MortarboardFill,
   Mortarboard,
   PersonVideo3,
+  PersonCircle,
   UiChecksGrid,
   AwardFill,
+  Clock,
   ClockHistory,
   Stars,
   Star,
@@ -43,7 +45,8 @@ import { House, HouseFill, Newspaper, Telephone, Check, CheckCircle, Exclamation
   Telegram,
   TelephoneFill,
   PinMapFill,
-  CardChecklist} from 'ng-bootstrap-icons/icons';
+  CardChecklist,
+  Trash2} from 'ng-bootstrap-icons/icons';
 
 // Select some icons (use an object, not an array)
 const icons = {
@@ -68,6 +71,7 @@ const icons = {
   SkipForward, 
   SkipForwardFill,
   SkipStart, 
+  PersonCircle,
   SkipStartFill,
   SkipEnd,
   SkipEndFill,
@@ -77,6 +81,7 @@ const icons = {
   PersonBadge,
   PersonLinesFill,
   Trash,
+  Trash2,
   CaretDown,
   CaretDownFill,
   CardImage,
@@ -111,6 +116,7 @@ const icons = {
   XCircle,
   MortarboardFill,
   PersonVideo3,
+  Clock,
   ClockHistory,
   Stars,
   Star,

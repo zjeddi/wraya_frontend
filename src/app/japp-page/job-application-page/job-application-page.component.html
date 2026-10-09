@@ -27,7 +27,7 @@
                  STEP 1 - PERSONAL INFORMATION
                  ===================================================== -->
 
-                @if (steps[currentStep]?.id === 'personal') {
+                @if (steps[currentStep].id === 'personal') {
                 @if (control.config.showuserinfo) {
                     <div class="card InfoDiv">
                         <div class="card-header wb-primary">
@@ -151,7 +151,7 @@
                  STEP 2 - FAMILY
                  ===================================================== -->
 
-            @if (steps[currentStep]?.id === 'family') {
+            @if (steps[currentStep].id === 'family') {
                 @if (control.config.showfamilyinfo) {
                     <div class="card">
                         <div class="card-header wb-primary">
@@ -236,7 +236,7 @@
                  STEP 3 - JOB EXPERIENCE
                  ===================================================== -->
 
-            @if (steps[currentStep]?.id === 'job') {
+            @if (steps[currentStep].id === 'job') {
                 @if (control.config.showexperienceinfo) {
                     <div class="card">
                         <div class="card-header wb-primary">
@@ -351,7 +351,7 @@
                  STEP 4 - EDUCATION
                  ===================================================== -->
 
-            @if (steps[currentStep]?.id === 'education') {
+            @if (steps[currentStep].id === 'education') {
                 @if (control.config.showeduinfo) {
                     <div class="card">
                         <div class="card-header wb-primary">
@@ -456,7 +456,7 @@
                  STEP 5 - LANGUAGES
                  ===================================================== -->
 
-            @if (steps[currentStep]?.id === 'language') {
+            @if (steps[currentStep].id === 'language') {
                 @if (control.config.showlanginfo) {
                     <div class="card">
                         <div class="card-header wb-primary">
@@ -515,7 +515,7 @@
             <!-- =====================================================
                  STEP 6 - COMPUTER
                  ===================================================== -->
-            @if (steps[currentStep]?.id === 'computer') {
+            @if (steps[currentStep].id === 'computer') {
                 @if (control.config.showcomputerinfo) {
                     <div class="card">
                         <div class="card-header wb-primary">
@@ -578,7 +578,7 @@
                  STEP 7 - EXTRA
                  ===================================================== -->
 
-            @if (steps[currentStep]?.id === 'extra') {
+            @if (steps[currentStep].id === 'extra') {
                 @if (control.config.showotherinfo) {
                     <div class="card">
                         <div class="card-header wb-primary">
@@ -647,7 +647,7 @@
                  FINAL STEP
                  ===================================================== -->
 
-            @if (steps[currentStep]?.id === 'confirm') {
+            @if (steps[currentStep].id === 'confirm') {
                 <div class="card-body ConfirmDiv" [hidden]="control.submitting">
                     <div class="card InfoDiv">
                         <div class="card-header wb-primary">

@@ -1,111 +1,51 @@
-.news-container {
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 30px 15px 50px;
+.container {
+	padding-top: 30px;
 }
 
-.news-card {
-    display: flex;
-    gap: 20px;
-    padding: 0 0 20px;
-    margin-bottom: 20px;
-    border-bottom: 1px dotted silver;
-    direction: rtl;
+.row {
+	text-align: right;
+	padding-bottom: 15px;
+	margin-bottom: 20px;
+	border-bottom: 1px dotted silver;
 }
 
-.news-image {
-    flex: 0 0 110px;
-    width: 110px;
-    height: 80px;
-    overflow: hidden;
-    border-radius: 6px;
+.row:hover img {
+	animation: tilt-shaking 1s ease-in-out;
 }
 
-.news-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .25s ease;
+.col-md-auto {
+	width: 110px;
 }
 
-.news-card:hover .news-image img {
-    transform: scale(1.05);
+.col-md-auto img {
+	width: 100px;
 }
 
-.news-content {
-    flex: 1;
-    min-width: 0;
-    text-align: right;
+.col {
+	padding-top: 15px;
 }
 
-.news-title {
-    margin: 0 0 8px;
-    font-size: 1.15rem;
-    line-height: 1.6;
+.card-title {
+	width: 100%;
 }
 
-.news-title a {
-    text-decoration: none;
+.card-title a {
+	text-decoration: none;
 }
 
-.news-abstract {
-    line-height: 1.8;
-    font-size: .95rem;
+.card-text {
+	width: 100%;
 }
 
-.all-news {
-    text-align: center;
-    margin-top: 30px;
+.AllNewsLink {
+	position: relative;
+	display: inline-block;
+	margin: 10px auto 60px auto;
+	font-weight: bold;
+	font-size: 1.8em;
+	text-align: center;
 }
 
-.all-news a {
-    display: inline-block;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 1.05rem;
-    padding: 8px 20px;
-}
-
-
-/* Mobile */
-@media (max-width: 575.98px) {
-
-    .news-container {
-        padding: 20px 12px 40px;
-    }
-
-    .news-card {
-        gap: 12px;
-        padding-bottom: 15px;
-        margin-bottom: 15px;
-    }
-
-    .news-image {
-        flex: 0 0 85px;
-        width: 85px;
-        height: 65px;
-    }
-
-    .news-title {
-        font-size: 1rem;
-        line-height: 1.5;
-        margin-bottom: 5px;
-    }
-
-    .news-abstract {
-        font-size: .85rem;
-        line-height: 1.7;
-
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-
-    .all-news {
-        margin-top: 20px;
-    }
-
+.AllNewsLink a {
+	text-decoration: none;
 }

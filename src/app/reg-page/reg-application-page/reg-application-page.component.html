@@ -36,7 +36,7 @@
             <!-- STEP 1 : STUDENT                                      -->
             <!-- ===================================================== -->
 
-            @if (steps[currentStep]?.id === 'student') {
+            @if (steps[currentStep].id === 'student') {
                 <div class="card">
                     <div class="card-header wb-primary">
                         مشخصات
@@ -254,7 +254,7 @@
             <!-- STEP 2 : SCHOOL + GRADES                              -->
             <!-- ===================================================== -->
 
-            @if (steps[currentStep]?.id === 'school') {
+            @if (steps[currentStep].id === 'school') {
                 @if (control.config.showschoolinfo) {
 
                     <div class="card">
@@ -368,7 +368,7 @@
             <!-- STEP 3 : PARENTS                                      -->
             <!-- ===================================================== -->
 
-            @if (steps[currentStep]?.id === 'parents') {
+            @if (steps[currentStep].id === 'parents') {
                 <div id="parentifodiv">
                     <!-- ===================== FATHER ===================== -->
                     @if (control.config.showfinfo) {
@@ -740,7 +740,7 @@
             <!-- ===================================================== -->
             <!-- STEP 4 : FAMILY                                       -->
             <!-- ===================================================== -->
-            @if (steps[currentStep]?.id === 'family') {
+            @if (steps[currentStep].id === 'family') {
                 @if (control.config.showhomeinfo) {
                     <div class="card">
                         <div class="card-header wb-primary">
@@ -933,7 +933,7 @@
             <!-- ===================================================== -->
             <!-- STEP 5 : OTHER INFORMATION                            -->
             <!-- ===================================================== -->
-            @if (steps[currentStep]?.id === 'other') {
+            @if (steps[currentStep].id === 'other') {
                 @if (control.config.showotherinfo) {
                     <div class="card">
                         <div class="card-header wb-primary">
@@ -1065,7 +1065,7 @@
             <!-- ===================================================== -->
             <!-- STEP 6 : CONFIRM                                      -->
             <!-- ===================================================== -->
-            @if (steps[currentStep]?.id === 'confirm') {
+            @if (steps[currentStep].id === 'confirm') {
                 <div class="confirm-step">
 
                     <div class="card InfoDiv">

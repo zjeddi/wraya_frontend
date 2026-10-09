@@ -8,4 +8,5 @@ export class Message {
     content: string = "";
     deletable: boolean = false;
     hidden: boolean = false;
+    expanded: boolean = false;
 }
