@@ -1,0 +1,112 @@
+<div class="UserAlbum">
+    <div ngbAccordion [closeOthers]="true">
+        @for (year of album.years; track $index) {
+            <div ngbAccordionItem [collapsed]="$index > 0">
+                <h2 ngbAccordionHeader>
+                    <button ngbAccordionButton>
+                        <span class="YearTitle">{{ year.title }}</span>
+                    </button>
+                </h2>
+
+                <div ngbAccordionCollapse>
+                    <div ngbAccordionBody>
+                        <ng-template>
+                            <div class="AlbumsBox">
+                                @for (cat of year.children; track $index) {
+                                    @if (cat.setting == 1 || authService.authenticated) {
+                                        <a
+                                            class="AlbumBox"
+                                            [routerLink]="'/' + cat.link"
+                                            [attr.aria-label]="'نمایش آلبوم ' + cat.title"
+                                        >
+                                            <div class="Thumb">
+                                                <img
+                                                    [src]="cat.logo"
+                                                    [alt]="cat.alt || cat.title"
+                                                    loading="lazy"
+                                                />
+                                            </div>
+
+                                            <div class="caption">
+                                                <span class="AlbumTitle">
+                                                    {{ cat.title }}
+                                                </span>
+
+                                                <span class="AlbumArrow" aria-hidden="true">
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                    >
+                                                        <path d="M15 18l-6-6 6-6"></path>
+                                                    </svg>
+                                                </span>
+                                            </div>
+                                        </a>
+                                    } @else {
+                                        <div
+                                            class="AlbumBox locked"
+                                            aria-disabled="true"
+                                            [attr.aria-label]="cat.title + '، برای مشاهده وارد سایت شوید'"
+                                            title="برای مشاهده ابتدا باید وارد سایت شوید"
+                                        >
+                                            <div class="Thumb">
+                                                <img
+                                                    [src]="cat.logo"
+                                                    [alt]="cat.alt || cat.title"
+                                                    loading="lazy"
+                                                />
+
+                                                <div class="LockOverlay">
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        width="30"
+                                                        height="30"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        aria-hidden="true"
+                                                    >
+                                                        <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+                                                        <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                                                    </svg>
+                                                </div>
+                                            </div>
+
+                                            <div class="caption">
+                                                <span class="AlbumTitle">
+                                                    {{ cat.title }}
+                                                </span>
+
+                                                <span class="PrivateLabel">
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        aria-hidden="true"
+                                                    >
+                                                        <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+                                                        <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                                                    </svg>
+                                                    ورود برای مشاهده
+                                                </span>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

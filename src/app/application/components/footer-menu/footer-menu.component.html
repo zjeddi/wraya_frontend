@@ -1,36 +1,40 @@
 <div class="AppFooterMenu">
     @if (menu) {
-        <div>
-            <bi name="house" (click)="menuClick()"></bi>
+        <div class="FooterItem" (click)="menuClick()">
+            <bi name="house"></bi>
         </div>
     }
+
     @if (today) {
-        <div>
-            <bi name="calendar-check" (click)="todayClick()"></bi>
+        <div class="FooterItem" (click)="todayClick()">
+            <bi name="calendar-check"></bi>
             @if (sessionService.data.notifications.today) {
                 <span class="Notification"></span>
             }
         </div>
     }
+
     @if (news) {
-        <div>
-            <bi name="newspaper" (click)="newsClick()"></bi>
+        <div class="FooterItem" (click)="newsClick()">
+            <bi name="newspaper"></bi>
             @if (sessionService.data.notifications.news) {
                 <span class="Notification"></span>
             }
         </div>
     }
+
     @if (album) {
-        <div>
-            <bi name="images" (click)="albumClick()"></bi>
+        <div class="FooterItem" (click)="albumClick()">
+            <bi name="images"></bi>
             @if (sessionService.data.notifications.album) {
                 <span class="Notification"></span>
             }
         </div>
     }
+
     @if (contact) {
-        <div>
-            <bi name="chat-text" (click)="contactClick()"></bi>
+        <div class="FooterItem" (click)="contactClick()">
+            <bi name="chat-text"></bi>
         </div>
     }
 </div>

@@ -10,11 +10,13 @@ import { DeviceService } from '../../services/device.service';
 import { SessionService } from '../../services/session.service';
 import { NgxImageCompressService } from 'ngx-image-compress';
 import { SafeUrl } from '@angular/platform-browser';
+import { IconsModule } from '../../templates/icons/icons.module';
 
 @Component({
     selector: 'online-dexam-page',
     imports: [
-      FormsModule
+      FormsModule,
+      IconsModule
     ],
     templateUrl: './online-dexam-page.component.html',
     styleUrl: './online-dexam-page.component.css'

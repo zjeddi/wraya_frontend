@@ -1,208 +1,458 @@
+
+/* =========================
+   Exam page
+   ========================= */
+
 .OnlineExam {
-	margin: 15px 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 15px 0;
+    box-sizing: border-box;
 }
 
+.OnlineExam,
+.OnlineExam * {
+    box-sizing: border-box;
+}
+
+.OnlineExam {
+    overflow-x: clip;
+}
+
+/* =========================
+   Introduction
+   ========================= */
+
 .OnlineExam .OnlineExamInfo {
-	width: 90%;
-	margin: 10px auto;
+    width: 90%;
+    max-width: 850px;
+    margin: 16px auto;
+    padding: 0;
 }
 
 .OnlineExam .OnlineExamInfo .card {
-	background-color: transparent;
-	margin: 17px;
-	font-weight: bold;
+    margin: 10px 0;
+    background: transparent;
+    border: 1px solid #dedede;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.OnlineExam .OnlineExamInfo .card-header {
+    padding: 13px 16px;
+    line-height: 1.8;
+    font-weight: 600;
+    border: 0;
 }
 
 .OnlineExam .OnlineExamInfo .StartBtn {
-	width: 100px;
-	margin: 10px 17px;
+    min-width: 120px;
+    margin: 12px 0;
+    padding: 10px 24px;
+    font-weight: 600;
+    border-radius: 7px;
 }
 
-.OnlineExam .WarningPanel {
-	margin: 50px auto;
-	text-align: center;
+/* =========================
+   Warning and confirmation
+   ========================= */
+
+.OnlineExam .WarningPanel,
+.OnlineExam .ConfirmPanel {
+    width: min(100% - 24px, 460px);
+    margin: 45px auto;
+    padding: 28px 22px;
+    text-align: center;
+    border: 1px solid #dedede;
+    border-radius: 10px;
+}
+
+.OnlineExam .WarningText,
+.OnlineExam .ConfirmText {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    font-weight: 600;
 }
 
 .OnlineExam .WarningPanel .Loading {
-	margin: 20px auto;
-}
-
-.OnlineExam .WarningText {
-	font-size: larger;
+    margin: 20px auto;
 }
 
 .OnlineExam .WarningBtn {
-	margin-top: 40px;
-	width: 120px;
+    min-width: 120px;
+    margin-top: 24px;
 }
 
-.OnlineExam .ConfirmPanel {
-	margin: 50px auto;
-	width: 340px;
-	text-align: center;
+.OnlineExam .ConfirmPanel > div:last-child {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
 }
 
-.OnlineExam .ConfirmText {
-	font-size: larger;
-}
-
-.OnlineExam .ConfirmOkBtn {
-	margin-top: 40px;
-	width: 100px;
-	float: right;
-}
-
+.OnlineExam .ConfirmOkBtn,
 .OnlineExam .ConfirmCancelBtn {
-	margin-top: 40px;
-	width: 100px;
-	float: left;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 9px 18px;
+    border-radius: 7px;
 }
 
-.OnlineExam .HeaderMessage {
-	text-align: center;
+/* =========================
+   Main layout
+   ========================= */
+
+.OnlineExam #Wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .OnlineExam #answerDiv {
-	font-size: smaller;
-	background-color: white;
-	border: 1px silver solid;
-	border-radius: 5px;
-	padding-right: 3px;
-	min-width: 150px;
-	float: right;
-}
-
-.OnlineExam .GradeLabel {
-	direction: ltr;
-	margin-right: 10px;
-}
-
-.OnlineExam .AnswerTable {
-	width: 100%;
-}
-
-.OnlineExam .AnswerTable thead tr {
-	height: 40px;
-	border-bottom: 1px solid silver;
-}
-
-.OnlineExam .OptionHeaderCell {
-	width: 15px;
-	border-right: 1px solid silver;
-}
-
-.OnlineExam .OptionHeaderCell div {
-	transform: rotate(270deg);
-}
-
-.OnlineExam .NoOptionRadio {
-	width: 12px;
-	height: 12px;
-	margin-left: 5px;
-}
-
-.OnlineExam .OptionCell {
-	border-right: 1px solid silver;
-	text-align: center;
-}
-
-.OnlineExam .OptionRadio {
-	width: 18px;
-	height: 18px;
-}
-
-.OnlineExam .SubmitAnswerBtn {
-	margin: 5px;
-}
-
-.OnlineExam .ShowQuestionsBtn {
-	cursor: pointer;
-	width: 150px;
-	font-weight: bold;
-	margin: 10px;
-}
-
-.OnlineExam .ShowTrueAnswersBtn {
-	cursor: pointer;
-	width: 150px;
-	font-weight: bold;
-	margin: 10px;
+    flex: 0 0 250px;
+    width: 250px;
+    min-width: 0;
+    max-width: 100%;
+    float: none;
+    padding: 14px;
+    font-size: 0.9rem;
+    border: 1px solid #dedede;
+    border-radius: 10px;
+    overflow-x: hidden;
 }
 
 .OnlineExam #questionDiv {
-	border: 1px silver solid;
-	border-radius: 5px;
-	overflow: hidden;
-	padding: 0px 5px;
-	height: 1500px;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 200px;
+    padding: 0 14px 18px;
+    border: 1px solid #dedede;
+    border-radius: 10px;
+    overflow: hidden;
 }
 
+/* Error or information message */
+
+.OnlineExam .HeaderMessage {
+    text-align: center;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin: 12px 0;
+}
+
+/* =========================
+   Answer summary
+   ========================= */
+
+.OnlineExam #answerDiv > div {
+    margin-bottom: 8px;
+    line-height: 1.7;
+}
+
+.OnlineExam #answerDiv label {
+    margin-bottom: 0;
+}
+
+.OnlineExam .GradeLabel {
+    direction: ltr;
+    display: inline-block;
+    margin-right: 6px;
+    font-weight: 700;
+}
+
+/* =========================
+   Answer table
+   ========================= */
+
+.OnlineExam .AnswerTable {
+    display: table;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 14px 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: fixed;
+    text-align: center;
+}
+
+.OnlineExam .AnswerTable thead tr {
+    height: 42px;
+}
+
+.OnlineExam .AnswerTable thead td {
+    font-weight: 600;
+    text-align: center;
+    border-bottom: 1px solid #cfcfcf;
+}
+
+.OnlineExam .AnswerTable td {
+    padding: 7px 3px;
+    vertical-align: middle;
+    border-bottom: 1px solid #e5e5e5;
+    overflow-wrap: anywhere;
+}
+
+.OnlineExam .AnswerTable td:first-child {
+    width: 68px;
+    min-width: 0;
+    text-align: right;
+    white-space: normal;
+}
+
+.OnlineExam .OptionHeaderCell {
+    width: 34px;
+    min-width: 0;
+    border-right: 1px solid #e5e5e5;
+}
+
+.OnlineExam .OptionHeaderCell div {
+    transform: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.8rem;
+}
+
+.OnlineExam .OptionCell {
+    text-align: center;
+    border-right: 1px solid #e5e5e5;
+}
+
+.OnlineExam .OptionRadio {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    max-width: 100%;
+    margin: 0;
+    vertical-align: middle;
+    cursor: pointer;
+    accent-color: #0d6efd;
+}
+
+.OnlineExam .NoOptionRadio {
+    width: 16px;
+    height: 16px;
+    margin-left: 5px;
+    vertical-align: middle;
+    cursor: pointer;
+    accent-color: #6c757d;
+}
+
+.OnlineExam .AnswerTable input:disabled {
+    cursor: default;
+}
+
+/* Submit answers button */
+
+.OnlineExam .SubmitAnswerBtn {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 8px 0;
+    padding: 9px 18px;
+    font-weight: 600;
+    border-radius: 7px;
+    white-space: normal;
+}
+
+/* =========================
+   Exam heading and timer
+   ========================= */
+
 .OnlineExam .ExamTitle {
-	font-weight: bold;
-	font-size: larger;
-	margin: 10px;
+    margin: 0 -14px 14px;
+    padding: 15px 18px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.8;
+    border-bottom: 1px solid #dedede;
+    overflow-wrap: anywhere;
 }
 
 .OnlineExam .ExamComment {
-	margin: 15px 10px 25px 10px;
-	border-bottom: 1px dashed silver;
+    margin: 12px 0 18px;
+    padding: 0 4px 14px;
+    line-height: 1.9;
+    border-bottom: 1px dashed #cfcfcf;
+    overflow-wrap: anywhere;
 }
 
 .OnlineExam .TimerContainer {
-	margin: 0px 10px 10px 10px;
+    margin: 12px 0 18px;
 }
 
 .OnlineExam .RemainingTime {
-	pointer-events: none;
-	display: inline-block;
+    display: inline-block;
+    max-width: 100%;
+    padding: 8px 14px;
+    border: 1px solid #dedede;
+    border-radius: 7px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+
+/* =========================
+   Question actions and files
+   ========================= */
+
+.OnlineExam .ShowQuestionsBtn,
+.OnlineExam .ShowTrueAnswersBtn {
+    display: inline-block;
+    min-width: 140px;
+    max-width: 100%;
+    margin: 6px 4px 12px;
+    padding: 9px 16px;
+    text-align: center;
+    font-weight: 600;
+    border-radius: 7px;
+}
+
+.OnlineExam .ShowTrueAnswersBtn {
+    text-decoration: none;
 }
 
 .OnlineExam .QuestionContainer {
-	clear: both;
+    clear: both;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-top: 12px;
 }
 
 .OnlineExam .AudioQuestionContainer {
-	max-height: 400px;
+    width: 100%;
+    max-width: 100%;
+    max-height: 400px;
+}
+
+.OnlineExam .AudioQuestionContainer audio {
+    display: block;
+    width: 100%;
+    max-width: 100%;
 }
 
 .OnlineExam .JpgQuestionContainer {
-	max-height: 1500px;
-	width: 100%;
-	overflow: auto;
+    width: 100%;
+    max-width: 100%;
+    max-height: 1500px;
+    overflow: auto;
+    text-align: center;
 }
 
 .OnlineExam .JpgQuestionContainer img {
-	width: 100%;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.OnlineExam .PdfQuestionContainer {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .OnlineExam .PdfQuestionContainer iframe {
-	border: none;
-	width: 100%;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    border: 0;
 }
 
-@media only screen and (max-width: 768px) {
-	.OnlineExam .OnlineExamInfo {
-		width: 100%;
-	}
+/* =========================
+   Responsive layout
+   ========================= */
 
-	.OnlineExam #Wrapper {
-		display: -webkit-flex;
-		-webkit-flex-direction: column;
-		display: flex;
-		flex-direction: column;
-		width: 100%;
-	}
+@media (max-width: 768px) {
+    .OnlineExam .OnlineExamInfo {
+        width: 100%;
+        padding: 0 10px;
+    }
 
-	.OnlineExam #answerDiv {
-		width: 100%;
-		max-width: 100%;
-		display: block;
-		order: 1;
-	}
+    .OnlineExam #Wrapper {
+        flex-direction: column;
+        gap: 12px;
+    }
 
-	.OnlineExam #questionDiv {
-		width: 100%;
-		display: block;
-		order: 2;
-	}
+    .OnlineExam #answerDiv {
+        order: 1;
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+        padding: 10px;
+        overflow-x: hidden;
+    }
+
+    .OnlineExam #questionDiv {
+        order: 2;
+        width: 100%;
+        padding: 0 12px 16px;
+    }
+
+    .OnlineExam .ExamTitle {
+        margin-right: -12px;
+        margin-left: -12px;
+    }
+
+    .OnlineExam .AnswerTable td {
+        padding: 7px 3px;
+    }
+
+    .OnlineExam .AnswerTable td:first-child {
+        width: 60px;
+    }
+
+    .OnlineExam .SubmitAnswerBtn {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .OnlineExam .OnlineExamInfo .card-header {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+
+    .OnlineExam .WarningPanel,
+    .OnlineExam .ConfirmPanel {
+        width: calc(100% - 16px);
+        margin: 24px auto;
+        padding: 20px 14px;
+    }
+
+    .OnlineExam .AnswerTable {
+        font-size: 0.8rem;
+    }
+
+    .OnlineExam .AnswerTable td:first-child {
+        width: 52px;
+    }
+
+    .OnlineExam .OptionHeaderCell {
+        width: 26px;
+    }
+
+    .OnlineExam .OptionRadio {
+        width: 16px;
+        height: 16px;
+    }
+
+    .OnlineExam .ExamTitle {
+        font-size: 1.05rem;
+    }
+
+    .OnlineExam .SubmitAnswerBtn {
+        padding: 10px 8px;
+    }
 }

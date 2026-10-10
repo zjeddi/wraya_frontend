@@ -1,13 +1,24 @@
 .Title {
-	overflow: hidden;
-	display: inline-block;
-	font-size: 1.6em;
-	font-weight: bold;
-	padding-right: 15px;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 15px;
+    margin: 0;
+
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.7;
+    text-align: right;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+
+    border-bottom: 1px solid rgba(128, 128, 128, 0.22);
 }
 
-@media only screen and (max-width: 576px) {
-	.Title {
-		font-size: 1.4em;
-	}
+@media (max-width: 576px) {
+    .Title {
+        padding: 8px 12px;
+        font-size: 1.15rem;
+    }
 }

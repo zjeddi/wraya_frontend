@@ -2,12 +2,29 @@
     <div class="UserTitle">
         {{user.name}} {{user.family}}
     </div>
-    <hr/>
+
     <div class="UserInfo">
-        {{user.scourse}}<br />
-        پايه: {{user.ssemester}}<br />
-        کلاس: {{user.sclass}}
+        <div class="UserInfoRow">
+            <span>مدرسه</span>
+            <strong>{{user.scourse}}</strong>
+        </div>
+
+        <div class="UserInfoRow">
+            <span>پايه تحصيلی</span>
+            <strong>{{user.ssemester}}</strong>
+        </div>
+
+        <div class="UserInfoRow">
+            <span>کلاس</span>
+            <strong>{{user.sclass}}</strong>
+        </div>
     </div>
-    <hr/>
-    <button aria-label="تغيير گذرواژه" (click)="changePass()" class="btn btn-warning">تغيير گذرواژه</button>
+
+    <button
+        type="button"
+        aria-label="تغيير گذرواژه"
+        (click)="changePass()"
+        class="btn btn-warning UserPassButton">
+        تغيير گذرواژه
+    </button>
 </div>

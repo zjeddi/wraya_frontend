@@ -1,4 +1,5 @@
 <div class="OnlineDExam">
+
     @if (introduction) {
         <div class="container OnlineExamInfo">
             <div class="card">
@@ -6,18 +7,23 @@
                     به هيچ وجه قبل از ارسال پاسخها صفحه را نبنديد.
                 </div>
             </div>
+
             <div class="card">
                 <div class="card-header bg-warning">
                     ممکن است بارگذاری سوالات کمی طول بکشد. به همين دليل تا بارگزاری کامل سوالات صبر کنيد و پنجره را نبنديد.
                 </div>
             </div>
+
             @if (!app) {
                 <div class="card">
                     <div class="card-header bg-danger">
-                        در مدت پاسخگويی هرگز از کليد <span dir="ltr" lang="en">F5</span> يا refresh که صفحه را دوباره بارگذاری می کنند استفاده نکنيد.
+                        در مدت پاسخگويی هرگز از کليد
+                        <span dir="ltr" lang="en">F5</span>
+                        يا refresh که صفحه را دوباره بارگذاری می کنند استفاده نکنيد.
                     </div>
                 </div>
             }
+
             @if (!app) {
                 <div class="card">
                     <div class="card-header bg-danger">
@@ -25,7 +31,13 @@
                     </div>
                 </div>
             }
-            <button aria-label="شروع آزمون" (click)="startExam()" class="StartBtn btn btn-lg btn-primary float-end"> شروع </button>
+
+            <button
+                aria-label="شروع آزمون"
+                (click)="startExam()"
+                class="StartBtn btn btn-lg btn-primary float-end">
+                شروع
+            </button>
         </div>
     } @else {
         <div>
@@ -34,177 +46,390 @@
                     @if (warningType === 'waiting') {
                         <div class="Loading">&nbsp;</div>
                     }
-                    <div class="WarningText text-{{warningType}}">{{warning}}</div>
-                    <button aria-label="ارسال آزمون" [hidden]="warningType !== 'warning'" class="WarningBtn btn btn-{{warningType}}" (click)="closeWarningBox()">تاييد</button>
+
+                    <div class="WarningText text-{{warningType}}">
+                        {{warning}}
+                    </div>
+
+                    <button
+                        aria-label="ارسال آزمون"
+                        [hidden]="warningType !== 'warning'"
+                        class="WarningBtn btn btn-{{warningType}}"
+                        (click)="closeWarningBox()">
+                        تاييد
+                    </button>
                 </div>
             </div>
+
             <div [hidden]="!confirmBox || warningBox">
                 <div class="ConfirmPanel card-body">
-                    <div class="ConfirmText text-info">آيا ميخواهيد پاسخها را ارسال کنيد؟</div>
+                    <div class="ConfirmText text-info">
+                        آيا ميخواهيد پاسخها را ارسال کنيد؟
+                    </div>
+
                     <div>
-                        <button aria-label="ارسال آزمون" class="ConfirmOkBtn btn btn-lg btn-success" (click)="submitAnswers()">بله</button>
-                        <button aria-label="عدم ارسال آزمون" class="ConfirmCancelBtn btn btn-lg btn-warning" (click)="closeConfirmBox()">خير</button>
+                        <button
+                            aria-label="ارسال آزمون"
+                            class="ConfirmOkBtn btn btn-lg btn-success"
+                            (click)="submitAnswers()">
+                            بله
+                        </button>
+
+                        <button
+                            aria-label="عدم ارسال آزمون"
+                            class="ConfirmCancelBtn btn btn-lg btn-warning"
+                            (click)="closeConfirmBox()">
+                            خير
+                        </button>
                     </div>
                 </div>
             </div>
+
             <div [hidden]="confirmBox || warningBox">
                 <form #tesexamForm="ngForm">
+
                     <div id="Wrapper">
+
                         @if (msg) {
-                            <div>
+                            <div class="WrapperMessage">
                                 <h2 class="HeaderMessage text-danger">{{msg}}</h2>
                             </div>
                         }
+
+                        @if (showOptionsPanel && exam.status === 'Active' && !disableSubmit) {
+                            <div class="UploadInstructions card">
+                                <div class="card-header WarningInfo">
+                                    <ul>
+                                        <li>
+                                            لطفا پاسخها را حداکثر در هشت برگ بنويسيد و پس از اتمام از آنها عکس گرفته و از طريق اين بخش ارسال نماييد
+                                        </li>
+                                        <li>
+                                            سعی کنيد تصاوير را به صورت عمودی (Portrait) بگيريد تا تصحيح آنها هم راحتتر باشد
+                                        </li>
+                                        <li>
+                                            اگر ميخواهيد تصويری را تغيير دهيد، کافی است گزينه انتخاب فايل را بزنيد و يک عکس جديد را انتخاب کنيد
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        }
+
                         @if (showOptionsPanel) {
                             <div id="answerDiv" class="container">
+
                                 <div class="card card-default">
+
                                     @if (exam.feedback != 0 && exam.grade) {
                                         <div class="card-header card-primary">
                                             <label>نمره :</label>
                                             <label class="GradeLabel">{{exam.grade}}</label>
                                         </div>
                                     }
+
                                     @if (exam.submitDate) {
                                         <div class="card-body">
                                             <label> تاريخ ارسال : {{exam.submitDate}}</label>
                                         </div>
                                     }
+
                                     @if (exam.type === 'DExam' && answerTime) {
                                         <div class="card-body">
                                             <label> مدت پاسخ : {{answerTime}}</label>
                                         </div>
                                     }
+
                                     @if (exam.sanswers || exam.answerFile) {
                                         <div class="card-body">
+
                                             @if (exam.sanswers && exam.feedback === 2) {
-                                                <button aria-label="نمايش پاسخها" class="ShowAnswersBtn btn btn-info" (click)="showAnswers('user')">پاسخهای شما</button>
+                                                <button
+                                                    aria-label="نمايش پاسخها"
+                                                    class="ShowAnswersBtn btn btn-info"
+                                                    (click)="showAnswers('user')">
+                                                    پاسخهای شما
+                                                </button>
                                             }
+
                                             @if (exam.sanswers) {
-                                                <button aria-label="نمايش سوالها" class="ShowQuestionsBtn btn btn-primary" (click)="showQuestions()">سوالها</button>
+                                                <button
+                                                    aria-label="نمايش سوالها"
+                                                    class="ShowQuestionsBtn btn btn-primary"
+                                                    (click)="showQuestions()">
+                                                    سوالها
+                                                </button>
                                             }
+
                                             @if (exam.answerFile) {
-                                                <a aria-label="مشاهده پاسخنامه" class="ShowTrueAnswersBtn btn btn-success" role="button" [href]="exam.answerFile" target="_blank">پاسخنـامه</a>
+                                                <a
+                                                    aria-label="مشاهده پاسخنامه"
+                                                    class="ShowTrueAnswersBtn btn btn-success"
+                                                    role="button"
+                                                    [href]="exam.answerFile"
+                                                    target="_blank">
+                                                    پاسخنـامه
+                                                </a>
                                             }
+
                                         </div>
                                     }
+
                                 </div>
+
                                 @if (exam.status === 'Active' && !disableSubmit) {
                                     <div class="card card-default">
-                                        <div class="card-header bg-info">
-                                            <ul>
-                                                <li>لطفا پاسخها را حداکثر در هشت برگ بنويسيد و پس از اتمام از آنها عکس گرفته و از طريق اين بخش ارسال نماييد</li>
-                                                <li>سعی کنيد تصاوير را به صورت عمودی (Portrait) بگيريد تا تصحيح آنها هم راحتتر باشد</li>
-                                                <li>اگر ميخواهيد تصويری را تغيير دهيد، کافی است گزينه انتخاب فايل را بزنيد و يک عکس جديد را انتخاب کنيد</li>
-                                            </ul>
-                                        </div>
                                         <div class="card-body">
+
                                             <div class="form-group form-inline">
-                                                <button aria-label="انتخاب تصوير پاسخ" class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(1)">تصوير صفحه ۱ پاسخنامه</button>
+                                                <button
+                                                    aria-label="انتخاب تصوير پاسخ"
+                                                    class="btn AnswerBtn"
+                                                    [disabled]="disableOptions"
+                                                    (click)="compressFile(1)">
+                                                    تصوير صفحه ۱ پاسخنامه
+                                                    <bi name="card-image"></bi>
+                                                </button>
+
                                                 @if (img1AfterCompression) {
-                                                    <button aria-label="حذف تصوير پاسخ" class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('1')">حذف تصوير</button>
+                                                    <button
+                                                        aria-label="حذف تصوير پاسخ"
+                                                        class="btn btn-danger DeleteAnswerBtn"
+                                                        [disabled]="disableOptions"
+                                                        (click)="deleteAnswerImage('1')">
+                                                        حذف تصوير
+                                                    </button>
                                                 }
+
                                                 @if (img1AfterCompression) {
                                                     <div class="AnswerImageContaier">
                                                         <img [src]="img1AfterCompression" id="uploadedimage1" />
                                                     </div>
                                                 }
                                             </div>
+
                                             <div class="form-group form-inline">
-                                                <button aria-label="انتخاب تصوير پاسخ" class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(2)">تصوير صفحه ۲ پاسخنامه</button>
+                                                <button
+                                                    aria-label="انتخاب تصوير پاسخ"
+                                                    class="btn AnswerBtn"
+                                                    [disabled]="disableOptions"
+                                                    (click)="compressFile(2)">
+                                                    تصوير صفحه ۲ پاسخنامه
+                                                    <bi name="card-image"></bi>
+                                                </button>
+
                                                 @if (img2AfterCompression) {
-                                                    <button aria-label="حذف تصوير پاسخ" class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('2')">حذف تصوير</button>
+                                                    <button
+                                                        aria-label="حذف تصوير پاسخ"
+                                                        class="btn btn-danger DeleteAnswerBtn"
+                                                        [disabled]="disableOptions"
+                                                        (click)="deleteAnswerImage('2')">
+                                                        حذف تصوير
+                                                    </button>
                                                 }
+
                                                 @if (img2AfterCompression) {
                                                     <div class="AnswerImageContaier">
                                                         <img [src]="img2AfterCompression" id="uploadedimage2" />
                                                     </div>
                                                 }
                                             </div>
+
                                             <div class="form-group form-inline">
-                                                <button aria-label="انتخاب تصوير پاسخ" class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(3)">تصوير صفحه ۳ پاسخنامه</button>
+                                                <button
+                                                    aria-label="انتخاب تصوير پاسخ"
+                                                    class="btn AnswerBtn"
+                                                    [disabled]="disableOptions"
+                                                    (click)="compressFile(3)">
+                                                    تصوير صفحه ۳ پاسخنامه
+                                                    <bi name="card-image"></bi>
+                                                </button>
+
                                                 @if (img3AfterCompression) {
-                                                    <button aria-label="حذف تصوير پاسخ" class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('3')">حذف تصوير</button>
+                                                    <button
+                                                        aria-label="حذف تصوير پاسخ"
+                                                        class="btn btn-danger DeleteAnswerBtn"
+                                                        [disabled]="disableOptions"
+                                                        (click)="deleteAnswerImage('3')">
+                                                        حذف تصوير
+                                                    </button>
                                                 }
+
                                                 @if (img3AfterCompression) {
                                                     <div class="AnswerImageContaier">
                                                         <img [src]="img3AfterCompression" id="uploadedimage3" />
                                                     </div>
                                                 }
                                             </div>
+
                                             <div class="form-group form-inline">
-                                                <button aria-label="انتخاب تصوير پاسخ" class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(4)">تصوير صفحه ۴ پاسخنامه</button>
+                                                <button
+                                                    aria-label="انتخاب تصوير پاسخ"
+                                                    class="btn AnswerBtn"
+                                                    [disabled]="disableOptions"
+                                                    (click)="compressFile(4)">
+                                                    تصوير صفحه ۴ پاسخنامه
+                                                    <bi name="card-image"></bi>
+                                                </button>
+
                                                 @if (img4AfterCompression) {
-                                                    <button aria-label="حذف تصوير پاسخ" class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('4')">حذف تصوير</button>
+                                                    <button
+                                                        aria-label="حذف تصوير پاسخ"
+                                                        class="btn btn-danger DeleteAnswerBtn"
+                                                        [disabled]="disableOptions"
+                                                        (click)="deleteAnswerImage('4')">
+                                                        حذف تصوير
+                                                    </button>
                                                 }
+
                                                 @if (img4AfterCompression) {
                                                     <div class="AnswerImageContaier">
                                                         <img [src]="img4AfterCompression" id="uploadedimage4" />
                                                     </div>
                                                 }
                                             </div>
+
                                             <div class="form-group form-inline">
-                                                <button aria-label="انتخاب تصوير پاسخ" class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(5)">تصوير صفحه ۵ پاسخنامه</button>
+                                                <button
+                                                    aria-label="انتخاب تصوير پاسخ"
+                                                    class="btn AnswerBtn"
+                                                    [disabled]="disableOptions"
+                                                    (click)="compressFile(5)">
+                                                    تصوير صفحه ۵ پاسخنامه
+                                                    <bi name="card-image"></bi>
+                                                </button>
+
                                                 @if (img5AfterCompression) {
-                                                    <button aria-label="حذف تصوير پاسخ" class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('5')">حذف تصوير</button>
+                                                    <button
+                                                        aria-label="حذف تصوير پاسخ"
+                                                        class="btn btn-danger DeleteAnswerBtn"
+                                                        [disabled]="disableOptions"
+                                                        (click)="deleteAnswerImage('5')">
+                                                        حذف تصوير
+                                                    </button>
                                                 }
+
                                                 @if (img5AfterCompression) {
                                                     <div class="AnswerImageContaier">
                                                         <img [src]="img5AfterCompression" id="uploadedimage5" />
                                                     </div>
                                                 }
                                             </div>
+
                                             <div class="form-group form-inline">
-                                                <button aria-label="انتخاب تصوير پاسخ" class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(6)">تصوير صفحه ۶ پاسخنامه</button>
+                                                <button
+                                                    aria-label="انتخاب تصوير پاسخ"
+                                                    class="btn AnswerBtn"
+                                                    [disabled]="disableOptions"
+                                                    (click)="compressFile(6)">
+                                                    تصوير صفحه ۶ پاسخنامه
+                                                    <bi name="card-image"></bi>
+                                                </button>
+
                                                 @if (img6AfterCompression) {
-                                                    <button aria-label="حذف تصوير پاسخ" class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('6')">حذف تصوير</button>
+                                                    <button
+                                                        aria-label="حذف تصوير پاسخ"
+                                                        class="btn btn-danger DeleteAnswerBtn"
+                                                        [disabled]="disableOptions"
+                                                        (click)="deleteAnswerImage('6')">
+                                                        حذف تصوير
+                                                    </button>
                                                 }
+
                                                 @if (img6AfterCompression) {
                                                     <div class="AnswerImageContaier">
                                                         <img [src]="img6AfterCompression" id="uploadedimage6" />
                                                     </div>
                                                 }
                                             </div>
+
                                             <div class="form-group form-inline">
-                                                <button aria-label="انتخاب تصوير پاسخ" class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(7)">تصوير صفحه ۷ پاسخنامه</button>
+                                                <button
+                                                    aria-label="انتخاب تصوير پاسخ"
+                                                    class="btn AnswerBtn"
+                                                    [disabled]="disableOptions"
+                                                    (click)="compressFile(7)">
+                                                    تصوير صفحه ۷ پاسخنامه
+                                                    <bi name="card-image"></bi>
+                                                </button>
+
                                                 @if (img7AfterCompression) {
-                                                    <button aria-label="حذف تصوير پاسخ" class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('7')">حذف تصوير</button>
+                                                    <button
+                                                        aria-label="حذف تصوير پاسخ"
+                                                        class="btn btn-danger DeleteAnswerBtn"
+                                                        [disabled]="disableOptions"
+                                                        (click)="deleteAnswerImage('7')">
+                                                        حذف تصوير
+                                                    </button>
                                                 }
+
                                                 @if (img7AfterCompression) {
                                                     <div class="AnswerImageContaier">
                                                         <img [src]="img7AfterCompression" id="uploadedimage7" />
                                                     </div>
                                                 }
                                             </div>
+
                                             <div class="form-group form-inline">
-                                                <button aria-label="انتخاب تصوير پاسخ" class="btn btn-info AnswerBtn" [disabled]="disableOptions" (click)="compressFile(8)">تصوير صفحه ۸ پاسخنامه</button>
+                                                <button
+                                                    aria-label="انتخاب تصوير پاسخ"
+                                                    class="btn AnswerBtn"
+                                                    [disabled]="disableOptions"
+                                                    (click)="compressFile(8)">
+                                                    تصوير صفحه ۸ پاسخنامه
+                                                    <bi name="card-image"></bi>
+                                                </button>
+
                                                 @if (img8AfterCompression) {
-                                                    <button aria-label="حذف تصوير پاسخ" class="btn btn-danger DeleteAnswerBtn" [disabled]="disableOptions" (click)="deleteAnswerImage('8')">حذف تصوير</button>
+                                                    <button
+                                                        aria-label="حذف تصوير پاسخ"
+                                                        class="btn btn-danger DeleteAnswerBtn"
+                                                        [disabled]="disableOptions"
+                                                        (click)="deleteAnswerImage('8')">
+                                                        حذف تصوير
+                                                    </button>
                                                 }
+
                                                 @if (img8AfterCompression) {
                                                     <div class="AnswerImageContaier">
                                                         <img [src]="img8AfterCompression" id="uploadedimage8" />
                                                     </div>
                                                 }
                                             </div>
+
                                             @if (exam.status === 'Active') {
-                                                <button aria-label="ارسال تصوير پاسخها" class="SubmitAnswerBtn btn btn-primary btn-lg float-end" [disabled]="disableSubmit" (click)="openConfirmBox()">ارسال تصوير پاسخها</button>
+                                                <button
+                                                    aria-label="ارسال تصوير پاسخها"
+                                                    class="SubmitAnswerBtn btn btn-primary btn-lg float-end"
+                                                    [disabled]="disableSubmit"
+                                                    (click)="openConfirmBox()">
+                                                    ارسال تصوير پاسخها
+                                                    <bi name="send"></bi>
+                                                </button>
                                             }
+
                                         </div>
                                     </div>
                                 }
+
                             </div>
                         }
+
                         @if (showQuestionPanel) {
                             <div id="questionDiv">
+
                                 <div class="ExamTitle">{{exam.title}}</div>
+
                                 @if (exam.status === 'Active') {
                                     <div>
                                         <div class="ExamComment">{{exam.comment}}</div>
+
                                         @if (exam.type === 'DExam') {
                                             <div class="TimerContainer">
-                                                <div class="RemainingTime" [style.color]="reminderSpanColor">زمان باقيمانده : {{reminderSpan}}</div>
+                                                <div class="RemainingTime" [style.color]="reminderSpanColor">
+                                                    زمان باقيمانده : {{reminderSpan}}
+                                                </div>
                                             </div>
                                         }
+
                                         <div style="display: none">
                                             <input name="spanedTime" [(ngModel)]="exam.spanedTime" type="text" value="0" />
                                             <input name="time" [(ngModel)]="exam.time" type="text" />
@@ -212,8 +437,10 @@
                                         </div>
                                     </div>
                                 }
+
                                 @if (showQuestionsPanel) {
                                     <div class="QuestionContainer">
+
                                         @if (exam.questionFileType === 'mp3') {
                                             <div class="AudioQuestionContainer">
                                                 <audio controls>
@@ -226,20 +453,28 @@
                                             </div>
                                         } @else if (exam.questionFileType === 'pdf') {
                                             <div class="PdfQuestionContainer">
-                                                <iframe [src]="qfileUrl" [style.height]="questionFileFrameHeight" frameborder="0"></iframe>
+                                                <iframe
+                                                    [src]="qfileUrl"
+                                                    [style.height]="questionFileFrameHeight"
+                                                    frameborder="0">
+                                                </iframe>
                                             </div>
                                         } @else {
                                             <div>
                                                 {{exam.comment}}
                                             </div>
                                         }
+
                                     </div>
                                 }
+
                             </div>
                         }
+
                     </div>
                 </form>
             </div>
         </div>
     }
+
 </div>

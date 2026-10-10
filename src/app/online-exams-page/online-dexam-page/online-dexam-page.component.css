@@ -1,179 +1,408 @@
+bi {
+	width: 20px;
+	height: 20px;
+	display: inline-block;
+	margin-right: 5px;
+}
+
 .OnlineDExam {
-	margin: 15px 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+}
+
+.OnlineDExam *,
+.OnlineDExam *::before,
+.OnlineDExam *::after {
+    box-sizing: border-box;
+}
+
+/* Introduction */
+.WarningInfo {
+	background-color: #abd8f6;
 }
 
 .OnlineDExam .OnlineExamInfo {
-	width: 90%;
-	margin: 10px auto;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 12px;
 }
 
 .OnlineDExam .OnlineExamInfo .card {
-	background-color: transparent;
-	margin: 17px;
-	font-weight: bold;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    overflow: hidden;
 }
 
-.OnlineDExam .OnlineExamInfo .StartBtn {
-	width: 100px;
-	margin: 10px 17px;
+.OnlineDExam .OnlineExamInfo .card-header {
+    padding: 12px 15px;
+    line-height: 1.9;
 }
 
-.OnlineDExam .WarningPanel {
-	margin: 50px auto;
-	text-align: center;
+.OnlineDExam .StartBtn {
+    min-width: 130px;
+    margin-top: 5px;
 }
 
-.OnlineDExam .WarningPanel .Loading {
-	margin: 20px auto;
-}
+/* Warning and confirmation panels */
 
-.OnlineDExam .WarningText {
-	font-size: larger;
-}
-
-.OnlineDExam .WarningBtn {
-	margin-top: 40px;
-	width: 120px;
-}
-
+.OnlineDExam .WarningPanel,
 .OnlineDExam .ConfirmPanel {
-	margin: 50px auto;
-	width: 340px;
-	text-align: center;
+    width: min(460px, calc(100% - 24px));
+    margin: 20px auto;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
 }
 
+.OnlineDExam .WarningText,
 .OnlineDExam .ConfirmText {
-	font-size: larger;
+    margin-bottom: 16px;
+    line-height: 1.9;
 }
 
-.OnlineDExam .ConfirmOkBtn {
-	margin-top: 40px;
-	width: 100px;
-	float: right;
-}
-
+.OnlineDExam .WarningBtn,
+.OnlineDExam .ConfirmOkBtn,
 .OnlineDExam .ConfirmCancelBtn {
-	margin-top: 40px;
-	width: 100px;
-	float: left;
+    min-width: 90px;
+    margin: 4px;
+}
+
+.OnlineDExam .Loading {
+    margin: 0 auto 12px;
+}
+
+/* Main layout */
+
+.OnlineDExam #Wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    max-width: 1400px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 12px;
+    direction: rtl;
+}
+
+/* Full-width message */
+
+.OnlineDExam .WrapperMessage {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
 }
 
 .OnlineDExam .HeaderMessage {
-	text-align: center;
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
 }
 
-.OnlineDExam .AnswerImageLabel {
-	width: 150px;
+/* Full-width upload instructions */
+
+.OnlineDExam .UploadInstructions {
+    order: 0;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    border-radius: 8px;
+    overflow: hidden;
 }
 
-.OnlineDExam .AnswerImageContaier {
-	display: block;
-	padding: 10px;
+.OnlineDExam .UploadInstructions .card-header {
+    padding: 12px 18px;
+    line-height: 1.9;
 }
 
-.OnlineDExam .AnswerImageContaier .DelIcon {
-	margin: 10px;
-	cursor: pointer;
+.OnlineDExam .UploadInstructions ul {
+    margin: 0;
+    padding-right: 22px;
+    padding-left: 0;
 }
 
-.OnlineDExam .AnswerImageContaier img {
-	border-radius: 5px;
-	max-width: 600px;
-	max-height: 800px;
+.OnlineDExam .UploadInstructions li {
+    margin-bottom: 5px;
 }
 
-.OnlineDExam .AnswerBtn {
-	margin: 10px 0 10px 10px;
-	width: 150px;
+.OnlineDExam .UploadInstructions li:last-child {
+    margin-bottom: 0;
 }
 
-.OnlineDExam .DeleteAnswerBtn {
-	width: 100px;
+/* Answer panel */
+
+.OnlineDExam #answerDiv {
+    order: 1;
+    flex: 0 0 320px;
+    width: 320px;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
 }
 
-.OnlineDExam .SubmitAnswerBtn {
-	margin: 10px 0 10px 10px;
-	width: 260px;
+.OnlineDExam #answerDiv > .card,
+.OnlineDExam #answerDiv > .card-default {
+    margin-bottom: 12px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.OnlineDExam #answerDiv .card-header,
+.OnlineDExam #answerDiv .card-body {
+    padding: 12px;
+}
+
+.OnlineDExam #answerDiv .card-body > label {
+    line-height: 1.9;
 }
 
 .OnlineDExam .GradeLabel {
-	direction: ltr;
-	margin-right: 10px;
+    margin-right: 5px;
+    font-size: 1.15rem;
+    font-weight: 700;
 }
 
-.OnlineDExam .ShowAnswersBtn {
-	cursor: pointer;
-	width: 150px;
-	font-weight: bold;
-	margin: 10px;
-}
+/* Answer action buttons */
 
-.OnlineDExam .ShowQuestionsBtn {
-	cursor: pointer;
-	width: 150px;
-	font-weight: bold;
-	margin: 10px;
-}
-
+.OnlineDExam .ShowAnswersBtn,
+.OnlineDExam .ShowQuestionsBtn,
 .OnlineDExam .ShowTrueAnswersBtn {
-	cursor: pointer;
-	width: 150px;
-	font-weight: bold;
-	margin: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    margin: 3px;
+    text-align: center;
+    text-decoration: none;
 }
+
+/* Image upload rows */
+
+.OnlineDExam #answerDiv .form-group.form-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+.OnlineDExam #answerDiv .form-group.form-inline:last-of-type {
+    margin-bottom: 12px;
+}
+
+.OnlineDExam .AnswerBtn {
+	background-color: #fdcb7f;
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    white-space: normal;
+    line-height: 1.6;
+}
+
+.OnlineDExam .DeleteAnswerBtn {
+    flex: 1 1 100%;
+    min-width: 0;
+    min-height: 38px;
+    white-space: normal;
+}
+
+.OnlineDExam .AnswerImageContaier {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    margin-top: 4px;
+    text-align: center;
+}
+
+.OnlineDExam .AnswerImageContaier img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 500px;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+/* Submit answer */
+
+.OnlineDExam .SubmitAnswerBtn {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    margin: 12px 0 0;
+    white-space: normal;
+    line-height: 1.7;
+}
+
+/* Question panel */
 
 .OnlineDExam #questionDiv {
-	border: 1px silver solid;
-	border-radius: 5px;
-	overflow: hidden;
-	padding: 0px 5px;
-	height: 1500px;
+    order: 2;
+    flex: 1 1 0;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
 }
 
 .OnlineDExam .ExamTitle {
-	font-weight: bold;
-	font-size: larger;
-	margin: 10px;
+    margin: 0 0 14px;
+    padding: 0 0 12px;
+    border-bottom: 2px solid var(--bs-border-color, #dee2e6);
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
 }
 
 .OnlineDExam .ExamComment {
-	margin: 15px 10px 25px 10px;
-	border-bottom: 1px dashed silver;
+    margin-bottom: 12px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
 }
 
 .OnlineDExam .TimerContainer {
-	margin: 0px 10px 10px 10px;
+    margin: 12px 0;
+    padding: 10px 12px;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 8px;
 }
 
 .OnlineDExam .RemainingTime {
-	pointer-events: none;
+    font-weight: 700;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
 }
+
+/* Question content and media */
 
 .OnlineDExam .QuestionContainer {
-	clear: both;
+    width: 100%;
+    min-width: 0;
+    margin-top: 12px;
 }
 
-.OnlineDExam .AudioQuestionContainer {
-	max-height: 400px;
+.OnlineDExam .AudioQuestionContainer,
+.OnlineDExam .JpgQuestionContainer,
+.OnlineDExam .PdfQuestionContainer {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 12px 0;
+}
+
+.OnlineDExam .AudioQuestionContainer audio {
+    display: block;
+    width: 100%;
+    max-width: 100%;
 }
 
 .OnlineDExam .JpgQuestionContainer {
-	max-height: 1500px;
-	width: 100%;
-	overflow: auto;
+    text-align: center;
 }
 
 .OnlineDExam .JpgQuestionContainer img {
-	width: 100%;
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
 }
 
 .OnlineDExam .PdfQuestionContainer iframe {
-	border: none;
-	width: 100%;
+    display: block;
+    width: 100%;
+    min-height: 400px;
+    border: 0;
 }
 
-@media only screen and (max-width: 768px) {
-	.OnlineDExam .OnlineExamInfo {
-		width: 100%;
-	}
+/* Tablet and mobile */
+
+@media (max-width: 768px) {
+    .OnlineDExam #Wrapper {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 12px;
+        padding: 10px;
+    }
+
+    .OnlineDExam .WrapperMessage,
+    .OnlineDExam .UploadInstructions,
+    .OnlineDExam #answerDiv,
+    .OnlineDExam #questionDiv {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .OnlineDExam .UploadInstructions {
+        order: 0;
+    }
+
+    .OnlineDExam #answerDiv {
+        order: 1;
+    }
+
+    .OnlineDExam #questionDiv {
+        order: 2;
+        padding: 12px;
+    }
+
+    .OnlineDExam .ExamTitle {
+        font-size: 1.2rem;
+    }
+
+    .OnlineDExam .OnlineExamInfo {
+        padding: 10px;
+    }
+}
+
+/* Small phones */
+
+@media (max-width: 400px) {
+    .OnlineDExam #Wrapper {
+        padding: 8px;
+        gap: 10px;
+    }
+
+    .OnlineDExam .UploadInstructions .card-header {
+        padding: 10px 12px;
+    }
+
+    .OnlineDExam .UploadInstructions ul {
+        padding-right: 18px;
+    }
+
+    .OnlineDExam #questionDiv {
+        padding: 10px;
+    }
+
+    .OnlineDExam .WarningPanel,
+    .OnlineDExam .ConfirmPanel {
+        padding: 14px;
+    }
+
+    .OnlineDExam .StartBtn {
+        width: 100%;
+    }
 }

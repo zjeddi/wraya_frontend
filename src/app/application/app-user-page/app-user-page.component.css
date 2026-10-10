@@ -1,14 +1,72 @@
 .UserProfile {
-	font-size: larger;
-	text-align: center;
+    width: calc(100% - 24px);
+    max-width: 440px;
+    margin: 16px auto;
+    padding: 20px;
+    box-sizing: border-box;
+
+    text-align: center;
+    border: 1px solid rgba(128, 128, 128, 0.22);
+    border-radius: 20px;
 }
 
 .UserProfile .UserTitle {
-	font-size: larger;
-	margin: 20px 0;
+    margin: 4px 0 20px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
 }
 
-.UserProfile button {
-	width: 200px;
-	margin: 20px auto;
+.UserProfile .UserInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    text-align: right;
+}
+
+.UserProfile .UserInfoRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 2px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.18);
+    line-height: 1.8;
+}
+
+.UserProfile .UserInfoRow:last-child {
+    border-bottom: 0;
+}
+
+.UserProfile .UserInfoRow span {
+    flex-shrink: 0;
+    opacity: 0.75;
+    font-size: 0.9rem;
+}
+
+.UserProfile .UserInfoRow strong {
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.UserProfile .UserPassButton {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    margin: 20px auto 0;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.UserProfile .UserPassButton:active {
+    transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .UserProfile .UserPassButton {
+        transition: none;
+    }
 }

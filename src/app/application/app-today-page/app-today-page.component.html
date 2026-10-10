@@ -35,7 +35,7 @@
             <hr/>
             @if (showPray) {
                 <div class="PrayBox">
-                    <fieldset [class.float-start]="showPray && showWeather">
+                    <fieldset>
                         <legend>اوقات شرعي</legend>
                         <pray-box [pray]="data.pray"></pray-box>
                     </fieldset>
@@ -43,7 +43,7 @@
             }
             @if (showWeather) {
                 <div class="WeatherBox">
-                    <fieldset [class.float-end]="showPray && showWeather">
+                    <fieldset>
                         <legend>وضعيت آب و هوا</legend>
                         <weather-box [weather]="data.weather"></weather-box>
                     </fieldset>

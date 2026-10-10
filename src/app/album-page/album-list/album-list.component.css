@@ -1,0 +1,258 @@
+.UserAlbum {
+  margin: 24px 20px 50px;
+}
+
+.UserAlbum,
+.UserAlbum * {
+  box-sizing: border-box;
+}
+
+/* ---------- Years accordion ---------- */
+
+.UserAlbum ::ng-deep .accordion-item {
+  border: 1px solid rgba(128, 128, 128, 0.16);
+  border-radius: 10px !important;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.UserAlbum ::ng-deep .accordion-button {
+  position: relative;
+  justify-content: center;
+  padding: 15px 48px;
+  text-align: center;
+  font-size: 1em;
+  font-weight: 600;
+  background: rgba(128, 128, 128, 0.05);
+}
+
+.UserAlbum ::ng-deep .accordion-button::after {
+  position: absolute;
+  left: 18px;
+  margin: 0;
+}
+
+.UserAlbum ::ng-deep .accordion-button:not(.collapsed) {
+  background: rgba(128, 128, 128, 0.09);
+  color: inherit;
+  box-shadow: none;
+}
+
+.UserAlbum ::ng-deep .accordion-button:focus {
+  box-shadow: none;
+}
+
+.UserAlbum .accordion-body {
+  padding: 18px;
+}
+
+/* ---------- Album grid ---------- */
+
+.UserAlbum .AlbumsBox {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+/* ---------- Album card ---------- */
+
+.UserAlbum .AlbumBox {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(128, 128, 128, 0.17);
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.025);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.045);
+}
+
+.UserAlbum a.AlbumBox {
+  cursor: pointer;
+  transition:
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.22s ease;
+}
+
+.UserAlbum a.AlbumBox:hover {
+  transform: translateY(-4px);
+  border-color: rgba(128, 128, 128, 0.4);
+  box-shadow: 0 9px 20px rgba(0, 0, 0, 0.12);
+}
+
+.UserAlbum a.AlbumBox:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- Thumbnail ---------- */
+
+.UserAlbum .Thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: rgba(128, 128, 128, 0.08);
+}
+
+.UserAlbum .Thumb img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  transition: transform 0.35s ease, filter 0.25s ease;
+}
+
+.UserAlbum a.AlbumBox:hover .Thumb img {
+  transform: scale(1.07);
+}
+
+/* ---------- Caption and title ---------- */
+
+.UserAlbum .caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 68px;
+  padding: 13px 14px;
+}
+
+.UserAlbum .AlbumTitle {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.02em;
+  font-weight: 700;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  transition: opacity 0.2s ease;
+}
+
+.UserAlbum a.AlbumBox:hover .AlbumTitle {
+  opacity: 0.78;
+}
+
+/* ---------- RTL navigation arrow ---------- */
+
+.UserAlbum .AlbumArrow {
+  display: flex;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(128, 128, 128, 0.12);
+  transition: transform 0.22s ease;
+}
+
+.UserAlbum .AlbumArrow svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.UserAlbum a.AlbumBox:hover .AlbumArrow {
+  transform: translateX(-3px);
+}
+
+/* ---------- Private albums ---------- */
+
+.UserAlbum .AlbumBox.locked {
+  cursor: not-allowed;
+}
+
+.UserAlbum .AlbumBox.locked .Thumb img {
+  filter: grayscale(75%);
+  opacity: 0.65;
+}
+
+.UserAlbum .LockOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.24);
+  color: white;
+}
+
+.UserAlbum .PrivateLabel {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72em;
+  font-weight: 500;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.UserAlbum .PrivateLabel svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 576px) {
+  .UserAlbum {
+    margin: 16px 0 32px;
+  }
+
+  .UserAlbum ::ng-deep .accordion-item {
+    border-radius: 8px !important;
+    margin-bottom: 10px;
+  }
+
+  .UserAlbum .accordion-body {
+    padding: 12px 10px;
+  }
+
+  .UserAlbum .AlbumsBox {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .UserAlbum .caption {
+    min-height: 62px;
+    padding: 10px;
+  }
+
+  .UserAlbum .AlbumTitle {
+    font-size: 0.94em;
+  }
+
+  .UserAlbum .AlbumArrow {
+    flex-basis: 25px;
+    width: 25px;
+    height: 25px;
+  }
+
+  .UserAlbum .PrivateLabel {
+    font-size: 0.66em;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .UserAlbum a.AlbumBox,
+  .UserAlbum .Thumb img,
+  .UserAlbum .AlbumArrow,
+  .UserAlbum .AlbumTitle {
+    transition: none;
+  }
+
+  .UserAlbum a.AlbumBox:hover,
+  .UserAlbum a.AlbumBox:hover .Thumb img {
+    transform: none;
+  }
+}
