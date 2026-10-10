@@ -21,7 +21,7 @@
   justify-content: center;
   padding: 15px 48px;
   text-align: center;
-  font-size: 1em;
+  font-size: 0.8em;
   font-weight: 600;
   background: rgba(128, 128, 128, 0.05);
 }
@@ -204,7 +204,7 @@
 
 @media (max-width: 576px) {
   .UserAlbum {
-    margin: 16px 0 32px;
+    margin: 16px;
   }
 
   .UserAlbum ::ng-deep .accordion-item {

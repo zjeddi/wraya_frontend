@@ -9,6 +9,7 @@ import { RouterLink } from '@angular/router';
 import { SessionService } from '../services/session.service';
 import { DeviceService } from '../services/device.service';
 import { SlicePipe } from '@angular/common';
+import { IconsModule } from '../templates/icons/icons.module';
 
 @Component({
     selector: 'news-page',
@@ -18,6 +19,7 @@ import { SlicePipe } from '@angular/common';
       NoItemFoundComponent, 
       PaginationComponent, 
       RouterLink,
+      IconsModule,
       SlicePipe
     ]
 })
