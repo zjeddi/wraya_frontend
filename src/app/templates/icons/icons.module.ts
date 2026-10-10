@@ -46,7 +46,14 @@ import { House, HouseFill, Newspaper, Telephone, Check, CheckCircle, Exclamation
   TelephoneFill,
   PinMapFill,
   CardChecklist,
-  Trash2} from 'ng-bootstrap-icons/icons';
+  Trash2,
+  HeartFill,
+  ExclamationCircleFill,
+  ExclamationTriangleFill,
+  Calendar3,
+  ClipboardCheck,
+  DashCircleDotted,
+  PlayCircle} from 'ng-bootstrap-icons/icons';
 
 // Select some icons (use an object, not an array)
 const icons = {
@@ -66,6 +73,8 @@ const icons = {
   Exclamation,
   ExclamationTriangle,
   ExclamationCircle,
+  ExclamationCircleFill,
+  ExclamationTriangleFill,
   SkipBackward, 
   SkipBackwardFill,
   SkipForward, 
@@ -100,6 +109,7 @@ const icons = {
   PencilSquare,
   Building,
   Images,
+  Calendar3,
   CalendarCheck,
   EmojiLaughing,
   CalendarEvent,
@@ -132,6 +142,10 @@ const icons = {
   Envelope,
   Instagram,
   Telegram,
+  HeartFill,
+  DashCircleDotted,
+  PlayCircle,
+  ClipboardCheck,
   JournalRichtext,
   CardChecklist,
   CurrencyDollar};

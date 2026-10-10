@@ -2,7 +2,12 @@
     @if (messages.length > 0) {
         @for (msg of messages; track $index) {
             @if (!msg.hidden) {
-                <article class="UserMessage">
+                <article
+                    class="UserMessage"
+                    [class.UserMessageWarning]="msg.class === 'danger'"
+                    [class.UserMessageEncouraging]="msg.class === 'success'"
+                    [class.UserMessageOrdinary]="msg.class !== 'danger' && msg.class !== 'success'">
+
                     <div class="UserMessageHeader">
                         <div class="UserMessageInfo">
                             <div class="UserMessageSender">
@@ -16,16 +21,28 @@
                             </div>
                         </div>
 
-                        @if (msg.deletable) {
-                            <button
-                                type="button"
-                                class="btn btn-outline-danger btn-sm UserMessageDelete"
-                                aria-label="پاک کردن پیام"
-                                (click)="deleteMessage(msg.id, $index)">
-                                <bi name="trash2"></bi>
-                                حذف
-                            </button>
-                        }
+                        <div class="UserMessageActions">
+                            @if (msg.class === 'danger') {
+                                <span class="UserMessageType" title="اخطار">
+                                    <bi name="exclamation-triangle-fill"></bi>
+                                </span>
+                            } @else if (msg.class === 'success') {
+                                <span class="UserMessageType" title="تشويق">
+                                    <bi name="heart-fill"></bi>
+                                </span>
+                            }
+
+                            @if (msg.deletable) {
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-danger btn-sm UserMessageDelete"
+                                    aria-label="پاک کردن پیام"
+                                    (click)="deleteMessage(msg.id, $index)">
+                                    <bi name="trash2"></bi>
+                                    حذف
+                                </button>
+                            }
+                        </div>
                     </div>
 
                     <div class="UserMessageBody">
@@ -34,10 +51,8 @@
                             class="UserMessageContent"
                             [class.UserMessageCollapsed]="!msg.expanded"
                             [class.UserMessageExpanded]="msg.expanded">
-                            <htm-box
-                                [class]="msg.class"
-                                [context]="msg.content">
-                            </htm-box>
+
+                            <htm-box [context]="msg.content"></htm-box>
                         </div>
 
                         @if (msg.expanded || messageContent.scrollHeight > 120) {

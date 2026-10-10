@@ -10,6 +10,7 @@ import { DeviceService } from '../services/device.service';
 import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
 import { ReportData } from '../models/report/report-data.model';
+import { IconsModule } from '../templates/icons/icons.module';
 
 @Component({
     selector: 'report-page',
@@ -18,7 +19,8 @@ import { ReportData } from '../models/report/report-data.model';
     imports: [
       NoItemFoundComponent, 
       TitleTextComponent, 
-      NgbModule
+      NgbModule,
+      IconsModule
     ]
 })
 export class ReportsPageComponent implements OnChanges, AfterViewInit {

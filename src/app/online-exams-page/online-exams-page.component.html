@@ -1,29 +1,33 @@
 <div class="OnlineExams">
     @if (exams.length > 0) {
-        <table class="table table-transparent">
-            <thead>
-                <tr>
-                    @if (screenmode !== 'xs') {
-                        <td>رديف</td>
-                    }
-                    <td>عنوان</td>
-                    <td>...</td>
-                </tr>
-            </thead>
-            <tbody>
-                @for (exam of exams; track $index) {
-                    <tr>
-                        @if (screenmode !== 'xs') {
-                            <td>{{$index + 1}}</td>
-                        }
-                        <td>{{exam.title}}</td>
-                        <td>
-                            <button aria-label="آزمون" (click)="loadExam(exam)" [class]="(screenmode === 'xs') ? 'float-end btn btn-primary' : 'btn btn-primary'" style="min-width:100px">{{linkTitle(exam)}}</button>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+        <div class="ExamList">
+            @for (exam of exams; track $index) {
+                <article class="ExamItem">
+                    <div class="ExamInfo">
+
+                        <span class="ExamNumber">{{ $index + 1 }}</span>
+
+                        <div class="ExamDetails">
+                            @if (exam.status === 'ACTIVE') {
+                                <div class="ExamTitle ExamStatusActive"><bi name="play-circle"></bi> {{ exam.title }}</div>
+                            } @else if (exam.status === 'PASSED') {
+                                <div class="ExamTitle ExamStatusWaiting"><bi name="clock"></bi> {{ exam.title }}</div>
+                            } @else if (exam.status === 'BEEN_ANSWERED') {
+                                <div class="ExamTitle ExamStatusDone"><bi name="check-circle"></bi> {{ exam.title }}</div>
+                            }
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="ExamAction btn btn-primary"
+                        (click)="loadExam(exam)">
+                        {{ linkTitle(exam) }}
+                        <bi name="arrow-left-circle"></bi>
+                    </button>
+                </article>
+            }
+        </div>
     } @else if (itemsreceived) {
         <no-item-found [subject]="etype"></no-item-found>
     }

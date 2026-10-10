@@ -1,28 +1,76 @@
-<div class="UserReports">
+<div class="UserReports" dir="rtl">
     @if (reports.length > 0) {
         <title-text [info]="control"></title-text>
-        <div ngbAccordion [closeOthers]="true">
-            <div ngbAccordionItem *ngFor="let year of reports; index as i" [collapsed]="(i > 0)">
-                <h2 ngbAccordionHeader>
-                    <button ngbAccordionButton>سال تحصيلی {{year.num}}</button>
-                </h2>
-                <div ngbAccordionCollapse>
-                    <div ngbAccordionBody>
-                        <ng-template>
-                            <p>&nbsp;</p>
-                            @for (report of year.reports; track $index) {
-                                <p class="Info">
-                                    @if (app) {
-                                        <label (click)="openReport(report)">{{report.title}}</label>
-                                    } @else {
-                                        <a aria-label="دريافت گزارش" [href]="report.file" target="_blank">{{report.title}}</a>
+
+        <div ngbAccordion [closeOthers]="true" class="ReportsAccordion">
+            @for (year of reports; track $index) {
+                <div ngbAccordionItem [collapsed]="false" class="ReportYear">
+                    <h2 ngbAccordionHeader>
+                        <button ngbAccordionButton class="ReportYearButton">
+                            <span class="YearIcon">
+                                <bi name="calendar3"></bi>
+                            </span>
+
+                            <span class="YearInfo">
+                                <span class="YearTitle">
+                                    سال تحصیلی {{ year.num }}
+                                </span>
+                                <small>{{ year.reports.length }} گزارش</small>
+                            </span>
+                        </button>
+                    </h2>
+
+                    <div ngbAccordionCollapse>
+                        <div ngbAccordionBody>
+                            <ng-template>
+                                <div class="ReportGrid">
+                                    @for (report of year.reports; track $index) {
+                                        @if (app) {
+                                            <button
+                                                type="button"
+                                                class="ReportItem"
+                                                (click)="openReport(report)">
+                                                <span class="ReportIcon">
+                                                    <bi name="clipboard-check"></bi>
+                                                </span>
+
+                                                <span class="ReportTitle">
+                                                    {{ report.title }}
+                                                </span>
+
+                                                <bi
+                                                    name="arrow-left-circle"
+                                                    class="ReportArrow">
+                                                </bi>
+                                            </button>
+                                        } @else {
+                                            <a
+                                                class="ReportItem"
+                                                [href]="report.file"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label="دريافت گزارش">
+                                                <span class="ReportIcon">
+                                                    <bi name="clipboard-check"></bi>
+                                                </span>
+
+                                                <span class="ReportTitle">
+                                                    {{ report.title }}
+                                                </span>
+
+                                                <bi
+                                                    name="box-arrow-up-left"
+                                                    class="ReportArrow">
+                                                </bi>
+                                            </a>
+                                        }
                                     }
-                                </p>
-                            }
-                        </ng-template>
+                                </div>
+                            </ng-template>
+                        </div>
                     </div>
                 </div>
-            </div>
+            }
         </div>
     } @else if (control.itemsreceived) {
         <no-item-found subject="گزارش"></no-item-found>

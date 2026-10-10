@@ -89,10 +89,53 @@
     outline-offset: 3px;
 }
 
+.UserMessage {
+    border-inline-start: 3px solid var(--bs-border-color);
+}
+
+.UserMessageWarning {
+    border-inline-start-color: var(--bs-danger);
+}
+
+.UserMessageEncouraging {
+    border-inline-start-color: var(--bs-success);
+}
+
+.UserMessageOrdinary {
+    border-inline-start-color: var(--bs-border-color);
+}
+
+.UserMessageActions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.UserMessageType {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
 bi {
     width: 20px;
     height: 20px;
     display: inline-block;
+}
+
+bi[name="heart-fill"] {
+    width: 24px;
+    height: 24px;
+    color: rgb(2, 177, 2);
+}
+
+bi[name="exclamation-triangle-fill"] {
+    width: 24px;
+    height: 24px;
+    color: red;
 }
 
 @media (max-width: 576px) {

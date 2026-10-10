@@ -6,13 +6,15 @@ import { Router } from '@angular/router';
 import { ExamItem } from '../models/exam/exam-item.model';
 import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
+import { IconsModule } from '../templates/icons/icons.module';
 
 @Component({
     selector: 'online-exam-page',
     templateUrl: './online-exams-page.component.html',
     styleUrl: './online-exams-page.component.css',
     imports: [
-      NoItemFoundComponent
+      NoItemFoundComponent,
+      IconsModule
     ]
 })
 export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
