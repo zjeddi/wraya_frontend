@@ -19,7 +19,7 @@
 .ApplicationDownload .AndroidLogo {
     display: block;
     width: 120px;
-    max-width: 45%;
+    max-width: 1000px;
     height: auto;
     margin: 0 auto 10px;
 }

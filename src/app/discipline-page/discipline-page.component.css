@@ -1,0 +1,125 @@
+.disipline-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin-block: 1rem;
+}
+
+.disipline-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.disipline-table thead th {
+    background: #f4f6fb;
+    color: #555;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.85rem 1rem;
+    text-align: start;
+    border-bottom: 1px solid #e6e9f0;
+}
+
+.disipline-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.disipline-table tbody tr:not(:last-child) td {
+    border-bottom: 1px solid #f0f2f7;
+}
+
+.disipline-table tbody tr:hover {
+    background: #fafbff;
+}
+
+.disipline-table td {
+    padding: 0.9rem 1rem;
+    vertical-align: top;
+}
+
+.col-index {
+    width: 56px;
+    text-align: center !important;
+}
+
+.col-date {
+    width: 140px;
+    white-space: nowrap;
+}
+
+.index-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e8eefc;
+    color: #3b5bdb;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.date-chip {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: #f1f3f5;
+    color: #495057;
+    font-size: 0.85rem;
+}
+
+.movajah {
+    font-weight: 600;
+    color: #212529;
+    margin-inline-end: 0.5rem;
+}
+
+.lesson-tag {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 6px;
+    background: #fff4e6;
+    color: #d9480f;
+    font-size: 0.8rem;
+}
+
+.msg {
+    margin: 0.4rem 0 0;
+    color: #555;
+    line-height: 1.7;
+}
+
+/* Mobile: rows become stacked cards */
+@media (max-width: 600px) {
+    .disipline-table thead {
+        display: none;
+    }
+
+    .disipline-table tbody tr {
+        display: block;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid #eef0f5;
+    }
+
+    .disipline-table td {
+        display: flex;
+        gap: 0.75rem;
+        padding: 0.3rem 0;
+        border: 0 !important;
+    }
+
+    .disipline-table td::before {
+        content: attr(data-label);
+        flex: 0 0 70px;
+        color: #868e96;
+        font-size: 0.8rem;
+    }
+
+    .col-index,
+    .col-date {
+        width: auto;
+        text-align: start !important;
+    }
+}

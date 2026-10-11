@@ -1,13 +1,18 @@
 <div class="AppFooterMenu">
     @if (menu) {
-        <div class="FooterItem" (click)="menuClick()">
+        <div class="FooterItem"
+             [class.active]="isActive('/app/menu')"
+             (click)="menuClick()">
             <bi name="house"></bi>
         </div>
     }
 
     @if (today) {
-        <div class="FooterItem" (click)="todayClick()">
+        <div class="FooterItem"
+             [class.active]="isActive('/app/today')"
+             (click)="todayClick()">
             <bi name="calendar-check"></bi>
+
             @if (sessionService.data.notifications.today) {
                 <span class="Notification"></span>
             }
@@ -15,8 +20,11 @@
     }
 
     @if (news) {
-        <div class="FooterItem" (click)="newsClick()">
+        <div class="FooterItem"
+             [class.active]="isActive(constantService.links.fpNewsLink)"
+             (click)="newsClick()">
             <bi name="newspaper"></bi>
+
             @if (sessionService.data.notifications.news) {
                 <span class="Notification"></span>
             }
@@ -24,8 +32,11 @@
     }
 
     @if (album) {
-        <div class="FooterItem" (click)="albumClick()">
+        <div class="FooterItem"
+             [class.active]="isActive('/album/0')"
+             (click)="albumClick()">
             <bi name="images"></bi>
+
             @if (sessionService.data.notifications.album) {
                 <span class="Notification"></span>
             }
@@ -33,7 +44,9 @@
     }
 
     @if (contact) {
-        <div class="FooterItem" (click)="contactClick()">
+        <div class="FooterItem"
+             [class.active]="isActive('/app/contact')"
+             (click)="contactClick()">
             <bi name="chat-text"></bi>
         </div>
     }

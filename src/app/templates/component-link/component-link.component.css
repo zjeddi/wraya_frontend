@@ -1,69 +1,195 @@
+/* ---------- Card (default: compact vertical card, inline like the original) ---------- */
 .ImageLink {
-	text-align: center;
-	margin: 30px 20px;
-	transition: all 1s;
+	--link-accent: var(--bs-primary, #0d6efd);
+	--link-border: var(--bs-border-color, #e5e7eb);
+	--link-surface: var(--bs-body-bg, #fff);
+	--link-muted: var(--bs-secondary-color, #6b7280);
+
 	display: inline-block;
-	width: 250px;
-	border-radius: 2px;
-	box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.9) 0px 0px 0px 1px;
+	vertical-align: top;
+	width: 340px;
+	max-width: calc(100% - 24px);
+	margin: 12px;
+	overflow: hidden;
+	text-align: start;
+	background: var(--link-surface);
+	border: 1px solid var(--link-border);
+	border-radius: 14px;
+	box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
+	transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
-.ImageLink:hover .Title {
-	animation: swing 1s ease;
+.ImageLink:hover {
+	transform: translateY(-2px);
+	border-color: color-mix(in srgb, var(--link-accent) 45%, var(--link-border));
+	box-shadow: 0 12px 28px rgb(0 0 0 / 8%);
 }
 
 .ImageLink a {
 	display: block;
+	color: inherit;
 	text-decoration: none;
 }
 
-.ImageLink a img {
+.ImageLink a:focus-visible {
+	outline: 2px solid var(--link-accent);
+	outline-offset: -2px;
+	border-radius: 14px;
+}
+
+/* ---------- Image ---------- */
+.ImageLink tool-icon {
+	display: block;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background: color-mix(in srgb, var(--link-border) 40%, transparent);
+}
+
+.ImageLink tool-icon ::ng-deep img {
+	display: block;
 	width: 100%;
-}
-
-.ImageLink a div .Icon {
-	display: inline-block;
-	width: 45px;
 	height: 100%;
-	background-color: #444;
+	object-fit: cover;
+	transition: transform 300ms ease;
 }
 
-.ImageLink a div .Icon bi {
-	display: inline-block;
-	color: white;
-	width: 70%;
+.ImageLink:hover tool-icon ::ng-deep img {
+	transform: scale(1.05);
 }
 
-.ImageLink a div span {
-	color: #061d3a;
-	display: inline-block;
-	width: 205px;
-	font-size: 1.1em;
-	font-weight: bold;
-	padding: 5px;
+/* ---------- Body ---------- */
+.LinkBody {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-width: 0;
+	padding: 16px 18px;
 }
 
-@media only screen and (max-width: 768px) {
-	.ImageLink {
-		margin: 30px 12px;
-		width: 235px;
+.LinkBody .Icon {
+	display: inline-flex;
+	flex: 0 0 44px;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	color: var(--link-accent);
+	background: color-mix(in srgb, var(--link-accent) 12%, transparent);
+}
+
+.LinkBody .Icon bi {
+	display: block;
+	width: 22px;
+	height: 22px;
+}
+
+.LinkBody .Icon ::ng-deep svg {
+	width: 100%;
+	height: 100%;
+	fill: currentColor;
+}
+
+.LinkBody .Text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.LinkBody .Title {
+	color: var(--bs-emphasis-color, #061d3a);
+	font-size: 1.05rem;
+	font-weight: 700;
+	line-height: 1.7;
+}
+
+.LinkBody .Desc {
+	color: var(--link-muted);
+	font-size: 0.85rem;
+	line-height: 1.9;
+}
+
+.LinkBody .Go {
+	display: inline-flex;
+	flex: 0 0 34px;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	color: var(--link-accent);
+	font-size: 1.05rem;
+	background: color-mix(in srgb, var(--link-accent) 10%, transparent);
+	transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.ImageLink:hover .Go {
+	color: #fff;
+	background: var(--link-accent);
+	transform: translateX(-4px);
+}
+
+/* ---------- Single link in its parent (desktop/tablet): wide horizontal card ---------- */
+@media only screen and (min-width: 577px) {
+	.ImageLink.Wide {
+		display: block;
+		width: min(100% - 32px, 1068px);
+		max-width: 1000px;
+		margin: 24px auto;
 	}
 
-	.ImageLink a div span {
-		width: 190px;
+	.ImageLink.Wide a {
+		display: flex;
+		align-items: stretch;
+	}
+
+	.ImageLink.Wide tool-icon {
+		flex: 0 0 260px;
+		aspect-ratio: 5 / 3;
+	}
+
+	.ImageLink.Wide .LinkBody {
+		flex: 1;
+		gap: 16px;
+		padding: 20px 24px;
+	}
+
+	.ImageLink.Wide .LinkBody .Icon {
+		display: none;
+	}
+
+	.ImageLink.Wide .LinkBody .Title {
+		font-size: 1.15rem;
+	}
+
+	.ImageLink.Wide .LinkBody .Desc {
+		font-size: 0.9rem;
 	}
 }
-
+/* ---------- Phone ---------- */
 @media only screen and (max-width: 576px) {
 	.ImageLink {
-		width: 275px;
-	}
-
-	.ImageLink a div span {
-		width: 230px;
+		width: 380px;
 	}
 }
 
+@media (prefers-reduced-motion: reduce) {
+	.ImageLink,
+	.ImageLink tool-icon ::ng-deep img,
+	.LinkBody .Go {
+		transition: none;
+	}
+
+	.ImageLink:hover,
+	.ImageLink:hover tool-icon ::ng-deep img,
+	.ImageLink:hover .Go {
+		transform: none;
+	}
+}
+
+/* ---------- Side image link (unchanged) ---------- */
 .SideImageLink {
 	text-align: center;
 	margin: auto;

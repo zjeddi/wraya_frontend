@@ -82,6 +82,22 @@
     background-image: url("data:image/jpeg;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAAXNSR0IB2cksfwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAGlQTFRFAAAA/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////ButdgAAACN0Uk5TAP/8AwmUEKL35cki8tpZ7Bff0qqCN7NOLyrEukVhdY1pP3vw2BpLAAAEQ0lEQVR4nLVX14K0Kgweioq9oY5t2vs/5E8CKqCzZ/fi5GrGkORLh9vtf6Nqke2UK5pauVR/FOZFGxOH6rbgvxa/RyW5oDK6/0q86+mVOBDtu/8UDyNLPGtmKuZGWCqi8EdxVtQb3v7zhshlsfqaDrLfvKoL9l2+CrR5mjxSfYxnpY4dGx+NYQZfU5JORnwLOF9mQuZl+1c0GsSUXsuPCbLjlxFg714L9G+Dmj90cpPxUh7109aoZ127h5O2nVExap3NhYY00Q4al7vIij0hIjIquA5TcvIiNP7nmmpHHFXUhqVxTV462RPFy41O8kpDvBGqeLrZLOAjleFGwVmB5Bs98HDhOID1Ex1KuxOE7GgEFmFF2U4Evlts9hX0tj0MeGBlAOyVTq+9fAUO4ncGQTkygZCkE5TKnwdu1DHmkQOg8fLihTFwuVVtQwB1dHVP6Lx88UDRA1Opf7P6AgCfSRztFJPea2KEUOuPyzkCt9tKbaMvInwI6OKy/8y8cVc1ZLJssuQEcRF7ZCCppddekojF/j9QH+MdMpmgt8KrQuCW3gfektixoatRwKERC1UMNrclpdevymBrqxwE2gWlA/x4iYTbXPK4eaScsmzwiUqQg0+YUdV+h8hFyFRYczusLxKlIAdCkITyNpb1PmzXc914X6u6HBk1aWihjADIVq1h7Lq7oValteFCvNAtrfrT63SETab2Fh8HmRBxucHegiRyGFWsugxcbEyT9xrBrSD5pKcVqS9Xh4oCUjzl6MymABKaA8T+aB2/sJE+Bx9dzE1HP7eCKI4DfmUDYekZguwxYfoRZw9gHohnwiFdeobe4BHWz800I0TtbZ2gg69gsOcDHO+2dkw3TXfrBEm8SjKLx9BoI2elCcZoHyEP14mHzaOpCX6Jh2CCN9yMxp1ip5tSZ8ZmischCfOeHmiUyr1aOWPUHbFxZWLy0dqp9sGb5CKwyF1Ueag9oAZlohFXNfklqUJGnyaDD+Mp/eudSCxyWerCgdPgZRRw0CYEnRwITjk/bU6dUJxH8T6DsMrLgYWWr61zs7UaRQQhW7GsPwcbTMPCZ12yuek1ZGVuaCSBu04BhmrLxIrIIKZcovL41E0dJjmTIJWir/Yy1NeBCVWmKpjZ4svjpKU95o0jzNldBFgDehcw6S0FY6QlkpkfFxj1Mo4QA8+v5kEnGuQyrErqj119TSM9NuGLnucB7/UNgLdXlzRg6HJPwDafTwbUuu4BwF2nKbh4voR65MQrgzuQv1mqPFNjiL90v1y/GszlUD1LmJpf7m5TgQ0Y26o9+PLq4FLzs6gbY3ce3Ms47SI9Vqn8+vzaHyzZ3LjzICLNZKZyPfzwZLmlx5Mpe65dGjJWjct69AiNvrw2dhq2or+k5jStL/xYv6po1p/QWyqG9uLlWbY/Ou8RH4LEmoMiCYbfv3x3ION7/Uj5Wd/jH0z/mf4B+2U0xuGVEK4AAAAASUVORK5CYII=");
 }
 
+.AppTodayMenu > div {
+    border-radius: 50%;
+    transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.AppTodayMenu > div.active {
+    background-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+    transform: translateY(-2px) scale(1.05);
+}
+
+.AppTodayMenu > div:active {
+    opacity: 0.8;
+    transform: scale(0.95);
+}
+
 /* =========================
    Today content
    ========================= */

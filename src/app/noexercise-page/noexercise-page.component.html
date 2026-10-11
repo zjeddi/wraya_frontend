@@ -2,26 +2,41 @@
     <div class="UserExercises">
         @if (noexercise.length > 0) {
             <title-text [info]="control"></title-text>
-            <table class="table bg-body table-transparent">
-                <thead class="table-light">
-                    <tr>
-                        <th scope="col">#</th>
-                        <th scope="col">تاريخ</th>
-                        <th scope="col">نام درس</th>
-                        <th scope="col">توضيحات</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @for (item of noexercise; track $index) {
-                        <tr scope="row">
-                            <td>{{($index + 1)}}</td>
-                            <td><span dir='ltr'>{{item.date}}</span></td>
-                            <td>{{item.lesson}}</td>
-                            <td>{{item.comment}}</td>
+
+            <div class="disipline-card">
+                <table class="disipline-table">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="col-index">#</th>
+                            <th scope="col" class="col-date">تاريخ</th>
+                            <th scope="col" class="col-lesson">نام درس</th>
+                            <th scope="col">توضيحات</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        @for (item of noexercise; track $index) {
+                            <tr>
+                                <td class="col-index" data-label="#">
+                                    <span class="index-badge">{{ $index + 1 }}</span>
+                                </td>
+                                <td class="col-date" data-label="تاريخ">
+                                    <span class="date-chip" dir="ltr">{{ item.date }}</span>
+                                </td>
+                                <td class="col-lesson" data-label="نام درس">
+                                    @if (item.lesson) {
+                                        <span class="lesson-tag">{{ item.lesson }}</span>
+                                    }
+                                </td>
+                                <td class="col-desc" data-label="توضيحات">
+                                    @if (item.comment) {
+                                        <p class="msg">{{ item.comment }}</p>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
         } @else {
             <no-item-found></no-item-found>
         }

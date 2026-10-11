@@ -16,17 +16,13 @@
                     required
                     maxlength="200"
                     rows="5"></textarea>
-
-                <div class="message-hint">
-                    حداکثر ۲۰۰ کاراکتر
-                </div>
             </div>
 
             <button
                 aria-label="ارسال پیام"
                 class="btn btn-primary send-btn"
                 type="submit"
-                [disabled]="!commentfrm.valid"
+                [disabled]="!commentfrm.valid || submitting"
                 id="sendBtn">
                 ارسال پیام
             </button>
@@ -37,27 +33,35 @@
 <hr/>
 <div class="Social">
     @if (contactInfo.address) {
-        <div (onclick)="mapUri()" class="Address">
-            <span class="Icon"></span>
-            <div class="Title">{{contactInfo.address}}</div>
+        <div class="Address">
+            <a [href]="mapLink()" [attr.aria-label]="'نمایش آدرس روی نقشه'">
+                <span class="Icon"></span>
+                <div class="Title">{{contactInfo.address}}</div>
+            </a>
         </div>
     }
     @if (contactInfo.phone) {
         <div class="Phone">
-            <span class="Icon"></span>
-            <div class="Title">{{contactInfo.mainPhone}}</div>
+            <a [href]="phoneLink()" [attr.aria-label]="'تماس تلفنی'">
+                <span class="Icon"></span>
+                <div class="Title">{{contactInfo.mainPhone}}</div>
+            </a>
         </div>
     }
     @if (contactInfo.sms) {
         <div class="Sms">
-            <span class="Icon"></span>
-            <div class="Title">{{contactInfo.sms}}</div>
+            <a [href]="smsLink()" [attr.aria-label]="'ارسال پیامک'">
+                <span class="Icon"></span>
+                <div class="Title">{{contactInfo.sms}}</div>
+            </a>
         </div>
     }
     @if (contactInfo.email) {
         <div class="Email">
-            <span class="Icon"></span>
-            <div class="Title">{{contactInfo.email}}</div>
+            <a [href]="emailLink()" [attr.aria-label]="'ارسال ایمیل'">
+                <span class="Icon"></span>
+                <div class="Title">{{contactInfo.email}}</div>
+            </a>
         </div>
     }
 </div>

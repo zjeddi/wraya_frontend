@@ -1,43 +1,45 @@
 @if (news.length > 0) {
-    <div [class.NewsBox]="screenMode !== 'xs'" [class.container]="screenMode === 'xs'">
-        @for (item of news; track $index) {
-            @if ($index < count) {
-                @if (screenMode === "xs") {
-                    <div class="row">
-                        <div class="col-md-auto">
-                            <a aria-label="مشاهده مطلب" [routerLink]="item.link" hreflang="fa-ir">
-                                <img [src]="item.img" [alt]="item.alt" />
-                            </a>
-                        </div>
-                        <div class="col">
-                            <h4 class="card-title">
-                                <a aria-label="مشاهده مطلب" [routerLink]="item.link" hreflang="fa-ir">{{item.title}}</a>
-                            </h4>
-                            <div class="card-text">{{item.abstract}}</div>
-                        </div>
+    <section class="news-page">
+        <div class="news-grid">
+            @for (item of news | slice:0:count; track $index) {
+                <article class="news-item">
+
+                    <a class="news-image"
+                       [routerLink]="item.link"
+                       [attr.aria-label]="'مشاهده مطلب: ' + item.title"
+                       hreflang="fa-ir">
+                        <img [src]="item.img"
+                             [alt]="item.alt"
+                             width="128"
+                             height="128"
+                             loading="lazy"
+                             decoding="async" />
+                    </a>
+
+                    <div class="news-body">
+
+                        <h2 class="news-title">
+                            <a [routerLink]="item.link" hreflang="fa-ir">{{ item.title }}</a>
+                        </h2>
+
+                        <p class="news-description">{{ item.abstract }}</p>
+
+                        <a class="news-more"
+                           [routerLink]="item.link"
+                           [attr.aria-label]="'ادامه مطلب: ' + item.title"
+                           hreflang="fa-ir">
+                            ادامه مطلب
+                            <span aria-hidden="true">←</span>
+                        </a>
+
                     </div>
-                } @else {
-                    <div class="card">
-                        <div class="LogoDiv">
-                            <a aria-label="مشاهده مطلب" [routerLink]="item.link" hreflang="fa-ir">
-                                <img [src]="item.img" [alt]="item.alt" />
-                            </a>
-                        </div>
-                        <div class="card-body">
-                            <h4 class="card-title">
-                                <a aria-label="مشاهده مطلب" [routerLink]="item.link" hreflang="fa-ir">{{item.title}}</a>
-                            </h4>
-                            <div class="card-text">{{item.abstract}}</div>
-                        </div>
-                    </div>
-                }
+                </article>
             }
-        }
-        <br/>
+        </div>
         @if ((news.length >= pageSize) && !hideNewLink) {
             <div class="FancyLink AllNewsLink">
                 <a aria-label="مشاهده تمام اخبار برگزيده" [routerLink]="getNewsLink()" hreflang="fa-ir">مشاهده تمام اخبار برگزيده</a>
             </div>
         }
-    </div>
+    </section>
 }

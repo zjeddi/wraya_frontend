@@ -11,8 +11,8 @@ import { IconsModule } from './../icons/icons.module';
     templateUrl: './component-link.component.html',
     styleUrl: './component-link.component.css',
     imports: [
-      ToolIconComponent, 
-      RouterLink, 
+      ToolIconComponent,
+      RouterLink,
       IconsModule
     ]
 })
@@ -21,7 +21,7 @@ export class ComponentLinkComponent {
   @Input() type: string = "";
   title!: string;
   icon!: string;
-;
+  description!: string;
 
   constructor(private constantService: ConstantService,
     private sessionService: SessionService) { }
@@ -32,45 +32,46 @@ export class ComponentLinkComponent {
     if (this.type === "Album") {
       this.title = "آلبوم عکس";
       this.icon = "card-image";
-      return {class: "AlbumLinkIcon", title: ftitle + ", برای مشاهده آلبوم عکسها کليک کنيد", url: "album_v1.webp"} 
+      this.description = "به منظور مشاهده تصاویر و رویدادهای ما، اینجا را کلیک نمایید";
+      return {class: "AlbumLinkIcon", title: ftitle + ", برای مشاهده آلبوم عکسها، اينجا را کليک کنيد", url: "album_v1.webp"}
     } else if (this.type === "Reg") {
       this.title = "پيش ثبت نام";
       this.icon = "pencil-square";
-      return {class: "RegLinkIcon", title: ftitle + ", برای پيش ثبت نام کليک کنيد", url: "reg_v1.webp"} 
-    } else if (this.type === "Japp") { 
+      this.description = "جهت آغاز فرآيند پيش ثبت نام، اينجا را کليک کنيد";
+      return {class: "RegLinkIcon", title: ftitle + ", برای شروع فرآيند پيش ثبت نام، اينجا را کليک کنيد", url: "reg_v1.webp"}
+    } else if (this.type === "Japp") {
       this.title = "دعوت به همکاری";
       this.icon = "people";
-      return {class: "JAppLinkIcon", title: ftitle + ", برای پر کردن فرم دعوت به همکاری کليک کنيد", url: "japp.webp"} 
-    } else if (this.type === "Contact") { 
+      this.description = "براي همکاري با ما، لطفا فرم دعوت به همکاري را پر کنيد";
+      return {class: "JAppLinkIcon", title: ftitle + ", برای پر کردن فرم دعوت به همکاری، اينجا را کليک کنيد", url: "japp.webp"}
+    } else if (this.type === "Contact") {
       this.title = "صفحه تماس";
       this.icon = "chat-text";
-      return {class: "ContactLinkIcon", title: ftitle + ", برای تماس با ما کليک کنيد", url: "contact_v1.webp"} 
-    } else if (this.type === "Success") { 
+      this.description = "برای برقراری ارتباط با ما و ارسال پیام، اينجا را کليک کنيد";
+      return {class: "ContactLinkIcon", title: ftitle + ", برای تماس با ما و ارسال پيامتان، اينجا را کليک کنيد", url: "contact_v1.webp"}
+    } else if (this.type === "Success") {
       this.title = "دستاوردها";
       this.icon = "award";
-      return {class: "SuccessLinkIcon", title: ftitle + ", برای مشاهده دستاوردها کليک کنيد", url: "achievement.webp"} 
-    } else if (this.type === "FalHafez") { 
-      return {class: "FalHafez", title: ftitle + ", فال حافظ", url: "falhafez.webp"} 
+      this.description = "افتخارات و دستاوردهاي ما را ببينيد";
+      return {class: "SuccessLinkIcon", title: ftitle + ", برای مشاهده افتخارات و دستاوردهای مجموعه، اينجا را کليک کنيد", url: "achievement.webp"}
     }
-    
+
     return new ToolIcon();
   }
-  
+
   getLink(): string {
     if (this.type === "Album") {
       return this.constantService.links.albumLink;
-    } else if (this.type === "Reg") { 
+    } else if (this.type === "Reg") {
       return this.constantService.links.regLink;
-    } else if (this.type === "Japp") { 
+    } else if (this.type === "Japp") {
       return this.constantService.links.jappLink;
-    } else if (this.type === "Contact") { 
+    } else if (this.type === "Contact") {
       return this.constantService.links.contactLink;
-    } else if (this.type === "Success") { 
-      return this.constantService.links.successLink; 
-    } else if (this.type === "FalHafez") { 
-      return this.constantService.urls.hafezOmenUri;
+    } else if (this.type === "Success") {
+      return this.constantService.links.successLink;
     }
-  
+
     return "";
   }
 }

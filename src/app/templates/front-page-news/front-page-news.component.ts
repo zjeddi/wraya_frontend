@@ -4,11 +4,13 @@ import { NewsItem } from '../../models/news/news-item.model';
 import { ConstantService } from '../../services/constant.service';
 import { RouterLink } from '@angular/router';
 import { DeviceService } from '../../services/device.service';
+import { SlicePipe } from '@angular/common';
 
 @Component({
     selector: 'front-page-news',
     imports: [
-      RouterLink
+      RouterLink,
+      SlicePipe
     ],
     templateUrl: './front-page-news.component.html',
     styleUrl: './front-page-news.component.css'

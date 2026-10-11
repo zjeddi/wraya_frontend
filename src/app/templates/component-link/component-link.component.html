@@ -1,17 +1,20 @@
 <div [class]="className">
 
-        <a aria-label="هدايت به صفحه" [routerLink]="getLink()" hreflang='fa-ir'>
-            <tool-icon [ticon]="getIcon()"></tool-icon>
-            @if (className === "ImageLink" || className === "FeaturedLink") {
-                @if (title) {
-                    <div>
-                        <span class="Icon">
-                            <bi [name]="icon"></bi>
-                        </span>
+    <a aria-label="هدايت به صفحه" [routerLink]="getLink()" hreflang='fa-ir'>
+        <tool-icon [ticon]="getIcon()"></tool-icon>
+        @if (className === "ImageLink" || className === "ImageLink Wide") {
+            @if (title) {
+                <div class="LinkBody">
+                    <span class="Icon">
+                        <bi [name]="icon"></bi>
+                    </span>
+                    <span class="Text">
                         <span class="Title">{{title}}</span>
-                    </div>
-
-                }
+                        <span class="Desc">{{description}}</span>
+                    </span>
+                    <span class="Go" aria-hidden="true">←</span>
+                </div>
             }
-        </a>
+        }
+    </a>
 </div>

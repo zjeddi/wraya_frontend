@@ -1,3 +1,137 @@
 .GroupNews {
-    margin: 30px auto;
+    margin: 20px;
+    display: grid;
+    gap: 10px;
+    width: 100%;
+    direction: rtl;
+}
+
+.GroupNews .news-group {
+    overflow: hidden;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 10px;
+}
+
+.GroupNews .news-group-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.GroupNews .news-group-header::after {
+    margin-right: auto;
+    margin-left: 0;
+}
+
+.GroupNews .news-group-title {
+    min-width: 0;
+}
+
+.GroupNews .news-group-count {
+    flex-shrink: 0;
+    padding: 3px 8px;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.GroupNews .accordion-body {
+    padding: 0 16px;
+}
+
+.GroupNews .news-items {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.GroupNews .news-entry {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--bs-border-color, #eee);
+}
+
+.GroupNews .news-entry:last-child {
+    border-bottom: 0;
+}
+
+.GroupNews .news-entry-date {
+    flex: 0 0 auto;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+}
+
+.GroupNews .news-entry-link {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    color: inherit;
+    font-size: 14px;
+    line-height: 1.9;
+    text-decoration: none;
+}
+
+.GroupNews .news-entry-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.GroupNews .news-entry-arrow {
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.GroupNews .news-entry-link:hover .news-entry-arrow {
+    opacity: 0.7;
+    transform: translateX(-3px);
+}
+
+@media (max-width: 575.98px) {
+    .GroupNews {
+        gap: 8px;
+    }
+
+    .GroupNews .news-group-header {
+        padding: 11px 12px;
+        font-size: 14px;
+    }
+
+    .GroupNews .accordion-body {
+        padding: 0 12px;
+    }
+
+    .GroupNews .news-entry {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 2px;
+        padding: 9px 0;
+    }
+
+    .GroupNews .news-entry-link {
+        width: 100%;
+        font-size: 13px;
+    }
+
+    .GroupNews .news-entry-arrow {
+        opacity: 0.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .GroupNews .news-entry-arrow {
+        transition: none;
+    }
 }

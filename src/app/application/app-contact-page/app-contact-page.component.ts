@@ -19,27 +19,16 @@ import { SocialLinks } from '../../models/social-links.model';
 export class AppContactPageComponent implements OnInit {
   screenMode: string = "";
   umessage: string = "";
+  submitting: boolean = false;
   contactInfo!: ContactInfo;
   socialLinks!: SocialLinks;
   title!: string;
 
-  constructor(private deviceService: DeviceService, 
+  constructor(private deviceService: DeviceService,
       private authService: AuthService,
       private utilService: UtilService,
       private sessionService: SessionService,
       private webService: WebService) { }
-
-  async submitComment(form: NgForm) {
-    const uname = this.authService.user.name + " " + this.authService.user.family;
-    const response = await this.webService.postComment("contact", "", uname, "", "", this.umessage);
-    if (response.entity) {
-        await this.utilService.modalAlert("پيام شما با موفقيت ارسال شد", "success", false);
-        this.umessage = "";
-    }
-    else {
-        await this.utilService.modalError(response.message, "danger", false);
-    }
-  }
 
   ngOnInit() {
     this.screenMode = this.deviceService.screenMode;
@@ -48,15 +37,58 @@ export class AppContactPageComponent implements OnInit {
     this.title = this.sessionService.data.config.ftitle;
   }
 
-  public phoneLink(): string {
-    let mainPhone: string = this.socialLinks.phone.split(',')[0];
-    return "tel:" + mainPhone;
+  async submitComment(form: NgForm) {
+    if (this.submitting || !form.valid) {
+      return;
+    }
+
+    this.submitting = true;
+    try {
+      const user = this.authService.user;
+      const uname = `${user?.name ?? ""} ${user?.family ?? ""}`.trim();
+      const response = await this.webService.postComment("contact", "", uname, "", "", this.umessage.trim());
+
+      if (response.entity) {
+        await this.utilService.modalAlert("پیام شما با موفقیت ارسال شد", "success", false);
+        form.resetForm();
+        this.umessage = "";
+      }
+      else {
+        await this.utilService.modalError(response.message, "danger", false);
+      }
+    }
+    catch {
+      await this.utilService.modalError("ارسال پیام ناموفق بود. لطفاً دوباره تلاش کنید", "danger", false);
+    }
+    finally {
+      this.submitting = false;
+    }
   }
 
-  public mapUri() {
-      let name = this.title.replace("&", "and");
-      let loc = this.contactInfo.longitude + "," + this.contactInfo.latitude;
-      window.open("geo:0,0?q=" + loc + "(" + name + ")");
+  /** Keeps digits and a leading "+" only, so the link is a valid tel: URI. */
+  private cleanNumber(value: string | undefined | null): string {
+    return (value ?? "").replace(/[^\d+]/g, "");
+  }
+
+  /** Uses the same number that is displayed on the page, with socialLinks as a fallback. */
+  public phoneLink(): string {
+    const main = this.contactInfo?.mainPhone || this.socialLinks?.phone?.split(",")[0];
+    return "tel:" + this.cleanNumber(main);
+  }
+
+  public smsLink(): string {
+    return "sms:" + this.cleanNumber(this.contactInfo?.sms);
+  }
+
+  public emailLink(): string {
+    return "mailto:" + (this.contactInfo?.email ?? "").trim();
+  }
+
+  /** geo: URIs are latitude,longitude (the original had them reversed). */
+  public mapLink(): string {
+    const loc = this.contactInfo.latitude + "," + this.contactInfo.longitude;
+    const name = encodeURIComponent(this.title ?? "");
+    return `geo:0,0?q=${loc}(${name})`;
   }
 
 }

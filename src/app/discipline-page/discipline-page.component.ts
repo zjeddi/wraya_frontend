@@ -7,14 +7,16 @@ import { DeviceService } from '../services/device.service';
 import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
+import { IconsModule } from '../templates/icons/icons.module';
 
 @Component({
     selector: 'discipline-page',
     templateUrl: './discipline-page.component.html',
-    styles: ``,
+    styleUrl: './discipline-page.component.css',
     imports: [
       TitleTextComponent, 
-      NoItemFoundComponent
+      NoItemFoundComponent,
+      IconsModule
     ]
 })
 export class DisciplinePageComponent implements OnChanges, AfterViewInit {
@@ -22,7 +24,6 @@ export class DisciplinePageComponent implements OnChanges, AfterViewInit {
   screenmode: string = "";
   @Input() type!: string;
   control: PageControl = new PageControl();
-
   
   constructor(private deviceService: DeviceService, 
     private utilService: UtilService,

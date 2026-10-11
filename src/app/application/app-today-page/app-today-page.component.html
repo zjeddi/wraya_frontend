@@ -1,24 +1,24 @@
 <div class="AppTodayMenu">
     @if (showToday) {
-        <div class="Calendar" (click)="todayClick()"></div>
+        <div class="Calendar" [class.active]="today" (click)="todayClick()"></div>
     }
     @if (showQuran) {
-        <div class="Quran" (click)="quranClick()"></div>
+        <div class="Quran" [class.active]="quran" (click)="quranClick()"></div>
     }
     @if (showHadith) {
-        <div class="Hadis" (click)="hadithClick()"></div>
+        <div class="Hadis" [class.active]="hadith" (click)="hadithClick()"></div>
     }
     @if (showVerbose) {
-        <div class="Verbose" (click)="verboseClick()"></div>
+        <div class="Verbose" [class.active]="verbose" (click)="verboseClick()"></div>
     }
     @if (showJoke) {
-        <div class="Joke" (click)="jokeClick()"></div>
+        <div class="Joke" [class.active]="joke" (click)="jokeClick()"></div>
     }
     @if (showQuotation) {
-        <div class="SuccessQuotation" (click)="successQuotationClick()"></div>
+        <div class="SuccessQuotation" [class.active]="quotation" (click)="successQuotationClick()"></div>
     }
     @if (showFootball) {
-        <div class="Football" (click)="footballClick()"></div>
+        <div class="Football" [class.active]="football" (click)="footballClick()"></div>
     }
 </div>
 <div class="AppTodayContent">

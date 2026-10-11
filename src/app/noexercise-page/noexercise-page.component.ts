@@ -10,7 +10,7 @@ import { SessionService } from '../services/session.service';
 @Component({
     selector: 'noexercise-page',
     templateUrl: './noexercise-page.component.html',
-    styles: ``,
+    styleUrl: './noexercise-page.component.css',
     imports: [
       NoItemFoundComponent, 
       TitleTextComponent

@@ -1,24 +1,39 @@
 <div ngbAccordion [closeOthers]="true" class="GroupNews">
     @for (entity of info; track $index) {
         @if (entity.items.length > 0) {
-            <div ngbAccordionItem [collapsed]="($index > 0)">
+            <div ngbAccordionItem [collapsed]="$index > 0" class="news-group">
+
                 <h2 ngbAccordionHeader>
-                    <button ngbAccordionButton>{{entity.title}}</button>
+                    <button ngbAccordionButton class="news-group-header">
+                        <span class="news-group-title">{{ entity.title }}</span>
+                    </button>
                 </h2>
+
                 <div ngbAccordionCollapse>
                     <div ngbAccordionBody>
                         <ng-template>
-                            <ul>
+                            <ul class="news-items">
                                 @for (item of entity.items; track $index) {
-                                    <li>
-                                        <span style="margin:0px 15px">{{item.date}}</span>
-                                        <a aria-label="صفحه مطلب" [routerLink]="item.link" hreflang="fa-ir">{{item.title}}</a>
+                                    <li class="news-entry">
+                                        <span class="news-entry-date">
+                                            {{ item.date }}
+                                        </span>
+
+                                        <a class="news-entry-link"
+                                           [routerLink]="item.link"
+                                           hreflang="fa-ir"
+                                           aria-label="صفحه مطلب">
+                                            <span>{{ item.title }}</span>
+                                            <span class="news-entry-arrow"
+                                                  aria-hidden="true">←</span>
+                                        </a>
                                     </li>
                                 }
                             </ul>
                         </ng-template>
                     </div>
                 </div>
+
             </div>
         }
     }
