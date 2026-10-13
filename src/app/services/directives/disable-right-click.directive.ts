@@ -1,7 +1,7 @@
 import { Directive, HostListener } from '@angular/core';
 
 @Directive({
-  selector: '[appDisableRightClick]',
+  selector: '[disable-right-click]',
   standalone: true
 })
 export class DisableRightClickDirective {

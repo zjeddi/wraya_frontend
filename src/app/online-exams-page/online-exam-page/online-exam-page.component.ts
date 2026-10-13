@@ -9,11 +9,13 @@ import { Component, Input, OnChanges } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { ExamInfo } from '../../models/exam/exam-info.model';
 import { SafeUrl } from '@angular/platform-browser';
+import { DisableRightClickDirective } from '../../services/directives/disable-right-click.directive';
 
 @Component({
     selector: 'online-exam-page',
     imports: [
-      FormsModule
+      FormsModule,
+      DisableRightClickDirective
     ],
     templateUrl: './online-exam-page.component.html',
     styleUrl: './online-exam-page.component.css'

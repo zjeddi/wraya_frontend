@@ -25,6 +25,7 @@ import { AppreciationLinkComponent } from "./templates/appreciation/appreciation
 import { HomeLinkComponent } from "./front-page/home-link/home-link.component";
 import { MournLinkComponent } from "./front-page/mourn-link/mourn-link.component";
 import { CommonModule } from '@angular/common';
+import { DisableRightClickDirective } from './services/directives/disable-right-click.directive';
 
 @Component({
     selector: 'app-root',
@@ -46,7 +47,8 @@ import { CommonModule } from '@angular/common';
       ProfileBarComponent, 
       AppreciationLinkComponent, 
       HomeLinkComponent, 
-      MournLinkComponent
+      MournLinkComponent,
+      DisableRightClickDirective
     ]
 })
 export class AppComponent implements OnInit {

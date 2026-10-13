@@ -772,6 +772,10 @@ select:invalid {
 	font-size: larger;
 }
 
+.PageHeader {
+	padding-top: 40px;
+}
+
 .PageFooter .SchoolCounter {
 	color: white;
 }
