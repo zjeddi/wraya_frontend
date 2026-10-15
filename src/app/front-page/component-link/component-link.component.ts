@@ -1,10 +1,9 @@
-import { SessionService } from './../../services/session.service';
+import { SessionService } from '../../services/session.service';
 import { Component, Input } from '@angular/core';
-import { ToolIconComponent } from "../tool-icon/tool-icon.component";
 import { ToolIcon } from '../../models/tool-icon.model';
 import { ConstantService } from '../../services/constant.service';
 import { RouterLink } from '@angular/router';
-import { IconsModule } from './../icons/icons.module';
+import { ToolIconComponent } from '../../templates/tool-icon/tool-icon.component';
 
 @Component({
     selector: 'component-link',
@@ -13,7 +12,6 @@ import { IconsModule } from './../icons/icons.module';
     imports: [
       ToolIconComponent,
       RouterLink,
-      IconsModule
     ]
 })
 export class ComponentLinkComponent {

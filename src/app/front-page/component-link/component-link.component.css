@@ -8,7 +8,7 @@
 	display: inline-block;
 	vertical-align: top;
 	width: 340px;
-	max-width: calc(100% - 24px);
+	max-width: 1000px;
 	margin: 12px;
 	overflow: hidden;
 	text-align: start;
@@ -66,30 +66,6 @@
 	padding: 16px 18px;
 }
 
-.LinkBody .Icon {
-	display: inline-flex;
-	flex: 0 0 44px;
-	align-items: center;
-	justify-content: center;
-	width: 44px;
-	height: 44px;
-	border-radius: 12px;
-	color: var(--link-accent);
-	background: color-mix(in srgb, var(--link-accent) 12%, transparent);
-}
-
-.LinkBody .Icon bi {
-	display: block;
-	width: 22px;
-	height: 22px;
-}
-
-.LinkBody .Icon ::ng-deep svg {
-	width: 100%;
-	height: 100%;
-	fill: currentColor;
-}
-
 .LinkBody .Text {
 	display: flex;
 	flex: 1;
@@ -131,40 +107,36 @@
 	transform: translateX(-4px);
 }
 
-/* ---------- Single link in its parent (desktop/tablet): wide horizontal card ---------- */
+/* ---------- Single link in its parent ---------- */
 @media only screen and (min-width: 577px) {
-	.ImageLink.Wide {
+	.ImageLink {
 		display: block;
 		width: min(100% - 32px, 1068px);
 		max-width: 1000px;
 		margin: 24px auto;
 	}
 
-	.ImageLink.Wide a {
+	.ImageLink a {
 		display: flex;
 		align-items: stretch;
 	}
 
-	.ImageLink.Wide tool-icon {
+	.ImageLink tool-icon {
 		flex: 0 0 260px;
 		aspect-ratio: 5 / 3;
 	}
 
-	.ImageLink.Wide .LinkBody {
+	.ImageLink .LinkBody {
 		flex: 1;
 		gap: 16px;
 		padding: 20px 24px;
 	}
 
-	.ImageLink.Wide .LinkBody .Icon {
-		display: none;
-	}
-
-	.ImageLink.Wide .LinkBody .Title {
+	.ImageLink .LinkBody .Title {
 		font-size: 1.15rem;
 	}
 
-	.ImageLink.Wide .LinkBody .Desc {
+	.ImageLink .LinkBody .Desc {
 		font-size: 0.9rem;
 	}
 }

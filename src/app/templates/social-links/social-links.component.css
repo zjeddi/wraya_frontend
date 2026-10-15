@@ -1,16 +1,70 @@
-div {
-	margin: auto;
-	display: inline-block;
-	background-color: #eeeeee;
-	margin: 15px;
-	border-radius: 8px;
-	box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
-	text-align: center;
+:host {
+	--tile-bg: #ffffff;
+	--tile-border: rgba(0, 0, 0, 0.08);
+	--tile-radius: 8px;
+	--focus-color: #3289a5;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 14px;
+	padding: 16px 8px;
 }
 
-div:hover {
-	animation: rotate-center 700ms ease-in-out both;
-	animation-iteration-count: 1;
+:host > div {
+	background: var(--tile-bg);
+	border: 1px solid var(--tile-border);
+	border-radius: var(--tile-radius);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+	text-align: center;
+	transition:
+		transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+		box-shadow 0.25s ease,
+		border-color 0.25s ease;
+	animation: tile-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Staggered entrance */
+:host > div:nth-child(2) { animation-delay: 0.05s; }
+:host > div:nth-child(3) { animation-delay: 0.10s; }
+:host > div:nth-child(4) { animation-delay: 0.15s; }
+:host > div:nth-child(5) { animation-delay: 0.20s; }
+:host > div:nth-child(6) { animation-delay: 0.25s; }
+:host > div:nth-child(7) { animation-delay: 0.30s; }
+:host > div:nth-child(8) { animation-delay: 0.35s; }
+:host > div:nth-child(n+9) { animation-delay: 0.40s; }
+
+:host > div a {
+	display: block;
+	border-radius: var(--tile-radius);
+}
+
+:host > div span {
+	display: block;
+	transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Hover only on devices that have hover, and only on tiles with a link */
+@media (hover: hover) {
+	:host > div:has(> a):hover {
+		transform: translateY(-4px);
+		box-shadow: 0 10px 20px rgba(0, 0, 0, 0.16);
+		border-color: rgba(0, 0, 0, 0.14);
+	}
+
+	:host > div:has(> a):hover span {
+		transform: scale(1.1) rotate(-6deg);
+	}
+}
+
+:host > div:has(> a):active {
+	transform: translateY(-1px) scale(0.97);
+}
+
+/* Keyboard focus */
+:host > div a:focus-visible {
+	outline: 2px solid var(--focus-color);
+	outline-offset: 3px;
 }
 
 .SmallIcon {
@@ -34,8 +88,14 @@ div:hover {
 	height: 60px;
 }
 
-.Zip:hover {
-	animation: unset;
+.Enamad {
+	overflow: hidden;
+}
+
+.Enamad span img {
+	width: 100%;
+	height: 100%;
+	display: block;
 }
 
 .Soroush span {
@@ -94,25 +154,6 @@ div:hover {
 	background-position: center;
 }
 
-.Enamad {
-	overflow: hidden;
-}
-
-.Enamad span {
-	display: block;
-}
-
-.Enamad span img {
-	width: 100%;
-	height: 100%;
-	position: relative;
-	top: 0;
-}
-
-.Enamad:hover {
-	animation: unset;
-}
-
 .Telegram span {
 	background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='utf-8'%3F%3E%3Csvg xmlns='http://www.w3.org/2000/svg'%0Aaria-label='Telegram' role='img'%0AviewBox='0 0 512 512'%3E%3Crect%0Awidth='512' height='512'%0Arx='15%25'%0Afill='%2337aee2'/%3E%3Cpath fill='%23c8daea' d='M199 404c-11 0-10-4-13-14l-32-105 245-144'/%3E%3Cpath fill='%23a9c9dd' d='M199 404c7 0 11-4 16-8l45-43-56-34'/%3E%3Cpath fill='%23f6fbfe' d='M204 319l135 99c14 9 26 4 30-14l55-258c5-22-9-32-24-25L79 245c-21 8-21 21-4 26l83 26 190-121c9-5 17-3 11 4'/%3E%3C/svg%3E");
 	display: block;
@@ -125,4 +166,29 @@ div:hover {
 	display: block;
 	background-size: 100% auto;
 	background-position: center;
+}
+
+@keyframes tile-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px) scale(0.9);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (max-width: 600px) {
+	:host {
+		gap: 10px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:host > div,
+	:host > div span {
+		animation: none;
+		transition: none;
+	}
 }

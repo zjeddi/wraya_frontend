@@ -12,7 +12,7 @@ import { JokeBoxComponent } from "../templates/joke-box/joke-box.component";
 import { BirthDatesComponent } from "./birth-dates/birth-dates.component";
 import { GroupsBoxComponent } from "../templates/groups-box/groups-box.component";
 import { LigBartarComponent } from "../templates/lig-bartar/lig-bartar.component";
-import { ComponentLinkComponent } from "../templates/component-link/component-link.component";
+import { ComponentLinkComponent } from "./component-link/component-link.component";
 import { FrontPageNewsComponent } from "../templates/front-page-news/front-page-news.component";
 import { ExternalNewsComponent } from "../templates/external-news/external-news.component";
 import { FacilitySlidesComponent } from "../templates/facility-slides/facility-slides.component";

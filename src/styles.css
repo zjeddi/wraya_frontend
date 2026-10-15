@@ -4,39 +4,12 @@
 	}
 }
 
-@keyframes flash {
-	0% {
-		opacity: .4;
-	}
-
-	100% {
-		opacity: 1;
-	}
-}
-
 @keyframes loading {
 	to {
 		transform: rotate(360deg);
 	}
 }
 
-@keyframes moveAround {
-	0% {
-		transform: translate(0, 0);
-	}
-
-	25% {
-		transform: translate(0, -7px);
-	}
-
-	75% {
-		transform: translate(0, 7px);
-	}
-
-	100% {
-		transform: translate(0, 0);
-	}
-}
 
 @keyframes movehomelink {
 	5% {
@@ -105,22 +78,6 @@
 
 	100% {
 		transform: translateX(0);
-	}
-}
-
-@keyframes shine {
-	from {
-		-webkit-mask-position: 150%;
-	}
-
-	to {
-		-webkit-mask-position: -50%;
-	}
-}
-
-@keyframes pop {
-	50% {
-		transform: scale(1.1);
 	}
 }
 
@@ -194,16 +151,6 @@
 	from {
 		transform: translate3d(0, 0, 0);
 		opacity: 1;
-	}
-}
-
-@keyframes rotate-center {
-	0% {
-		transform: rotate(0);
-	}
-
-	100% {
-		transform: rotate(360deg);
 	}
 }
 

@@ -1,6 +1,6 @@
 import { SessionService } from '../../services/session.service';
 import { Component, Input } from '@angular/core';
-import { LeafletModule } from '@asymmetrik/ngx-leaflet';
+import { LeafletModule } from '@bluehalo/ngx-leaflet';
 import { Icon, icon, latLng, marker, tileLayer } from 'leaflet';
 import { FacilitySlidesComponent } from "../facility-slides/facility-slides.component";
 import { OccasionItemsComponent } from "../occasion-items/occasion-items.component";
@@ -91,7 +91,7 @@ export class RowItemsComponent {
     }
   }
 
-  public mapLink(): string {
+  mapLink(): string {
     let geo = this.contactInfo.longitude + "," + this.contactInfo.latitude;
     if (this.deviceService.deviceType === DeviceType.MOBILE) {
       return "geo:" + geo;
