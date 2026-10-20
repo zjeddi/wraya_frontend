@@ -2,3 +2,30 @@
   margin: 24px 20px 50px;
 }
 
+.album-topbar {
+  display: flex;
+  justify-content: flex-start;   /* left edge, because the bar is LTR */
+  direction: ltr;                /*rtl:ignore*/
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+  margin-bottom: 16px;
+  pointer-events: none;
+}
+
+.back-btn {
+  pointer-events: auto;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 10px;
+}
+
+.back-btn bi {
+  width: 100%;
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+
+.back-btn:hover bi {
+  transform: translateX(-3px);    /* arrow nudges left on hover */
+}

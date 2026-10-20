@@ -1,3 +1,11 @@
 <div class="UserAlbum">
+    @if (!app) {
+        <div class="album-topbar">
+            <button type="button" class="back-btn" (click)="goBack()" aria-label="Back">
+                <bi name="arrow-left"></bi>
+            </button>
+        </div>
+    }
+
     <pictures-box [figures]="figures"></pictures-box>
 </div>

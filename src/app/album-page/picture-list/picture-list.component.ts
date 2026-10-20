@@ -1,13 +1,16 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { SessionService } from '../../services/session.service';
 import { WebService } from '../../services/web.service';
 import { UtilService } from '../../services/util.service';
 import { PicturesBoxComponent } from '../../templates/pictures-box/pictures-box.component';
+import { IconsModule } from '../../templates/icons/icons.module';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'picture-list',
   imports: [
-    PicturesBoxComponent
+    PicturesBoxComponent,
+    IconsModule
   ],
   templateUrl: './picture-list.component.html',
   styleUrl: './picture-list.component.css'
@@ -15,14 +18,19 @@ import { PicturesBoxComponent } from '../../templates/pictures-box/pictures-box.
 export class PictureListComponent implements OnChanges {
   @Input() year!: string;
   figures: Array<any> = [];
+  app: boolean = false;
 
-  constructor(private sessionService: SessionService,
+  constructor(private location: Location,
+    private sessionService: SessionService,
     private webService: WebService,
     private utilService: UtilService) { }
 
-  async ngOnChanges() {
-    this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
-    await this.loadAlbum();
+  async ngOnChanges(changes: SimpleChanges) {
+    this.app = this.sessionService.data.app;
+    if (changes['year']) {
+      this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
+      await this.loadAlbum();
+    }
   }
 
   async loadAlbum() {
@@ -48,5 +56,9 @@ export class PictureListComponent implements OnChanges {
     } else {
       await this.utilService.modalError(response.message, "danger", false);
     }
+  }
+
+  goBack() {
+    this.location.back();
   }
 }

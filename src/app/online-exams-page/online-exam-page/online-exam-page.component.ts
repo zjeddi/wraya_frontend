@@ -311,4 +311,21 @@ export class OnlineExamPageComponent implements OnChanges {
       this.startExam();
     }
   }
-}
+
+setQuestionOption(
+    event: Event,
+    question: any,
+    option: any
+): void {
+    const input = event.target as HTMLInputElement;
+
+    if (input.checked) {
+        // Select this option; all other options become unchecked.
+        question.val = option;
+        this.markOptionRow(question.num, '1');
+    } else {
+        // Allow the user to unselect the current option.
+        question.val = null;
+        this.markOptionRow(question.num, '0');
+    }
+}}
