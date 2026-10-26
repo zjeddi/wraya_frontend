@@ -17,16 +17,6 @@
 	margin: auto;
 }
 
-@media only screen and (max-width: 768px) {
-	.table0 {
-		max-width: 100%;
-	}
-
-  .table1 {
-		max-width: 100%;
-	}
-}
-
 .PBtmDiv {
 	display: block;
 	text-align: center;
@@ -174,17 +164,6 @@ social-links {
 	display: inline-block;
 }
 
-@media only screen and (max-width: 576px) {
-	.LastRow {
-		flex: unset;
-		display: block;
-	}
-
-	.LastRow .LastRowItems {
-		display: block;
-	}
-}
-
 .Spinner {
 	position: fixed;
 	top: 0;
@@ -206,3 +185,25 @@ social-links {
 	border-top-color: orange;
 	animation: loading 1s linear infinite;
 }
+
+@media only screen and (max-width: 768px) {
+	.table0 {
+		max-width: 100%;
+	}
+
+  .table1 {
+		max-width: 100%;
+	}
+}
+
+@media only screen and (max-width: 576px) {
+	.LastRow {
+		flex: unset;
+		display: block;
+	}
+
+	.LastRow .LastRowItems {
+		display: block;
+	}
+}
+

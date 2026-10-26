@@ -133,7 +133,8 @@ export class OnlineExamPageComponent implements OnChanges {
           this.exam.questionFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tp + "/" + this.exam.questionFile);
         }*/
 
-        this.qfileUrl = this.securityService.getSafeUrl(this.utilService.getFilePath("../Scripts/ViewerJS/viewer.html?file=" + this.exam.questionFile));
+        //this.qfileUrl = this.securityService.getSafeUrl(this.utilService.getFilePath("../Scripts/ViewerJS/viewer.html?file=" + this.exam.questionFile));
+        this.qfileUrl = this.securityService.getSafeUrl("https://stg1.webthinker.net/scripts/viewerjs/index.html#" + this.exam.questionFile);
         
         const questions = parseInt(pdata.questions);
         const options = parseInt(pdata.options);

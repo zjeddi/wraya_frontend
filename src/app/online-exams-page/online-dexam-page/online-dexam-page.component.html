@@ -455,8 +455,11 @@
                                             <div class="PdfQuestionContainer">
                                                 <iframe
                                                     [src]="qfileUrl"
-                                                    [style.height]="questionFileFrameHeight"
-                                                    frameborder="0">
+                                                    width="100%"
+                                                    [height]="questionFileFrameHeight"
+                                                    style="border:0"
+                                                    allowfullscreen
+                                                    webkitallowfullscreen>
                                                 </iframe>
                                             </div>
                                         } @else {

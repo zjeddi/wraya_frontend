@@ -119,7 +119,8 @@ export class OnlineDexamPageComponent implements OnChanges {
         this.exam.questionFile = this.sessionService.getStgPath(this.exam.questionFile, "exam", "");
         this.exam.comment = pdata.comment;
 
-        this.qfileUrl = this.securityService.getSafeUrl(this.utilService.getFilePath("../Scripts/ViewerJS/viewer.html?file=" + this.exam.questionFile));
+        //this.qfileUrl = this.securityService.getSafeUrl(this.utilService.getFilePath("../Scripts/ViewerJS/viewer.html?file=" + this.exam.questionFile));
+        this.qfileUrl = this.securityService.getSafeUrl("https://stg1.webthinker.net/scripts/viewerjs/index.html#" + this.exam.questionFile);
 
         this.showOptionsPanel = true;
 

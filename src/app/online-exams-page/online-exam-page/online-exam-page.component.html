@@ -169,7 +169,14 @@
                                         }
                                         @if (exam.questionFileType === 'pdf') {
                                             <div class="PdfQuestionContainer">
-                                                <iframe [src]="qfileUrl" [style.height]="questionFileFrameHeight" frameborder="0"></iframe>
+                                                <iframe
+                                                    [src]="qfileUrl"
+                                                    width="100%"
+                                                    [height]="questionFileFrameHeight"
+                                                    style="border:0"
+                                                    allowfullscreen
+                                                    webkitallowfullscreen>
+                                                </iframe>
                                             </div>
                                         }
                                     </div>
