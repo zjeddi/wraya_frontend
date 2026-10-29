@@ -5,12 +5,12 @@
             <label class="caption">{{figures[index].caption}}</label>
         }
         <div class="controls">
-		    <bi class="close" name="x-lg" (click)="modal.dismiss('cross clicked')"></bi>
-            <bi class="download" name="download"></bi>
+		    <ng-icon class="close" name="bootstrapXLg" (click)="modal.dismiss('cross clicked')"></ng-icon>
+            <ng-icon class="download" name="matDownload"></ng-icon>
         </div>
 	</div>
 	<div class="modal-body">
-        <bi name="arrow-right-circle" class="right" (click)="right()" [hidden]="index >= (figures.length - 1)"></bi>
+        <ng-icon name="bootstrapArrowRightCircle" class="right" (click)="right()" [hidden]="index >= (figures.length - 1)"></ng-icon>
         @if (index % 4 === 0) {
             <img [src]="figures[index].src" class="img0" />
         } @else if (index % 4 === 1) {
@@ -20,7 +20,7 @@
         } @else if (index % 4 === 3) {
             <img [src]="figures[index].src" class="img3" />
         }
-        <bi name="arrow-left-circle" class="left" (click)="left()" [hidden]="index <= 0"></bi>
+        <ng-icon name="bootstrapArrowLeftCircle" class="left" (click)="left()" [hidden]="index <= 0"></ng-icon>
 	</div>
 </ng-template>
 

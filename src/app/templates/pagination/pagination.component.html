@@ -3,30 +3,30 @@
         <div>
             @if (info.prev >= 0) {
                 <a aria-label="اولين صفحه" title="اولين صفحه" [routerLink]="info.firstPage">
-                    <bi name="skip-backward-fill"></bi>
+                    <ng-icon name="bootstrapSkipBackwardFill"></ng-icon>
                 </a>
             } @else {
-                <bi name="skip-backward"></bi>
+                <ng-icon name="bootstrapSkipBackward"></ng-icon>
             }
         </div>
 
         <div>
             @if (info.prev >= 0) {
                 <a aria-label="صفحه قبل" title="صفحه قبل" [routerLink]="info.prevPage">
-                    <bi name="skip-start-fill"></bi>
+                    <ng-icon name="bootstrapSkipStartFill"></ng-icon>
                 </a>
             } @else {
-                <bi name="skip-start"></bi>
+                <ng-icon name="bootstrapSkipStart"></ng-icon>
             }
         </div>
 
         <div>
             @if (info.showNext && (info.next < info.count)) {
                 <a aria-label="صفحه بعد" title="صفحه بعد" [routerLink]="info.nextPage">
-                    <bi name="skip-end-fill"></bi>
+                    <ng-icon name="bootstrapSkipEndFill"></ng-icon>
                 </a>
             } @else {
-                <bi name="skip-end"></bi>
+                <ng-icon name="bootstrapSkipEnd"></ng-icon>
             }
         </div>
 
@@ -34,10 +34,10 @@
             <div>
                 @if (info.next < info.count) {
                     <a aria-label="آخرين صفحه" title="آخرين صفحه" [routerLink]="info.lastPage">
-                        <bi name="skip-forward-fill"></bi>
+                        <ng-icon name="bootstrapSkipForwardFill"></ng-icon>
                     </a>
                 } @else {
-                    <bi name="skip-forward"></bi>
+                    <ng-icon name="bootstrapSkipForward"></ng-icon>
                 }
             </div>
         }

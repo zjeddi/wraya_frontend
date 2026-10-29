@@ -1,11 +1,9 @@
 <div class="LoginDiv">
     <div class="Greeting" (click)="toggleFormVisible()">
         @if (!authService.authenticated) {
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-person-fill-lock" viewBox="0 0 16 16">
-                <path d="M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-9 8c0 1 1 1 1 1h5v-1a2 2 0 0 1 .01-.2 4.49 4.49 0 0 1 1.534-3.693Q8.844 9.002 8 9c-5 0-6 3-6 4m7 0a1 1 0 0 1 1-1v-1a2 2 0 1 1 4 0v1a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zm3-3a1 1 0 0 0-1 1v1h2v-1a1 1 0 0 0-1-1"/>
-            </svg>
+            <ng-icon name="bootstrapPersonLock"></ng-icon>
         } @else {
-            <bi name="person"></bi>
+            <ng-icon name="bootstrapPerson"></ng-icon>
         }
         <span>&nbsp;{{greeting()}}</span>&nbsp;
         <span>{{formVisible ? "&#9650;" : "&#9660;"}}</span>
@@ -17,7 +15,7 @@
                     <input style="background-color: white" appAllowInput [allowNumber]="true" [allowLetter]="true" allowSpecialCharacter="_" maxLength="15" class="form-control eobj" required placeholder="کد" type="text" name="uname" [(ngModel)]="user.uname" autocomplete="off" />
                     <div>
                         <input style="background-color: white" appAllowInput [allowNumber]="true" [allowLetter]="true" allowSpecialCharacter="_" maxLength="10" class="form-control eobj" required placeholder="گذرواژه" [type]="hidePass ? 'password' : 'text'" name="upass" [(ngModel)]="user.pass" />
-                        <bi class="PassToggle" [name]="hidePass ? 'eye' : 'eye-slash'" (click)="togglePasswordVisibility()"></bi>
+                        <ng-icon class="PassToggle" [name]="hidePass ? 'bootstrapEye' : 'bootstrapEyeSlash'" (click)="togglePasswordVisibility()"></ng-icon>
                     </div>
                     <div class="d-grid gap-2">
                         <button aria-label="ورود" type="submit" class="btn btn-light" [disabled]="(errortries > 5)"> ورود </button>

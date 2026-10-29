@@ -3,7 +3,7 @@
         <div class="FooterItem"
              [class.active]="isActive('/app/menu')"
              (click)="menuClick()">
-            <bi name="house"></bi>
+            <ng-icon name="bootstrapHouse"></ng-icon>
         </div>
     }
 
@@ -11,7 +11,7 @@
         <div class="FooterItem"
              [class.active]="isActive('/app/today')"
              (click)="todayClick()">
-            <bi name="calendar-check"></bi>
+            <ng-icon name="bootstrapCalendarCheck"></ng-icon>
 
             @if (sessionService.data.notifications.today) {
                 <span class="Notification"></span>
@@ -23,7 +23,7 @@
         <div class="FooterItem"
              [class.active]="isActive(constantService.links.fpNewsLink)"
              (click)="newsClick()">
-            <bi name="newspaper"></bi>
+            <ng-icon name="bootstrapNewspaper"></ng-icon>
 
             @if (sessionService.data.notifications.news) {
                 <span class="Notification"></span>
@@ -35,7 +35,7 @@
         <div class="FooterItem"
              [class.active]="isActive('/album/0')"
              (click)="albumClick()">
-            <bi name="images"></bi>
+            <ng-icon name="matPhotoLibrary"></ng-icon>
 
             @if (sessionService.data.notifications.album) {
                 <span class="Notification"></span>
@@ -47,7 +47,7 @@
         <div class="FooterItem"
              [class.active]="isActive('/app/contact')"
              (click)="contactClick()">
-            <bi name="chat-text"></bi>
+            <ng-icon name="bootstrapEnvelope"></ng-icon>
         </div>
     }
 </div>

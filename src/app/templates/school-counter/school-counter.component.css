@@ -23,9 +23,8 @@
     transition: transform 0.2s ease;
 }
 
-.SchoolCounter .counter-item > bi,
-.SchoolCounter .counter-item > .AzadUniversity,
-.SchoolCounter .counter-item > .Quran {
+.SchoolCounter .counter-item > ng-icon,
+.SchoolCounter .counter-item > .AzadUniversity {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -56,8 +55,7 @@
     transform: translateY(-3px);
 }
 
-.SchoolCounter .AzadUniversity,
-.SchoolCounter .Quran {
+.SchoolCounter .AzadUniversity {
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
@@ -66,11 +64,6 @@
 .SchoolCounter .AzadUniversity {
     background-image: url("data:image/png;base64,...");
 }
-
-.SchoolCounter .Quran {
-    background-image: url("data:image/svg+xml,...");
-}
-
 
 /* Tablet */
 
@@ -115,9 +108,8 @@
         font-size: 0.9em;
     }
 
-    .SchoolCounter .counter-item > bi,
-    .SchoolCounter .counter-item > .AzadUniversity,
-    .SchoolCounter .counter-item > .Quran {
+    .SchoolCounter .counter-item > ng-icon,
+    .SchoolCounter .counter-item > .AzadUniversity {
         width: 29px;
         height: 29px;
         margin-bottom: 6px;

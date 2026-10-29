@@ -40,7 +40,7 @@
                 box-shadow 0.18s ease;
 }
 
-.AppFooterMenu bi {
+.AppFooterMenu ng-icon {
     display: flex;
     align-items: center;
     justify-content: center;

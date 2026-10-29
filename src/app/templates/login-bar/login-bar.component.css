@@ -16,7 +16,7 @@
 	text-overflow: ellipsis;
 }
 
-.LoginDiv bi {
+.LoginDiv ng-icon {
 	width: 32px;
 	height: 32px;
 	display: inline-block;

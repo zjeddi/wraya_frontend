@@ -8,7 +8,7 @@
                     <h2 ngbAccordionHeader>
                         <button ngbAccordionButton class="ReportYearButton">
                             <span class="YearIcon">
-                                <bi name="calendar3"></bi>
+                                <ng-icon name="bootstrapCalendar3"></ng-icon>
                             </span>
 
                             <span class="YearInfo">
@@ -31,17 +31,14 @@
                                                 class="ReportItem"
                                                 (click)="openReport(report)">
                                                 <span class="ReportIcon">
-                                                    <bi name="clipboard-check"></bi>
+                                                    <ng-icon name="bootstrapClipboardCheck"></ng-icon>
                                                 </span>
 
                                                 <span class="ReportTitle">
                                                     {{ report.title }}
                                                 </span>
 
-                                                <bi
-                                                    name="arrow-left-circle"
-                                                    class="ReportArrow">
-                                                </bi>
+                                                <ng-icon name="bootstrapArrowLeftCircle" class="ReportArrow"></ng-icon>
                                             </button>
                                         } @else {
                                             <a
@@ -51,17 +48,14 @@
                                                 rel="noopener noreferrer"
                                                 aria-label="دريافت گزارش">
                                                 <span class="ReportIcon">
-                                                    <bi name="clipboard-check"></bi>
+                                                    <ng-icon name="bootstrapClipboardCheck"></ng-icon>
                                                 </span>
 
                                                 <span class="ReportTitle">
                                                     {{ report.title }}
                                                 </span>
 
-                                                <bi
-                                                    name="box-arrow-up-left"
-                                                    class="ReportArrow">
-                                                </bi>
+                                                <ng-icon name="bootstrapBoxArrowUpLeft" class="ReportArrow"></ng-icon>
                                             </a>
                                         }
                                     }

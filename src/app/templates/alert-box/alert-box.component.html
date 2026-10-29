@@ -2,13 +2,13 @@
 <div class='modal-body'>
     <div style='margin:10px; font-size:larger' class="text-{{type}}">
         @if (type === "success") {
-            <bi style='font-size:30px' name='check'></bi>
+            <ng-icon style='font-size:30px' name='matCheck'></ng-icon>
         } @else if (type === "warning") {
-            <bi style='font-size:30px' name='exclamation-triangle'></bi>
+            <ng-icon style='font-size:30px' name='matWarning'></ng-icon>
         } @else if (type === "info") {
-            <bi style='font-size:30px' name='exclamation'></bi>
+            <ng-icon style='font-size:30px' name='bootstrapInfo'></ng-icon>
         } @else if (type === "danger") {
-            <bi style='font-size:30px' name='exclamation-triangle'></bi>
+            <ng-icon style='font-size:30px' name='matError'></ng-icon>
         }
         {{message}}
     </div>

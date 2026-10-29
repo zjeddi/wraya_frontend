@@ -3,10 +3,7 @@
     <ng-template #content let-offcanvas>
 
         <div class="offcanvas-header">
-            <bi
-                name="x-lg"
-                (click)="offcanvas.dismiss('Cross click')">
-            </bi>
+            <ng-icon name="bootstrapXLg" (click)="offcanvas.dismiss('Cross click')"></ng-icon>
         </div>
 
         <div class="offcanvas-body">
@@ -30,34 +27,37 @@
                                 >
 
                                     @if (menu.function === "complex") {
-                                        <bi name="building"></bi>
+                                        <ng-icon name="bootstrapBuilding"></ng-icon>
                                     }
                                     @else if (menu.function === "Home") {
-                                        <bi name="house-fill"></bi>
+                                        <ng-icon name="matHome"></ng-icon>
                                     }
                                     @else if (menu.function === "User") {
-                                        <bi name="person-fill"></bi>
+                                        <ng-icon name="matLocalLibrary"></ng-icon>
                                     }
                                     @else if (menu.function === "About") {
-                                        <bi name="people-fill"></bi>
+                                        <ng-icon name="bootstrapPeopleFill"></ng-icon>
                                     }
-                                    @else if (menu.function === "News") {
-                                        <bi name="newspaper"></bi>
+                                    @else if (menu.function === "ECNews") {
+                                        <ng-icon name="matLocalActivity"></ng-icon>
                                     }
                                     @else if (menu.function === "Facility") {
-                                        <bi name="images"></bi>
+                                        <ng-icon name="matPhotoLibrary"></ng-icon>
+                                    }
+                                    @else if (menu.function === "Library") {
+                                        <ng-icon name="matAutoStories"></ng-icon>
                                     }
                                     @else if (menu.function === "Register") {
-                                        <bi name="pencil-square"></bi>
+                                        <ng-icon name="bootstrapPencilSquare"></ng-icon>
                                     }
                                     @else if (menu.function === "JobApplication") {
-                                        <bi name="person-lines-fill"></bi>
+                                        <ng-icon name="matHandshake"></ng-icon>
                                     }
                                     @else if (menu.function === "Faq") {
-                                        <bi name="question-square"></bi>
+                                        <ng-icon name="bootstrapQuestionCircle"></ng-icon>
                                     }
                                     @else if (menu.function === "Contact") {
-                                        <bi name="chat-text"></bi>
+                                        <ng-icon name="bootstrapEnvelope"></ng-icon>
                                     }
 
                                     <span class="menu-title">
@@ -65,10 +65,7 @@
                                     </span>
 
                                     @if (menu.hasSubmenus) {
-                                        <bi
-                                            class="submenu-arrow"
-                                            name="caret-down-fill">
-                                        </bi>
+                                        <ng-icon class="submenu-arrow" name="bootstrapCaretDownFill"></ng-icon>
                                     }
 
                                 </a>
@@ -106,7 +103,7 @@
                                                     >
 
                                                         @if (submenu.icon) {
-                                                            <bi [name]="submenu.icon"></bi>
+                                                            <ng-icon [name]="submenu.icon"></ng-icon>
                                                         }
 
                                                         <span class="menu-title">
@@ -114,10 +111,7 @@
                                                         </span>
 
                                                         @if (submenu.hasSubmenus) {
-                                                            <bi
-                                                                class="submenu-arrow"
-                                                                name="caret-down">
-                                                            </bi>
+                                                            <ng-icon class="submenu-arrow" name="bootstrapCaretDown"></ng-icon>
                                                         }
 
                                                     </a>
@@ -195,7 +189,7 @@
         class="btn btn-link"
         (click)="openOffcanvasMenu(content)"
     >
-        <bi name="list"></bi>
+        <ng-icon name="bootstrapList"></ng-icon>
         <span>&nbsp;{{ menuTitle }}</span>
     </button>
 

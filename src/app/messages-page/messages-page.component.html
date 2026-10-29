@@ -11,12 +11,12 @@
                     <div class="UserMessageHeader">
                         <div class="UserMessageInfo">
                             <div class="UserMessageSender">
-                                <bi name="person-circle"></bi>
+                                <ng-icon name="bootstrapPersonCircle"></ng-icon>
                                 <span>{{ msg.sender }}</span>
                             </div>
 
                             <div class="UserMessageDate">
-                                <bi name="clock"></bi>
+                                <ng-icon name="bootstrapClock"></ng-icon>
                                 <span>{{ msg.date }}</span>
                             </div>
                         </div>
@@ -24,11 +24,11 @@
                         <div class="UserMessageActions">
                             @if (msg.class === 'danger') {
                                 <span class="UserMessageType" title="اخطار">
-                                    <bi name="exclamation-triangle-fill"></bi>
+                                    <ng-icon name="bootstrapExclamationTriangleFill"></ng-icon>
                                 </span>
                             } @else if (msg.class === 'success') {
                                 <span class="UserMessageType" title="تشويق">
-                                    <bi name="heart-fill"></bi>
+                                    <ng-icon name="bootstrapHeartFill"></ng-icon>
                                 </span>
                             }
 
@@ -38,7 +38,7 @@
                                     class="btn btn-outline-danger btn-sm UserMessageDelete"
                                     aria-label="پاک کردن پیام"
                                     (click)="deleteMessage(msg.id, $index)">
-                                    <bi name="trash2"></bi>
+                                    <ng-icon name="bootstrapTrash"></ng-icon>
                                     حذف
                                 </button>
                             }

@@ -656,7 +656,7 @@
 
                         <div class="card-body confirm-content">
                             <div class="confirm-icon">
-                                <bi name="check2-circle"></bi>
+                                <ng-icon name="bootstrapCheck2Circle"></ng-icon>
                             </div>
                             <div class="confirm-text">
                                 <div class="confirm-title">
@@ -687,7 +687,7 @@
                  ===================================================== -->
             <div class="wizard-navigation" [hidden]="control.submitting">
                 <button type="button" class="btn btn-secondary wizard-nav-btn" [disabled]="currentStep === 0" (click)="previousStep()">
-                    <bi name="arrow-right"></bi>
+                    <ng-icon me="bootstrapArrowRight"></ng-icon>
                     <span>قبلی</span>
                 </button>
                 <!-- Next / Final action: left side -->
@@ -695,12 +695,12 @@
                     @if (currentStep < lastStep) {
                         <button type="button" class="btn btn-primary wizard-nav-btn" (click)="nextStep(jappfrm)">
                             <span>بعدی</span>
-                            <bi name="arrow-left"></bi>
+                            <ng-icon name="bootstrapArrowLeft"></ng-icon>
                         </button>
                     } @else if (currentStep === lastStep) {
                         <button type="submit" class="btn btn-primary wizard-nav-btn" [disabled]="!control.enabled">
                             <span>ارسال</span>
-                            <bi name="send"></bi>
+                            <ng-icon name="bootstrapSend"></ng-icon>
                         </button>
                     }
                 </div>

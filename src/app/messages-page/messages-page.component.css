@@ -120,19 +120,19 @@
     opacity: 0.8;
 }
 
-bi {
+ng-icon {
     width: 20px;
     height: 20px;
     display: inline-block;
 }
 
-bi[name="heart-fill"] {
+ng-icon[name="bootstrapHeartFill"] {
     width: 24px;
     height: 24px;
     color: rgb(2, 177, 2);
 }
 
-bi[name="exclamation-triangle-fill"] {
+ng-icon[name="bootstrapExclamationTriangleFill"] {
     width: 24px;
     height: 24px;
     color: red;

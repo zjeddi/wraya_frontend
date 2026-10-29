@@ -2,32 +2,32 @@
     @if (introduction) {
         <div class="container OnlineExamInfo">
             <div class="exam-notice warning-notice">
-                <bi name="exclamation-triangle"></bi>
+                <ng-icon name="matWarning"></ng-icon>
                 <span>به هيچ وجه قبل از ارسال پاسخها صفحه را نبنديد.</span>
             </div>
 
             @if (penalty === '1') {
                 <div class="exam-notice danger-notice">
-                    <bi name="exclamation-circle"></bi>
+                    <ng-icon name="matError"></ng-icon>
                     <span>در نظر داشته باشيد که پاسخ نادرست نمره منفی دارد.</span>
                 </div>
             }
 
             @if (emptynotallowed === '1') {
                 <div class="exam-notice danger-notice">
-                    <bi name="list-check"></bi>
+                    <ng-icon name="bootstrapListCheck"></ng-icon>
                     <span>در نظر داشته باشيد که پاسخ به همه سوالات اجباری است.</span>
                 </div>
             }
 
             <div class="exam-notice warning-notice">
-                <bi name="hourglass-split"></bi>
+                <ng-icon name="bootstrapHourglassSplit"></ng-icon>
                 <span>ممکن است بارگذاری سوالات کمی طول بکشد. به همين دليل تا بارگزاری کامل سوالات صبر کنيد و پنجره را نبنديد.</span>
             </div>
 
             @if (!app) {
                 <div class="exam-notice danger-notice">
-                    <bi name="arrow-clockwise"></bi>
+                    <ng-icon name="bootstrapArrowClockwise"></ng-icon>
                     <span>در مدت پاسخگويی هرگز از کليد F5 يا refresh که صفحه را دوباره بارگذاری می کنند استفاده نکنيد.</span>
                 </div>
             }
@@ -35,7 +35,7 @@
             <div class="exam-start">
                 <button aria-label="شروع آزمون" (click)="startExam()" class="StartBtn btn btn-primary">
                     شروع
-                    <bi name="play-circle"></bi>
+                    <ng-icon name="bootstrapPlayCircle"></ng-icon>
                 </button>
             </div>
         </div>

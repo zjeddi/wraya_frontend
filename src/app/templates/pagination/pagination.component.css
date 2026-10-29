@@ -42,7 +42,7 @@
     box-shadow: 0 5px 12px rgba(59, 130, 246, .25);
 }
 
-.Pagination bi {
+.Pagination ng-icon {
     width: 30px;
     height: 30px;
 }

@@ -62,7 +62,7 @@
                                     class="btn personely-select-image"
                                     (click)="compressFile()">
                                     تصوير پرسنلی
-                                    <bi name="person-fill"></bi>
+                                    <ng-icon name="bootstrapPersonFill"></ng-icon>
                                 </button>
                                 @if (imgResultAfterCompression) {
                                     <img [src]="imgResultAfterCompression" class="personely-image" />
@@ -1054,7 +1054,7 @@
                                         امضا
                                     </label>
                                     <canvas id="canvas" width="200" height="120"></canvas>
-                                    <bi name="x-lg" class="align-top" (click)="clearSignature()"></bi>
+                                    <ng-icon name="bootstrapXLg" class="align-top" (click)="clearSignature()"></ng-icon>
                                 </div>
                             }
                         </div>
@@ -1075,7 +1075,7 @@
 
                         <div class="card-body confirm-content">
                             <div class="confirm-icon">
-                                <bi name="check2-circle"></bi>
+                                <ng-icon name="bootstrapCheck2Circle"></ng-icon>
                             </div>
                             <div class="confirm-text">
                                 <div class="confirm-title">
@@ -1122,7 +1122,7 @@
                     [disabled]="currentStep === 0"
                     (click)="previousStep()">
 
-                    <bi name="arrow-right"></bi>
+                    <ng-icon me="bootstrapArrowRight"></ng-icon>
                     <span>قبلی</span>
                 </button>
 
@@ -1135,13 +1135,13 @@
                             (click)="nextStep(regForm)">
 
                             <span>بعدی</span>
-                            <bi name="arrow-left"></bi>
+                            <ng-icon name="bootstrapArrowLeft"></ng-icon>
                         </button>
                     } @else if (currentStep === lastStep) {
                         <button type="submit" class="btn btn-primary wizard-nav-btn" [disabled]="!control.enabled">
 
                             <span>ارسال</span>
-                            <bi name="send"></bi>
+                            <ng-icon name="bootstrapSend"></ng-icon>
                         </button>
                     }
                 </div>

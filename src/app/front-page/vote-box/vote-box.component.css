@@ -153,7 +153,7 @@
     transform: translateY(0);
 }
 
-.vote-actions bi {
+.vote-actions ng-icon {
     width: 20px;
     height: 20px;
 }

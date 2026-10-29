@@ -21,7 +21,7 @@
 	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.HomeLinkContainer bi {
+.HomeLinkContainer ng-icon {
 	position: relative;
 	top: 0;
 	display: block;

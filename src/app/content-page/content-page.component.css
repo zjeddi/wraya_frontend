@@ -38,7 +38,7 @@
   border-radius: 999px;
 }
 
-.NewsContentBox bi {
+.NewsContentBox ng-icon {
   width: 18px;
   height: 18px;
   display: inline-flex;

@@ -20,12 +20,12 @@
   margin-bottom: 10px;
 }
 
-.back-btn bi {
+.back-btn ng-icon {
   width: 100%;
   display: inline-flex;
   transition: transform 0.2s ease;
 }
 
-.back-btn:hover bi {
+.back-btn:hover ng-icon {
   transform: translateX(-3px);    /* arrow nudges left on hover */
 }

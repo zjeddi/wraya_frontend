@@ -23,7 +23,7 @@
 	height: 20px;
 }
 
-.notification-container bi {
+.notification-container ng-icon {
 	display: block;
 	width: 140px;
 	height: 140px;

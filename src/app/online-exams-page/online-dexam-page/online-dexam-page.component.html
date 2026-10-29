@@ -3,25 +3,25 @@
     @if (introduction) {
         <div class="container OnlineExamInfo">
             <div class="exam-notice warning-notice">
-                <bi name="exclamation-triangle"></bi>
+                <ng-icon name="matWarning"></ng-icon>
                 <span>به هيچ وجه قبل از ارسال پاسخها صفحه را نبنديد.</span>
             </div>
 
             <div class="exam-notice warning-notice">
-                <bi name="hourglass-split"></bi>
+                <ng-icon name="bootstrapHourglassSplit"></ng-icon>
                 <span>ممکن است بارگذاری سوالات کمی طول بکشد. به همين دليل تا بارگزاری کامل سوالات صبر کنيد و پنجره را نبنديد.</span>
             </div>
 
             @if (!app) {
                 <div class="exam-notice danger-notice">
-                    <bi name="arrow-clockwise"></bi>
+                    <ng-icon name="bootstrapArrowClockwise"></ng-icon>
                     <span>در مدت پاسخگويی هرگز از کليد F5 يا refresh که صفحه را دوباره بارگذاری می کنند استفاده نکنيد.</span>
                 </div>
             }
 
             @if (!app) {
                 <div class="exam-notice warning-notice">
-                    <bi name="exclamation-triangle"></bi>
+                    <ng-icon name="matWarning"></ng-icon>
                     <span>
                         لازم نيست هر سوال را در يک صفحه جواب دهيد بلکه بهتر است هر چند سوال در يک صفحه جواب داده شود تا هم حجم اينترنت کمتری مصرف شود و هم احتمال خطای ارسال پاسخها کمتر شود.
                     </span>
@@ -30,7 +30,7 @@
 
             <button aria-label="شروع آزمون" (click)="startExam()" class="StartBtn btn btn-primary">
                 شروع
-                <bi name="play-circle"></bi>
+                <ng-icon name="bootstrapPlayCircle"></ng-icon>
             </button>
         </div>
     } @else {
@@ -180,7 +180,7 @@
                                                     [disabled]="disableOptions"
                                                     (click)="compressFile(1)">
                                                     تصوير صفحه ۱ پاسخنامه
-                                                    <bi name="card-image"></bi>
+                                                    <ng-icon name="bootstrapCardImage"></ng-icon>
                                                 </button>
 
                                                 @if (img1AfterCompression) {
@@ -207,7 +207,7 @@
                                                     [disabled]="disableOptions"
                                                     (click)="compressFile(2)">
                                                     تصوير صفحه ۲ پاسخنامه
-                                                    <bi name="card-image"></bi>
+                                                    <ng-icon name="bootstrapCardImage"></ng-icon>
                                                 </button>
 
                                                 @if (img2AfterCompression) {
@@ -234,7 +234,7 @@
                                                     [disabled]="disableOptions"
                                                     (click)="compressFile(3)">
                                                     تصوير صفحه ۳ پاسخنامه
-                                                    <bi name="card-image"></bi>
+                                                    <ng-icon name="bootstrapCardImage"></ng-icon>
                                                 </button>
 
                                                 @if (img3AfterCompression) {
@@ -261,7 +261,7 @@
                                                     [disabled]="disableOptions"
                                                     (click)="compressFile(4)">
                                                     تصوير صفحه ۴ پاسخنامه
-                                                    <bi name="card-image"></bi>
+                                                    <ng-icon name="bootstrapCardImage"></ng-icon>
                                                 </button>
 
                                                 @if (img4AfterCompression) {
@@ -288,7 +288,7 @@
                                                     [disabled]="disableOptions"
                                                     (click)="compressFile(5)">
                                                     تصوير صفحه ۵ پاسخنامه
-                                                    <bi name="card-image"></bi>
+                                                    <ng-icon name="bootstrapCardImage"></ng-icon>
                                                 </button>
 
                                                 @if (img5AfterCompression) {
@@ -315,7 +315,7 @@
                                                     [disabled]="disableOptions"
                                                     (click)="compressFile(6)">
                                                     تصوير صفحه ۶ پاسخنامه
-                                                    <bi name="card-image"></bi>
+                                                    <ng-icon name="bootstrapCardImage"></ng-icon>
                                                 </button>
 
                                                 @if (img6AfterCompression) {
@@ -342,7 +342,7 @@
                                                     [disabled]="disableOptions"
                                                     (click)="compressFile(7)">
                                                     تصوير صفحه ۷ پاسخنامه
-                                                    <bi name="card-image"></bi>
+                                                    <ng-icon name="bootstrapCardImage"></ng-icon>
                                                 </button>
 
                                                 @if (img7AfterCompression) {
@@ -369,7 +369,7 @@
                                                     [disabled]="disableOptions"
                                                     (click)="compressFile(8)">
                                                     تصوير صفحه ۸ پاسخنامه
-                                                    <bi name="card-image"></bi>
+                                                    <ng-icon name="bootstrapCardImage"></ng-icon>
                                                 </button>
 
                                                 @if (img8AfterCompression) {
@@ -396,7 +396,7 @@
                                                     [disabled]="disableSubmit"
                                                     (click)="openConfirmBox()">
                                                     ارسال تصوير پاسخها
-                                                    <bi name="send"></bi>
+                                                    <ng-icon name="bootstrapSend"></ng-icon>
                                                 </button>
                                             }
 

@@ -9,18 +9,18 @@
 
                         <div class="ExamDetails">
                             @if (exam.status === 'ACTIVE') {
-                                <div class="ExamTitle ExamStatusActive"><bi name="play-circle"></bi> {{ exam.title }}</div>
+                                <div class="ExamTitle ExamStatusActive"><ng-icon name="bootstrapPlayCircle"></ng-icon> {{ exam.title }}</div>
                             } @else if (exam.status === 'PASSED') {
-                                <div class="ExamTitle ExamStatusWaiting"><bi name="clock"></bi> {{ exam.title }}</div>
+                                <div class="ExamTitle ExamStatusWaiting"><ng-icon name="bootstrapClock"></ng-icon> {{ exam.title }}</div>
                             } @else if (exam.status === 'BEEN_ANSWERED') {
-                                <div class="ExamTitle ExamStatusDone"><bi name="check-circle"></bi> {{ exam.title }}</div>
+                                <div class="ExamTitle ExamStatusDone"><ng-icon name="bootstrapCheckCircle"></ng-icon> {{ exam.title }}</div>
                             }
                         </div>
                     </div>
 
                     <button type="button" [disabled]="exam.status === 'PASSED'" class="ExamAction btn btn-primary" (click)="loadExam(exam)">
                         {{ linkTitle(exam) }}
-                        <bi name="arrow-left-circle"></bi>
+                        <ng-icon name="bootstrapArrowLeftCircle"></ng-icon>
                     </button>
                 </article>
             }

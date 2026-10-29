@@ -1,4 +1,4 @@
-bi {
+ng-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -11,6 +11,6 @@ bi {
     touch-action: manipulation;
 }
 
-bi:active {
+ng-icon:active {
     opacity: 0.65;
 }

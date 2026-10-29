@@ -6,7 +6,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
     selector: 'alert-box',
     imports: [IconsModule],
     templateUrl: './alert-box.component.html',
-    styles: `bi { width: 40px; height: 40px; display: inline-block }`
+    styles: `ng-icon { width: 40px; height: 40px; display: inline-block }`
 })
 export class AlertBoxComponent {
   activeModal = inject(NgbActiveModal);
