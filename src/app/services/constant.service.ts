@@ -10,6 +10,7 @@ export class ConstantService {
   private resourceUrlBase : string = "https://resource.webthinker.net";
   public webthinkerUri: string = "https://www.webthinker.net";
   public FORM_MAX_FILE_UPLOAD_SIZE: number = 2097152;
+  public SANDCAT_URL: string = "https://school.sandcatapp.ir";
 
   public mana = {
     SERVER_URL: "https://my.kidacode.com",

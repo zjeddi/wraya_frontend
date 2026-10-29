@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { DomSanitizer, SafeHtml, SafeUrl } from '@angular/platform-browser';
+import { SandcatToken } from '../models/sandcat-token.model';
 
 @Injectable({
   providedIn: 'root'
@@ -49,6 +50,11 @@ export class SecurityService {
     else {
         return 3;
     }  
+  }
+
+  encodeSandcatToken(token: SandcatToken): string {
+    const json = JSON.stringify(token);
+    return btoa(json);
   }
 
   encode_b64(str: string) {
