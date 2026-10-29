@@ -53,7 +53,9 @@ import { House, HouseFill, Newspaper, Telephone, Check, CheckCircle, Exclamation
   Calendar3,
   ClipboardCheck,
   DashCircleDotted,
-  PlayCircle} from 'ng-bootstrap-icons/icons';
+  PlayCircle,
+  ArrowClockwise,
+  HourglassSplit} from 'ng-bootstrap-icons/icons';
 
 // Select some icons (use an object, not an array)
 const icons = {
@@ -147,6 +149,8 @@ const icons = {
   PlayCircle,
   ClipboardCheck,
   JournalRichtext,
+  ArrowClockwise,
+  HourglassSplit,
   CardChecklist,
   CurrencyDollar};
 

@@ -18,10 +18,7 @@
                         </div>
                     </div>
 
-                    <button
-                        type="button"
-                        class="ExamAction btn btn-primary"
-                        (click)="loadExam(exam)">
+                    <button type="button" [disabled]="exam.status === 'PASSED'" class="ExamAction btn btn-primary" (click)="loadExam(exam)">
                         {{ linkTitle(exam) }}
                         <bi name="arrow-left-circle"></bi>
                     </button>

@@ -64,6 +64,11 @@
     background: rgba(128, 128, 128, 0.2);
 }
 
+.ApplicationContent .ApplicationContentControl:has(.ActionBtn:only-child) .ActionBtn {
+    width: 100%;
+    margin: 0 20px;
+}
+
 @media only screen and (max-width: 576px) {
     .ApplicationContent {
         padding: 16px 12px;
@@ -77,5 +82,6 @@
     .ApplicationContent .ActionBtn {
         width: 100%;
         min-width: 0;
+        margin: 0;
     }
 }

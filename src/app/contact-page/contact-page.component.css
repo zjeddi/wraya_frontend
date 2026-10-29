@@ -91,7 +91,7 @@
 
 button {
   font-size: larger;
-  width: 150px;
+  width: 100%;
   margin-top: 20px;
 }
 
@@ -133,9 +133,5 @@ bi {
 
     .contact-form .form-actions {
         margin-top: 16px;
-    }
-
-    button {
-      width: 100%;
     }
 }

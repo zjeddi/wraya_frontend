@@ -23,27 +23,72 @@ bi {
 	background-color: #abd8f6;
 }
 
-.OnlineDExam .OnlineExamInfo {
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 12px;
+.OnlineExamInfo {
+    max-width: 760px;
+    padding: 20px 12px;
 }
 
-.OnlineDExam .OnlineExamInfo .card {
-    margin-bottom: 10px;
-    border-radius: 8px;
-    overflow: hidden;
-}
-
-.OnlineDExam .OnlineExamInfo .card-header {
-    padding: 12px 15px;
+.OnlineExamInfo .exam-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 10px;
+    text-align: right;
     line-height: 1.9;
 }
 
-.OnlineDExam .StartBtn {
-    min-width: 130px;
-    margin-top: 5px;
+.OnlineExamInfo .exam-notice > i {
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    margin-top: 3px;
+}
+
+.OnlineExamInfo .warning-notice {
+    background: rgba(255, 193, 7, 0.09);
+    border-color: rgba(255, 193, 7, 0.4);
+}
+
+.OnlineExamInfo .warning-notice > i {
+    color: #b88600;
+}
+
+.OnlineExamInfo .danger-notice {
+    background: rgba(220, 53, 69, 0.06);
+    border-color: rgba(220, 53, 69, 0.3);
+}
+
+.OnlineExamInfo .danger-notice > i {
+    color: var(--bs-danger);
+}
+
+.OnlineExamInfo .exam-start {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.OnlineExamInfo .StartBtn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px 32px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 10px;
+}
+
+@media (max-width: 576px) {
+    .OnlineExamInfo {
+        padding: 12px 8px;
+    }
+
+    .OnlineExamInfo .exam-notice {
+        padding: 12px;
+        gap: 10px;
+    }
+
 }
 
 /* Warning and confirmation panels */
