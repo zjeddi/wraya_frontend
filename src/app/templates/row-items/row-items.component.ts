@@ -70,9 +70,9 @@ export class RowItemsComponent {
         marker([parseFloat(this.contactInfo.longitude), parseFloat(this.contactInfo.latitude) ], {
           icon: icon({
             ...Icon.Default.prototype.options,
-            iconUrl: 'assets/marker-icon.png',
-            iconRetinaUrl: 'assets/marker-icon-2x.png',
-            shadowUrl: 'assets/marker-shadow.png'
+            iconUrl: 'https://resource.webthinker.net/rayaschool/images/map/marker-icon.png',
+            iconRetinaUrl: 'https://resource.webthinker.net/rayaschool/images/map/marker-icon-2x.png',
+            shadowUrl: 'https://resource.webthinker.net/rayaschool/images/map/marker-shadow.png'
            })
         })
       ],
