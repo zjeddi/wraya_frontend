@@ -99,7 +99,10 @@ import {
   matWorkspacePremium,
 } from '@ng-icons/material-icons/baseline';
 
-import { faSolidBookQuran, faSolidCat } from '@ng-icons/font-awesome/solid';
+import { 
+  faSolidBookQuran, 
+  faSolidCat 
+} from '@ng-icons/font-awesome/solid';
 
 const icons = {
   bootstrapEye,

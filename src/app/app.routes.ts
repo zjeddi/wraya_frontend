@@ -35,7 +35,7 @@ import { AppGroupsPageComponent } from './application/app-groups-page/app-groups
 import { AppContactPageComponent } from './application/app-contact-page/app-contact-page.component';
 import { AppUserPageComponent } from './application/app-user-page/app-user-page.component';
 import { FaqPageComponent } from './faq-page/faq-page.component';
-import { ManaPageComponent } from './mana-page/mana-page.component';
+import { KavoshPageComponent } from './kavosh-page/kavosh-page.component';
 import { FormPageComponent } from './form-page/form-page.component';
 import { TikReportPageComponent } from './tik-report-page/tik-report-page.component';
 
@@ -115,8 +115,8 @@ export const routes: Routes = [
         path: "lib/:type/:cat/:search/:page",
         component: LibPageComponent
     }, {
-        path: "mana/:page",
-        component: ManaPageComponent
+        path: "kavosh/:page",
+        component: KavoshPageComponent
     }, {
         path: "payment/:tmp",
         component: FinancePageComponent
