@@ -22,7 +22,6 @@ import { TitleBarComponent } from "./application/components/title-bar/title-bar.
 import { BakBarComponent } from "./application/components/bak-bar/bak-bar.component";
 import { ProfileBarComponent } from "./application/components/profile-bar/profile-bar.component";
 import { AppreciationLinkComponent } from "./templates/appreciation/appreciation-link/appreciation-link.component";
-import { HomeLinkComponent } from "./front-page/home-link/home-link.component";
 import { MournLinkComponent } from "./front-page/mourn-link/mourn-link.component";
 import { CommonModule } from '@angular/common';
 import { DisableRightClickDirective } from './services/directives/disable-right-click.directive';
@@ -46,7 +45,6 @@ import { DisableRightClickDirective } from './services/directives/disable-right-
       BakBarComponent, 
       ProfileBarComponent, 
       AppreciationLinkComponent, 
-      HomeLinkComponent, 
       MournLinkComponent,
       DisableRightClickDirective
     ]
