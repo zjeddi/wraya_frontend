@@ -16,10 +16,10 @@
             <htm-box [context]="fphtm"></htm-box>
         }
         @else if (porder === 'اخبار صفحه نخست' && fpnews.length > 0) {
-            <front-page-news [news]="fpnews" [count]="10" [tid]="tid"></front-page-news>
+            <news-grid [contents]="fpnews" [alllink]="true" [showmeta]="false" [tid]="tid"></news-grid>
         }
         @else if (porder === 'جديدترين مطالب' && newItems.length > 0) {
-            <groups-fpnews [info]="newItems"></groups-fpnews>
+            <group-new-items [info]="newItems"></group-new-items>
         }
     }
 </div>

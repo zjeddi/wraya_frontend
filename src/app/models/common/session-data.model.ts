@@ -13,7 +13,7 @@ import { LeagueTeam } from "../league-team.model";
 import { LibGroup } from "../lib-group.model";
 import { MashahirItem } from "../mashahir-item.model";
 import { ExternalNewsItem } from "../news/external-news-item.model";
-import { NewsItem } from "../news/news-item.model";
+import { NewsMetaItem } from "../news/news-meta-item.model";
 import { PicItem } from "../pic-item.model";
 import { PrayInfo } from "../pray-info.model";
 import { QuotationItem } from "../quotation-item.model";
@@ -75,7 +75,7 @@ export class SessionData {
     sportNews: Array<ExternalNewsItem> = [];
     quranNews: Array<ExternalNewsItem> = [];
     eduNews: Array<ExternalNewsItem> = [];
-    fpnews: Array<NewsItem> = [];
+    fpnews: Array<NewsMetaItem> = [];
     fppics: Array<PicItem> = [];
     fpalbums: any = {};
     albums: Array<any> = [];

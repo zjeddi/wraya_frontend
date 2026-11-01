@@ -3,14 +3,14 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { RouterLink } from '@angular/router';
 
 @Component({
-    selector: 'groups-fpnews',
+    selector: 'group-new-items',
     imports: [
       NgbModule, 
       RouterLink
     ],
-    templateUrl: './groups-front-page-news.component.html',
-    styleUrl: './groups-front-page-news.component.css'
+    templateUrl: './group-new-items.component.html',
+    styleUrl: './group-new-items.component.css'
 })
-export class GroupsFpnewsComponent {
+export class GroupNewItemsComponent {
   @Input() info: Array<any> = [];
 }

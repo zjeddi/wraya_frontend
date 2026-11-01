@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { NewsItem } from "../models/news/news-item.model";
+import { NewsMetaItem } from "../models/news/news-meta-item.model";
 import { MenuService } from "./menu.service";
 import { SecurityService } from "./security.service";
 import { SessionService } from "./session.service";
@@ -47,7 +47,7 @@ export class GroupSettingsService {
     gd.pageorder = porders.map(p => p.trim());
 
     const newItems: any[] = [];
-    const fpnews: NewsItem[] = [];
+    const fpnews: NewsMetaItem[] = [];
 
     for (const porder of gd.pageorder) {
       if (porder === "جديدترين مطالب") {
@@ -63,21 +63,22 @@ export class GroupSettingsService {
         }
       } else if (porder === "اخبار صفحه نخست") {
         for (const nsitem of pdata.newsItems) {
-          const item = new NewsItem();
-          item.tid = tid;
+          const item = new NewsMetaItem();
           item.id = nsitem.id;
           item.title = nsitem.title;
-          item.abstract = nsitem.nabstract;
+          item.content = nsitem.nabstract;
           item.password = nsitem.password;
           item.date = nsitem.date;
-          item.img = this.utilService.getThumbnail(nsitem.img, false);
+          item.alt = "رايامدرسه : " + item.title;
+          item.link = "/group/content/" + tid + "/" + item.id;
+          item.thumbnail = this.utilService.getThumbnail(nsitem.img, false);
           fpnews.push(item);
         }
       }
     }
 
-    gd.newItems = this.utilService.clone(newItems);
-    gd.fpnews = this.utilService.clone(fpnews);
+    gd.newItems = newItems;
+    gd.fpnews = fpnews;
 
     this.currentTid = tid;
   }

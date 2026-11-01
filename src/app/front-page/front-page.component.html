@@ -91,7 +91,7 @@
                 <div class="groupsRowSeperator"></div>
             </div>
         } @else if (pageorder === 'اخبار صفحه نخست') {
-            <front-page-news [news]="data.fpnews" tid="-" [count]="data.config.headlines"></front-page-news>
+            <news-grid [contents]="data.fpnews" [alllink]="true" [count]="data.config.headlines" [showmeta]="false" [tid]="'-'"></news-grid>
         } @else if (pageorder === 'لينک دانلود برنامه موبايل') {
             <application-download [sid]="data.config.sid"></application-download>
         } @else if (pageorder === 'شمارنده افتخارات مدرسه') {

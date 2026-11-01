@@ -1,6 +1,6 @@
 <section class="news-page">
     <div class="news-grid">
-        @for (item of contents; track $index) {
+        @for (item of contents | slice:0:count; track $index) {
             <article class="news-item">
 
                 <a class="news-image"
@@ -17,26 +17,28 @@
 
                 <div class="news-body">
 
-                    <div class="news-meta">
-                        @if (item.detaildate) {
-                            <span class="news-date">
-                                <span class="meta-symbol" aria-hidden="true">◷</span>
-                                {{ item.detaildate.day }}
-                                {{ item.detaildate.month }}
-                                {{ item.detaildate.year }}
-                            </span>
-                        }
+                    @if (showmeta) {
+                        <div class="news-meta">
+                            @if (item.detaildate) {
+                                <span class="news-date">
+                                    <span class="meta-symbol" aria-hidden="true">◷</span>
+                                    {{ item.detaildate.day }}
+                                    {{ item.detaildate.month }}
+                                    {{ item.detaildate.year }}
+                                </span>
+                            }
 
-                        @if (item.hasattachment) {
-                            <span class="news-attachment">
-                                <img [src]="item.attachmenticon" alt="" />
-                                فایل ضمیمه
-                            </span>
-                        }
-                    </div>
+                            @if (item.hasattachment) {
+                                <span class="news-attachment">
+                                    <img [src]="item.attachmenticon" alt="" />
+                                    فایل ضمیمه
+                                </span>
+                            }
+                        </div>
+                    }
 
                     <h2 class="news-title">
-                        <a [routerLink]="item.link">{{ item.title }}</a>
+                        <a [routerLink]="item.link" hreflang="fa-ir">{{ item.title }}</a>
                     </h2>
 
                     <p class="news-description">
@@ -58,6 +60,11 @@
         }
     </div>
 
+    @if (alllink && !hideNewsLink && (contents.length >= count)) {
+        <div class="FancyLink AllNewsLink">
+            <a aria-label="مشاهده تمام اخبار برگزيده" [routerLink]="getNewsLink()" hreflang="fa-ir">مشاهده تمام اخبار برگزيده</a>
+        </div>
+    }
     @if (pagination) {
         <div class="news-pagination">
             <pagination [info]="paging"></pagination>

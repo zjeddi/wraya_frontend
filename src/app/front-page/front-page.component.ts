@@ -13,7 +13,6 @@ import { BirthDatesComponent } from "./birth-dates/birth-dates.component";
 import { GroupsBoxComponent } from "../templates/groups-box/groups-box.component";
 import { LigBartarComponent } from "../templates/lig-bartar/lig-bartar.component";
 import { ComponentLinkComponent } from "./component-link/component-link.component";
-import { FrontPageNewsComponent } from "../templates/front-page-news/front-page-news.component";
 import { ExternalNewsComponent } from "../templates/external-news/external-news.component";
 import { FacilitySlidesComponent } from "../templates/facility-slides/facility-slides.component";
 import { OccasionItemsComponent } from "../templates/occasion-items/occasion-items.component";
@@ -29,6 +28,7 @@ import { SecurityService } from '../services/security.service';
 import { ChannelsBoxComponent } from "../templates/channels-box/channels-box.component";
 import { VoteBoxComponent } from "./vote-box/vote-box.component";
 import { AdvBoxComponent } from "./adv-box/adv-box.component";
+import { NewsGridComponent } from "../templates/news-grid/news-grid.component";
 
 @Component({
     selector: 'first-page-items',
@@ -46,7 +46,6 @@ import { AdvBoxComponent } from "./adv-box/adv-box.component";
     GroupsBoxComponent,
     LigBartarComponent,
     ComponentLinkComponent,
-    FrontPageNewsComponent,
     ExternalNewsComponent,
     FacilitySlidesComponent,
     OccasionItemsComponent,
@@ -57,7 +56,8 @@ import { AdvBoxComponent } from "./adv-box/adv-box.component";
     TypingBoxComponent,
     ChannelsBoxComponent,
     VoteBoxComponent,
-    AdvBoxComponent
+    AdvBoxComponent,
+    NewsGridComponent
 ]
 })
 

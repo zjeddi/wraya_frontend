@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { SecurityService } from './security.service';
 import { SocialLinks } from '../models/social-links.model';
 import { PicItem } from '../models/pic-item.model';
-import { NewsItem } from '../models/news/news-item.model';
+import { NewsMetaItem } from '../models/news/news-meta-item.model';
 import { BirthDate } from '../models/birth-date.model';
 import { AlbumItem } from '../models/album-item.model';
 import { FriendItem } from '../models/friend-item.model';
@@ -141,18 +141,20 @@ export class TinfoService {
     return ret;
   }
 
-  getFirstPageNews(tinfo: any): NewsItem[] {
-    let ret: Array<NewsItem> = [];
+  getFirstPageNews(tinfo: any): NewsMetaItem[] {
+    let ret: Array<NewsMetaItem> = [];
     try {
       if (tinfo.fpnews) {
         let fpnews = tinfo.fpnews;
         for (let i = 0; i < fpnews.length; i++) {
-          let nitem: NewsItem = new NewsItem();
+          let nitem: NewsMetaItem = new NewsMetaItem();
           nitem.id = fpnews[i].id;
           nitem.date = fpnews[i].date;
           nitem.title = this.securityService.decode_b64(fpnews[i].title);
-          nitem.abstract = this.securityService.decode_b64(fpnews[i].abstract);
-          nitem.img = this.utilService.getThumbnail(fpnews[i].img, true);
+          nitem.content = this.securityService.decode_b64(fpnews[i].abstract);
+          nitem.thumbnail = this.utilService.getThumbnail(fpnews[i].img, true);
+          nitem.alt = "رايامدرسه : " + nitem.title;
+          nitem.link = "/content/" + nitem.id;;
 
           ret.push(nitem);
         }

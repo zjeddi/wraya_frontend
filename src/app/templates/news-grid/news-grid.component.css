@@ -223,3 +223,16 @@
         transform: none;
     }
 }
+
+.AllNewsLink {
+	position: relative;
+	display: block;
+	margin: 50px auto 10px auto;
+	font-weight: bold;
+	font-size: 1.8em;
+	text-align: center;
+}
+
+.AllNewsLink a {
+	text-decoration: none;
+}

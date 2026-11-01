@@ -7,6 +7,7 @@ import { PaginationData } from '../models/pagination-data.model';
 import { SessionService } from '../services/session.service';
 import { DeviceService } from '../services/device.service';
 import { NewsGridComponent } from "../templates/news-grid/news-grid.component";
+import { NewsMetaItem } from '../models/news/news-meta-item.model';
 
 @Component({
     selector: 'news-page',
@@ -23,7 +24,7 @@ export class NewsPageComponent implements OnChanges {
   @Input() page: number = 0;
   itemsreceived: boolean = false;
   paging: PaginationData = new PaginationData();
-  contents: Array<any> = [];
+  contents: Array<NewsMetaItem> = [];
   screenMode: string = "";
   pagination: boolean = true;
 
@@ -48,13 +49,19 @@ export class NewsPageComponent implements OnChanges {
         this.contents = [];
 
         for (let i = 0; i < pdata.length; i++) {
-            let item = pdata[i];
+            let pitem = pdata[i];
+            let item: NewsMetaItem = new NewsMetaItem();
+            item.id = pitem.id; 
+            item.title = pitem.title; 
+            item.date = pitem.date; 
+            item.content = pitem.content; 
+            item.password = pitem.password; 
             item.link = "/content/" + item.id;
             item.alt = ftitle + " : " + item.title; 
             item.detaildate = this.dateService.detailDate(item.date);
             item.hasattachment = false;
-            item.thumbnail = this.utilService.getThumbnail(item.thumbnail, true);
-            const icon = this.utilService.getAttachmentIcon(item.hasfile);
+            item.thumbnail = this.utilService.getThumbnail(pitem.thumbnail, true);
+            const icon = this.utilService.getAttachmentIcon(pitem.hasfile);
             if (icon) {
               item.hasattachment = true;
               item.attachmenticon = icon;

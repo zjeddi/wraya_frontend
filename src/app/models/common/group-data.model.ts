@@ -1,5 +1,5 @@
 import { MenuItemData } from "../bootstrap/menu/menu-item-data.model";
-import { NewsItem } from "../news/news-item.model";
+import { NewsMetaItem } from "../news/news-meta-item.model";
 import { Config } from "./config.model";
 
 export class GroupData {
@@ -10,7 +10,7 @@ export class GroupData {
     loaded: boolean = false;
     pageorder: Array<string> = [];
     config: Config = new Config();
-    fpnews: Array<NewsItem> = [];
+    fpnews: Array<NewsMetaItem> = [];
     newItems: Array<any> = [];
     menus: Array<MenuItemData> = [];
     theme: number = 0;
