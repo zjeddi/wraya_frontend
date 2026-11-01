@@ -47,6 +47,7 @@ export class Config {
     hideNewsLink: boolean = false;
     showMournLine: boolean = false;
     hideHeader: boolean = false;
+    headerType: string = "";
     kidaActive: boolean = false;
     kavoshkadeActive: boolean = false;
     contact: ContactInfo = new ContactInfo();

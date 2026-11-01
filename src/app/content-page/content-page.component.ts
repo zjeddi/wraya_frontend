@@ -1,5 +1,5 @@
 import { SecurityService } from './../services/security.service';
-import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
+import { AfterViewInit, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { SessionService } from '../services/session.service';
 import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
@@ -7,6 +7,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { IconsModule } from '../templates/icons/icons.module';
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 import { fadeInAnimation } from '../services/animations';
+import { Location } from '@angular/common';
 
 @Component({
     selector: 'content-page',
@@ -27,17 +28,21 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
   @Input() tid: string = "-";
   TCRate: object = { CID: "", CType: "", CRate: 0, beenRated: false };
   imgalt: string = "";
+  app: boolean = false;
 
-  constructor(private webService: WebService, 
+  constructor(private location: Location,
+    private webService: WebService, 
     private sessionService: SessionService,
     private securityService: SecurityService,
     private utilService: UtilService) { }
 
-  async ngOnChanges() {
-    this.itemsreceived = false;
-    const response = await this.webService.getContent(this.tid, this.id);
-    this.itemsreceived = true;
-    if (response.entity) {
+  async ngOnChanges(changes: SimpleChanges) {
+    if (changes['id'] || changes['tid']) {
+      this.app = this.sessionService.data.app;
+      this.itemsreceived = false;
+      const response = await this.webService.getContent(this.tid, this.id);
+      this.itemsreceived = true;
+      if (response.entity) {
         const jsonData = response.entity;
         let crate = 0;
         let raters = jsonData.raters;
@@ -122,9 +127,10 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
         }
 
         this.imgalt = this.sessionService.data.config.imgalt + " : " + this.content.title;
-    } else {
+      } else {
         await this.utilService.modalError(response.message, "danger", false);
       }
+    }
   }
   
   getSetting(val: number) {
@@ -137,5 +143,9 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
 
   ngAfterViewInit() {
     this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true, this.tid);
+  }
+
+  goBack() {
+    this.location.back();
   }
 }

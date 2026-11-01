@@ -1,0 +1,66 @@
+<section class="news-page">
+    <div class="news-grid">
+        @for (item of contents; track $index) {
+            <article class="news-item">
+
+                <a class="news-image"
+                    [routerLink]="item.link"
+                    [attr.aria-label]="'مشاهده مطلب: ' + item.title"
+                    hreflang="fa-ir">
+                    <img [src]="item.thumbnail"
+                            [alt]="item.alt"
+                            width="128"
+                            height="128"
+                            loading="lazy"
+                            decoding="async" />
+                </a>
+
+                <div class="news-body">
+
+                    <div class="news-meta">
+                        @if (item.detaildate) {
+                            <span class="news-date">
+                                <span class="meta-symbol" aria-hidden="true">◷</span>
+                                {{ item.detaildate.day }}
+                                {{ item.detaildate.month }}
+                                {{ item.detaildate.year }}
+                            </span>
+                        }
+
+                        @if (item.hasattachment) {
+                            <span class="news-attachment">
+                                <img [src]="item.attachmenticon" alt="" />
+                                فایل ضمیمه
+                            </span>
+                        }
+                    </div>
+
+                    <h2 class="news-title">
+                        <a [routerLink]="item.link">{{ item.title }}</a>
+                    </h2>
+
+                    <p class="news-description">
+                        {{ item.content | slice:0:120 }}
+                        @if (item.content && item.content.length > 120) {
+                            <span>…</span>
+                        }
+                    </p>
+
+                    <a class="news-more"
+                        [routerLink]="item.link"
+                        [attr.aria-label]="'ادامه مطلب: ' + item.title">
+                        ادامه مطلب
+                        <span aria-hidden="true">←</span>
+                    </a>
+
+                </div>
+            </article>
+        }
+    </div>
+
+    @if (pagination) {
+        <div class="news-pagination">
+            <pagination [info]="paging"></pagination>
+        </div>
+    }
+</section>

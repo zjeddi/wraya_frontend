@@ -9,7 +9,6 @@ import { DeviceService } from './services/device.service';
 import { RowItemsComponent } from "./templates/row-items/row-items.component";
 import { MenuBarComponent } from "./templates/menu-bar/menu-bar.component";
 import { LoginBarComponent } from "./templates/login-bar/login-bar.component";
-import { PageHeaderComponent } from "./templates/page-header/page-header.component";
 import { SideItemsComponent } from "./templates/side-items/side-items.component";
 import { FormsModule } from '@angular/forms';
 import { SpinnerService } from './services/spinner.service';
@@ -25,29 +24,32 @@ import { AppreciationLinkComponent } from "./templates/appreciation/appreciation
 import { MournLinkComponent } from "./front-page/mourn-link/mourn-link.component";
 import { CommonModule } from '@angular/common';
 import { DisableRightClickDirective } from './services/directives/disable-right-click.directive';
+import { PageHeaderComponent } from "./templates/page-header/page-header.component";
+import { PageLogoHeaderComponent } from "./templates/page-header/page-logo-header/page-logo-header.component";
 
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrl: './app.component.css',
     imports: [
-      CommonModule,
-      FormsModule, 
-      RouterOutlet, 
-      RowItemsComponent, 
-      MenuBarComponent, 
-      LoginBarComponent, 
-      PageHeaderComponent, 
-      SideItemsComponent, 
-      SocialLinksComponent, 
-      FooterMenuComponent, 
-      TitleBarComponent, 
-      BakBarComponent, 
-      ProfileBarComponent, 
-      AppreciationLinkComponent, 
-      MournLinkComponent,
-      DisableRightClickDirective
-    ]
+    CommonModule,
+    FormsModule,
+    RouterOutlet,
+    RowItemsComponent,
+    MenuBarComponent,
+    LoginBarComponent,
+    PageHeaderComponent,
+    SideItemsComponent,
+    SocialLinksComponent,
+    FooterMenuComponent,
+    TitleBarComponent,
+    BakBarComponent,
+    ProfileBarComponent,
+    AppreciationLinkComponent,
+    MournLinkComponent,
+    DisableRightClickDirective,
+    PageLogoHeaderComponent
+]
 })
 export class AppComponent implements OnInit {
   @HostBinding('attr.app-version') appVersionAttr = environment.appVersion;

@@ -19,7 +19,7 @@
             <front-page-news [news]="fpnews" [count]="10" [tid]="tid"></front-page-news>
         }
         @else if (porder === 'جديدترين مطالب' && newItems.length > 0) {
-            <groups-news [info]="newItems"></groups-news>
+            <groups-fpnews [info]="newItems"></groups-fpnews>
         }
     }
 </div>

@@ -1,0 +1,5 @@
+@if (contents.length > 0) {
+    <news-grid [contents]="contents" [pagination]="pagination" [paging]="paging"></news-grid>
+} @else if (itemsreceived) {
+    <no-item-found></no-item-found>
+}

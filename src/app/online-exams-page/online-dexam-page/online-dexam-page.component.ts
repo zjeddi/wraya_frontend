@@ -111,7 +111,6 @@ export class OnlineDexamPageComponent implements OnChanges {
         if (pdata.answerFile) {
           const answerFile = decodeURIComponent(pdata.answerFile);
           this.exam.answerFile = this.sessionService.getStgPath(answerFile, "exam", "");
-          //this.exam.answerFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tp + "/" + this.exam.answerFile);
         }
 
         this.exam.questionFileType = pdata.questionFileType;
@@ -119,8 +118,8 @@ export class OnlineDexamPageComponent implements OnChanges {
         this.exam.questionFile = this.sessionService.getStgPath(this.exam.questionFile, "exam", "");
         this.exam.comment = pdata.comment;
 
-        //this.qfileUrl = this.securityService.getSafeUrl(this.utilService.getFilePath("../Scripts/ViewerJS/viewer.html?file=" + this.exam.questionFile));
-        this.qfileUrl = this.securityService.getSafeUrl("https://stg1.webthinker.net/scripts/viewerjs/index.html#" + this.exam.questionFile);
+        this.qfileUrl = this.securityService.getSafeUrl("https://stg1.webthinker.net/scripts/viewerjs_old/viewer.html?file=" + this.exam.questionFile);
+        //this.qfileUrl = this.securityService.getSafeUrl("https://stg1.webthinker.net/scripts/viewerjs/index.html#" + this.exam.questionFile);
 
         this.showOptionsPanel = true;
 

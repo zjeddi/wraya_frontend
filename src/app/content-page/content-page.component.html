@@ -15,6 +15,11 @@
           </div>
         }
         <div class="StatChip DateChip" style="direction:ltr">{{content.date}}</div>
+        @if (!app) {
+          <button type="button" class="back-btn" (click)="goBack()" aria-label="Back">
+              <ng-icon name="bootstrapArrowLeft"></ng-icon>
+          </button>
+        }
       </div>
     </div>
 

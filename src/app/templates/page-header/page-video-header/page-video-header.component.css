@@ -1,0 +1,25 @@
+:host {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 6;    /* reserves the space in the layout */
+}
+
+.video-header {
+    position: fixed;
+    top: 45;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 16 / 6;
+    z-index: -1;
+    overflow: hidden;
+    background-color: #eee;
+}
+
+.video-header video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none !important;
+    object-fit: cover;
+}

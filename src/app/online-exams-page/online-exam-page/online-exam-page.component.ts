@@ -127,16 +127,9 @@ export class OnlineExamPageComponent implements OnChanges {
         this.exam.questionFileType = pdata.questionFileType;
         this.exam.questionFile = decodeURIComponent(pdata.questionFile);
         this.exam.questionFile = this.sessionService.getStgPath(this.exam.questionFile, "exam", "");
-        /*if (this.exam.questionFileType === "pdf") {
-          this.exam.questionFile = this.sessionService.getStgPath(this.exam.questionFile, "exam", "");
-          //let pdfLink = "../../T/" + this.sessionService.data.config.tp + "/" + this.exam.questionFile;
-          //this.exam.questionFile = this.utilService.getFilePath("../Scripts/ViewerJS_v2/viewer.html?file=" + pdfLink);
-        } else {
-          this.exam.questionFile = this.utilService.getFilePath("../T/" + this.sessionService.data.config.tp + "/" + this.exam.questionFile);
-        }*/
 
-        //this.qfileUrl = this.securityService.getSafeUrl(this.utilService.getFilePath("../Scripts/ViewerJS/viewer.html?file=" + this.exam.questionFile));
-        this.qfileUrl = this.securityService.getSafeUrl("https://stg1.webthinker.net/scripts/viewerjs/index.html#" + this.exam.questionFile);
+        this.qfileUrl = this.securityService.getSafeUrl("https://stg1.webthinker.net/scripts/viewerjs_old/viewer.html?file=" + this.exam.questionFile);
+        //this.qfileUrl = this.securityService.getSafeUrl("https://stg1.webthinker.net/scripts/viewerjs/index.html#" + this.exam.questionFile);
         
         const questions = parseInt(pdata.questions);
         const options = parseInt(pdata.options);

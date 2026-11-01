@@ -23,6 +23,7 @@ export class SessionService {
   setPageVisibleColumns(top: boolean, header: boolean, first: boolean, left: boolean, center: boolean, right: boolean, last: boolean, btm: boolean, slogan: boolean, social: boolean, groupId: string = "") {
       let pageBody = document.getElementById("pageBody");
       let topRow = document.getElementById("topRow");
+      let videoHeaderRow = document.getElementById("vheaderRow");
       let headerRow = document.getElementById("headerRow");
       let firstRow = document.getElementById("firstRow");
       let leftRow = document.getElementById("leftRow");
@@ -36,6 +37,9 @@ export class SessionService {
       this.data.homepage = top && header && first && left && center && right && last && btm && slogan && social;
       let fullscreen = !top && !header && !first && !left && center && !right && !last && !btm && !slogan && !social;
 
+      if (videoHeaderRow) {
+        videoHeaderRow.style.display = this.data.homepage ? "block" : "none";
+      }
       if (topRow) {
         topRow.style.display = top ? "inline" : "none";
       }
@@ -422,6 +426,4 @@ export class SessionService {
       return this.STG_PATH + "/" + this.data.config.id.toString() + "/" + ufolder + "/t/" + (folder ? (folder + "/") : "") + file;
     }
   }
-
-
 }

@@ -34,6 +34,10 @@
                 }
             </div>
         </div>
+        <div class="MapPanelSeperator"></div>
+        @if (sessionService.data.config.headerType !== "LOGO" && !sessionService.groupData.id) {
+            <page-header id="vheaderRow" [headerType]="sessionService.data.config.headerType"></page-header>
+        }
         @if (topRowItems.length > 0) {
             <row-items [pageItems]="topRowItems" className="PageHeader" id="topRow"></row-items>
         }
@@ -44,19 +48,18 @@
                         @if (sessionService.data.appreciations.display) {
                             <appreciation-link></appreciation-link>
                         }
-                            <div class="MapPanelSeperator"></div>
                             <div class="table0">
                                 <div class="PUp"></div>
                                 <div class="PBody">
                                     <div class="table1">
                                         @if (!sessionService.data.config.hideHeader) {
                                             @if (sessionService.groupData.id) {
-                                                <page-header [theme]="sessionService.groupData.theme" [headerText]="sessionService.groupData.ftitle" [group]="true" id="headerRow"></page-header>
-                                            } @else {
-                                                <page-header [theme]="sessionService.data.config.theme" [headerText]="sessionService.data.config.ftitle" [group]="false" id="headerRow"></page-header>
+                                                <page-logo-header [theme]="sessionService.groupData.theme" [headerText]="sessionService.groupData.ftitle" [group]="true" id="headerRow"></page-logo-header>
+                                            } @else if (sessionService.data.config.headerType === "LOGO") {
+                                                <page-logo-header [theme]="sessionService.data.config.theme" [headerText]="sessionService.data.config.ftitle" [group]="false" id="headerRow"></page-logo-header>
                                             }
                                         }
-                                        @if (screenMode === 'xs') {
+                                        @if (screenMode === 'xs' && sessionService.data.config.headerType === "LOGO") {
                                             <div class="MapPanelSeperator"></div>
                                         }
                                         <div class="defaultMainBody">

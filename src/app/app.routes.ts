@@ -1,4 +1,3 @@
-import { appConfig } from './app.config';
 import { RouterModule, Routes } from '@angular/router';
 import { FrontPageComponent } from './front-page/front-page.component';
 import { NgModule } from '@angular/core';
@@ -38,6 +37,8 @@ import { FaqPageComponent } from './faq-page/faq-page.component';
 import { KavoshPageComponent } from './kavosh-page/kavosh-page.component';
 import { FormPageComponent } from './form-page/form-page.component';
 import { TikReportPageComponent } from './tik-report-page/tik-report-page.component';
+import { groupSettingsGuard } from './group-page/groupSettingsGuard';
+import { GroupNewsPageComponent } from './group-page/group-news-page/group-news-page.component';
 
 export const routes: Routes = [
     {
@@ -121,29 +122,20 @@ export const routes: Routes = [
         path: "payment/:tmp",
         component: FinancePageComponent
     }, {
-        path: "group/:tid",
-        component: GroupPageComponent
-    }, {
-        path: "group/about/:tid",
-        component: GroupAboutPageComponent
-    }, {
-        path: "group/contact/:tid",
-        component: ContactPageComponent
+        path: "group",
+        canActivateChild: [(route: any) => { console.log('inline guard', route.params); return true; }],
+        children: [
+            { path: ":tid", component: GroupPageComponent },
+            { path: "about/:tid", component: GroupAboutPageComponent },
+            { path: "contact/:tid", component: ContactPageComponent },
+            { path: "content/:tid/:id", component: ContentPageComponent },
+            { path: "news/:tid/:tindex/:type/:page", component: GroupNewsPageComponent },
+            { path: "links/:tid/:tindex/:group/:page", component: GroupLinksPageComponent },
+            { path: "album/:tid/:tindex/:group/:page", component: GroupAlbumPageComponent }
+        ]
     }, {
         path: "form/:op/:id",
         component: FormPageComponent
-    }, {
-        path: "group/content/:tid/:id",
-        component: ContentPageComponent
-    }, {
-        path: "group/news/:tid/:tindex/:type/:page",
-        component: NewsPageComponent
-    }, {
-        path: "group/links/:tid/:tindex/:group/:page",
-        component: GroupLinksPageComponent
-    }, {
-        path: "group/album/:tid/:tindex/:group/:page",
-        component: GroupAlbumPageComponent
     }, {
         path: "frame/:type/:op/:id/:height",
         component: FramePageComponent

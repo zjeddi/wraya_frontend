@@ -38,6 +38,28 @@
   border-radius: 999px;
 }
 
+.back-btn {
+  background: rgba(128, 128, 128, 0.1);
+  border-radius: 999px;
+  border: none;
+  pointer-events: auto;
+  width: 32px;
+  height: 32px;
+  margin-right: auto;
+  margin-left: 0;
+  color: inherit;
+}
+
+.back-btn ng-icon {
+  width: 100%;
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+
+.back-btn:hover ng-icon {
+  transform: translateX(-3px); 
+}
+
 .NewsContentBox ng-icon {
   width: 18px;
   height: 18px;
