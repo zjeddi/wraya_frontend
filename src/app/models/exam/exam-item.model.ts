@@ -9,5 +9,6 @@ export class ExamItem {
     end: string = "";
     penalty: boolean = false;
     emptynotallowed: boolean = false;
+    answernotrequired: boolean = false;
     writeTime: number = 0;
 }

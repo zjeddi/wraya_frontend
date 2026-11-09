@@ -1,16 +1,16 @@
-import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
+import { AfterViewInit, Component, inject, Input, OnChanges } from '@angular/core';
 import { ReportList } from '../models/report/report-list.model';
 import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 import { TitleTextComponent } from "../templates/title-text/title-text.component";
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { PageControl } from '../models/common/page-control.model';
 import { WebService } from '../services/web.service';
 import { AuthService } from '../services/auth.service';
 import { DeviceService } from '../services/device.service';
 import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
-import { ReportData } from '../models/report/report-data.model';
 import { IconsModule } from '../templates/icons/icons.module';
+import { ReportPageComponent } from './report-page/report-page.component';
 
 @Component({
     selector: 'report-page',
@@ -31,6 +31,7 @@ export class ReportsPageComponent implements OnChanges, AfterViewInit {
   @Input() type!: string;
   app!: boolean;
   setReportView: boolean = false;
+  private modalService = inject(NgbModal);
   
   constructor(private deviceService: DeviceService, 
     private authService: AuthService,
@@ -63,10 +64,11 @@ export class ReportsPageComponent implements OnChanges, AfterViewInit {
 
       for (let i = 0; i < pdata.length; i++) {
         let year = pdata[i];
-        for (let j = 0; j < year.reports.length; j++)
-        {
-            year.reports[j].file = this.utilService.getFilePath("Api.aspx?Function=GetReportFile&wt=" + this.wt + "&screen=" + this.screenmode + "&setReportView=" + (this.setReportView ? "1" : "0") + "&RID=" + this.type + "___" + year.reports[j].file + "___" + year.reports[j].all);
-        }
+        // for (let j = 0; j < year.reports.length; j++)
+        // {
+        //     year.reports[j].file = year.reports[j].file;
+        //     //year.reports[j].file = this.utilService.getFilePath("Api.aspx?Function=GetReportFile&wt=" + this.wt + "&screen=" + this.screenmode + "&setReportView=" + (this.setReportView ? "1" : "0") + "&RID=" + this.type + "___" + year.reports[j].file + "___" + year.reports[j].all);
+        // }
         this.reports.push(year);
       }
 
@@ -79,7 +81,14 @@ export class ReportsPageComponent implements OnChanges, AfterViewInit {
     this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
   }
 
-  async openReport(report: ReportData) {
-    await this.utilService.modalUrl(report.title, report.file, "xl");
+  // async openReport(report: ReportData) {
+  //   await this.utilService.modalUrl(report.title, report.file, "xl");
+  // }
+
+  async displayReport(fname: string, all: string) {
+    const modalRef = await this.modalService.open(ReportPageComponent, { size: "lg", scrollable: true });
+    modalRef.componentInstance.type = this.type;
+    modalRef.componentInstance.filename = fname;
+    modalRef.componentInstance.all = all;
   }
 }

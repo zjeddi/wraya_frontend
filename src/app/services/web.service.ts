@@ -170,6 +170,12 @@ export class WebService {
     return this.getData(httpData);
   }
 
+  async getReportFile(setReportView: string, type: string, file: string, all: string) {
+    let httpData = this.httpData("GetReportFile", "setReportView", setReportView, "RID", type + "___" + file + "___" + all);
+    return this.getData(httpData);
+
+  }
+
   async getTikReaderReports() {
     let httpData = this.httpData("listTikReaderAnswers");
     return this.getData(httpData);

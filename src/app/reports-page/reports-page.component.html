@@ -25,39 +25,20 @@
                             <ng-template>
                                 <div class="ReportGrid">
                                     @for (report of year.reports; track $index) {
-                                        @if (app) {
-                                            <button
-                                                type="button"
-                                                class="ReportItem"
-                                                (click)="openReport(report)">
-                                                <span class="ReportIcon">
-                                                    <ng-icon name="bootstrapClipboardCheck"></ng-icon>
-                                                </span>
+                                        <button
+                                            type="button"
+                                            class="ReportItem"
+                                            (click)="displayReport(report.file, report.all)">
+                                            <span class="ReportIcon">
+                                                <ng-icon name="bootstrapClipboardCheck"></ng-icon>
+                                            </span>
 
-                                                <span class="ReportTitle">
-                                                    {{ report.title }}
-                                                </span>
+                                            <span class="ReportTitle">
+                                                {{ report.title }}
+                                            </span>
 
-                                                <ng-icon name="bootstrapArrowLeftCircle" class="ReportArrow"></ng-icon>
-                                            </button>
-                                        } @else {
-                                            <a
-                                                class="ReportItem"
-                                                [href]="report.file"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                aria-label="دريافت گزارش">
-                                                <span class="ReportIcon">
-                                                    <ng-icon name="bootstrapClipboardCheck"></ng-icon>
-                                                </span>
-
-                                                <span class="ReportTitle">
-                                                    {{ report.title }}
-                                                </span>
-
-                                                <ng-icon name="bootstrapBoxArrowUpLeft" class="ReportArrow"></ng-icon>
-                                            </a>
-                                        }
+                                            <ng-icon name="bootstrapArrowLeftCircle" class="ReportArrow"></ng-icon>
+                                        </button>
                                     }
                                 </div>
                             </ng-template>

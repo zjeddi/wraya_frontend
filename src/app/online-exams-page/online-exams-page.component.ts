@@ -57,7 +57,7 @@ export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
   loadExam(exam: ExamItem) {
     if (exam.status === "ACTIVE") {
         if (this.type === "DExam" || this.type === "Homework") {
-          this.router.navigate(["dexam/1/" + exam.id + "_/0/0"]);
+          this.router.navigate(["dexam/" + (exam.answernotrequired ? "0" : "1") + "/" + exam.id + "_/0/0"]);
         } else {
           this.router.navigate(["exam/1/" + exam.id + "_/" + (exam.penalty ? "1" : "0") + "/" + (exam.emptynotallowed ? "1" : "0") + "/0"]);
         }

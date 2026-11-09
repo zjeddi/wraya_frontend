@@ -70,6 +70,7 @@ import {
   bootstrapPencil,
   bootstrapCardChecklist,
   bootstrapChatDots,
+  bootstrapImage,
 } from '@ng-icons/bootstrap-icons';
 
 import {
@@ -92,9 +93,11 @@ import {
   matPayments,
   matPhotoLibrary,
   matRestaurant,
+  matRotateRight,
   matScience,
   matSms,
   matSportsHandball,
+  matVideoFile,
   matWarning,
   matWorkspacePremium,
 } from '@ng-icons/material-icons/baseline';
@@ -173,6 +176,7 @@ const icons = {
   bootstrapClock,
   bootstrapPlayCircle,
   bootstrapChatDots,
+  bootstrapImage,
   matDirections,
   matRestaurant,
   matHandshake,
@@ -197,6 +201,8 @@ const icons = {
   matCalendarMonth,
   matDescription,
   matLocalActivity,
+  matVideoFile,
+  matRotateRight,
   faSolidBookQuran,
   faSolidCat
 }

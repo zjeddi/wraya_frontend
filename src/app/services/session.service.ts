@@ -418,12 +418,17 @@ export class SessionService {
       }
   }
 
-  getStgPath(file: string, folder: string, groupId: string) {
+  getStgRoot() {
     let ufolder = this.utilService.getUploadPath(this.data.config.tp);
+    return this.STG_PATH + "/" + this.data.config.id.toString() + "/" + ufolder;
+  }
+
+  getStgPath(file: string, folder: string, groupId: string) {
+    let stgRoot = this.getStgRoot();
     if (groupId) {
-      return this.STG_PATH + "/" + this.data.config.id.toString() + "/" + ufolder + "/groups/" + groupId + "/t/" + folder + "/" + file;
+      return stgRoot + "/groups/" + groupId + "/t/" + folder + "/" + file;
     } else {
-      return this.STG_PATH + "/" + this.data.config.id.toString() + "/" + ufolder + "/t/" + (folder ? (folder + "/") : "") + file;
+      return stgRoot + "/t/" + (folder ? (folder + "/") : "") + file;
     }
   }
 }

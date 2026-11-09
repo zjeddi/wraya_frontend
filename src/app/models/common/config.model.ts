@@ -57,6 +57,7 @@ export class Config {
     slideInterval: number = 3;
     maplinks: MapLinks = new MapLinks();
     sameSizeImages: boolean = false;
+    drtitles: string[] = [];
 
     schoolurl: string = "";
     semesters: Array<any> = [];

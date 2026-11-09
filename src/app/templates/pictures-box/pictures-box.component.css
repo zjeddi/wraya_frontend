@@ -64,15 +64,15 @@
 }
 
 .modal-body .img1 {
-	animation: animateBlock 2s ease-in-out;
+	animation: cicleApearance 2s ease-in-out;
 }
 
 .modal-body .img2 {
-	animation: expand 2s ease-in-out;
+	animation: cicleApearance 2s ease-in-out;
 }
 
 .modal-body .img3 {
-	animation: fadeIn 2s ease-in-out;
+	animation: cicleApearance 2s ease-in-out;
 }
 
 .modal-body ng-icon {

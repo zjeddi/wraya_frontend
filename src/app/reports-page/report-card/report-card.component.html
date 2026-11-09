@@ -1,0 +1,307 @@
+@if (state().vm; as vm) {
+  <div class="report_table0" dir="rtl" [class.report_smart]="vm.smart">
+    <div class="report_table1">
+      <div
+        class="report_body"
+        [class.report_dbody]="vm.smart && opt().rdesc"
+        [class.report_dBody]="!vm.smart && opt().rdesc"
+      >
+        <!-- header -->
+        <div class="report_header">
+          <div>
+            @if (opt().showPic) {
+              <img class="report_personelypic" [src]="vm.img" />
+            }
+            <div>
+              <sname>{{ vm.name }} {{ vm.family }}</sname>
+            </div>
+          </div>
+          <div><div [innerHTML]="vm.ktop"></div></div>
+          <div>
+            @if (opt().showArm) {
+              <img class="report_stamp" [src]="vm.armSrc" />
+            }
+          </div>
+        </div>
+
+        <!-- body -->
+        @switch (vm.kind) {
+          @case ('legacy') {
+            <div [innerHTML]="vm.legacyHtml"></div>
+          }
+
+          @case ('karbarg') {
+            @if (vm.karbarg; as k) {
+              <div class="report_gradediv">
+                @if (k.messages.length > 0) {
+                  <div>
+                    <h2 style="text-align: center; margin: 20px">پيامها</h2>
+                    <div>
+                      @for (m of k.messages; track $index) {
+                        <div>
+                          @if ($index > 0) {
+                            <hr />
+                          }
+                          <div>
+                            <div>فرستنده : {{ m.sender }}</div>
+                            <div [innerHTML]="m.html" style="margin-top: 10px"></div>
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                }
+
+                @if (k.enterances.length > 0) {
+                  <div>
+                    <h2 style="text-align: center; margin: 20px">اطلاعات تردد</h2>
+                    <div>
+                      @for (e of k.enterances; track $index) {
+                        <div>
+                          @if ($index > 0) {
+                            <hr />
+                          }
+                          @if (e.etime !== '') {
+                            <div>
+                              ورود : {{ e.etime }}
+                              @if (e.late) {
+                                <span class="text-danger">ورود با تاخير</span>
+                              }
+                            </div>
+                          }
+                          @if (e.ltime !== '') {
+                            <div>خروج : {{ e.ltime }}</div>
+                          }
+                          @if (e.absent) {
+                            <div class="text-danger">
+                              @if (e.etime !== '') {
+                                <div>به علت ورود بعد از ساعت مقرر، غيبت ثبت می گردد</div>
+                              } @else {
+                                <div>به علت عدم حضور در مجموعه، غيبت ثبت می گردد</div>
+                              }
+                            </div>
+                          }
+                        </div>
+                      }
+                    </div>
+                  </div>
+                }
+
+                @if (k.controvenes.length > 0) {
+                  <div>
+                    <h2 style="text-align: center; margin: 20px">موارد انضباطی</h2>
+                    <div>
+                      <table class="gradeTable">
+                        <tbody>
+                          <tr class="gradeTableHeaderRow">
+                            <td>رديف</td>
+                            <td>موضوع</td>
+                            <td>توضيح</td>
+                          </tr>
+                          @for (c of k.controvenes; track $index) {
+                            <tr>
+                              <td>{{ $index + 1 }}</td>
+                              <td>
+                                {{ c.title }}
+                                @if (isPresenceType(c.type)) {
+                                  <span> {{ c.ok ? '( موجـه )' : '( غيـرموجه )' }}</span>
+                                }
+                                @if (c.lesson !== '') {
+                                  <span> ( درس {{ c.lesson }} )</span>
+                                }
+                              </td>
+                              <td>{{ c.comment }}</td>
+                            </tr>
+                          }
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                }
+
+                @if (k.excercises.length > 0) {
+                  <div>
+                    <h2 style="text-align: center; margin: 20px">انجام تکاليف</h2>
+                    <div>
+                      <ul>
+                        @for (x of k.excercises; track $index) {
+                          <li>
+                            عدم انجام تکليف درس <strong>{{ x.lesson }}</strong>
+                            @if (x.comment !== '') {
+                              <span style="margin-right: 30px">{{ x.comment }}</span>
+                            }
+                          </li>
+                        }
+                      </ul>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          }
+
+          @case ('desc') {
+            @if (vm.desc; as d) {
+              @if (opt().justComment === '1') {
+                <div class="report_cgradetable">
+                  @for (g of d.grades; track $index) {
+                    <div>
+                      <fieldset class="grade" [style.display]="g.comment ? null : 'none'">
+                        <legend class="title">{{ g.lname }}</legend>
+                        <div class="comment">{{ g.comment }}</div>
+                      </fieldset>
+                    </div>
+                  }
+                </div>
+              } @else {
+                <div class="report_dgradetable">
+                  @for (g of d.grades; track $index) {
+                    <div>
+                      <dl>
+                        @if ($index > 0) {
+                          <hr />
+                        }
+                        <dt [title]="g.lcode">
+                          <span class="DGradeTitle">{{ $index + 1 }} - {{ g.lname }}</span>
+                          @if (g.sections.length === 0) {
+                            <span class="DGrade">غايب</span>
+                          }
+                        </dt>
+                        @for (s of g.sections; track $index) {
+                          <dd>
+                            <span class="DGradeSection">{{ s.title }}</span>
+                            <span class="DGrade">{{ s.grade }}</span>
+                          </dd>
+                        }
+                        @if (g.comment) {
+                          <p class="DGradeComment">{{ g.comment }}</p>
+                        }
+                      </dl>
+                    </div>
+                  }
+                </div>
+              }
+            }
+          }
+
+          @case ('standard') {
+            @if (vm.standard; as s) {
+              <div class="report_gradediv">
+                <table class="report_gradetable">
+                  <tbody>
+                    <tr class="report_gradeheader">
+                      <td>رديف</td>
+                      <td>نام درس</td>
+                      @if (s.report.showunit) {
+                        <td>واحد</td>
+                      }
+                      @for (t of s.report.tmpgrades; track $index) {
+                        <td>{{ t.val }}</td>
+                      }
+                      <td>{{ s.report.gradetitle }}</td>
+                      @if (s.report.showgradefrom) {
+                        <td>نمره از</td>
+                      }
+                      @if (s.report.showqourum) {
+                        <td>حد نصاب</td>
+                      }
+                      @if (s.report.showmin) {
+                        <td>کمترين کلاس</td>
+                      }
+                      @if (s.report.showavg) {
+                        <td>ميانگين کلاس</td>
+                      }
+                      @if (s.report.showmax) {
+                        <td>بيشترين کلاس</td>
+                      }
+                      @if (s.report.showcrank) {
+                        <td>رتبه کلاس</td>
+                      }
+                      @if (s.report.showsrank) {
+                        <td>رتبه پايه</td>
+                      }
+                      @if (s.report.showcomment) {
+                        <td class="commentColumn">توضيحات</td>
+                      }
+                    </tr>
+
+                    @for (g of s.report.grades; track $index) {
+                      <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td [title]="g.lcode">{{ g.lname }}</td>
+                        @if (s.report.showunit) {
+                          <td>{{ g.lunit }}</td>
+                        }
+                        @for (t of g.tmpgrades; track $index) {
+                          <td>{{ t.val }}</td>
+                        }
+                        <td class="gradeCell">{{ g.gradestr }}</td>
+                        @if (s.report.showgradefrom) {
+                          <td>
+                            @if (!g.isavg) {
+                              <span>{{ g.gradefrom | decodeGrade: opt().drtitles }}</span>
+                            } @else {
+                              <span>-</span>
+                            }
+                          </td>
+                        }
+                        @if (s.report.showqourum) {
+                          <td>{{ isPositive(g.qourum) ? g.qourum : '-' }}</td>
+                        }
+                        @if (s.report.showmin) {
+                          <td style="direction: ltr">{{ g.min }}</td>
+                        }
+                        @if (s.report.showavg) {
+                          <td style="direction: ltr">{{ g.avg }}</td>
+                        }
+                        @if (s.report.showmax) {
+                          <td style="direction: ltr">{{ g.max }}</td>
+                        }
+                        @if (s.report.showcrank) {
+                          <td>{{ g.grade != 'غ' ? g.crank : '-' }}</td>
+                        }
+                        @if (s.report.showsrank) {
+                          <td>{{ g.grade != 'غ' ? g.srank : '-' }}</td>
+                        }
+                        @if (s.report.showcomment) {
+                          <td class="commentColumn">{{ g.comment }}</td>
+                        }
+                      </tr>
+                    }
+
+                    @if (s.report.warning !== '') {
+                      <tr>
+                        <td colspan="100" style="font-weight: bold">{{ s.report.warning }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+
+              @if (s.report.showgraph) {
+                <div class="report_graph">
+                  <apx-chart
+                    [series]="s.chart.series"
+                    [chart]="s.chart.chart"
+                    [xaxis]="s.chart.xaxis"
+                    [yaxis]="s.chart.yaxis"
+                    [stroke]="s.chart.stroke"
+                    [markers]="s.chart.markers"
+                    [colors]="s.chart.colors"
+                    [plotOptions]="s.chart.plotOptions"
+                    [legend]="s.chart.legend"
+                    [dataLabels]="s.chart.dataLabels"
+                  ></apx-chart>
+                </div>
+              }
+            }
+          }
+        }
+
+        <div class="report_footer" [innerHTML]="vm.kbtm"></div>
+      </div>
+    </div>
+  </div>
+} @else if (state().error) {
+  <div class="report_error">{{ state().error }}</div>
+}

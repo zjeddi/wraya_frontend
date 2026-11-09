@@ -17,9 +17,6 @@
                     <ng-icon name="bootstrapArrowClockwise"></ng-icon>
                     <span>در مدت پاسخگويی هرگز از کليد F5 يا refresh که صفحه را دوباره بارگذاری می کنند استفاده نکنيد.</span>
                 </div>
-            }
-
-            @if (!app) {
                 <div class="exam-notice warning-notice">
                     <ng-icon name="matWarning"></ng-icon>
                     <span>
@@ -455,10 +452,6 @@
                                                     allowfullscreen
                                                     webkitallowfullscreen>
                                                 </iframe>
-                                            </div>
-                                        } @else {
-                                            <div>
-                                                {{exam.comment}}
                                             </div>
                                         }
 

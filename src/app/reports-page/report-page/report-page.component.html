@@ -1,0 +1,8 @@
+<div class="modal-header bg-info">
+    <button aria-label="بستن" type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('close')"></button>
+</div>
+<div class="modal-body">
+    @if (payload(); as p) {
+        <report-card [payload]="p"></report-card>
+    }
+</div>

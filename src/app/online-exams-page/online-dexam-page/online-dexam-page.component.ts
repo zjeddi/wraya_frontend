@@ -26,6 +26,7 @@ export class OnlineDexamPageComponent implements OnChanges {
 
   @Input() intro!: string;
   @Input() id!: string;
+
   exam:ExamInfo = new ExamInfo();
   qfileUrl!: SafeUrl;
 
@@ -83,6 +84,7 @@ export class OnlineDexamPageComponent implements OnChanges {
       this.exam.examId = pdata.examId;
       this.exam.status = pdata.status;
       this.exam.type = pdata.type;
+      this.exam.answernotrequired = pdata.answernotrequired;
 
       if (this.exam.status === "Invalid") {
         this.showQuestionPanel = false;
@@ -121,7 +123,7 @@ export class OnlineDexamPageComponent implements OnChanges {
         this.qfileUrl = this.securityService.getSafeUrl("https://stg1.webthinker.net/scripts/viewerjs_old/viewer.html?file=" + this.exam.questionFile);
         //this.qfileUrl = this.securityService.getSafeUrl("https://stg1.webthinker.net/scripts/viewerjs/index.html#" + this.exam.questionFile);
 
-        this.showOptionsPanel = true;
+        this.showOptionsPanel = !this.exam.answernotrequired;
 
         if (this.exam.status === "AlreadySubmitted") {
           this.showQuestionPanel = false;

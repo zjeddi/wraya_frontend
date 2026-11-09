@@ -14,7 +14,10 @@ import { fadeInAnimation, slideInUpAnimation } from '../services/animations';
     ],
     templateUrl: './reg-page.component.html',
     styleUrl: './reg-page.component.css',
-    animations: [fadeInAnimation, slideInUpAnimation]
+    animations: [
+      fadeInAnimation, 
+      slideInUpAnimation
+    ]
 })
 export class RegPageComponent implements OnInit, AfterViewInit {
   link: string = "";
