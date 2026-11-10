@@ -227,9 +227,17 @@
     }
 
     .FancySectionHeader {
-        right: 15px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+
+        width: 90%;
+        max-width: 400px;
+        box-sizing: border-box;
 
         padding: 4px 10px 4px 6px;
+
+        text-align: center;
     }
 
     .FancySectionIcon {
