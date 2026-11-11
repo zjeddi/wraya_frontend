@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, ElementRef, Input, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'page-video-header',
@@ -8,4 +8,11 @@ import { Component, Input } from '@angular/core';
 })
 export class PageVideoHeaderComponent {
   @Input() src: string = "";
+  @ViewChild('bgVideo') bgVideo!: ElementRef<HTMLVideoElement>;
+
+  ngAfterViewInit() {
+    const v = this.bgVideo.nativeElement;
+    v.muted = true;
+    v.play().catch(() => {});
+  }
 }

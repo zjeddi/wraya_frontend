@@ -147,6 +147,12 @@
 	}
 }
 
+@keyframes header-away {
+    0%   { transform: translateY(0);     opacity: 1; }
+    30%  {                               opacity: 1; }   /* stays fully visible at first */
+    100% { transform: translateY(-30vh); opacity: 0; }
+}
+
 @keyframes bang {
 	from {
 		transform: translate3d(0, 0, 0);

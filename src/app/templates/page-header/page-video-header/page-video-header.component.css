@@ -6,13 +6,17 @@
 
 .video-header {
     position: fixed;
-    top: 45;
+    top: 45px;               /* was "45": unitless values are invalid and ignored */
     left: 0;
     width: 100%;
     aspect-ratio: 16 / 6;
-    z-index: -1;
+    z-index: -1;             /* behind the content */
     overflow: hidden;
-    background-color: #eee;
+    background-color: #eee;  /* placeholder while the video loads */
+
+    animation: header-away linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 150vh;   /* longer range = slower vanish */
 }
 
 .video-header video {

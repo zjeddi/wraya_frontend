@@ -6,12 +6,17 @@
 
 .image-header {
     position: fixed;
-    top: 45;
+    top: 45px;               /* offset below your navbar */
     left: 0;
     width: 100%;
     aspect-ratio: 16 / 6;
-    z-index: -1;
+    z-index: -1;             /* behind the content */
     overflow: hidden;
+    background-color: #eee;  /* placeholder while the image loads */
+
+    animation: header-away linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 150vh;   /* longer range = slower vanish */
 }
 
 .image-header img {
