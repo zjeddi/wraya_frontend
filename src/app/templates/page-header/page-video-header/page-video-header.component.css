@@ -1,7 +1,8 @@
 :host {
+    --header-ratio: 16 / 6;
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 6;    /* reserves the space in the layout */
+    aspect-ratio: var(--header-ratio);
 }
 
 .video-header {
@@ -9,7 +10,7 @@
     top: 45px;               /* was "45": unitless values are invalid and ignored */
     left: 0;
     width: 100%;
-    aspect-ratio: 16 / 6;
+    aspect-ratio: var(--header-ratio);
     z-index: -1;             /* behind the content */
     overflow: hidden;
     background-color: #eee;  /* placeholder while the video loads */
@@ -26,4 +27,16 @@
     height: 100%;
     max-width: none !important;
     object-fit: cover;
+}
+
+@media (max-width: 768px) { 
+    :host { 
+        --header-ratio: 16 / 7;
+    }
+}
+
+@media (max-width: 576px) { 
+    :host {
+        --header-ratio: 16 / 8; 
+    }
 }

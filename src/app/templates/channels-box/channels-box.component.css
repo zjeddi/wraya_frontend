@@ -1,5 +1,5 @@
 .channels-wrap {
-    max-width: 720px;
+    max-width: 900px;
     margin: 0 auto;
     padding: 1rem .25rem;
 }
@@ -8,7 +8,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 1.5rem;
+    gap: 1rem;
 }
 
 .class-card {
@@ -19,9 +19,9 @@
     background: #fff;
     border: 1px solid #e5e7eb;
     border-radius: 14px;
-    padding: 1.75rem 1.25rem 1.25rem;
+    padding: 1.5rem 1.15rem 1.15rem;
     text-decoration: none;
-    flex: 0 1 220px;
+    flex: 0 1 175px;
 }
 
 .class-card:hover {
@@ -29,7 +29,8 @@
 }
 
 .class-icon {
-    margin-bottom: 1rem;
+    margin-bottom: 0.8rem;
+    width: 88px;
 }
 
 .class-title {
@@ -37,10 +38,11 @@
     color: #1f2937;
     font-size: .95rem;
     font-weight: 600;
-    line-height: 1.6;
-    min-height: 2.9rem;
+    line-height: 1.5;
+    min-height: 2.5rem;
     overflow: hidden;
     display: -webkit-box;
+    line-clamp: 2;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
 }
@@ -49,9 +51,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: .3rem;
-    margin-top: 1rem;
-    padding-top: 1rem;
+    gap: .2rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
     width: 100%;
     border-top: 1px solid #f3f4f6;
     font-size: .8rem;
@@ -69,4 +71,23 @@
 
 .class-card:hover .class-enter .enter-icon {
     transform: translateX(-3px);
+}
+
+@media (max-width: 576px) { 
+    .channels-wrap {
+        padding: 1rem 0;
+    }
+
+    .channels-grid {
+        gap: 0.7rem;
+    }
+
+    .class-card {
+        padding: 1.25rem .8rem .8rem;
+        flex: 0 1 160px;
+    }
+
+    .class-title {
+        font-size: .9rem;
+    }
 }

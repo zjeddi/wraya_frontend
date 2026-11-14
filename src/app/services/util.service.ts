@@ -27,23 +27,23 @@ export class UtilService {
     private constantService: ConstantService,
     private securityService: SecurityService) { 
       window.UtilService = this;
-    }
+  }
 
   checkIfImageExists(url: string, callback: any) {
-      const img = new Image();
-      img.src = url;
-  
-      if (img.complete) {
+    const img = new Image();
+    img.src = url;
+
+    if (img.complete) {
+      callback(true);
+    } else {
+      img.onload = () => {
         callback(true);
-      } else {
-        img.onload = () => {
-          callback(true);
-        };
-        
-        img.onerror = () => {
-          callback(false);
-        };
-      }
+      };
+      
+      img.onerror = () => {
+        callback(false);
+      };
+    }
   }
   
   handleError(error: HttpErrorResponse) {
@@ -123,7 +123,7 @@ export class UtilService {
 		modalRef.componentInstance.type = type;
 		modalRef.componentInstance.Confirm = confirm;
     return modalRef;
-  };
+  }
 
   async modalError(message: string, type: string, confirm: boolean) {
     if (message) {
@@ -131,65 +131,57 @@ export class UtilService {
     } else {
 		  return await this.modalAlert(this.constantService.messages.error, type, confirm);
     }
-  };
+  }
 
   async modalHtm(title: string, htm: string, _scrollable: boolean, _size: string) {
 		const modalRef = await this.modalService.open(AlertHtmComponent, { scrollable: _scrollable,  size: _size });
 		modalRef.componentInstance.title = title;
 		modalRef.componentInstance.htm = htm;
     return modalRef;
-  };
+  }
 
   async modalUrl(title: string, url: string, _size: string) {
 		const modalRef = await this.modalService.open(AlertUrlComponent, { size: _size });
     modalRef.componentInstance.title = title;
     modalRef.componentInstance.url = this.securityService.getSafeUrl(url);
     return modalRef;
-  };
+  }
 
   async alertSuccess() {
     await this.modalAlert(this.constantService.messages.success, "success", false);
-  };
+  }
 
   async alertSuccessMessage() {
     await this.modalAlert(this.constantService.messages.successMsg, "success", false);
-  };
+  }
 
   async alertSuccessDelete() {
     await this.modalAlert(this.constantService.messages.successDelete, "success", false);
-  };
+  }
 
   async alertError() {
     await this.modalAlert(this.constantService.messages.error, "danger", false);
-  };
+  }
 
   async alertIncompleteForm() {
     await this.modalAlert(this.constantService.messages.incompleteForm, "danger", false);
-  };
+  }
 
   async alertCaptchaError() {
     await this.modalAlert(this.constantService.messages.captchaError, "danger", false);
-  };
+  }
 
   async confirm() {
     return (await confirm("آيا مطمئن هستيد؟"));
-  };
+  }
 
   getXmlNodeValue(xml: XMLDocument, node: string) {
     try {
-      return this.getXmlNodeData(xml, node)!.nodeValue!;
+      return xml.getElementsByTagName(node)[0].childNodes[0]!.nodeValue!;
     } catch(ex) {
       return "";
     }
-  };
-
-  getXmlNodeData(xml: XMLDocument, node: string) {
-    try {
-      return xml.getElementsByTagName(node)[0].childNodes[0];
-    } catch(ex) {
-      return null;
-    }
-  };
+  }
 
   getFilePath(fpath: string) {
     return environment.apiPathRoot + fpath;
@@ -248,7 +240,7 @@ export class UtilService {
     if (!validExtensions) return true;
     let fextension: string = this.getFileExtension(fname);
     return (validExtensions.indexOf(fextension) >= 0);
-  };
+  }
 
   getTitle(param: string) {
     if (param === "TT") return "کادر آموزشی";
@@ -261,7 +253,7 @@ export class UtilService {
     else if (param === "FoghBarnaameh") return "فعاليتهای فوق برنامه";
 
     return "";
-  };
+  }
 
   numToCount(num: string) {
     if (num === "1") return "اول";
@@ -278,21 +270,21 @@ export class UtilService {
     else if (num === "12") return "دوازدهم";
 
     return "";
-  };
+  }
 
   reverseStr(str: string) {
     return str.split('').reverse().join('');
-  };
+  }
 
   extractDomainUrl (url: string) {
     const reverseUrl = this.reverseStr(url);
     const index = reverseUrl.indexOf('/');
     return (url.substring(0, url.length - index - 1));
-  };
+  }
 
   nextlinetoBR(str: string) {
     return str.replace(/\n/g, "<br/>");
-  };
+  }
 
   copyElements(src: any, dest: any) {
     for (let property in dest) {
