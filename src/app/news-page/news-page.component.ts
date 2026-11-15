@@ -35,7 +35,7 @@ export class NewsPageComponent implements OnChanges {
     private sessionService: SessionService) { }
 
   async ngOnChanges(changes: SimpleChanges) {
-    if (changes['type'] || changes['tid'] || changes['tindex'] || changes['page']) {
+    if (changes['type'] || changes['tindex'] || changes['page']) {
       this.screenMode = this.devicdService.screenMode;
       this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true, "");
       let ftitle = this.sessionService.data.config.imgalt;

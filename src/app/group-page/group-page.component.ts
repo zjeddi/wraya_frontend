@@ -47,7 +47,7 @@ export class GroupPageComponent implements OnInit {
     this.screenMode = this.deviceService.screenMode;
     this.sessionService.setPageVisibleColumns(false, true, false, false, true, false, false, true, true, true, this.tid);
 
-    await this.groupSettingsService.ensureSettings(this.tid, true);
+    await this.groupSettingsService.ensureSettings(this.tid);
     const gd = this.sessionService.groupData;
     this.pageorder = gd.pageorder;
     this.showbesmarabic = this.pageorder.indexOf('عبارت بسم الله الرحمن الرحيم') >= 0;

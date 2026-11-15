@@ -1,7 +1,4 @@
-import { ConstantService } from '../../services/constant.service';
 import { Component, Input, OnInit } from '@angular/core';
-import { ToolIcon } from '../../models/tool-icon.model';
-import { SessionData } from '../../models/common/session-data.model';
 
 @Component({
     selector: 'side-items',
@@ -11,15 +8,10 @@ import { SessionData } from '../../models/common/session-data.model';
 })
 
 export class SideItemsComponent implements OnInit {
-  constructor(private constantService: ConstantService) { }
+  constructor() { }
 
   @Input() items: Array<string> = [];
-  @Input() direction: string = "";
-  data!: SessionData;
   sitems!: Array<any>;
-
-  yearPoem: ToolIcon = this.constantService.icons.yearPoem;
-  farajPray: ToolIcon = this.constantService.icons.farajPray;
 
   ngOnInit() {
     this.sitems = [];

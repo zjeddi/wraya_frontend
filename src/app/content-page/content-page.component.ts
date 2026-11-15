@@ -8,6 +8,7 @@ import { IconsModule } from '../templates/icons/icons.module';
 import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
 import { fadeInAnimation } from '../services/animations';
 import { Location } from '@angular/common';
+import { GroupSettingsService } from '../services/group-settings.service';
 
 @Component({
     selector: 'content-page',
@@ -32,6 +33,7 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
 
   constructor(private location: Location,
     private webService: WebService, 
+    private groupSettingsService: GroupSettingsService,
     private sessionService: SessionService,
     private securityService: SecurityService,
     private utilService: UtilService) { }
@@ -39,6 +41,9 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
   async ngOnChanges(changes: SimpleChanges) {
     if (changes['id'] || changes['tid']) {
       this.app = this.sessionService.data.app;
+      if (this.tid.length > 1) {
+        await this.groupSettingsService.ensureSettings(this.tid);
+      }
       this.itemsreceived = false;
       const response = await this.webService.getContent(this.tid, this.id);
       this.itemsreceived = true;
