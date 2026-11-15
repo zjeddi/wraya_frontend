@@ -24,7 +24,6 @@ import { PicSliderBoxComponent } from "../templates/pic-slider-box/pic-slider-bo
 import { SchoolCounterComponent } from "../templates/school-counter/school-counter.component";
 import { ApplicationDownloadComponent } from "./application-download/application-download.component";
 import { TypingBoxComponent } from "./typing-box/typing-box.component";
-import { SecurityService } from '../services/security.service';
 import { ChannelsBoxComponent } from "../templates/channels-box/channels-box.component";
 import { VoteBoxComponent } from "./vote-box/vote-box.component";
 import { AdvBoxComponent } from "./adv-box/adv-box.component";
@@ -87,17 +86,14 @@ export class FrontPageComponent implements OnInit, AfterViewInit {
 
   data: SessionData = new SessionData();
   fpslides: Array<SlideItem> = [];
-  arbitraryContext1: string = "";
 
   constructor(private deviceService: DeviceService,
     private constantService: ConstantService,
-    private securityService: SecurityService,
     private sessionService: SessionService) { }
 
   ngOnInit() {
     this.screenMode = this.deviceService.screenMode;
     this.data = this.sessionService.data;
-    this.arbitraryContext1 = this.securityService.decode_b64(this.data.config.arbitrarytables[1]);
   }
 
   ngAfterViewInit() {

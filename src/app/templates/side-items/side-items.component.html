@@ -5,17 +5,6 @@
         </div>
         <div class="schMBody">
             <div class="schMBodyContent">
-                @if (item.type === 'جدول اختياري يک' && item.visible) {
-                    <htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></htm-box>
-                } @else if (item.type === 'جدول اختياري دو' && item.visible) {
-                    <htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></htm-box>
-                } @else if (item.type === 'جدول اختياري سه' && item.visible) {
-                    <htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></htm-box>
-                } @else if (item.type === 'جدول اختياري چهار' && item.visible) {
-                    <htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></htm-box>
-                } @else if (item.type === 'جدول اختياري پنج' && item.visible) {
-                    <htm-box [id]="(direction + 'item_Optional_' + $index)" [context]="item.content"></htm-box>
-                }
             </div>
         </div>
         <div class="schMBtm"></div>

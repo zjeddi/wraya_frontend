@@ -32,7 +32,6 @@ export class Config {
     repcardmenu: number = 0;
     menus: Array<MenuItemData> = [];
     prtitles: Array<string> = [];
-    arbitrarytables: Array<string> = [];
     theme: number = 0;
     appreciationTheme: number = 0;
     managernotes: Array<string> = [];

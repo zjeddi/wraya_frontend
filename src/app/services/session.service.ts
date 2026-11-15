@@ -272,16 +272,6 @@ export class SessionService {
         } else if (str === "مشاهير") {
           //addItem = (this.data.mashahir.title !== "");
           addItem = false; 
-        } else if (str === "جدول اختياري يک") {
-          addItem = (this.data.config.arbitrarytables[1].length > 10); 
-        } else if (str === "جدول اختياري دو") {
-          addItem = (this.data.config.arbitrarytables[3].length > 10); 
-        } else if (str === "جدول اختياري سه") {
-          addItem = (this.data.config.arbitrarytables[5].length > 10); 
-        } else if (str === "جدول اختياري چهار") {
-          addItem = (this.data.config.arbitrarytables[7].length > 10); 
-        } else if (str === "جدول اختياري پنج") {
-          addItem = (this.data.config.arbitrarytables[9].length > 10); 
         } else if (str === "شمارنده افتخارات مدرسه") {
           addItem = (this.data.config.schoolcounters.yexperience || this.data.config.schoolcounters.student || this.data.config.schoolcounters.tizhooshan
           || this.data.config.schoolcounters.alumni || this.data.config.schoolcounters.staff || this.data.config.schoolcounters.area 
