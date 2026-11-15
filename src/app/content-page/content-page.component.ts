@@ -41,8 +41,10 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
   async ngOnChanges(changes: SimpleChanges) {
     if (changes['id'] || changes['tid']) {
       this.app = this.sessionService.data.app;
-      if (this.tid.length > 1) {
-        await this.groupSettingsService.ensureSettings(this.tid);
+      if (this.tid) {
+        if (this.tid.length > 1) {
+          await this.groupSettingsService.ensureSettings(this.tid);
+        }
       }
       this.itemsreceived = false;
       const response = await this.webService.getContent(this.tid, this.id);

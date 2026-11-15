@@ -51,7 +51,7 @@ export class AppTodayPageComponent {
   ayehIcon: ToolIcon = this.constantService.icons.ayehIcon;
   hadisIcon: ToolIcon = this.constantService.icons.hadisIcon;
   jokeIcon: ToolIcon = this.constantService.icons.jokeIcon;
-  verboseIcon: ToolIcon = this.constantService.icons.VerboseIcon;
+  verboseIcon: ToolIcon = this.constantService.icons.verboseIcon;
 
   constructor(private constantService: ConstantService,
     private sessionService: SessionService) { }
