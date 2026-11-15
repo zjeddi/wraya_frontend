@@ -71,11 +71,10 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
 
         let cpassword = this.utilService.getXmlNodeValue(newsData, "password");
         if (cpassword) {
-            const password = prompt("برای ادامه رمز مطلب را وارد نماييد");
+            const password = await prompt("برای ادامه لطفا گذرواژه را وارد نماييد");
             if (password !== cpassword) {
-                this.content.control.error = true;
-                this.content.control.msgtype = "text-danger";
-                this.content.control.msg = "شما مجاز به مشاهده مطلب نيستيد";
+                alert("متاسفانه مشاهده مطلب برای شما غيرفعال است");
+                window.history.back();
                 return;
             }
         }
