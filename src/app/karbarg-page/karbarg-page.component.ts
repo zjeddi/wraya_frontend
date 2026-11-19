@@ -60,6 +60,6 @@ export class KarbargPageComponent {
   }
 
   ngAfterViewInit()	{
-    this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
+    this.sessionService.setPageVisibleColumns(true, true, false, true, false, true, true, true);
   }
 }

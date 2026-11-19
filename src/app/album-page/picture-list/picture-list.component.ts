@@ -28,7 +28,7 @@ export class PictureListComponent implements OnChanges {
   async ngOnChanges(changes: SimpleChanges) {
     this.app = this.sessionService.data.app;
     if (changes['year']) {
-      this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
+      this.sessionService.setPageVisibleColumns(true,  true, false, true, false, true, true, true);
       await this.loadAlbum();
     }
   }

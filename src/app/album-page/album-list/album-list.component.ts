@@ -21,7 +21,7 @@ export class AlbumListComponent implements OnChanges {
     private sessionService: SessionService) { }
 
   ngOnChanges() {
-    this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
+    this.sessionService.setPageVisibleColumns(true,  true, false, true, false, true, true, true);
     this.loadAlbum();
   }
 

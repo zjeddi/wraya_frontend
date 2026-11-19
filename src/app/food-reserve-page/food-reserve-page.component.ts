@@ -13,6 +13,7 @@ import { CacheService } from '../services/cache.service';
 import { PurchaseListComponent } from './purchase-list/purchase-list.component';
 import { TempDataTypes } from '../models/enums/temp-data-types';
 import { PaymentEvents } from '../models/enums/payment-events';
+import { FOODS_LIST } from './purchase-list/foods_list';
 
 @Component({
     selector: 'food-reserve-page',
@@ -152,24 +153,24 @@ export class FoodReservePageComponent implements OnInit{
                 if (fttype === FoodTimeType.BREAKFAST) {
                     day.bfoods.push({
                         code: fcode,
-                        id: this.constantService.foods[fcode].id,
-                        title: this.constantService.foods[fcode].title,
+                        id: FOODS_LIST[fcode].id,
+                        title: FOODS_LIST[fcode].title,
                         price: this.schoolFoodPrices.get(fcode),
                         reserved: freserved
                     });
                 } else if (fttype === FoodTimeType.LUNCH) {
                     day.lfoods.push({
                         code: fcode,
-                        id: this.constantService.foods[fcode].id,
-                        title: this.constantService.foods[fcode].title,
+                        id: FOODS_LIST[fcode].id,
+                        title: FOODS_LIST[fcode].title,
                         price: this.schoolFoodPrices.get(fcode),
                         reserved: freserved
                     });
                 } else if (fttype === FoodTimeType.SNACK) {
                     day.sfoods.push({
                         code: fcode,
-                        id: this.constantService.foods[fcode].id,
-                        title: this.constantService.foods[fcode].title,
+                        id: FOODS_LIST[fcode].id,
+                        title: FOODS_LIST[fcode].title,
                         price: this.schoolFoodPrices.get(fcode),
                         reserved: freserved
                     });
@@ -182,7 +183,7 @@ export class FoodReservePageComponent implements OnInit{
   }
 
   async ngOnInit() {
-    this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
+    this.sessionService.setPageVisibleColumns(true, true, false, true, false, true, true, true);
     this.control.submitted = false;
     this.control.msg = "";
     this.changeReserveDayLimit = parseInt(this.sessionService.data.config.food.foodSetting.changeReserveDayLimit);
@@ -242,7 +243,7 @@ export class FoodReservePageComponent implements OnInit{
                     let pfitems = purchasedFood[i].split(',');
                     let pfdate = pfitems[0].substring(0, 2) + "/" + pfitems[0].substring(2, 4);
                     let pfcode = parseInt(pfitems[2]);
-                    let pftitle = this.constantService.foods[pfcode].title;
+                    let pftitle = FOODS_LIST[pfcode].title;
                     let pfprice = this.schoolFoodPrices.get(pfcode);
                     this.purchasedFood.push({ date: pfdate, title: pftitle, price: pfprice });
                 }

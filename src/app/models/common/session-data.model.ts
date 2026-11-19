@@ -58,7 +58,6 @@ export class SessionData {
     teams: Array<LeagueTeam> = [];
     pray: PrayInfo = new PrayInfo();
     verbose: VerboseItem = new VerboseItem();
-    quotation: QuotationItem = new QuotationItem();
     successQuotation: QuotationItem = new QuotationItem();
     groups: Array<GroupItem> = [];
     channels: Array<ChannelItem> = [];

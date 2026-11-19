@@ -45,7 +45,7 @@ export class GroupPageComponent implements OnInit {
 
   async ngOnInit() {
     this.screenMode = this.deviceService.screenMode;
-    this.sessionService.setPageVisibleColumns(false, true, false, false, true, false, false, true, true, true, this.tid);
+    this.sessionService.setPageVisibleColumns(false, true, false, true, false, true, true, true, this.tid);
 
     await this.groupSettingsService.ensureSettings(this.tid);
     const gd = this.sessionService.groupData;

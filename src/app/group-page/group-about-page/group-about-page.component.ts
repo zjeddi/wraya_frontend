@@ -17,7 +17,7 @@ export class GroupAboutPageComponent {
   constructor(private sessionService: SessionService) {  }
 
   async ngOnChanges() {
-    this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true, this.tid);
+    this.sessionService.setPageVisibleColumns(true, true, false, true, false, true, true, true, this.tid);
     this.context = this.sessionService.groupData.about;
   }
 }

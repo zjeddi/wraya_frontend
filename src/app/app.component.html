@@ -66,19 +66,6 @@
                                             @if (firstRowItems.length > 0) {
                                                 <row-items [pageItems]="firstRowItems" class="FirstRow" id="firstRow"></row-items>
                                             }
-                                            @if (litems.length > 0) {
-                                                <aside class="leftTD"  id="leftRow">
-                                                    <div class="leftTDTop">
-                                                        <!-- -->
-                                                    </div>
-                                                    <div class="leftTDBody">
-                                                        <side-items [items]="litems" direction="L"></side-items>
-                                                    </div>
-                                                    <div class="leftTDBtm">
-                                                        <!-- -->
-                                                    </div>
-                                                </aside>
-                                            }
                                             <article id="centerRow">
                                                 <div class="centerTD">
                                                     <div class="centerTDTop">
@@ -96,19 +83,6 @@
                                                     </div>
                                                 </div>
                                             </article>
-                                            @if (ritems.length > 0) {
-                                                <aside class="rightTD"  id="rightRow">
-                                                    <div class="rightTDTop">
-                                                        <!-- -->
-                                                    </div>
-                                                    <div class="rightTDBody">
-                                                        <side-items [items]="ritems" direction="R"></side-items>
-                                                    </div>
-                                                    <div class="rightTDBtm">
-                                                        <!-- -->
-                                                    </div>
-                                                </aside>
-                                            }
                                             @if (lastRowItems.length > 0) {
                                                 <row-items [pageItems]="lastRowItems" class="LastRow" id="lastRow"></row-items>
                                             }

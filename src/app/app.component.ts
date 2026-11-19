@@ -9,7 +9,6 @@ import { DeviceService } from './services/device.service';
 import { RowItemsComponent } from "./templates/row-items/row-items.component";
 import { MenuBarComponent } from "./templates/menu-bar/menu-bar.component";
 import { LoginBarComponent } from "./templates/login-bar/login-bar.component";
-import { SideItemsComponent } from "./templates/side-items/side-items.component";
 import { FormsModule } from '@angular/forms';
 import { SpinnerService } from './services/spinner.service';
 import { AuthService } from './services/auth.service';
@@ -39,7 +38,6 @@ import { PageLogoHeaderComponent } from "./templates/page-header/page-logo-heade
     MenuBarComponent,
     LoginBarComponent,
     PageHeaderComponent,
-    SideItemsComponent,
     SocialLinksComponent,
     FooterMenuComponent,
     TitleBarComponent,

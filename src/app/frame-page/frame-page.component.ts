@@ -23,7 +23,7 @@ export class FramePageComponent implements OnChanges{
     private sessionService: SessionService) { }
 
   ngOnChanges() {
-    this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
+    this.sessionService.setPageVisibleColumns(true, true, false, true, false, true, true, true);
     let url = "";
     if (this.type === "form") {
       url = this.constantService.urls.webformUrl + "?op=" + this.op + "&formID=" + this.id;

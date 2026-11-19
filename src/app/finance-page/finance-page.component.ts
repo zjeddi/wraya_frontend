@@ -125,7 +125,7 @@ export class FinancePageComponent implements OnInit {
   }
 
   async ngOnInit() {
-    this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
+    this.sessionService.setPageVisibleColumns(true, true, false, true, false, true, true, true);
     this.bills = this.getBills(this.authService.user.bills);
     this.cheques = this.getCheques(this.authService.user.cheques);
     this.activeTuitionPayment = this.sessionService.data.config.finance.terminalInfos.activeTuitionPayment;

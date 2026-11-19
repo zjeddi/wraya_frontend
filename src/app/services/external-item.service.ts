@@ -144,20 +144,6 @@ export class ExternalItemService {
     return ret;
   }
 
-  getQuotation(quotation: any) {
-    let ret = new QuotationItem();
-    try {
-      if (quotation) {
-        ret.ravi = this.securityService.decode_b64(quotation.ravi);
-        ret.sokhan = this.securityService.decode_b64(quotation.sokhan);
-      }
-    }
-    catch(ex) {
-      //console.log((ex as Error).message);
-    }
-    return ret;
-  }
-
   getSuccessQuotation(squotation: any) {
     let ret = new QuotationItem();
     try {

@@ -28,7 +28,7 @@ export class GroupAlbumPageComponent implements OnChanges {
     this.group = decodeURI(this.group);
     this.figures = [];
     let figures = [];
-    this.sessionService.setPageVisibleColumns(false, true, false, false, true, false, false, true, true, true, this.tid);
+    this.sessionService.setPageVisibleColumns(false, true, false, true, false, true, true, true, this.tid);
     const response = await this.webService.getGroupAlbum(this.tid, this.group);
     if (response.entity) {
         const pdata = response.entity;

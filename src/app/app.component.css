@@ -57,40 +57,14 @@
 }
 
 article {
-	-webkit-box-flex: 3;
-	-moz-flex: 3 1 58%;
-	-ms-flex: 3 1 58%;
-	-webkit-flex: 3 1 58%;
-	flex: 3 1 58%;
+	-webkit-box-flex: unset;
+	-moz-flex: unset;
+	-ms-flex: unset;
+	-webkit-flex: unset;
+	flex: unset;
+	display: block;
+	width: 100%;
 	overflow: hidden;
-}
-
-aside {
-	-webkit-box-flex: 1;
-	-moz-flex: 1 6 21%;
-	-ms-flex: 1 6 21%;
-	-webkit-flex: 1 6 21%;
-	flex: 1 6 21%;
-}
-
-@media only screen and (max-width: 576px) {
-	article {
-		-webkit-box-flex: unset;
-		-moz-flex: unset;
-		-ms-flex: unset;
-		-webkit-flex: unset;
-		flex: unset;
-		display: block;
-	}
-
-  aside {
-		-webkit-box-flex: unset;
-		-moz-flex: unset;
-		-ms-flex: unset;
-		-webkit-flex: unset;
-		flex: unset;
-		display: block;
-	}
 }
 
 .Slogan {
@@ -135,17 +109,6 @@ social-links {
 
 .FirstRow .FirstRowItems {
 	display: inline-block;
-}
-
-@media only screen and (max-width: 576px) {
-	.FirstRow {
-		flex: unset;
-		display: block;
-	}
-
-	.FirstRow .FirstRowItems {
-		display: block;
-	}
 }
 
 .LastRow {
@@ -197,6 +160,15 @@ social-links {
 }
 
 @media only screen and (max-width: 576px) {
+	.FirstRow {
+		flex: unset;
+		display: block;
+	}
+
+	.FirstRow .FirstRowItems {
+		display: block;
+	}
+
 	.LastRow {
 		flex: unset;
 		display: block;

@@ -87,7 +87,7 @@ export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
   
   ngAfterViewInit() {
     this.screenmode = this.deviceService.screenMode;
-    this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
+    this.sessionService.setPageVisibleColumns(true, true, false, true, false, true, true, true);
   }
 
   

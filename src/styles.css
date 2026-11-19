@@ -348,115 +348,6 @@ audio {
     padding: 10px;
 }
 
-.NewsBox {
-	margin: 30px 10px;
-	padding-top: 30px;
-	text-align: center;
-}
-
-.NewsBox .card {
-	display: inline-block;
-	position: relative;
-	overflow: visible;
-	box-shadow: rgba(17, 17, 26, 0.1) 0px 0px 16px;
-	text-align: center;
-	width: 280px;
-	height: 220px;
-	margin: 50px 15px;
-	background-color: #eaeaea;
-}
-
-.NewsBox .card a {
-	text-decoration: none;
-}
-
-.NewsBox .card .LogoDiv {
-	padding: 5px;
-	position: relative;
-	top: -60px;
-}
-
-.NewsBox .card .LogoDiv img {
-	width: 128px;
-	margin: auto;
-	border-radius: 4px;
-}
-
-.NewsBox .card .Date {
-	position: absolute;
-	top: 205px;
-	right: 135px;
-	width: 125px;
-	height: 30px;
-	background: #eeeeee;
-	border-radius: 5px;
-	border: 1px solid silver;
-	color: #524d4d;
-}
-
-.NewsBox .card .Date span:first-child {
-	font-weight: bold;
-	padding: 5px;
-}
-
-.NewsBox .card .Date span:nth-child(2) {
-	font-size: 0.7em;
-	padding: 5px;
-}
-
-.NewsBox .card .Date span:last-child {
-	font-size: 0.7em;
-	padding: 5px;
-}
-
-.NewsBox .card .Icon {
-	position: absolute;
-	top: 205px;
-	right: 15px;
-	width: 32px;
-	height: 32px;
-	border-radius: 4px;
-}
-
-.NewsBox .card .card-body {
-	position: relative;
-	overflow: hidden;
-	top: -60px;
-	padding: 7px;
-	height: 120px;
-}
-
-.NewsBox .card .card-title {
-	font-size: larger;
-}
-
-.NewsBox .card:hover {
-	animation: tilt-shaking 0.5s ease-in-out;
-	animation-iteration-count: 1;
-}
-
-@media only screen and (max-width: 768px) {
-	.NewsBox {
-		padding-top: 20px;
-	}
-
-	.NewsBox .card {
-		margin: 40px 6px;
-		width: 244px;
-		font-size: 0.9em;
-	}
-
-	.NewsBox .card .Date {
-		right: 110px;
-	}
-}
-
-@media only screen and (max-width: 576px) {
-	.NewsBox .card {
-		border-radius: 8px;
-	}
-}
-
 @media only screen and (max-width: 768px) {
 	.hidden-s {
 		display: none;
@@ -555,10 +446,6 @@ html {
 
 .MapPanelSeperator {
 	height: 55px;
-}
-
-.schContainer {
-	margin: 0 auto 15px auto;
 }
 
 .defaultMainBody {

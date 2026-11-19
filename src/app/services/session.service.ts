@@ -20,22 +20,20 @@ export class SessionService {
     private externalItemService: ExternalItemService,
     private tinfoService: TinfoService) { }
 
-  setPageVisibleColumns(top: boolean, header: boolean, first: boolean, left: boolean, center: boolean, right: boolean, last: boolean, btm: boolean, slogan: boolean, social: boolean, groupId: string = "") {
+  setPageVisibleColumns(top: boolean, header: boolean, first: boolean, center: boolean, last: boolean, btm: boolean, slogan: boolean, social: boolean, groupId: string = "") {
       let pageBody = document.getElementById("pageBody");
       let topRow = document.getElementById("topRow");
       let videoHeaderRow = document.getElementById("vheaderRow");
       let headerRow = document.getElementById("headerRow");
       let firstRow = document.getElementById("firstRow");
-      let leftRow = document.getElementById("leftRow");
       let centerRow = document.getElementById("centerRow");
-      let rightRow = document.getElementById("rightRow");
       let lastRow = document.getElementById("lastRow");
       let btmRow = document.getElementById("btmRow");
       let sloganRow = document.getElementById("sloganRow");
       let socialRow = document.getElementById("socialRow");
 
-      this.data.homepage = top && header && first && left && center && right && last && btm && slogan && social;
-      let fullscreen = !top && !header && !first && !left && center && !right && !last && !btm && !slogan && !social;
+      this.data.homepage = top && header && first && center && last && btm && slogan && social;
+      let fullscreen = !top && !header && !first && center && !last && !btm && !slogan && !social;
 
       if (videoHeaderRow) {
         videoHeaderRow.style.display = this.data.homepage ? "block" : "none";
@@ -49,14 +47,8 @@ export class SessionService {
       if (firstRow) {
         firstRow.style.display = first ? "inline" : "none";
       }
-      if (leftRow) {
-        leftRow.style.display = left ? "inline" : "none";
-      }
       if (centerRow) {
         centerRow.style.display = center ? "inline" : "none";
-      }
-      if (rightRow) {
-        rightRow.style.display = right ? "inline" : "none";
       }
       if (lastRow) {
         lastRow.style.display = last ? "inline" : "none";
@@ -161,7 +153,6 @@ export class SessionService {
     this.data.hadis = this.externalItemService.getHadis(tinfo.hadis);
     this.data.verbose = this.externalItemService.getVerbose(tinfo.verbose);
     this.data.joke = this.externalItemService.getJoke(tinfo.joke);
-    this.data.quotation = this.externalItemService.getQuotation(tinfo.quotation);
     this.data.successQuotation = this.externalItemService.getSuccessQuotation(tinfo.successquote);
     this.data.mashahir = this.externalItemService.getMashahir(tinfo.mashahir);
     this.data.pray = this.externalItemService.getPray(tinfo.praydata);
@@ -187,16 +178,6 @@ export class SessionService {
         }
         else if (pstructure.label === "ستون وسط") {
           this.data.pageorder = this.getRowItems(pstructure.items, deviceType);
-        }
-        else if (pstructure.label === "ستون راست") {
-          if (deviceType == DeviceType.MOBILE) {
-            this.data.rightorder =  this.data.rightorder.concat(this.getRowItems(pstructure.items, deviceType));
-          } else {
-            this.data.leftorder = this.data.leftorder.concat(this.getRowItems(pstructure.items, deviceType));
-          }
-        }
-        else if (pstructure.label === "ستون چپ") {
-          this.data.rightorder = this.data.rightorder.concat(this.getRowItems(pstructure.items, deviceType));
         }
       }
     } catch(ex) {
@@ -392,20 +373,6 @@ export class SessionService {
       //console.log((ex as Error).message);
       return [];
     }
-  }
-
-  private setElementDimensions(element: any, fullscreen: boolean, height: string = "100%") {
-      if (fullscreen && element) {
-        element.style.width = "100%";
-        element.style.height = height;
-        element.style.margin = "0";
-        element.style.padding = "0";
-      } else if (element) {
-        element.style.removeProperty("width");
-        element.style.removeProperty("height");
-        element.style.removeProperty("margin");
-        element.style.removeProperty("padding");
-      }
   }
 
   getStgRoot() {

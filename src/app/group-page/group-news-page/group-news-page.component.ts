@@ -38,7 +38,7 @@ export class GroupNewsPageComponent implements OnChanges {
   async ngOnChanges(changes: SimpleChanges) {
     if (changes['type'] || changes['tid'] || changes['tindex'] || changes['page']) {
       this.screenMode = this.devicdService.screenMode;
-      this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true, this.tid);
+      this.sessionService.setPageVisibleColumns(true,  true, false, true, false, true, true, true, this.tid);
       await this.groupSettingsService.ensureSettings(this.tid);
       let ftitle = this.sessionService.data.config.imgalt;
       this.contents = [];

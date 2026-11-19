@@ -65,6 +65,6 @@ export class MessagesPageComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.sessionService.setPageVisibleColumns(true,  true, false, false, true, false, false, true, true, true);
+    this.sessionService.setPageVisibleColumns(true, true, false, true, false, true, true, true);
   }
 }

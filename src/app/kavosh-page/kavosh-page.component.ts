@@ -21,7 +21,7 @@ export class KavoshPageComponent implements OnInit {
     private sessionService: SessionService) { }
 
   async ngOnInit() {
-    this.sessionService.setPageVisibleColumns(false,  false, false, false, true, false, false, false, false, false);
+    this.sessionService.setPageVisibleColumns(false, false, false, true, false, false, false, false);
     const token = new SandcatToken();
     token.role = "Student";
     token.uid = this.authService.user.ncode;

@@ -19,35 +19,35 @@
                 [counters]="schoolcounters">
             </school-counter>
         } @else if (pageItem === 'سايت دوستان') {
-            <div class="PageFooterItem schContainer">
+            <div class="PageFooterItem">
                 <div class="PageFooterTitle">
                     {{ friendsTitle }}
                 </div>
                 <friends-box [friends]="friends"></friends-box>
             </div>
         } @else if (pageItem === 'بازديدکنندگان سايت') {
-            <div class="PageFooterItem schContainer">
+            <div class="PageFooterItem">
                 <div class="PageFooterTitle">
                     بازديدکنندگان
                 </div>
                 <counter-info [counter]="counter"></counter-info>
             </div>
         } @else if (pageItem === 'نمايش اوقات شرعي') {
-            <div class="PageFooterItem schContainer PrayFooter">
+            <div class="PageFooterItem PrayFooter">
                 <div class="PageFooterTitle">
                     اوقات شرعي
                 </div>
                 <pray-box [pray]="pray"></pray-box>
             </div>
         } @else if (pageItem === 'وضعيت آب و هوا') {
-            <div class="PageFooterItem schContainer">
+            <div class="PageFooterItem">
                 <div class="PageFooterTitle">
                     وضعيت آب و هوا
                 </div>
                 <weather-box [weather]="weather"></weather-box>
             </div>
         } @else if (pageItem === 'اطلاعات تماس') {
-            <div class="PageFooterItem schContainer">
+            <div class="PageFooterItem">
                 <div class="PageFooterTitle">
                     تماس با ما
                 </div>
