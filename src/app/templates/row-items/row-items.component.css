@@ -1,11 +1,10 @@
 .PageHeader .PageHeaderItem {
-    display: inline-block;
+    display: block;
 }
 
 .PageHeader:empty {
     display: none;
 }
-
 
 /* Footer */
 
@@ -18,7 +17,7 @@
 }
 
 .PageFooter .PageFooterItem {
-    display: block;
+    display: inline-block;
     width: auto;
     margin: 15px;
     text-align: right;
@@ -47,7 +46,6 @@
     display: none;
 }
 
-
 /* Prayer section */
 
 .PageFooter .PrayFooter {
@@ -58,18 +56,24 @@
     display: block;
 }
 
+school-counter {
+    width: 100%;
+    display: block;
+}
+
+occasion-items {
+    width: 100%;
+    display: block;
+}
+
+facility-slides {
+    width: 100%;
+    display: block;
+}
 
 /* Mobile */
 
-@media only screen and (max-width: 400px) {
-
-    .PageHeader .PageHeaderItem {
-        display: block;
-    }
-
-    .PageFooter {
-        display: block;
-    }
+@media only screen and (max-width: 576px) {
 
     .PageFooter .PageFooterItem {
         width: 100%;

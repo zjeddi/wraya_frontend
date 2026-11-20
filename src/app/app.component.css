@@ -95,36 +95,9 @@ social-links {
 	margin: auto;
 }
 
-.FirstRow {
-	-webkit-box-flex: 5;
-	-moz-flex: 5 1 100%;
-	-ms-flex: 5 1 100%;
-	-webkit-flex: 5 1 100%;
-	flex: 5 1 100%;
-}
-
-.FirstRow:empty {
-	display: none;
-}
-
-.FirstRow .FirstRowItems {
-	display: inline-block;
-}
-
-.LastRow {
-	-webkit-box-flex: 5;
-	-moz-flex: 5 1 100%;
-	-ms-flex: 5 1 100%;
-	-webkit-flex: 5 1 100%;
-	flex: 5 1 100%;
-}
-
-.LastRow:empty {
-	display: none;
-}
-
-.LastRow .LastRowItems {
-	display: inline-block;
+row-items {
+	display: block;
+	width: 100%;
 }
 
 .Spinner {
@@ -154,28 +127,8 @@ social-links {
 		max-width: 100%;
 	}
 
-  .table1 {
+   .table1 {
 		max-width: 100%;
-	}
-}
-
-@media only screen and (max-width: 576px) {
-	.FirstRow {
-		flex: unset;
-		display: block;
-	}
-
-	.FirstRow .FirstRowItems {
-		display: block;
-	}
-
-	.LastRow {
-		flex: unset;
-		display: block;
-	}
-
-	.LastRow .LastRowItems {
-		display: block;
 	}
 }
 

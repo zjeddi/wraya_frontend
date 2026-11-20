@@ -81,7 +81,7 @@ export class AppComponent implements OnInit {
           this.sessionService.data.appFirstpage = (event.url.endsWith("app/menu"));
         }
       });
-    }
+  }
 
   async ngOnInit() {  
     this.deviceService.setDimensions();

@@ -2,6 +2,7 @@
     @for (pageorder of data.pageorder; track $index) {
         @if (pageorder === 'عبارت بسم الله الرحمن الرحيم') {
             <tool-icon [ticon]="besmArabi"></tool-icon>
+            <school-counter [counters]="data.config.schoolcounters"></school-counter>
         } @else if (pageorder === 'عبارت به نام خدا') {
             <tool-icon [ticon]="besmFarsi"></tool-icon>
         } @else if (pageorder === 'عبارت صلوات') {

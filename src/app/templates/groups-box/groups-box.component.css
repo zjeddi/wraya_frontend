@@ -16,6 +16,7 @@
 -------------------------------- */
 
 .GroupsBox .GroupBox {
+    background: var(--news-surface);
     position: relative;
 
     flex: 0 0 140px;
