@@ -1,5 +1,6 @@
 export class StaffItem {
     id: string = "";
+    title: string = "";
     name: string = "";
     family: string = "";
     comment: string = "";
@@ -12,9 +13,5 @@ export class StaffItem {
 
     public showLink(): boolean {
         return (this.link !== "");
-    }
-
-    public title(): string {
-        return this.name + " " + this.family;
     }
 }

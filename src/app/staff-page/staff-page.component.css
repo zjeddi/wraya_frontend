@@ -1,114 +1,135 @@
+
 .StaffList {
-  margin: 20px auto;
-  padding: 0 16px;
-  max-width: 1100px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px;
+    margin: 20px auto;
+    padding: 0 16px;
+    max-width: 1100px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
 }
 
 .StaffList .card {
-  position: relative;
-  border: 1px solid rgba(128, 128, 128, 0.18);
-  border-radius: 18px;
-  overflow: visible;
-  background: transparent;
-  flex: 0 0 200px;
-  width: 200px;
-  padding-bottom: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+    position: relative;
+    border: 1px solid rgba(128, 128, 128, 0.18);
+    border-radius: 18px;
+    overflow: visible;
+    background: transparent;
+    flex: 0 0 200px;
+    width: 200px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
 }
 
 .StaffList .card:hover {
-  border-color: rgba(0, 139, 248, 0.5);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14), 0 4px 10px rgba(0, 0, 0, 0.08);
-  transform: translateY(-4px);
+    border-color: rgba(0, 139, 248, 0.5);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14), 0 4px 10px rgba(0, 0, 0, 0.08);
+    transform: translateY(-4px);
 }
 
 .StaffList .img_div {
-  overflow: hidden;
-  height: 200px;
-  width: 100%;
-  padding: 10px;
+    overflow: hidden;
+    height: 200px;
+    width: 100%;
+    padding: 10px;
+    flex-shrink: 0;
 }
 
 .StaffList img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 16px;
-  display: block;
-  transition: transform 0.4s ease;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 16px;
+    display: block;
+    transition: transform 0.4s ease;
 }
 
 .StaffList .card:hover img {
-  transform: scale(1.05);
+    transform: scale(1.05);
 }
 
-.StaffList .card .card-title {
-  height: auto;
-  min-height: 56px;
-  overflow: hidden;
-  margin: 6px 0 14px;
-  font-size: 1em;
-  font-weight: 600;
-  line-height: 1.5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.StaffList .card-body {
+    flex: 1;
+}
+
+.StaffList .member-title {
+    text-align: center;
+    font-size: .85rem;
+    opacity: .7;
+    padding-top: 15px;
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.StaffList .member-title {
+    text-align: center;
+    font-size: .85rem;
+    opacity: .7;
+    margin: -10px 0 10px;
+    line-height: 1.5;
 }
 
 .StaffList .FancyLink {
-  position: relative;
+    position: relative;
 }
 
 .StaffList .FancyLink a {
-  text-decoration: none;
+    text-decoration: none;
 }
 
 .StaffList .FancyLink a:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
 .StaffList .card-link {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translate(-50%, 130%);
-  border-radius: 10px;
-  text-decoration: none;
-  border: none;
-  background-color: #008bf8;
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 500;
-  padding: 8px 18px;
-  opacity: 0;
-  white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(0, 139, 248, 0.35);
-  transition: 0.3s ease-out;
-  cursor: pointer;
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 130%);
+    border-radius: 10px;
+    text-decoration: none;
+    border: none;
+    background-color: #008bf8;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 8px 18px;
+    opacity: 0;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 139, 248, 0.35);
+    transition: 0.3s ease-out;
+    cursor: pointer;
 }
 
 .StaffList .card:hover .card-link {
-  transform: translate(-50%, 50%);
-  opacity: 1;
+    transform: translate(-50%, 50%);
+    opacity: 1;
 }
 
 @media only screen and (max-width: 576px) {
-  .StaffList {
-    gap: 16px;
-  }
+    .StaffList {
+        gap: 16px;
+    }
 
-  .StaffList .card {
-    flex: 0 0 150px;
-    width: 150px;
-  }
+    .StaffList .card {
+        flex: 0 0 150px;
+        width: 150px;
+        min-height: 240px;
+    }
 
-  .StaffList .img_div {
-    height: 150px;
-    padding: 8px;
+    .StaffList .img_div {
+        height: 150px;
+        padding: 8px;
+    }
+
+  .StaffList .member-title {
+      font-size: .75rem;
   }
 }
