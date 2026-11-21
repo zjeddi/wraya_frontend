@@ -1,61 +1,3 @@
-.PageHeader .PageHeaderItem {
-    display: block;
-}
-
-.PageHeader:empty {
-    display: none;
-}
-
-/* Footer */
-
-.PageFooter {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    text-align: center;
-}
-
-.PageFooter .PageFooterItem {
-    display: inline-block;
-    width: auto;
-    margin: 15px;
-    text-align: right;
-    color: white;
-    background-color: transparent;
-    border: none;
-    box-shadow: none;
-}
-
-.PageFooter .PageFooterTitle {
-    display: table;
-    margin: 5px auto;
-    padding: 10px;
-    text-align: center;
-    font-size: 1.3em;
-    font-weight: bold;
-    border-bottom: 1px dotted white;
-    width: 100%;
-}
-
-.PageFooter .PageFooterItem:hover {
-    box-shadow: none;
-}
-
-.PageFooter:empty {
-    display: none;
-}
-
-/* Prayer section */
-
-.PageFooter .PrayFooter {
-    width: fit-content;
-}
-
-.PageFooter .PrayFooter pray-box {
-    display: block;
-}
-
 school-counter {
     width: 100%;
     display: block;
@@ -71,16 +13,87 @@ facility-slides {
     display: block;
 }
 
-/* Mobile */
+.PageHeader:empty {
+    display: none;
+}
 
+.FirstRow:empty {
+	display: none;
+}
+
+.LastRow:empty {
+	display: none;
+}
+
+.PageFooter:empty {
+    display: none;
+}
+
+.PageHeader {
+    padding-top: 40px;
+}
+
+.PageHeader .PageHeaderItem {
+    display: block;
+}
+
+/* Footer */
+.PageFooter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: center;
+}
+
+.PageFooter school-counter {
+    color: white;
+}
+
+.PageFooter .PageFooterItem {
+    display: inline-block;
+    width: auto;
+    margin: 15px;
+    text-align: right;
+    color: white;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.PageFooter .PageFooterItem:hover {
+    box-shadow: none;
+}
+
+.PageFooter .PageFooterTitle {
+    display: table;
+    margin: 5px auto;
+    padding: 10px;
+    text-align: center;
+    font-size: 1.3em;
+    font-weight: bold;
+    border-bottom: 1px dotted white;
+    width: 100%;
+}
+
+/* Prayer section */
+.PrayFooter {
+    width: fit-content;
+}
+
+.PrayFooter pray-box {
+    display: block;
+}
+
+/* Mobile */
 @media only screen and (max-width: 576px) {
 
-    .PageFooter .PageFooterItem {
+    .PageFooterItem {
         width: 100%;
-        margin: 15px 0;
+        margin: 20px auto;
     }
 
-    .PageFooter .PrayFooter {
+    .PrayFooter {
         width: 100%;
     }
 }
