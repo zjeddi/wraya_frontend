@@ -44,16 +44,36 @@
         @if (content.hasImage) {
           <div class="ImagesBox" @fadeIn>
             @if (content.img1) {
-              <div class="ImgFrame"><img [src]="content.img1" alt="تصوير ضميمه : {{imgalt}}" /></div>
+              <div class="ImgFrame">
+                <img [src]="content.img1" alt="تصوير ضميمه : {{imgalt}}" />
+                <a [href]="content.img1" [attr.download]="getImageName(content.img1)" class="ImageDownload" aria-label="دريافت تصوير">
+                  <ng-icon name="matDownload"></ng-icon>
+                </a>
+              </div>
             }
             @if (content.img2) {
-              <div class="ImgFrame"><img [src]="content.img2" alt="تصوير ضميمه : {{imgalt}}" /></div>
+              <div class="ImgFrame">
+                <img [src]="content.img2" alt="تصوير ضميمه : {{imgalt}}" />
+                <a [href]="content.img2" [attr.download]="getImageName(content.img2)" class="ImageDownload" aria-label="دريافت تصوير">
+                  <ng-icon name="matDownload"></ng-icon>
+                </a>
+              </div>
             }
             @if (content.img3) {
-              <div class="ImgFrame"><img [src]="content.img3" alt="تصوير ضميمه : {{imgalt}}" /></div>
+              <div class="ImgFrame">
+                <img [src]="content.img3" alt="تصوير ضميمه : {{imgalt}}" />
+                <a [href]="content.img3" [attr.download]="getImageName(content.img3)" class="ImageDownload" aria-label="دريافت تصوير">
+                  <ng-icon name="matDownload"></ng-icon>
+                </a>
+              </div>
             }
             @if (content.img4) {
-              <div class="ImgFrame"><img [src]="content.img4" alt="تصوير ضميمه : {{imgalt}}" /></div>
+              <div class="ImgFrame">
+                <img [src]="content.img4" alt="تصوير ضميمه : {{imgalt}}" />
+                <a [href]="content.img4" [attr.download]="getImageName(content.img4)" class="ImageDownload" aria-label="دريافت تصوير">
+                  <ng-icon name="matDownload"></ng-icon>
+                </a>
+              </div>
             }
           </div>
         }

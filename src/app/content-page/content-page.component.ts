@@ -151,6 +151,10 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
     this.sessionService.setPageVisibleColumns(true, true, false, true, false, true, true, true, this.tid);
   }
 
+  getImageName(url: string): string {
+    return url.substring(url.lastIndexOf('/') + 1).split('?')[0] || 'image';
+  }
+
   goBack() {
     this.location.back();
   }

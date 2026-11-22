@@ -3,6 +3,34 @@
 	text-align: center;
 }
 
+pic-slider-box {
+    margin: 36px 0;
+    display: block;
+}
+
+facility-slides {
+    margin: 36px 0;
+    display: block;
+}
+
+occasion-items {
+    margin-bottom: 36px;
+    display: block;
+}
+
+@media (max-width: 576px) {
+    pic-slider-box {
+        margin: 24px 0;
+    }
+
+    facility-slides {
+        margin: 24px 0;
+    }
+
+    occasion-items {
+        margin-bottom: 24px;
+    }
+}
 /* ==========================================
    GENERIC FANCY SECTION
 ========================================== */
