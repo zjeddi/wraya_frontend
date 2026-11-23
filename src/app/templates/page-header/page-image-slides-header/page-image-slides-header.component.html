@@ -1,0 +1,21 @@
+@if (images.length) {
+  <div class="image-slides-header">
+    <swiper-container
+      [attr.loop]="images.length > 1 ? 'true' : null"
+      [attr.autoplay]="images.length > 1 ? 'true' : null"
+      autoplay-delay="6000"
+      autoplay-disable-on-interaction="false"
+      [attr.pagination]="images.length > 1 ? 'true' : null"
+      pagination-clickable="true"
+      speed="1200"
+      effect="fade"
+      slides-per-view="1"
+    >
+      @for (img of images; track $index) {
+        <swiper-slide>
+          <img [src]="img" alt="" [attr.fetchpriority]="$first ? 'high' : null" />
+        </swiper-slide>
+      }
+    </swiper-container>
+  </div>
+}

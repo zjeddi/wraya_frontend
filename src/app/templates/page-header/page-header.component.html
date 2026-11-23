@@ -1,5 +1,7 @@
 @if (headerType.startsWith("VIDEO")) {
     <page-video-header id="vheaderRow" [src]="src"></page-video-header>
+} @else if (headerType.startsWith("IMAGE_SLIDES")) {
+    <page-image-slides-header id="vheaderRow" [src]="src"></page-image-slides-header>
 } @else if (headerType.startsWith("IMAGE")) {
     <page-image-header id="vheaderRow" [src]="src"></page-image-header>
 }

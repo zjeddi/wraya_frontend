@@ -1,0 +1,50 @@
+:host {
+    --header-ratio: 16 / 6;
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--header-ratio);   /* reserves the space in the layout */
+}
+
+.image-slides-header {
+    position: fixed;
+    top: 45px;
+    left: 0;
+    width: 100%;
+    aspect-ratio: var(--header-ratio);
+    z-index: -1;
+    overflow: hidden;
+    background-color: #eee;
+
+    animation: header-away linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 150vh;
+}
+
+swiper-container {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+swiper-slide {
+    width: 100%;
+    height: 100%;
+}
+
+swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: unset !important;
+    object-fit: cover;
+    object-position: center;
+}
+
+@keyframes header-away {
+    0%   { transform: translateY(0);     opacity: 1; }
+    30%  {                               opacity: 1; }
+    100% { transform: translateY(-30vh); opacity: 0; }
+}
+
+@media (max-width: 768px) { :host { --header-ratio: 16 / 7; } }
+@media (max-width: 576px) { :host { --header-ratio: 16 / 8; } }
