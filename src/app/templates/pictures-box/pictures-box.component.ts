@@ -44,4 +44,8 @@ export class PicturesBoxComponent {
   right() {
     this.index++;
   }
+
+  getFileName(url: string): string {
+      return url.substring(url.lastIndexOf('/') + 1).split('?')[0] || 'image';
+  }
 }

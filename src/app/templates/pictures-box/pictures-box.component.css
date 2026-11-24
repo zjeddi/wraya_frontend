@@ -48,6 +48,36 @@
 	padding: 0;
 	display: flex;
 	align-items: center;
+	position: relative;
+}
+
+.modal-body .download {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 101;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .55);
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.modal-body .download ng-icon {
+    width: 21px;
+    height: 21px;
+    position: static;
+    filter: none;
+    color: inherit;
+}
+
+.modal-body .download:hover {
+    background: rgba(0, 0, 0, .8);
 }
 
 .modal-body img {
@@ -94,17 +124,15 @@
 	right: 50px;
 }
 
-@media only screen and (max-width: 768px) {
-	.modal-body .right {
-		right: 20px;
-	}
-}
-
 .modal-body .left {
 	left: 50px;
 }
 
 @media only screen and (max-width: 768px) {
+	.modal-body .right {
+		right: 20px;
+	}
+
 	.modal-body .left {
 		left: 20px;
 	}

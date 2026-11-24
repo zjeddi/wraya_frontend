@@ -21,6 +21,9 @@
             <img [src]="figures[index].src" class="img3" />
         }
         <ng-icon name="bootstrapArrowLeftCircle" class="left" (click)="left()" [hidden]="index <= 0"></ng-icon>
+        <a class="download" [href]="figures[index].src" [download]="getFileName(figures[index].src)" title="دانلود تصویر">
+          <ng-icon name="matDownload"></ng-icon>
+        </a>
 	</div>
 </ng-template>
 
