@@ -1,7 +1,6 @@
-import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
+import { AfterViewInit, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
 import { WebService } from '../services/web.service';
-import { DeviceService } from '../services/device.service';
 import { Router } from '@angular/router';
 import { ExamItem } from '../models/exam/exam-item.model';
 import { UtilService } from '../services/util.service';
@@ -20,38 +19,38 @@ import { IconsModule } from '../templates/icons/icons.module';
 export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
   @Input() type!: string;
   exams: Array<ExamItem> = [];
-  screenmode: string = "";
   itemsreceived: boolean = false;
   etype: string = "آزمون";
 
   constructor(private router: Router, 
-    private deviceService: DeviceService,
     private utilService: UtilService,
     private sessionService: SessionService,
     private webService: WebService) {  }
 
-  async ngOnChanges() {
-    this.itemsreceived = false;
-    this.exams = [];
-    if (this.type === "multiVote") {
-      this.etype = "نظرسنج";
-    } else if (this.type === "Homework") {
-        this.etype = "تکليف";
-    }
-
-    const response = await this.webService.getExams(this.type);
-    if (response.entity) {
-      const pdata = response.entity;
-
-      for (let i = 0; i < pdata.length; i++) {
-          const exam = pdata[i];
-          this.exams.push(exam);
+  async ngOnChanges(changes: SimpleChanges) {
+    if (changes['type']) {
+      this.itemsreceived = false;
+      this.exams = [];
+      if (this.type === "multiVote") {
+        this.etype = "نظرسنج";
+      } else if (this.type === "Homework") {
+          this.etype = "تکليف";
       }
 
-    } else {
-      await this.utilService.modalError(response.message, "danger", false);
+      const response = await this.webService.getExams(this.type);
+      if (response.entity) {
+        const pdata = response.entity;
+
+        for (let i = 0; i < pdata.length; i++) {
+            const exam = pdata[i];
+            this.exams.push(exam);
+        }
+
+      } else {
+        await this.utilService.modalError(response.message, "danger", false);
+      }
+      this.itemsreceived = true;
     }
-    this.itemsreceived = true;
   }
 
   loadExam(exam: ExamItem) {
@@ -86,7 +85,6 @@ export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
   }
   
   ngAfterViewInit() {
-    this.screenmode = this.deviceService.screenMode;
     this.sessionService.setPageVisibleColumns(true, true, false, true, false, true, true, true);
   }
 
@@ -94,7 +92,11 @@ export class OnlineExamsPageComponent implements AfterViewInit, OnChanges {
   public linkTitle(exam: ExamItem): string {
     if (exam.status === "ACTIVE")
     {
-        return (this.type === "Homework") ? "ارسال پاسخ" : "شروع";
+      if (this.type === "Homework") {
+        return exam.answernotrequired ? "مشاهده تکليف" : "ارسال پاسخ";
+      } else {
+        return "شروع";
+      }
     }
     else if (exam.status === "PASSED") return "غيرفعال";
     else if (exam.status === "BEEN_ANSWERED") return "مشاهده";
