@@ -1,11 +1,17 @@
 <div class="channels-wrap">
     <div class="channels-grid">
         @for (item of channels; track $index) {
-            <a [href]="item.link" target="_blank" class="class-card">
+            <a [href]="item.setting === 2 && !authService.authenticated ? null : item.link"
+               [target]="item.setting === 2 && !authService.authenticated ? null : '_blank'"
+               [class.disabled]="item.setting === 2 && !authService.authenticated"
+               class="class-card">
+
                 <img [src]="iconPath(item.icon)" [alt]="item.alt" class="class-icon">
+
                 <div class="class-title">
                     {{item.title}}
                 </div>
+
                 <div class="class-enter">
                     <span>ورود</span>
                     <ng-icon name="bootstrapArrowLeft" class="enter-icon"></ng-icon>

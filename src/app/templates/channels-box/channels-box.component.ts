@@ -1,3 +1,4 @@
+import { AuthService } from './../../services/auth.service';
 import { Component, Input } from '@angular/core';
 import { ChannelItem } from '../../models/channel-item.model';
 import { SessionService } from '../../services/session.service';
@@ -15,8 +16,9 @@ import { IconsModule } from '../icons/icons.module';
 export class ChannelsBoxComponent {
   @Input() channels: Array<ChannelItem> = [];
 
-  constructor(private sessionService: SessionService, 
-    private constantService: ConstantService) { }
+  constructor(public readonly authService: AuthService,
+    private readonly sessionService: SessionService, 
+    private readonly constantService: ConstantService) { }
 
   ngOnChanges() {
     let ftitle = this.sessionService.data.config.imgalt;

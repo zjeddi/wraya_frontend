@@ -3,4 +3,5 @@ export class ChannelItem {
     link: string = "";
     icon: string = "";
     alt: string = "";
+    setting: number = 1;
 }
