@@ -160,15 +160,3 @@
 		transform: none;
 	}
 }
-
-/* ---------- Side image link (unchanged) ---------- */
-.SideImageLink {
-	text-align: center;
-	margin: auto;
-	transition: all 1s;
-}
-
-.SideImageLink:hover {
-	animation: swing 1s ease;
-	animation-iteration-count: 1;
-}

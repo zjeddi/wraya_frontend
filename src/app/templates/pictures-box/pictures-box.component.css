@@ -1,3 +1,16 @@
+@keyframes cicleApearance {
+	from {
+		clip-path: circle(7.1% at 50% 50%);
+		opacity: 0.1;
+	}
+
+	100%,
+  to {
+		clip-path: circle(70.7% at 50% 50%);
+		opacity: 1;
+	}
+}
+
 :host {
     display: block;
     width: 100%;

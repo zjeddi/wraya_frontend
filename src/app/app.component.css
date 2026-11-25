@@ -1,3 +1,9 @@
+@keyframes loading {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
 .MapPanel {
 	font-size: larger;
 	position: fixed;
@@ -7,14 +13,6 @@
 
 .MapPanel a:hover {
 	text-decoration: none;
-}
-
-.table0 {
-	margin: auto;
-}
-
-.table1 {
-	margin: auto;
 }
 
 .PBtmDiv {
@@ -57,11 +55,6 @@
 }
 
 article {
-	-webkit-box-flex: unset;
-	-moz-flex: unset;
-	-ms-flex: unset;
-	-webkit-flex: unset;
-	flex: unset;
 	display: block;
 	width: 100%;
 	overflow: hidden;
@@ -120,14 +113,4 @@ row-items {
 	border: 10px solid #ddd;
 	border-top-color: orange;
 	animation: loading 1s linear infinite;
-}
-
-@media only screen and (max-width: 768px) {
-	.table0 {
-		max-width: 100%;
-	}
-
-   .table1 {
-		max-width: 100%;
-	}
 }
