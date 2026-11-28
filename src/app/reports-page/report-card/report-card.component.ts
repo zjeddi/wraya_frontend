@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import {
   Component,
   DestroyRef,
+  Input,
   NO_ERRORS_SCHEMA,
   ViewEncapsulation,
   computed,
@@ -30,6 +31,7 @@ import { SessionService } from '../../services/session.service';
   styleUrl: './report-card.component.css',
 })
 export class ReportCardComponent {
+  @Input() hideDgrades: boolean = false;
   private readonly sessionService = inject(SessionService);
   protected readonly drtitles: Array<string> = this.sessionService.data.config.drtitles;
 

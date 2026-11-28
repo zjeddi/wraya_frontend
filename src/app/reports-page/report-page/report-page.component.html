@@ -3,6 +3,6 @@
 </div>
 <div class="modal-body">
     @if (payload(); as p) {
-        <report-card [payload]="p"></report-card>
+        <report-card [payload]="p" [hideDgrades]="hideDgrades"></report-card>
     }
 </div>

@@ -19,6 +19,7 @@ export class ReportPageComponent implements OnInit {
   @Input() type: string = "";
   @Input() all: string = "";
   protected readonly payload = signal<ReportPayload | null>(null);
+  hideDgrades: boolean = false;
   activeModal = inject(NgbActiveModal);
 
   constructor(private utilService: UtilService,
@@ -27,6 +28,7 @@ export class ReportPageComponent implements OnInit {
 
   async ngOnInit() {
     const setReportView = this.sessionService.data.config.setReportView;
+    this.hideDgrades = this.sessionService.data.config.hideDGrading;
     const response = await this.webService.getReportFile(setReportView ? "1" : "0", this.type, this.filename, this.all);
     if (response.entity) {
       this.payload.set(response.entity);

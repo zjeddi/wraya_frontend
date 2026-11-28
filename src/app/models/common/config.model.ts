@@ -44,6 +44,7 @@ export class Config {
     terminalinfos: any;
     hideHomeLink: boolean = false;
     hideNewsLink: boolean = false;
+    hideDGrading: boolean = false;
     showMournLine: boolean = false;
     hideHeader: boolean = false;
     headerType: string = "";

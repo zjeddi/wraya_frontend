@@ -142,7 +142,7 @@
 
           @case ('desc') {
             @if (vm.desc; as d) {
-              @if (opt().justComment) {
+              @if (hideDgrades) {
                 <div class="report_cgradetable">
                   @for (g of d.grades; track $index) {
                     <div>
