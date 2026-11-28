@@ -28,6 +28,6 @@ export class GroupsBoxComponent implements OnChanges {
   }
   
   iconPath(icon: string) {
-    return this.constantService.urls.iconUri + icon + ".png";
+    return this.constantService.urls.newsLogoUri + icon + ".png";
   }
 }
