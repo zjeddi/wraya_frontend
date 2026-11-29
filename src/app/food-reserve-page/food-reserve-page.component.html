@@ -1,7 +1,9 @@
 <div class="FoodReserve">
-    <div class="MenuLogo" *ngIf="menuLogoPath">
-        <img [src]="menuLogoPath" />
-    </div>
+    @if (menuLogoPath) {
+        <div class="MenuLogo">
+            <img [src]="menuLogoPath" />
+        </div>
+    }
     @if (showCreditPanel || (purchasedFood.length > 0)) {
         <div class="card credit">
             <div class="card-body">

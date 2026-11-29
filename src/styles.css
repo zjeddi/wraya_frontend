@@ -171,58 +171,6 @@ audio {
 	overflow: hidden;
 }
 
-.WBFGallery {
-	margin: 20px auto;
-}
-
-.WBGallery {
-	margin: 20px auto;
-}
-
-.WBGallery div > img {
-	float: left;
-	margin-right: 5px;
-	margin-bottom: 10px;
-	opacity: 0.9;
-	cursor: pointer;
-}
-
-.WBGallery div > img:last-child {
-	margin-right: 0;
-}
-
-.WBGallery div > img:hover {
-	opacity: 1;
-}
-
-.WBGallery div:first-child {
-	overflow: auto;
-}
-
-.WBGallery div figure {
-	margin: 0;
-	width: 100%;
-	height: 100%;
-	overflow: hidden;
-	position: relative;
-}
-
-.WBGallery div figure figcaption {
-	background: rgba(0, 0, 0, 0.5);
-	color: #fff;
-	position: relative;
-	padding: 20px;
-	bottom: 50px;
-	font-weight: 700;
-	display: none;
-}
-
-.WBGallery div figure img {
-	width: 100%;
-	height: 100%;
-	border: 1px dashed silver;
-}
-
 html {
 	direction: rtl;
 	font-family: Tahoma;
@@ -246,6 +194,17 @@ select:invalid {
 
 .insideFrameBody {
 	background-color: transparent;
+}
+
+.SocialPanel {
+	max-width: 100%;
+	text-align: center;
+	padding: 20px 10px;
+	margin: auto;
+}
+
+.SocialPanel:empty {
+	display: none;
 }
 
 .webthinker {
@@ -362,11 +321,5 @@ select:invalid {
 
 	.centerTD .centerTDBody {
 		border: none;
-	}
-}
-
-@media print {
-	.noprint {
-		display: none;
 	}
 }
