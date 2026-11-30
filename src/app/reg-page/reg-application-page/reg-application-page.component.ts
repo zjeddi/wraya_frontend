@@ -28,6 +28,7 @@ import { NationalCodeComponent } from '../../templates/input-fields/national-cod
 import { ReligionSelectComponent } from '../../templates/input-fields/religion-select.component';
 import { EducationSelectComponent } from '../../templates/input-fields/education-select.component';
 import { PhoneInputComponent } from '../../templates/input-fields/phone-input.component';
+import { polishPersonalPhoto } from '../../services/personal-photo';
 import SignaturePad from "signature_pad";
 
 @Component({
@@ -112,16 +113,23 @@ export class RegApplicationPageComponent implements OnInit, AfterViewInit {
   ) {}
 
   compressFile() {
-    this.imageCompress.uploadFile().then(({image, orientation}) => {
-      this.imgResultBeforeCompression = image;
-      const iqlty = this.constantService.images.personely.quality;
-      const maxw = this.constantService.images.personely.maxwidth;
-      const maxh = this.constantService.images.personely.maxheight;
-      this.imageCompress
-          .compressFile(image, orientation, iqlty, iqlty, maxw, maxh)
-          .then(compressedImage => {
-              this.imgResultAfterCompression = compressedImage;
-          });
+    this.imageCompress.uploadFile().then(async ({ image, orientation }) => {
+        this.imgResultBeforeCompression = image;
+        const limits = this.constantService.images.personely;
+
+        try {
+        // fix EXIF orientation only, at full size and quality
+        const upright = await this.imageCompress.compressFile(image, orientation, 100, 100);
+
+        // crop, straighten, auto-rotate, enhance and fit within the limits
+        this.imgResultAfterCompression = await polishPersonalPhoto(
+            upright,
+            limits.maxwidth,
+            limits.maxheight
+        );
+        } catch (error) {
+        console.error('Could not process the photo', error);
+        }
     });
   }
 

@@ -22,6 +22,7 @@ import { PhoneInputComponent } from '../../templates/input-fields/phone-input.co
 import { WizardStep } from '../../models/application/wizard-step.model';
 import { IconsModule } from '../../templates/icons/icons.module';
 import { DateInputComponent } from '../../templates/input-fields/date-input.component';
+import { polishPersonalPhoto } from '../../services/personal-photo';
 
 @Component({
     selector: 'job-application-page',
@@ -148,17 +149,21 @@ export class JobApplicationPageComponent implements OnInit {
     private webService: WebService) { }
 
   compressFile() {
-    this.imageCompress.uploadFile().then(({image, orientation}) => {
+    this.imageCompress.uploadFile().then(async ({ image, orientation }) => {
         this.imgResultBeforeCompression = image;
         //console.log("Size in bytes of the uploaded image was:", this.imageCompress.byteCount(image));
-        const iqlty = this.constantService.images.personely.quality;
-        const maxw = this.constantService.images.personely.maxwidth;
-        const maxh = this.constantService.images.personely.maxheight;
-        this.imageCompress
-            .compressFile(image, orientation, iqlty, iqlty, maxw, maxh)
-            .then(compressedImage => {
-                this.imgResultAfterCompression = compressedImage;
-            });
+        const limits = this.constantService.images.personely;
+
+        try {
+        const upright = await this.imageCompress.compressFile(image, orientation, 100, 100);
+        this.imgResultAfterCompression = await polishPersonalPhoto(
+            upright,
+            limits.maxwidth,
+            limits.maxheight
+        );
+        } catch (error) {
+        console.error('Could not process the photo', error);
+        }
     });
   }
 
