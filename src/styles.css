@@ -14,6 +14,72 @@
     100% { transform: translateY(-30vh); opacity: 0; }
 }
 
+
+.Spinner {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.6);
+	z-index: 9999;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.Spinner .SpinnerLoading {
+	width: 100px;
+	height: 100px;
+	border-radius: 50%;
+	border: 10px solid #ddd;
+	border-top-color: orange;
+	animation: loading 1s linear infinite;
+}
+
+.FullscreenBody {
+  background: unset;
+  background-image: unset;
+  background-color: unset;
+  padding: unset;
+  margin: unset;
+  border-radius: unset;
+  border: unset;
+  box-shadow: unset;
+  width: 100%;
+}
+.FullscreenBody article,
+.FullscreenBody .bakTable,
+.FullscreenBody .bakTable2,
+.FullscreenBody .bakTable3,
+.FullscreenBody .bakTable4,
+.FullscreenBody .table0,
+.FullscreenBody .PBody,
+.FullscreenBody .table1,
+.FullscreenBody .defaultMainBody,
+.FullscreenBody .centerTD {
+  background: unset;
+  background-image: unset;
+  background-color: unset;
+  padding: unset;
+  margin: unset;
+  border-radius: unset;
+  border: unset;
+  box-shadow: unset;
+  width: 100%;
+}
+.FullscreenBody .LoginDiv,
+.FullscreenBody .PUp,
+.FullscreenBody .PBtm,
+.FullscreenBody .PBtmDiv,
+.FullscreenBody .PageFooter,
+.FullscreenBody .SocialPanel,
+.FullscreenBody .Slogan,
+.FullscreenBody .HomeLinkContainer,
+.FullscreenBody .notification-container {
+  display: none;
+}
+
 img {
 	max-width: 100%;
 	height: auto;
@@ -174,6 +240,17 @@ audio {
 html {
 	direction: rtl;
 	font-family: Tahoma;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+app-root {
+    display: block !important;
 }
 
 .ng-invalid {
@@ -212,7 +289,7 @@ select:invalid {
     padding: 14px 10px;
     text-align: center;
     color: white;
-    font-size: 1.1em;
+    font-size: 1.05em;
     text-shadow: 2px 2px 4px #000000;
     text-decoration: none;
     line-height: 1.6;
@@ -258,12 +335,52 @@ select:invalid {
 }
 
 .MapPanel {
+	font-size: 1.1em;
+	position: fixed;
+	width: 100%;
 	height: 55px;
 	border-bottom: 1px solid white;
+	z-index: 1000;
+}
+
+.MapPanel a:hover {
+	text-decoration: none;
 }
 
 .MapPanelSeperator {
 	height: 55px;
+}
+
+.PBtmDiv {
+	display: block;
+	text-align: center;
+}
+
+.PUp {
+	background-size: 100% auto;
+}
+
+.PBtm {
+	background-size: 100% auto;
+}
+
+article {
+	display: block;
+	width: 100%;
+	overflow: hidden;
+}
+
+.Slogan {
+    text-align: center;
+    display: block;
+    background-color: white;
+    padding: 100px 10px;
+    font-size: 1.2em;
+    font-weight: 500;
+    line-height: 1.8;
+    color: #333333;
+    text-shadow: 2px 1px 3px rgba(196, 196, 196, 0.8);
+    letter-spacing: 0.2px;
 }
 
 .defaultMainBody {

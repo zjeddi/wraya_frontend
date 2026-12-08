@@ -315,8 +315,8 @@
 	height: auto;
 	padding-top: 2px;
 	display: -webkit-box;
-	-webkit-line-clamp: 2;
-	-webkit-box-orient: vertical;
+	line-clamp: 2;
+	box-orient: vertical;
 	overflow: hidden;
 	text-align: center;
 	font-size: 13px;
@@ -377,8 +377,8 @@
 	padding: 0;
 	height: auto;
 	display: -webkit-box;
-	-webkit-line-clamp: 2;
-	-webkit-box-orient: vertical;
+	line-clamp: 2;
+	box-orient: vertical;
 	overflow: hidden;
 	text-align: start;
 	font-size: 13px;

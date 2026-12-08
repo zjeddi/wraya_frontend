@@ -146,7 +146,7 @@
 .VerboseBox,
 .JokeBox,
 .SuccessQuoteBox {
-    font-size: larger;
+    font-size: 1.1em;
 }
 
 /* Small screens */

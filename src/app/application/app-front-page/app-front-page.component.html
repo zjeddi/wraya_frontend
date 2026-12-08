@@ -1,0 +1,17 @@
+<div class="AppPage" disable-right-click>
+    <div class="AppHeaderLogo">
+        <app-title-bar class="float-start" [maxWidth]="maxWidth" ></app-title-bar>
+        @if (sessionService.data.appFirstpage) {
+            <app-profile-bar class="float-end"></app-profile-bar>
+        } @else {
+            <app-bak-bar class="float-end"></app-bak-bar>
+        }
+    </div>
+    <div class="Container" [style.max-height]="maxHeight">
+        <div class="Spinner" *ngIf="spinnerService.visibility | async">
+            <div class="SpinnerLoading"></div>
+        </div>
+        <router-outlet></router-outlet>
+    </div>
+    <app-footer-menu></app-footer-menu>
+</div>

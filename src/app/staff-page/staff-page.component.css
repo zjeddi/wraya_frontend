@@ -59,21 +59,14 @@
 
 .StaffList .member-title {
     text-align: center;
-    font-size: .85rem;
+    font-size: 0.85rem;
     opacity: .7;
     padding-top: 15px;
     line-height: 1.5;
+    margin: -10px 0 10px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-}
-
-.StaffList .member-title {
-    text-align: center;
-    font-size: .85rem;
-    opacity: .7;
-    margin: -10px 0 10px;
-    line-height: 1.5;
 }
 
 .StaffList .FancyLink {
@@ -98,7 +91,7 @@
     border: none;
     background-color: #008bf8;
     color: #fff;
-    font-size: 0.85rem;
+    font-size: 0.85em;
     font-weight: 500;
     padding: 8px 18px;
     opacity: 0;
@@ -130,6 +123,6 @@
     }
 
   .StaffList .member-title {
-      font-size: .75rem;
+      font-size: .7rem;
   }
 }

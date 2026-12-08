@@ -85,6 +85,6 @@
 
 .PicSlider ::ng-deep swiper-container.MainSwiper .swiper-button-prev::after,
 .PicSlider ::ng-deep swiper-container.MainSwiper .swiper-button-next::after {
-  font-size: 22px;
+  font-size: 1.1em;
   font-weight: 600;
 }

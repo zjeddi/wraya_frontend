@@ -45,7 +45,7 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
     resourceUri: this.resourceUrlBase + "/rayaSchool",
     iconUri: this.resourceUrlBase + "/rayaSchool/Icon_v1/",
     newsLogoUri: this.resourceUrlBase + "/rayaSchool/Icon_v1/newsLogo/",
-    themeUri: this.resourceUrlBase + "/rayaSchool/themes_v2_1/",
+    themeUri: this.resourceUrlBase + "/rayaSchool/themes_v2_2/",
     reportThemeUri: this.resourceUrlBase + "/rayaSchool/reportcardThemes_v6/",
     textToLogoUri: this.resourceUrlBase + "/services/TextToLogo.aspx",
     authenticationUri: this.webthinkerUri + "/wbutility/AuthenticateUser.aspx",

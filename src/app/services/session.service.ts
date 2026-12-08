@@ -36,33 +36,33 @@ export class SessionService {
       let fullscreen = !top && !header && !first && center && !last && !btm && !slogan && !social;
 
       if (videoHeaderRow) {
-        videoHeaderRow.style.display = this.data.homepage ? "block" : "none";
+        this.data.homepage ? videoHeaderRow.style.removeProperty("display") : videoHeaderRow.style.display = "none";
       }
       if (topRow) {
-        topRow.style.display = top ? "inline" : "none";
+        top ? topRow.style.removeProperty("display") : topRow.style.display = "none";
       }
       if (headerRow) {
-        headerRow.style.display = header ? "inherit" : "none";
+        header ? headerRow.style.removeProperty("display") : headerRow.style.display = "none";
       }
       if (firstRow) {
-        firstRow.style.display = first ? "inline" : "none";
+        first ? firstRow.style.removeProperty("display") : firstRow.style.display = "none";
       }
       if (centerRow) {
-        centerRow.style.display = center ? "inline" : "none";
+        center ? centerRow.style.removeProperty("display") : centerRow.style.display = "none";
       }
       if (lastRow) {
-        lastRow.style.display = last ? "inline" : "none";
+        last ? lastRow.style.removeProperty("display") : lastRow.style.display = "none";
       }
       if (btmRow) {
-        btmRow.style.display = btm ? "inline" : "none";
+        btm ? btmRow.style.removeProperty("display") : btmRow.style.display = "none";
       }
       if (sloganRow) {
-        sloganRow.style.display = slogan ? "block" : "none";
+        slogan ? sloganRow.style.removeProperty("display") : sloganRow.style.display = "none";
       }
       if (socialRow) {
-        socialRow.style.display = social ? "flex" : "none";
+        social ? socialRow.style.removeProperty("display") : socialRow.style.display = "none";
       }
-  
+
       if (pageBody) {
         if (fullscreen) {
           pageBody.className = "FullscreenBody";

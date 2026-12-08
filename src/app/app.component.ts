@@ -15,16 +15,12 @@ import { AuthService } from './services/auth.service';
 import { CacheService } from './services/cache.service';
 import { environment } from '../environments/environment';
 import { SocialLinksComponent } from "./templates/social-links/social-links.component";
-import { FooterMenuComponent } from "./application/components/footer-menu/footer-menu.component";
-import { TitleBarComponent } from "./application/components/title-bar/title-bar.component";
-import { BakBarComponent } from "./application/components/bak-bar/bak-bar.component";
-import { ProfileBarComponent } from "./application/components/profile-bar/profile-bar.component";
 import { AppreciationLinkComponent } from "./templates/appreciation/appreciation-link/appreciation-link.component";
 import { MournLinkComponent } from "./front-page/mourn-link/mourn-link.component";
 import { CommonModule } from '@angular/common';
-import { DisableRightClickDirective } from './services/directives/disable-right-click.directive';
 import { PageHeaderComponent } from "./templates/page-header/page-header.component";
 import { PageLogoHeaderComponent } from "./templates/page-header/page-logo-header/page-logo-header.component";
+import { AppFrontPageComponent } from "./application/app-front-page/app-front-page.component";
 
 @Component({
     selector: 'app-root',
@@ -39,14 +35,10 @@ import { PageLogoHeaderComponent } from "./templates/page-header/page-logo-heade
     LoginBarComponent,
     PageHeaderComponent,
     SocialLinksComponent,
-    FooterMenuComponent,
-    TitleBarComponent,
-    BakBarComponent,
-    ProfileBarComponent,
     AppreciationLinkComponent,
     MournLinkComponent,
-    DisableRightClickDirective,
-    PageLogoHeaderComponent
+    PageLogoHeaderComponent,
+    AppFrontPageComponent
 ]
 })
 export class AppComponent implements OnInit {
@@ -63,8 +55,6 @@ export class AppComponent implements OnInit {
   socialLinks: SocialLinks = new SocialLinks();
   previousUrl: any;
   currentUrl: any;
-  maxWidth!: string;
-  maxHeight!: string;
 
   constructor(private router: Router,
     private route: ActivatedRoute,
@@ -103,8 +93,6 @@ export class AppComponent implements OnInit {
       if (uinfo) {
         let themeLink = document.getElementById("theme-link") as HTMLLinkElement;
         themeLink.href = this.constantService.urls.themeUri + "Theme1000/FStyle_app.css";
-        this.maxHeight = (this.deviceService.screenHeight - 70).toString() + "px";
-        this.maxWidth = (this.deviceService.screenWidth - 60).toString() + "px";
 
         this.authService.loadUser(uinfo);
       }

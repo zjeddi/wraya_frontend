@@ -41,7 +41,7 @@ export class LoginBarComponent {
 
   async login(form: NgForm) {
     if (form.valid) { 
-      const result = await this.authService.login(this.user.uname, this.user.pass);
+      const result = await this.authService.login(this.user.uname.trim(), this.user.pass.trim());
       if (result) {
         const greeting = this.authService.user.name + " " + this.authService.user.family + " خوش آمديد";
         this.toggleFormVisible();

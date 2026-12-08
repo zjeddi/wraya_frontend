@@ -199,7 +199,7 @@ textarea.form-control {
 
 .card-header {
     padding: 12px;
-    font-size: larger;
+    font-size: 1.1em;
 }
 
 /* =========================================================
@@ -210,7 +210,7 @@ textarea.form-control {
     width: 60%;
     margin: 12px auto;
     padding: 8px;
-    font-size: larger;
+    font-size: 1.1em;
     background-color: #ffa07a;
 }
 

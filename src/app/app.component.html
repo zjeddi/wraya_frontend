@@ -3,23 +3,7 @@
         <mourn-link></mourn-link>
     }
     @if (sessionService.data.app) {
-        <div class="AppPage" disable-right-click>
-            <div class="AppHeaderLogo">
-                <app-title-bar class="float-start" [maxWidth]="maxWidth" ></app-title-bar>
-                @if (sessionService.data.appFirstpage) {
-                    <app-profile-bar class="float-end"></app-profile-bar>
-                } @else {
-                    <app-bak-bar class="float-end"></app-bak-bar>
-                }
-            </div>
-            <div class="Container" [style.max-height]="maxHeight">
-                <div class="Spinner" *ngIf="spinnerService.visibility | async">
-                    <div class="SpinnerLoading"></div>
-                </div>
-                <router-outlet></router-outlet>
-            </div>
-            <app-footer-menu></app-footer-menu>
-        </div>
+        <app-front-page></app-front-page>
     } @else {
         <div class="MapPanel">
             <div class="MapPanelContent">
@@ -41,64 +25,46 @@
         @if (topRowItems.length > 0) {
             <row-items [pageItems]="topRowItems" className="PageHeader" id="topRow"></row-items>
         }
-        <div class="bakTable" id="bakTable">
+        <div class="bakTable">
             <div class="bakTable2">
                 <div class="bakTable3">
                     <div class="bakTable4">
                         @if (sessionService.data.appreciations.display) {
                             <appreciation-link></appreciation-link>
                         }
-                            <div class="table0">
-                                <div class="PUp"></div>
-                                <div class="PBody">
-                                    <div class="table1">
-                                        @if (!sessionService.data.config.hideHeader) {
-                                            @if (sessionService.groupData.id) {
-                                                <page-logo-header [theme]="sessionService.groupData.theme" [headerText]="sessionService.groupData.ftitle" [group]="true" id="headerRow"></page-logo-header>
-                                            } @else if (sessionService.data.config.headerType === "LOGO") {
-                                                <page-logo-header [theme]="sessionService.data.config.theme" [headerText]="sessionService.data.config.ftitle" [group]="false" id="headerRow"></page-logo-header>
-                                            }
+                        <div class="table0">
+                            <div class="PUp"></div>
+                            <div class="PBody">
+                                <div class="table1">
+                                    @if (!sessionService.data.config.hideHeader) {
+                                        @if (sessionService.groupData.id) {
+                                            <page-logo-header [theme]="sessionService.groupData.theme" [headerText]="sessionService.groupData.ftitle" [group]="true" id="headerRow"></page-logo-header>
+                                        } @else if (sessionService.data.config.headerType === "LOGO") {
+                                            <page-logo-header [theme]="sessionService.data.config.theme" [headerText]="sessionService.data.config.ftitle" [group]="false" id="headerRow"></page-logo-header>
                                         }
-                                        @if (screenMode === 'xs' && sessionService.data.config.headerType === "LOGO") {
-                                            <div class="MapPanelSeperator"></div>
+                                    }
+                                    <div class="defaultMainBody">
+                                        @if (firstRowItems.length > 0) {
+                                            <row-items [pageItems]="firstRowItems" className="FirstRow" id="firstRow"></row-items>
                                         }
-                                        <div class="defaultMainBody">
-                                            @if (firstRowItems.length > 0) {
-                                                <row-items [pageItems]="firstRowItems" className="FirstRow" id="firstRow"></row-items>
-                                            }
-                                            <article id="centerRow">
-                                                <div class="centerTD">
-                                                    <div class="centerTDTop">
-                                                        <!-- -->
-                                                    </div>
-                                                    <div class="centerTDBody">
-                                                        <div *ngIf="spinnerService.visibility | async" class="Spinner">
-                                                            <div class="SpinnerLoading">
-                                                            </div>
-                                                        </div>
-                                                        <router-outlet></router-outlet>
-                                                    </div>
-                                                    <div class="centerTDBtm">
-                                                        <!-- -->
+                                        <article id="centerRow">
+                                            <div class="centerTD">
+                                                <div *ngIf="spinnerService.visibility | async" class="Spinner">
+                                                    <div class="SpinnerLoading">
                                                     </div>
                                                 </div>
-                                            </article>
-                                            @if (lastRowItems.length > 0) {
-                                                <row-items [pageItems]="lastRowItems" className="LastRow" id="lastRow"></row-items>
-                                            }
-                                        </div>
-                                        <div class="btmMenuTD">
-                                            <!-- -->
-                                        </div>
+                                                <router-outlet></router-outlet>
+                                            </div>
+                                        </article>
+                                        @if (lastRowItems.length > 0) {
+                                            <row-items [pageItems]="lastRowItems" className="LastRow" id="lastRow"></row-items>
+                                        }
                                     </div>
                                 </div>
-                                <div class="PBtm">
-                                    <!-- -->
-                                </div>
                             </div>
-                            <div class="PBtmDiv">
-                                <!-- -->
-                            </div>
+                            <div class="PBtm"><!-- --></div>
+                        </div>
+                        <div class="PBtmDiv"><!-- --></div>
                     </div>
                 </div>
             </div>
@@ -113,6 +79,7 @@
         }
         <div class="SocialPanel" id="socialRow">
             <social-links [socialLinks]="socialLinks"></social-links>
+            <a class="webthinker" href="https://www.webthinker.net" hreflang="fa-ir" target="_blank">رايامدرسه محصولی از انديشکده اينترنتی</a>
         </div>
     }
 }

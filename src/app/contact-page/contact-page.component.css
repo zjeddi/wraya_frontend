@@ -21,7 +21,6 @@
 .contact-form .field > label {
     display: block;
     margin: 0 0 7px;
-    font-size: 14px;
     font-weight: 600;
 }
 
@@ -90,7 +89,7 @@
 }
 
 button {
-  font-size: larger;
+  font-size: 1.1em;
   width: 100%;
   margin-top: 20px;
 }
