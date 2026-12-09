@@ -17,6 +17,7 @@ register();
 export class FacilitySlidesComponent implements OnChanges, AfterViewInit{
   @Input() info: any[] = [];
   @Input() multislide: number = 0;
+  sliderRatio: number = 2;
   @ViewChild('swiperEl') swiperEl!: ElementRef;
   interval: number = 4000;
 
@@ -24,6 +25,7 @@ export class FacilitySlidesComponent implements OnChanges, AfterViewInit{
 
   ngOnChanges() {
     this.interval = this.sessionService.data.config.slideInterval;
+    this.sliderRatio = this.sessionService.data.config.sliderRatio
     let ftitle = this.sessionService.data.config.imgalt;
     for (let i = 0; i < this.info.length; i++) {
       if (this.info[i].title) {

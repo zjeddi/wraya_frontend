@@ -16,7 +16,7 @@ facility-slides {
   overflow: hidden;
   border-radius: 0;
   width: 100%;
-  aspect-ratio: 16 / 8;
+  aspect-ratio: var(--slider-ratio, 2) / 1;
   background: #e9ecef;
 }
 

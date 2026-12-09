@@ -1,4 +1,4 @@
-<div class="Facilities">
+<div class="Facilities" [style.--slider-ratio]="sliderRatio">
     @if (info.length > 1) {
         <swiper-container #swiperEl init="false">
             @for (item of info; track $index) {

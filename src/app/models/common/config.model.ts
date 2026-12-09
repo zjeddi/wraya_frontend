@@ -54,6 +54,7 @@ export class Config {
     pagestructure: Array<any> = [];
     islides: Array<SlideItem> = [];
     dimages: Array<SlideItem> = [];
+    sliderRatio: number = 2;
     slideInterval: number = 3;
     maplinks: MapLinks = new MapLinks();
     sameSizeImages: boolean = false;
