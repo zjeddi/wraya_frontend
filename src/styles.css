@@ -269,10 +269,6 @@ select:invalid {
 	border-color: red;
 }
 
-.insideFrameBody {
-	background-color: transparent;
-}
-
 .SocialPanel {
 	max-width: 100%;
 	text-align: center;
@@ -392,18 +388,10 @@ article {
 .centerTD {
 	margin: auto;
 	vertical-align: top;
-}
-
-.centerTD .centerTDBody {
-	border: 5px solid transparent;
 	overflow: hidden;
 }
 
-@media only screen and (max-width: 768px) {
-	.hidden-s {
-		display: none;
-	}
-
+@media only screen and (max-width: 1024px) {
 	div {
 		max-width: 100%;
 		height: auto;
@@ -421,6 +409,16 @@ article {
    .table1 {
 		max-width: 100%;
 	}
+
+	.MapPanelContent {
+		max-width: 100%;
+	}
+}
+
+@media only screen and (max-width: 768px) {
+	.hidden-s {
+		display: none;
+	}
 }
 
 @media only screen and (max-width: 576px) {
@@ -430,13 +428,5 @@ article {
 
 	.shadowBox {
 		border-radius: 5px;
-	}
-
-	.centerTD {
-		width: 100%;
-	}
-
-	.centerTD .centerTDBody {
-		border: none;
 	}
 }
