@@ -9,18 +9,20 @@ import { CommonModule } from '@angular/common';
 import { SpinnerService } from '../../services/spinner.service';
 import { SessionService } from '../../services/session.service';
 import { DisableRightClickDirective } from '../../services/directives/disable-right-click.directive';
+import { SpinnerComponent } from "../../templates/spinner/spinner.component";
 
 @Component({
   selector: 'app-front-page',
   imports: [
-    FooterMenuComponent, 
-    RouterOutlet, 
-    BakBarComponent, 
-    ProfileBarComponent, 
+    FooterMenuComponent,
+    RouterOutlet,
+    BakBarComponent,
+    ProfileBarComponent,
     TitleBarComponent,
     DisableRightClickDirective,
-    CommonModule
-  ],
+    CommonModule,
+    SpinnerComponent
+],
   templateUrl: './app-front-page.component.html',
   styleUrl: './app-front-page.component.css'
 })

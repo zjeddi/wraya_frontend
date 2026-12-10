@@ -49,10 +49,7 @@
                                         }
                                         <article id="centerRow">
                                             <div class="centerTD">
-                                                <div *ngIf="spinnerService.visibility | async" class="Spinner">
-                                                    <div class="SpinnerLoading">
-                                                    </div>
-                                                </div>
+                                                <spinner *ngIf="spinnerService.visibility | async"></spinner>
                                                 <router-outlet></router-outlet>
                                             </div>
                                         </article>

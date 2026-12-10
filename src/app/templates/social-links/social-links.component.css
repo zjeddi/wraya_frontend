@@ -98,15 +98,28 @@
 	display: block;
 }
 
-.Zip {
-	display: inline-block;
+.Phone ng-icon {
+	color: #1c274c;
+	padding: 0;
+	display: block;
 }
 
-.Zip span {
-	background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCg0KPCEtLSBVcGxvYWRlZCB0bzogU1ZHIFJlcG8sIHd3dy5zdmdyZXBvLmNvbSwgR2VuZXJhdG9yOiBTVkcgUmVwbyBNaXhlciBUb29scyAtLT4KPHN2ZyBmaWxsPSIjMDAwMDAwIiB2ZXJzaW9uPSIxLjEiIGlkPSJMYXllcl8xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiANCgkgdmlld0JveD0iMCAwIDI0IDI0IiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+DQoJLnN0MHtmaWxsOm5vbmU7fQ0KPC9zdHlsZT4NCjxwYXRoIGQ9Ik0xMiwyQzguNywyLDYsNC43LDYsOGMwLDUuMiw2LDExLjEsNiwxMS4xczYtNiw2LTExLjFDMTgsNC43LDE1LjMsMiwxMiwyeiBNMTIsNS45YzEuMSwwLDIuMSwxLDIuMSwyLjENCgljMCwxLjItMC45LDIuMS0yLjEsMi4xUzkuOSw5LjEsOS45LDhDOS45LDYuOCwxMC45LDUuOSwxMiw1Ljl6IE02LjgsMTUuMWMtMS4zLDAuMy0yLjMsMC42LTMuMiwxYy0wLjQsMC4yLTAuOCwwLjUtMS4xLDAuOA0KCVMyLDE3LjgsMiwxOC4zYzAsMC44LDAuNSwxLjQsMS4xLDEuOHMxLjMsMC43LDIuMiwxQzcuMSwyMS43LDkuNCwyMiwxMiwyMnM0LjktMC4zLDYuNy0wLjhjMC45LTAuMywxLjYtMC42LDIuMi0xczEuMS0xLDEuMS0xLjgNCgljMC0xLTAuOC0xLjctMS42LTIuMmMtMC44LTAuNS0xLjktMC44LTMuMi0xbC0wLjMsMmMxLjEsMC4yLDIsMC41LDIuNiwwLjhjMC40LDAuMiwwLjUsMC40LDAuNiwwLjRjMCwwLTAuMSwwLjEtMC4yLDAuMg0KCWMtMC4zLDAuMi0wLjksMC41LTEuNiwwLjdDMTYuNiwxOS43LDE0LjQsMjAsMTIsMjBzLTQuNi0wLjMtNi4xLTAuOGMtMC43LTAuMi0xLjMtMC41LTEuNi0wLjdjLTAuMS0wLjEtMC4yLTAuMi0wLjItMC4yDQoJYzAuMS0wLjEsMC4yLTAuMiwwLjUtMC40YzAuNi0wLjMsMS41LTAuNiwyLjctMC44TDYuOCwxNS4xeiIvPg0KPHJlY3QgY2xhc3M9InN0MCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ii8+DQo8L3N2Zz4=');
+.Zip ng-icon {
+	color: #222;
+	padding: 0;
 	display: block;
-	background-size: 100% auto;
-	background-position: center;
+}
+
+.Telegram ng-icon {
+	color: #37aee2;
+	padding: 0;
+	display: block;
+}
+
+.Instagram ng-icon {
+	color: #9e3eaa;
+	padding: 0;
+	display: block;
 }
 
 .Soroush span {
@@ -160,20 +173,6 @@
 
 .Aparat span {
 	background-image: url("data:image/svg+xml,%3Csvg fill='%23ed145b' viewBox='0 0 24 24' role='img' xmlns='http://www.w3.org/2000/svg'%3E%3Cg id='SVGRepo_bgCarrier' stroke-width='0'%3E%3C/g%3E%3Cg id='SVGRepo_tracerCarrier' stroke-linecap='round' stroke-linejoin='round'%3E%3C/g%3E%3Cg id='SVGRepo_iconCarrier'%3E%3Cpath d='M12.001 1.594c-9.27-.003-13.913 11.203-7.36 17.758a10.403 10.403 0 0 0 17.76-7.355c0-5.744-4.655-10.401-10.4-10.403zM6.11 6.783c.501-2.598 3.893-3.294 5.376-1.103 1.483 2.19-.422 5.082-3.02 4.582A2.97 2.97 0 0 1 6.11 6.783zm4.322 8.988c-.504 2.597-3.897 3.288-5.377 1.096-1.48-2.192.427-5.08 3.025-4.579a2.97 2.97 0 0 1 2.352 3.483zm1.26-2.405c-1.152-.223-1.462-1.727-.491-2.387.97-.66 2.256.18 2.04 1.334a1.32 1.32 0 0 1-1.548 1.053zm6.198 3.838c-.501 2.598-3.893 3.293-5.376 1.103-1.484-2.191.421-5.082 3.02-4.583a2.97 2.97 0 0 1 2.356 3.48zm-1.967-5.502c-2.598-.501-3.293-3.896-1.102-5.38 2.19-1.483 5.081.422 4.582 3.02a2.97 2.97 0 0 1-3.48 2.36zM13.59 23.264l2.264.61a3.715 3.715 0 0 0 4.543-2.636l.64-2.402a11.383 11.383 0 0 1-7.448 4.428zm7.643-19.665L18.87 2.97a11.376 11.376 0 0 1 4.354 7.62l.65-2.459A3.715 3.715 0 0 0 21.231 3.6zM.672 13.809l-.541 2.04a3.715 3.715 0 0 0 2.636 4.543l2.107.562a11.38 11.38 0 0 1-4.203-7.145zM10.357.702 8.15.126a3.715 3.715 0 0 0-4.547 2.637l-.551 2.082A11.376 11.376 0 0 1 10.358.702z'%3E%3C/path%3E%3C/g%3E%3C/svg%3E");
-	display: block;
-	background-size: 100% auto;
-	background-position: center;
-}
-
-.Telegram span {
-	background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='utf-8'%3F%3E%3Csvg xmlns='http://www.w3.org/2000/svg'%0Aaria-label='Telegram' role='img'%0AviewBox='0 0 512 512'%3E%3Crect%0Awidth='512' height='512'%0Arx='15%25'%0Afill='%2337aee2'/%3E%3Cpath fill='%23c8daea' d='M199 404c-11 0-10-4-13-14l-32-105 245-144'/%3E%3Cpath fill='%23a9c9dd' d='M199 404c7 0 11-4 16-8l45-43-56-34'/%3E%3Cpath fill='%23f6fbfe' d='M204 319l135 99c14 9 26 4 30-14l55-258c5-22-9-32-24-25L79 245c-21 8-21 21-4 26l83 26 190-121c9-5 17-3 11 4'/%3E%3C/svg%3E");
-	display: block;
-	background-size: 100% auto;
-	background-position: center;
-}
-
-.Instagram span {
-	background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='utf-8'%3F%3E%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%0Aaria-label='Instagram' role='img'%0AviewBox='0 0 512 512'%3E%3Crect%0Awidth='512' height='512'%0Arx='15%25'%0Aid='b'/%3E%3Cuse fill='url(%23a)' xlink:href='%23b'/%3E%3Cuse fill='url(%23c)' xlink:href='%23b'/%3E%3CradialGradient%0Aid='a' cx='.4' cy='1' r='1'%3E%3Cstop offset='.1' stop-color='%23fd5'/%3E%3Cstop offset='.5' stop-color='%23ff543e'/%3E%3Cstop offset='1' stop-color='%23c837ab'/%3E%3C/radialGradient%3E%3ClinearGradient%0Aid='c' x2='.2' y2='1'%3E%3Cstop offset='.1' stop-color='%233771c8'/%3E%3Cstop offset='.5' stop-color='%2360f' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cg%0Afill='none' stroke='%23ffffff' stroke-width='30'%3E%3Crect width='308' height='308' x='102' y='102' rx='81'/%3E%3Ccircle cx='256' cy='256' r='72'/%3E%3Ccircle cx='347' cy='165' r='6'/%3E%3C/g%3E%3C/svg%3E");
 	display: block;
 	background-size: 100% auto;
 	background-position: center;

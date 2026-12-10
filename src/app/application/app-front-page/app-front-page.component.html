@@ -8,9 +8,7 @@
         }
     </div>
     <div class="Container" [style.max-height]="maxHeight">
-        <div class="Spinner" *ngIf="spinnerService.visibility | async">
-            <div class="SpinnerLoading"></div>
-        </div>
+        <spinner *ngIf="spinnerService.visibility | async"></spinner>
         <router-outlet></router-outlet>
     </div>
     <app-footer-menu></app-footer-menu>

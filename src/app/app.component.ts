@@ -21,6 +21,7 @@ import { CommonModule } from '@angular/common';
 import { PageHeaderComponent } from "./templates/page-header/page-header.component";
 import { PageLogoHeaderComponent } from "./templates/page-header/page-logo-header/page-logo-header.component";
 import { AppFrontPageComponent } from "./application/app-front-page/app-front-page.component";
+import { SpinnerComponent } from "./templates/spinner/spinner.component";
 
 @Component({
     selector: 'app-root',
@@ -38,7 +39,8 @@ import { AppFrontPageComponent } from "./application/app-front-page/app-front-pa
     AppreciationLinkComponent,
     MournLinkComponent,
     PageLogoHeaderComponent,
-    AppFrontPageComponent
+    AppFrontPageComponent,
+    SpinnerComponent
 ]
 })
 export class AppComponent implements OnInit {

@@ -42,7 +42,7 @@
             <table class="table">
                 <thead>
                     <tr>
-                        <th scope="col" class="hidden-xs">#</th>
+                        <th scope="col" class="hidden-s">#</th>
                         <th scope="col">تاريخ</th>
                         <th scope="col">بانک</th>
                         <th scope="col">مقدار</th>
@@ -52,7 +52,7 @@
                 <tbody>
                     @for (cheque of cheques; track $index; let i = $index) {
                         <tr [class]="cheque.style">
-                            <th scope="row" class="hidden-xs">{{ i + 1 }}</th>
+                            <th scope="row" class="hidden-s">{{ i + 1 }}</th>
                             <td>{{ cheque.cdate }}</td>
                             <td>{{ cheque.bank }}</td>
                             <td>{{ cheque.amount | number }}</td>

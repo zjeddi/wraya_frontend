@@ -1,18 +1,18 @@
 <address class="ContactBox">
     @if (contactInfo.address) {
-        <div class="Address">
+        <div>
             <ng-icon name="matDirections"></ng-icon>
             <label class="Title">{{contactInfo.address}}</label>
         </div>
     }
     @if (contactInfo.zip) {
-        <div class="Zip">
-            <ng-icon name="bootstrapPinMap"></ng-icon>
+        <div>
+            <ng-icon name="bootstrapGeoAltFill"></ng-icon>
             <label class="Title">{{contactInfo.zip}}</label>
         </div>
     }
     @if (contactInfo.phone) {
-        <div class="Phone">
+        <div>
             <a aria-label="تماس" href="tel:{{contactInfo.mainPhone}}">
                 <ng-icon name="bootstrapTelephone"></ng-icon>
             </a>
@@ -22,15 +22,15 @@
         </div>
     }
     @if (contactInfo.fax) {
-        <div class="Fax">
-            <ng-icon name="matFax"></ng-icon>
+        <div>
+            <ng-icon name="bootstrapPrinter"></ng-icon>
             <label class="Title">{{contactInfo.fax}}</label>
         </div>
     }
     @if (contactInfo.sms) {
-        <div class="Sms">
+        <div>
             <a aria-label="ارسال پيامک" href="sms:{{contactInfo.sms}}">
-                <ng-icon name="matSms"></ng-icon>
+                <ng-icon name="bootstrapChatText"></ng-icon>
             </a>
             <a aria-label="ارسال پيامک" href="sms:{{contactInfo.sms}}">
                 <label class="Title">{{contactInfo.sms}}</label>
@@ -38,7 +38,7 @@
         </div>
     }
     @if (contactInfo.email) {
-        <div class="Email">
+        <div>
             <a aria-label="ارسال پست الکترونيکی" href="mailto:{{contactInfo.email}}">
                 <ng-icon name="bootstrapEnvelope"></ng-icon>
             </a>

@@ -59,14 +59,18 @@
 @if (socialLinks.telegram) {
     <div class="Telegram">
         <a aria-label="کانال تلگرام" title="کانال تلگرام" [href]="telegramLink()" target="_blank">
-            <span [class]="getSocialIcon()"></span>
+            <span>
+                <ng-icon name="bootstrapTelegram" [class]="getSocialIcon()"></ng-icon>
+            </span>
         </a>
     </div>
 }
 @if (socialLinks.instagram && showInstagram) {
     <div class="Instagram" >
         <a aria-label="کانال اينستاگرام" title="کانال اينستاگرام" [href]="instagramLink()" target="_blank">
-            <span [class]="getSocialIcon()"></span>
+            <span>
+                <ng-icon name="bootstrapInstagram" [class]="getSocialIcon()"></ng-icon>
+            </span>
         </a>
     </div>
 }
@@ -79,17 +83,23 @@
 }
 <div class="Phone">
     <a aria-label="تلفن تماس" title="تلفن" [href]="phoneLink()">
-        <span [class]="getSocialIcon()"></span>
+        <span>
+            <ng-icon name="bootstrapTelephoneFill" [class]="getSocialIcon()" />
+        </span>
     </a>
 </div>
 @if (address || geo) {
     <div class="Zip" [title]="address">
         @if (geo) {
             <a aria-label="مسيريابی" [target]="screenMode === 'xs' ? '' : '_blank'" [href]="mapLink()">
-                <span [class]="getSocialIcon()"></span>
+                <span>
+                    <ng-icon name="bootstrapGeoAltFill" [class]="getSocialIcon()"></ng-icon>
+                </span>
             </a>
         } @else {
-            <span [class]="getSocialIcon()"></span>
+            <span>
+                <ng-icon name="bootstrapGeoAltFill" [class]="getSocialIcon()"></ng-icon>
+            </span>
         }
     </div>
 }
