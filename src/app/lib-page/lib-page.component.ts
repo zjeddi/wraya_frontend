@@ -79,7 +79,7 @@ export class LibPageComponent implements AfterViewInit, OnChanges {
   }
 
   ngAfterViewInit() {
-    this.sessionService.setPageVisibleColumns(true, true, false, true, false, true, true, true);
+    this.sessionService.setPageVisibleColumns(true, false, true, false, true, true, true);
   }
 
   download (link: string) {

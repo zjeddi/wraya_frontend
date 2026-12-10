@@ -57,7 +57,6 @@ export class Config {
     sliderRatio: number = 2;
     slideInterval: number = 3;
     maplinks: MapLinks = new MapLinks();
-    sameSizeImages: boolean = false;
     drtitles: string[] = [];
 
     schoolurl: string = "";

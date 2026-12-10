@@ -183,7 +183,7 @@ export class FoodReservePageComponent implements OnInit{
   }
 
   async ngOnInit() {
-    this.sessionService.setPageVisibleColumns(true, true, false, true, false, true, true, true);
+    this.sessionService.setPageVisibleColumns(true, false, true, false, true, true, true);
     this.control.submitted = false;
     this.control.msg = "";
     this.changeReserveDayLimit = parseInt(this.sessionService.data.config.food.foodSetting.changeReserveDayLimit);

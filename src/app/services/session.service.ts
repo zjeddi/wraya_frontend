@@ -20,9 +20,8 @@ export class SessionService {
     private externalItemService: ExternalItemService,
     private tinfoService: TinfoService) { }
 
-  setPageVisibleColumns(top: boolean, header: boolean, first: boolean, center: boolean, last: boolean, btm: boolean, slogan: boolean, social: boolean, groupId: string = "") {
+  setPageVisibleColumns(header: boolean, first: boolean, center: boolean, last: boolean, btm: boolean, slogan: boolean, social: boolean, groupId: string = "") {
       let pageBody = document.getElementById("pageBody");
-      let topRow = document.getElementById("topRow");
       let videoHeaderRow = document.getElementById("vheaderRow");
       let headerRow = document.getElementById("headerRow");
       let firstRow = document.getElementById("firstRow");
@@ -32,14 +31,11 @@ export class SessionService {
       let sloganRow = document.getElementById("sloganRow");
       let socialRow = document.getElementById("socialRow");
 
-      this.data.homepage = top && header && first && center && last && btm && slogan && social;
-      let fullscreen = !top && !header && !first && center && !last && !btm && !slogan && !social;
+      this.data.homepage = header && first && center && last && btm && slogan && social;
+      let fullscreen = !header && !first && center && !last && !btm && !slogan && !social;
 
       if (videoHeaderRow) {
         this.data.homepage ? videoHeaderRow.style.removeProperty("display") : videoHeaderRow.style.display = "none";
-      }
-      if (topRow) {
-        top ? topRow.style.removeProperty("display") : topRow.style.display = "none";
       }
       if (headerRow) {
         header ? headerRow.style.removeProperty("display") : headerRow.style.display = "none";
@@ -164,10 +160,7 @@ export class SessionService {
       let pstructures = this.data.config.pagestructure;
       for (let i = 0; i < pstructures.length; i++) {
         let pstructure = pstructures[i];
-        if (pstructure.label === "بالای صفحه") {
-          this.data.toporder = this.getRowItems(pstructure.items, deviceType);
-        }
-        else if (pstructure.label === "رديف اول") {
+        if (pstructure.label === "رديف اول") {
           this.data.firstroworder = this.getRowItems(pstructure.items, deviceType);
         }
         else if (pstructure.label === "رديف آخر") {

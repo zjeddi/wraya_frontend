@@ -30,7 +30,7 @@ export class TikReportPageComponent implements AfterViewInit {
   ) { }
 
   async ngAfterViewInit() {
-    this.sessionService.setPageVisibleColumns(true, true, false, true, false, true, true, true);
+    this.sessionService.setPageVisibleColumns(true, false, true, false, true, true, true);
 
     this.wt = this.authService.user.token;
     this.control.itemsreceived = false;

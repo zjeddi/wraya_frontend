@@ -19,8 +19,6 @@ export class PicSliderBoxComponent implements OnChanges {
   @ViewChild('mainSwiper') mainSwiperEl!: ElementRef;
   @ViewChild('thumbsSwiper') thumbsSwiperEl!: ElementRef;
   images!: Array<any>;
-  autoHeight: boolean = false;
-  imagesize!: "cover"|"contain";
   interval: number = 4000;
 
   constructor(private securityService: SecurityService,
@@ -29,8 +27,6 @@ export class PicSliderBoxComponent implements OnChanges {
   ngOnChanges() {
     this.interval = this.sessionService.data.config.slideInterval;
     let ftitle = this.sessionService.data.config.imgalt;
-    this.autoHeight = this.sessionService.data.config.sameSizeImages;
-    this.imagesize = this.autoHeight ? "cover" : "contain";
     this.images = [];
     for (let i = 0; i < this.pics.length; i++) {
       let img = this.sessionService.getStgPath(this.pics[i].album + "/" + this.pics[i].img, "album", "");

@@ -83,7 +83,7 @@ export class FormPageComponent implements AfterViewInit, AfterViewChecked {
   async ngAfterViewInit() {
     this.control.op = "submit";
     this.control.enabled = true;
-    this.sessionService.setPageVisibleColumns(true, true, false, true, false, true, true, true);
+    this.sessionService.setPageVisibleColumns(true, false, true, false, true, true, true);
   
     const response = await this.webService.showForm(this.id);
     if (response.entity) {

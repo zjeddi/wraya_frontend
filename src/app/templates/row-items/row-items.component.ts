@@ -80,9 +80,7 @@ export class RowItemsComponent {
       center: latLng(parseFloat(this.contactInfo.longitude), parseFloat(this.contactInfo.latitude))
     };
 
-    if (this.className === "PageHeader") {
-
-    } else if (this.className === "PageFooter") {
+    if (this.className === "PageFooter") {
 
     } else if (this.className === "FirstRow") {
 

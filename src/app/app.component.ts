@@ -47,10 +47,7 @@ export class AppComponent implements OnInit {
   @HostBinding('attr.app-version') appVersionAttr = environment.appVersion;
 
   screenMode: string = "";
-  topRowItems: Array<string> = [];
   firstRowItems: Array<string> = [];
-  litems: Array<string> = [];
-  ritems: Array<string> = [];
   lastRowItems: Array<string> = [];
   btmRowItems: Array<string> = [];
   bootstrapData: any;
@@ -105,10 +102,7 @@ export class AppComponent implements OnInit {
   }
 
   private setRowItemsData() {
-    this.topRowItems = this.utilService.clone(this.sessionService.data.toporder);
     this.firstRowItems = this.utilService.clone(this.sessionService.data.firstroworder);
-    this.litems = this.utilService.clone(this.sessionService.data.leftorder);
-    this.ritems = this.utilService.clone(this.sessionService.data.rightorder);
     this.lastRowItems = this.utilService.clone(this.sessionService.data.lastroworder);
     this.btmRowItems = this.utilService.clone(this.sessionService.data.bottomorder);
     this.socialLinks = this.utilService.clone(this.sessionService.data.socialLinks);

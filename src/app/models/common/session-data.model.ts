@@ -41,10 +41,7 @@ export class SessionData {
     weather: Weather = new Weather();
     ip: string = "";
     ayeh: Ayeh = new Ayeh();
-    leftorder: Array<string> = [];
-    rightorder: Array<string> = [];
     pageorder: Array<string> = [];
-    toporder: Array<string> = [];
     firstroworder: Array<string> = [];
     lastroworder: Array<string> = [];
     bottomorder: Array<string> = [];
@@ -88,9 +85,7 @@ export class SessionData {
     appreciations: AppreciationItems = new AppreciationItems();
 
     removeFromRows(item: string) {
-        if (this.toporder.indexOf(item) >= 0) {
-            this.toporder = this.toporder.splice(this.toporder.indexOf(item), 1);
-        } else if (this.firstroworder.indexOf(item) >= 0) {
+        if (this.firstroworder.indexOf(item) >= 0) {
             this.firstroworder = this.firstroworder.splice(this.firstroworder.indexOf(item), 1);
         } else if (this.lastroworder.indexOf(item) >= 0) {
             this.lastroworder = this.lastroworder.splice(this.lastroworder.indexOf(item), 1);

@@ -56,6 +56,6 @@ export class RegPageComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.sessionService.setPageVisibleColumns(true, true, false, true, false, true, true, true);
+    this.sessionService.setPageVisibleColumns(true, false, true, false, true, true, true);
   }
 }

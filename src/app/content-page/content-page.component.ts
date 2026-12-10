@@ -148,7 +148,7 @@ export class ContentPageComponent implements OnChanges, AfterViewInit {
   };
 
   ngAfterViewInit() {
-    this.sessionService.setPageVisibleColumns(true, true, false, true, false, true, true, true, this.tid);
+    this.sessionService.setPageVisibleColumns(true, false, true, false, true, true, true, this.tid);
   }
 
   getImageName(url: string): string {

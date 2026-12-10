@@ -22,9 +22,6 @@
         @if (sessionService.data.config.headerType !== "LOGO" && !sessionService.groupData.id) {
             <page-header id="vheaderRow" [headerType]="sessionService.data.config.headerType"></page-header>
         }
-        @if (topRowItems.length > 0) {
-            <row-items [pageItems]="topRowItems" className="PageHeader" id="topRow"></row-items>
-        }
         <div class="bakTable">
             <div class="bakTable2">
                 <div class="bakTable3">

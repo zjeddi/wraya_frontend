@@ -13,10 +13,6 @@ facility-slides {
     display: block;
 }
 
-.PageHeader:empty {
-    display: none;
-}
-
 .FirstRow:empty {
 	display: none;
 }
@@ -27,14 +23,6 @@ facility-slides {
 
 .PageFooter:empty {
     display: none;
-}
-
-.PageHeader {
-    padding-top: 40px;
-}
-
-.PageHeader .PageHeaderItem {
-    display: block;
 }
 
 /* Footer */
