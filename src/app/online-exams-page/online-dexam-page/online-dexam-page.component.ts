@@ -1,3 +1,4 @@
+import { ImageService } from '../../services/image.service';
 import { SecurityService } from '../../services/security.service';
 import { ExamInfo } from '../../models/exam/exam-info.model';
 import { ConstantService } from '../../services/constant.service';
@@ -69,7 +70,8 @@ export class OnlineDexamPageComponent implements OnChanges {
     private dateService: DateService,
     private securityService: SecurityService,
     private deviceService: DeviceService,
-    private constantService: ConstantService, 
+    private constantService: ConstantService,
+    private imageService: ImageService,  
     private utilService: UtilService,
     private sessionService: SessionService,
     private webService: WebService
@@ -329,49 +331,38 @@ startCounter() {
     }
   }
 
-  compressFile(index: number) {
-    this.imageCompress.uploadFile().then(({image, orientation}) => {
-      if (index == 1) {
-        this.img1BeforeCompression = image;
-      } else if (index == 2) {
-        this.img2BeforeCompression = image;
-      } else if (index == 3) {
-        this.img3BeforeCompression = image;
-      } else if (index == 4) {
-        this.img4BeforeCompression = image;
-      } else if (index == 5) {
-        this.img5BeforeCompression = image;
-      } else if (index == 6) {
-        this.img6BeforeCompression = image;
-      } else if (index == 7) {
-        this.img7BeforeCompression = image;
-      } else if (index == 8) {
-        this.img8BeforeCompression = image;
+
+  async compressFile(index: number) {
+    try {
+      const { image } = await this.imageCompress.uploadFile();
+
+      const base64Length = image.length - image.indexOf(',') - 1;
+      const imageSizeMB = (base64Length * 3 / 4) / (1024 * 1024);
+
+      const ilimit = this.constantService.images.exam.sizelimit;
+
+      if (imageSizeMB > ilimit) {
+        alert(`حجم تصویر بیش از حد مجاز است! (${imageSizeMB.toFixed(2)} MB)`);
+        return;
       }
+
+      (this as any)[`img${index}BeforeCompression`] = image;
+
+      const croppedImage = await this.imageService.cropToHandwriting(image, 3);
+
       const iqlty = this.constantService.images.exam.quality;
       const maxw = this.constantService.images.exam.maxwidth;
       const maxh = this.constantService.images.exam.maxheight;
-      this.imageCompress
-          .compressFile(image, orientation, iqlty, iqlty, maxw, maxh)
-          .then(compressedImage => {
-            if (index == 1) {
-              this.img1AfterCompression = compressedImage;
-            } else if (index == 2) {
-              this.img2AfterCompression = compressedImage;
-            } else if (index == 3) {
-              this.img3AfterCompression = compressedImage;
-            } else if (index == 4) {
-              this.img4AfterCompression = compressedImage;
-            } else if (index == 5) {
-              this.img5AfterCompression = compressedImage;
-            } else if (index == 6) {
-              this.img6AfterCompression = compressedImage;
-            } else if (index == 7) {
-              this.img7AfterCompression = compressedImage;
-            } else if (index == 8) {
-              this.img8AfterCompression = compressedImage;
-            }
-          });
-    });
+
+      const compressedImage = await this.imageCompress.compressFile(
+        croppedImage, 1, 100, iqlty, maxw, maxh
+      );
+
+      (this as any)[`img${index}AfterCompression`] = compressedImage;
+
+    } catch (error) {
+      console.error('Image processing failed:', error);
+    }
   }
+
 }

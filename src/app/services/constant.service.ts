@@ -161,12 +161,13 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
       exam: {
         maxwidth: 700, 
         maxheight: 1000, 
-        quality: 60 
+        quality: 65 ,
+        sizelimit: 3
       },
       personely: { 
         maxwidth: 200, 
         maxheight: 300, 
-        quality: 60 
+        quality: 65 
       },
       maxHtmlSize: 512000,
       emptyImage: this.urls.resourceUri + "/images/nophoto.svg",

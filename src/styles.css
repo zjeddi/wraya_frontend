@@ -357,6 +357,7 @@ article {
 	margin: auto;
 	vertical-align: top;
 	overflow: hidden;
+	min-height: 500px;
 }
 
 @media only screen and (max-width: 1024px) {
