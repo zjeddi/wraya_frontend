@@ -1,5 +1,17 @@
 <div class="OnlineDExam">
 
+    <div class="CornerDialog" [hidden]="!editingCorners()">
+        <div class="CornerHint">چهار نقطه را روی گوشه‌های برگه قرار دهيد و سپس دکمه ✓ را بزنيد</div>
+        <div class="CornerHost" #cornerHost></div>
+    </div>
+
+    @if (processing()) {
+        <div class="ProcessingOverlay" role="status">
+            <div class="ProcessingSpinner"></div>
+            <div>در حال پردازش تصوير...</div>
+        </div>
+    }
+
     @if (introduction) {
         <div class="container OnlineExamInfo">
             <div class="exam-notice warning-notice">
@@ -191,6 +203,16 @@
                                                 }
 
                                                 @if (img1AfterCompression) {
+                                                    <button
+                                                        type="button"
+                                                        class="btn btn-secondary EditCornersBtn"
+                                                        [disabled]="disableOptions"
+                                                        (click)="editCorners(1)">
+                                                        تنظيم گوشه‌ها
+                                                    </button>
+                                                }
+
+                                                @if (img1AfterCompression) {
                                                     <div class="AnswerImageContaier">
                                                         <img [src]="img1AfterCompression" id="uploadedimage1" />
                                                     </div>
@@ -214,6 +236,16 @@
                                                         [disabled]="disableOptions"
                                                         (click)="deleteAnswerImage('2')">
                                                         حذف تصوير
+                                                    </button>
+                                                }
+
+                                                @if (img2AfterCompression) {
+                                                    <button
+                                                        type="button"
+                                                        class="btn btn-secondary EditCornersBtn"
+                                                        [disabled]="disableOptions"
+                                                        (click)="editCorners(2)">
+                                                        تنظيم گوشه‌ها
                                                     </button>
                                                 }
 
@@ -245,6 +277,16 @@
                                                 }
 
                                                 @if (img3AfterCompression) {
+                                                    <button
+                                                        type="button"
+                                                        class="btn btn-secondary EditCornersBtn"
+                                                        [disabled]="disableOptions"
+                                                        (click)="editCorners(3)">
+                                                        تنظيم گوشه‌ها
+                                                    </button>
+                                                }
+
+                                                @if (img3AfterCompression) {
                                                     <div class="AnswerImageContaier">
                                                         <img [src]="img3AfterCompression" id="uploadedimage3" />
                                                     </div>
@@ -268,6 +310,16 @@
                                                         [disabled]="disableOptions"
                                                         (click)="deleteAnswerImage('4')">
                                                         حذف تصوير
+                                                    </button>
+                                                }
+
+                                                @if (img4AfterCompression) {
+                                                    <button
+                                                        type="button"
+                                                        class="btn btn-secondary EditCornersBtn"
+                                                        [disabled]="disableOptions"
+                                                        (click)="editCorners(4)">
+                                                        تنظيم گوشه‌ها
                                                     </button>
                                                 }
 
@@ -299,6 +351,16 @@
                                                 }
 
                                                 @if (img5AfterCompression) {
+                                                    <button
+                                                        type="button"
+                                                        class="btn btn-secondary EditCornersBtn"
+                                                        [disabled]="disableOptions"
+                                                        (click)="editCorners(5)">
+                                                        تنظيم گوشه‌ها
+                                                    </button>
+                                                }
+
+                                                @if (img5AfterCompression) {
                                                     <div class="AnswerImageContaier">
                                                         <img [src]="img5AfterCompression" id="uploadedimage5" />
                                                     </div>
@@ -322,6 +384,16 @@
                                                         [disabled]="disableOptions"
                                                         (click)="deleteAnswerImage('6')">
                                                         حذف تصوير
+                                                    </button>
+                                                }
+
+                                                @if (img6AfterCompression) {
+                                                    <button
+                                                        type="button"
+                                                        class="btn btn-secondary EditCornersBtn"
+                                                        [disabled]="disableOptions"
+                                                        (click)="editCorners(6)">
+                                                        تنظيم گوشه‌ها
                                                     </button>
                                                 }
 
@@ -353,6 +425,16 @@
                                                 }
 
                                                 @if (img7AfterCompression) {
+                                                    <button
+                                                        type="button"
+                                                        class="btn btn-secondary EditCornersBtn"
+                                                        [disabled]="disableOptions"
+                                                        (click)="editCorners(7)">
+                                                        تنظيم گوشه‌ها
+                                                    </button>
+                                                }
+
+                                                @if (img7AfterCompression) {
                                                     <div class="AnswerImageContaier">
                                                         <img [src]="img7AfterCompression" id="uploadedimage7" />
                                                     </div>
@@ -376,6 +458,16 @@
                                                         [disabled]="disableOptions"
                                                         (click)="deleteAnswerImage('8')">
                                                         حذف تصوير
+                                                    </button>
+                                                }
+
+                                                @if (img8AfterCompression) {
+                                                    <button
+                                                        type="button"
+                                                        class="btn btn-secondary EditCornersBtn"
+                                                        [disabled]="disableOptions"
+                                                        (click)="editCorners(8)">
+                                                        تنظيم گوشه‌ها
                                                     </button>
                                                 }
 

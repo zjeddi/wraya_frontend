@@ -3,7 +3,7 @@ import { SecurityService } from '../../services/security.service';
 import { ExamInfo } from '../../models/exam/exam-info.model';
 import { ConstantService } from '../../services/constant.service';
 import { UtilService } from '../../services/util.service';
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, ElementRef, Input, OnChanges, OnDestroy, ViewChild, signal } from '@angular/core';
 import { DateService } from '../../services/date.service';
 import { WebService } from '../../services/web.service';
 import { FormsModule, NgForm } from '@angular/forms';
@@ -12,6 +12,8 @@ import { SessionService } from '../../services/session.service';
 import { NgxImageCompressService } from 'ngx-image-compress';
 import { SafeUrl } from '@angular/platform-browser';
 import { IconsModule } from '../../templates/icons/icons.module';
+import { createCornerEditor } from 'scanic';
+import type { CornerEditor, CornerPoints } from 'scanic';
 
 @Component({
     selector: 'online-dexam-page',
@@ -23,7 +25,7 @@ import { IconsModule } from '../../templates/icons/icons.module';
     styleUrl: './online-dexam-page.component.css'
 })
 
-export class OnlineDexamPageComponent implements OnChanges {
+export class OnlineDexamPageComponent implements OnChanges, OnDestroy {
 
   @Input() intro!: string;
   @Input() id!: string;
@@ -65,6 +67,11 @@ export class OnlineDexamPageComponent implements OnChanges {
   img8BeforeCompression: string = "";
   img8AfterCompression: string = "";
   app: boolean = false;
+  processing = signal(false);
+  editingCorners = signal(false);
+
+  @ViewChild('cornerHost', { static: true }) cornerHost!: ElementRef<HTMLDivElement>;
+  private cornerEditor?: CornerEditor;
 
   constructor(private imageCompress: NgxImageCompressService,
     private dateService: DateService,
@@ -325,6 +332,9 @@ startCounter() {
     this.sessionService.setPageVisibleColumns(true, false, true, false, true, true, true);
     this.app = this.sessionService.data.app;
 
+    // Load the AI model early so the first photo is processed faster.
+    this.imageService.preload();
+
     if (this.intro === "0") {
       this.introduction = false;
       this.startExam();
@@ -333,6 +343,10 @@ startCounter() {
 
 
   async compressFile(index: number) {
+    if (this.processing() || this.editingCorners()) {
+      return;
+    }
+
     try {
       const { image } = await this.imageCompress.uploadFile();
 
@@ -346,23 +360,109 @@ startCounter() {
         return;
       }
 
-      (this as any)[`img${index}BeforeCompression`] = image;
-
-      const croppedImage = await this.imageService.cropToHandwriting(image, 3);
-
-      const iqlty = this.constantService.images.exam.quality;
-      const maxw = this.constantService.images.exam.maxwidth;
-      const maxh = this.constantService.images.exam.maxheight;
-
-      const compressedImage = await this.imageCompress.compressFile(
-        croppedImage, 1, 100, iqlty, maxw, maxh
-      );
-
-      (this as any)[`img${index}AfterCompression`] = compressedImage;
+      await this.processPage(index, image, false);
 
     } catch (error) {
-      console.error('Image processing failed:', error);
+      this.showProcessingError(error);
+    } finally {
+      this.processing.set(false);
     }
+  }
+
+  /** Reopens the corner editor on the original photo of a page. */
+  async editCorners(index: number) {
+    const image: string = (this as any)[`img${index}BeforeCompression`];
+
+    if (!image || this.processing() || this.editingCorners()) {
+      return;
+    }
+
+    try {
+      await this.processPage(index, image, true);
+    } catch (error) {
+      this.showProcessingError(error);
+    } finally {
+      this.processing.set(false);
+    }
+  }
+
+  private async processPage(index: number, image: string, alwaysAsk: boolean) {
+    // 1. Find the paper.
+    await this.showSpinner();
+    const photo = await this.imageService.loadImage(image);
+    const detected = await this.imageService.detectCorners(photo);
+    let corners: CornerPoints | null = detected.corners;
+
+    // 2. Ask the student only when the result is doubtful.
+    if (alwaysAsk || !detected.confident) {
+      this.processing.set(false);
+      corners = await this.adjustCorners(photo, detected.corners);
+      if (!corners) {
+        return;   // cancelled: the previous image of this page is kept
+      }
+      await this.showSpinner();
+    }
+
+    // 3. Cut out the page, then compress it.
+    const croppedImage = await this.imageService.extractPage(photo, corners);
+
+    const iqlty = this.constantService.images.exam.quality;
+    const maxw = this.constantService.images.exam.maxwidth;
+    const maxh = this.constantService.images.exam.maxheight;
+
+    const compressedImage = await this.imageCompress.compressFile(
+      croppedImage, 1, 100, iqlty, maxw, maxh
+    );
+
+    (this as any)[`img${index}BeforeCompression`] = image;
+    (this as any)[`img${index}AfterCompression`] = compressedImage;
+  }
+
+  private showProcessingError(error: unknown) {
+    console.error('Image processing failed:', error);
+    alert('پردازش تصویر انجام نشد. لطفا دوباره تلاش کنيد.');
+  }
+
+  /** Waits until the browser has drawn the latest screen changes. */
+  private nextFrame(): Promise<void> {
+    return new Promise<void>(resolve => requestAnimationFrame(() => setTimeout(resolve)));
+  }
+
+  private async showSpinner() {
+    this.processing.set(true);
+    await this.nextFrame();
+  }
+
+  /** Opens the corner editor. Resolves with null if the user cancels. */
+  private async adjustCorners(photo: HTMLImageElement, detected: CornerPoints): Promise<CornerPoints | null> {
+    this.editingCorners.set(true);
+    await this.nextFrame();   // the editor needs a visible container to measure
+
+    return new Promise(resolve => {
+      const close = (result: CornerPoints | null) => {
+        this.closeCornerEditor();
+        resolve(result);
+      };
+
+      this.cornerEditor = createCornerEditor({
+        container: this.cornerHost.nativeElement,
+        image: photo,
+        corners: detected,
+        toolbar: { labels: { reset: 'بازنشانی', cancel: 'انصراف', apply: 'تاييد' } },
+        onConfirm: close,
+        onCancel: () => close(null)
+      });
+    });
+  }
+
+  private closeCornerEditor() {
+    this.cornerEditor?.destroy();
+    this.cornerEditor = undefined;
+    this.editingCorners.set(false);
+  }
+
+  ngOnDestroy() {
+    this.closeCornerEditor();
   }
 
 }
