@@ -12,7 +12,7 @@ export class ImageService {
 
   // AI model files on your server. Put your own address here (keep the final /).
   private readonly ml = {
-    assetBaseUrl: 'https://resource.webthinker.net/rayaschool/scripts/scanic-ml/'
+    assetBaseUrl: 'https://resource.webthinker.net/rayaschool/scripts/v3_0/'
   };
 
   /** Downloads the AI model early so the first photo is faster. */

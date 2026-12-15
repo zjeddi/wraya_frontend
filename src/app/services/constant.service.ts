@@ -45,7 +45,7 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
     resourceUri: this.resourceUrlBase + "/rayaSchool",
     iconUri: this.resourceUrlBase + "/rayaSchool/Icon_v1/",
     newsLogoUri: this.resourceUrlBase + "/rayaSchool/Icon_v1/newsLogo/",
-    themeUri: this.resourceUrlBase + "/rayaSchool/themes_v2_3/",
+    themeUri: this.resourceUrlBase + "/rayaSchool/themes_v2_4/",
     reportThemeUri: this.resourceUrlBase + "/rayaSchool/reportcardThemes_v7/",
     textToLogoUri: this.resourceUrlBase + "/services/TextToLogo.aspx",
     authenticationUri: this.webthinkerUri + "/wbutility/AuthenticateUser.aspx",
@@ -162,7 +162,7 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
         maxwidth: 700, 
         maxheight: 1000, 
         quality: 65 ,
-        sizelimit: 3
+        sizelimit: 5
       },
       personely: { 
         maxwidth: 200, 
