@@ -10,6 +10,16 @@ import { TextareaInputComponent } from "../templates/input-fields/textarea-input
 import { TitleInputComponent } from '../templates/input-fields/title-input.component';
 import { MobileNumComponent } from '../templates/input-fields/mobile-num.component';
 import { IconsModule } from '../templates/icons/icons.module';
+import { ProfanityFilter, WordList } from 'persian-text-guard';
+
+const profanityFilter = new ProfanityFilter(WordList.persianDefault);
+const categoryNames: Record<string, string> = {
+    profanity: 'فحاشی',
+    sexual: 'محتوای جنسی',
+    insult: 'توهین',
+    slur: 'نفرت‌پراکنی',
+    harassment: 'آزار و اذیت'
+};
 
 @Component({
     selector: 'contact-page',
@@ -44,19 +54,35 @@ export class ContactPageComponent implements OnChanges {
         private webService: WebService) { }
 
     async submitComment(form: NgForm) {
-        if (form.valid) {
-            const response = await this.webService.postComment(this.type, this.tid, this.uname, this.uemail, this.umobile, this.umessage);
-            if (response.entity) {
-                await this.utilService.modalAlert("پيام شما با موفقيت ارسال شد", "success", false);
-                this.umessage = "";
-            }
-            else {
-                await this.utilService.modalError(response.message, "danger", false);
-            }
-        } else {
+        if (!form.valid) {
             await this.utilService.alertIncompleteForm();
+            return;
         }
-    }    
+
+        const abuse = this.findAbuse(this.uname, this.umessage);
+        if (abuse.length) {
+            await this.utilService.modalError(
+                `پیام شما ارسال نشد، زیرا شامل موارد نامناسب است: ${abuse.join('، ')}`,
+                "danger", false);
+            return;
+        }
+
+        const response = await this.webService.postComment(this.type, this.tid, this.uname, this.uemail, this.umobile, this.umessage);
+        if (response.entity) {
+            await this.utilService.modalAlert("پيام شما با موفقيت ارسال شد", "success", false);
+            this.umessage = "";
+        }
+        else {
+            await this.utilService.modalError(response.message, "danger", false);
+        }
+    }
+
+    private findAbuse(...texts: string[]): string[] {
+        const categories = texts
+            .flatMap(text => profanityFilter.findMatches(text ?? ''))
+            .map(match => categoryNames[match.word.category] ?? match.word.category);
+        return [...new Set(categories)];
+    }
 
     ngOnChanges() {
         this.screenMode = this.deviceService.screenMode;

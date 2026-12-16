@@ -38,6 +38,7 @@
     "ngx-image-compress": "^18.1.5",
     "ngx-mask": "^19.0.7",
     "ngx-persian": "^2.0.1",
+    "persian-text-guard": "^1.5.0",
     "rxjs": "~7.8.0",
     "scanic": "^1.8.0",
     "scanic-ml": "^0.2.0",

@@ -57,14 +57,12 @@
   display: none;
 }
 
-img {
-	max-width: 100%;
-	height: auto;
+img, video, iframe, audio {
+    max-width: 100%;
 }
 
-div {
-	max-width: 100% !important;
-	height: auto;
+img, video, audio {
+    height: auto;
 }
 
 table {
@@ -72,15 +70,6 @@ table {
 	height: auto;
 }
 
-video {
-	max-width: min(calc(100vw - 20px), 1000px);
-	height: aut0;
-}
-
-audio {
-	max-width: min(calc(100vw - 20px), 1000px);
-	height: aut0;
-}
 
 .ClapperboardDiv {
 	margin: 20px auto;
@@ -300,10 +289,12 @@ select:invalid {
 
 .table0 {
 	margin: auto;
+	max-width: 100% !important;
 }
 
 .table1 {
 	margin: auto;
+	max-width: 100% !important;
 }
 
 .MapPanel {
@@ -318,6 +309,11 @@ select:invalid {
 
 .MapPanel a:hover {
 	text-decoration: none;
+}
+
+.MapPanelContent {
+	margin: auto;
+	max-width: 100% !important;
 }
 
 .PBtmDiv {
@@ -357,26 +353,8 @@ article {
 	min-height: 500px;
 }
 
-@media only screen and (max-width: 1024px) {
-	.table0 {
-		max-width: 100% !important;
-	}
-
-   .table1 {
-		max-width: 100% !important;
-	}
-
-	.MapPanelContent {
-		max-width: 100% !important;
-	}
-}
-
 @media only screen and (max-width: 768px) {
 	.hidden-s {
 		display: none;
-	}
-
-	.shadowBox {
-		border-radius: 5px;
 	}
 }
