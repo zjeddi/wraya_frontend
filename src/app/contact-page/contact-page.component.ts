@@ -12,13 +12,14 @@ import { MobileNumComponent } from '../templates/input-fields/mobile-num.compone
 import { IconsModule } from '../templates/icons/icons.module';
 import { ProfanityFilter, WordList } from 'persian-text-guard';
 
-const profanityFilter = new ProfanityFilter(WordList.persianDefault);
+const profanityFilter = new ProfanityFilter(WordList.all);
 const categoryNames: Record<string, string> = {
     profanity: 'فحاشی',
     sexual: 'محتوای جنسی',
     insult: 'توهین',
     slur: 'نفرت‌پراکنی',
-    harassment: 'آزار و اذیت'
+    harassment: 'آزار و اذیت',
+    mild: 'الفاظ ناشایست'
 };
 
 @Component({
