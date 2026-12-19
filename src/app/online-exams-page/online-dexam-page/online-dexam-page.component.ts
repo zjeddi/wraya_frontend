@@ -11,7 +11,7 @@ import { DeviceService } from '../../services/device.service';
 import { SessionService } from '../../services/session.service';
 import { NgxImageCompressService } from 'ngx-image-compress';
 import { SafeUrl } from '@angular/platform-browser';
-import { IconsModule } from '../../templates/icons/icons.module';
+import { IconsModule } from '../../shared/icons/icons.module';
 import { createCornerEditor } from 'scanic';
 import type { CornerEditor, CornerPoints } from 'scanic';
 

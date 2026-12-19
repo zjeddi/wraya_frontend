@@ -4,9 +4,9 @@ import { SessionService } from '../services/session.service';
 import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
 import { PageControl } from '../models/common/page-control.model';
-import { TitleTextComponent } from "../templates/title-text/title-text.component";
+import { TitleTextComponent } from "../shared/title-text/title-text.component";
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
+import { NoItemFoundComponent } from "../shared/no-item-found/no-item-found.component";
 
 @Component({
   selector: 'tik-report-page',

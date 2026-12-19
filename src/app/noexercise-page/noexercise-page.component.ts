@@ -1,8 +1,8 @@
 import { UtilService } from './../services/util.service';
 import { PageControl } from './../models/common/page-control.model';
 import { Component, OnInit, AfterViewInit } from '@angular/core';
-import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
-import { TitleTextComponent } from "../templates/title-text/title-text.component";
+import { NoItemFoundComponent } from "../shared/no-item-found/no-item-found.component";
+import { TitleTextComponent } from "../shared/title-text/title-text.component";
 import { ExerciseData } from '../models/report/exercise-data.model';
 import { WebService } from '../services/web.service';
 import { SessionService } from '../services/session.service';

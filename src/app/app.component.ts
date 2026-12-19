@@ -6,22 +6,22 @@ import { Component, HostBinding, OnInit } from '@angular/core';
 import { ActivatedRoute, NavigationStart, Router, RouterOutlet } from '@angular/router';
 import { WebService } from './services/web.service';
 import { DeviceService } from './services/device.service';
-import { RowItemsComponent } from "./templates/row-items/row-items.component";
-import { MenuBarComponent } from "./templates/menu-bar/menu-bar.component";
-import { LoginBarComponent } from "./templates/login-bar/login-bar.component";
+import { RowItemsComponent } from "./shared/row-items/row-items.component";
+import { MenuBarComponent } from "./shared/menu-bar/menu-bar.component";
+import { LoginBarComponent } from "./shared/login-bar/login-bar.component";
 import { FormsModule } from '@angular/forms';
 import { SpinnerService } from './services/spinner.service';
 import { AuthService } from './services/auth.service';
 import { CacheService } from './services/cache.service';
 import { environment } from '../environments/environment';
-import { SocialLinksComponent } from "./templates/social-links/social-links.component";
-import { AppreciationLinkComponent } from "./templates/appreciation/appreciation-link/appreciation-link.component";
+import { SocialLinksComponent } from "./shared/social-links/social-links.component";
+import { AppreciationLinkComponent } from "./shared/appreciation/appreciation-link/appreciation-link.component";
 import { MournLinkComponent } from "./front-page/mourn-link/mourn-link.component";
 import { CommonModule } from '@angular/common';
-import { PageHeaderComponent } from "./templates/page-header/page-header.component";
-import { PageLogoHeaderComponent } from "./templates/page-header/page-logo-header/page-logo-header.component";
+import { PageHeaderComponent } from "./shared/page-header/page-header.component";
+import { PageLogoHeaderComponent } from "./shared/page-header/page-logo-header/page-logo-header.component";
 import { AppFrontPageComponent } from "./application/app-front-page/app-front-page.component";
-import { SpinnerComponent } from "./templates/spinner/spinner.component";
+import { SpinnerComponent } from "./shared/spinner/spinner.component";
 
 @Component({
     selector: 'app-root',

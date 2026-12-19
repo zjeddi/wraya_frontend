@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { SessionService } from '../../services/session.service';
-import { HtmBoxComponent } from "../../templates/htm-box/htm-box.component";
+import { HtmBoxComponent } from "../../shared/htm-box/htm-box.component";
 
 @Component({
     selector: 'group-about-page',

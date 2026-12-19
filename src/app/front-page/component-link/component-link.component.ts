@@ -3,7 +3,7 @@ import { Component, Input } from '@angular/core';
 import { ToolIcon } from '../../models/tool-icon.model';
 import { ConstantService } from '../../services/constant.service';
 import { RouterLink } from '@angular/router';
-import { ToolIconComponent } from '../../templates/tool-icon/tool-icon.component';
+import { ToolIconComponent } from '../../shared/tool-icon/tool-icon.component';
 
 @Component({
     selector: 'component-link',

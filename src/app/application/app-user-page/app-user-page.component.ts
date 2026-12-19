@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ChangePasswordComponent } from '../../templates/login-bar/change-password/change-password.component';
+import { ChangePasswordComponent } from '../../shared/login-bar/change-password/change-password.component';
 import { AuthService } from '../../services/auth.service';
 
 @Component({

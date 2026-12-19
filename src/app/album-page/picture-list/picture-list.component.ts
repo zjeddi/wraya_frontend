@@ -2,8 +2,8 @@ import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { SessionService } from '../../services/session.service';
 import { WebService } from '../../services/web.service';
 import { UtilService } from '../../services/util.service';
-import { PicturesBoxComponent } from '../../templates/pictures-box/pictures-box.component';
-import { IconsModule } from '../../templates/icons/icons.module';
+import { PicturesBoxComponent } from '../../shared/pictures-box/pictures-box.component';
+import { IconsModule } from '../../shared/icons/icons.module';
 import { Location } from '@angular/common';
 
 @Component({

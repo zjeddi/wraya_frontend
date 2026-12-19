@@ -1,17 +1,17 @@
 import { ConstantService } from './../../services/constant.service';
 import { Component } from '@angular/core';
-import { IconsModule } from '../../templates/icons/icons.module';
+import { IconsModule } from '../../shared/icons/icons.module';
 import { SessionService } from '../../services/session.service';
 import { SessionData } from '../../models/common/session-data.model';
-import { LigBartarComponent } from "../../templates/lig-bartar/lig-bartar.component";
-import { AyehBoxComponent } from "../../templates/ayeh-box/ayeh-box.component";
-import { HadisBoxComponent } from "../../templates/hadis-box/hadis-box.component";
-import { VerboseBoxComponent } from "../../templates/verbose-box/verbose-box.component";
-import { JokeBoxComponent } from "../../templates/joke-box/joke-box.component";
+import { LigBartarComponent } from "../../shared/lig-bartar/lig-bartar.component";
+import { AyehBoxComponent } from "../../shared/ayeh-box/ayeh-box.component";
+import { HadisBoxComponent } from "../../shared/hadis-box/hadis-box.component";
+import { VerboseBoxComponent } from "../../shared/verbose-box/verbose-box.component";
+import { JokeBoxComponent } from "../../shared/joke-box/joke-box.component";
 import { ToolIcon } from '../../models/tool-icon.model';
-import { PrayBoxComponent } from "../../templates/pray-box/pray-box.component";
-import { QuotationBoxComponent } from "../../templates/quotation-box/quotation-box.component";
-import { WeatherBoxComponent } from "../../templates/weather-box/weather-box.component";
+import { PrayBoxComponent } from "../../shared/pray-box/pray-box.component";
+import { QuotationBoxComponent } from "../../shared/quotation-box/quotation-box.component";
+import { WeatherBoxComponent } from "../../shared/weather-box/weather-box.component";
 
 @Component({
   selector: 'app-today-page',

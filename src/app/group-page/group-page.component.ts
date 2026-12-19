@@ -1,16 +1,16 @@
 import { UtilService } from './../services/util.service';
 import { Component, Input, OnInit } from '@angular/core';
-import { ToolIconComponent } from "../templates/tool-icon/tool-icon.component";
+import { ToolIconComponent } from "../shared/tool-icon/tool-icon.component";
 import { ToolIcon } from '../models/tool-icon.model';
 import { ConstantService } from '../services/constant.service';
 import { DeviceService } from '../services/device.service';
 import { SessionService } from '../services/session.service';
 import { NewsMetaItem } from '../models/news/news-meta-item.model';
-import { AyehBoxComponent } from "../templates/ayeh-box/ayeh-box.component";
-import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
+import { AyehBoxComponent } from "../shared/ayeh-box/ayeh-box.component";
+import { HtmBoxComponent } from "../shared/htm-box/htm-box.component";
 import { GroupSettingsService } from '../services/group-settings.service';
 import { GroupNewItemsComponent } from './group-new-items/group-new-items.component';
-import { NewsGridComponent } from "../templates/news-grid/news-grid.component";
+import { NewsGridComponent } from "../shared/news-grid/news-grid.component";
 
 @Component({
     selector: 'group-page',

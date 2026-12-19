@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, inject, Input, OnChanges } from '@angular/core';
 import { ReportList } from '../models/report/report-list.model';
-import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
-import { TitleTextComponent } from "../templates/title-text/title-text.component";
+import { NoItemFoundComponent } from "../shared/no-item-found/no-item-found.component";
+import { TitleTextComponent } from "../shared/title-text/title-text.component";
 import { NgbModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { PageControl } from '../models/common/page-control.model';
 import { WebService } from '../services/web.service';
@@ -9,7 +9,7 @@ import { AuthService } from '../services/auth.service';
 import { DeviceService } from '../services/device.service';
 import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
-import { IconsModule } from '../templates/icons/icons.module';
+import { IconsModule } from '../shared/icons/icons.module';
 import { ReportPageComponent } from './report-page/report-page.component';
 
 @Component({

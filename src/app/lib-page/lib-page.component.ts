@@ -2,13 +2,13 @@ import { SessionService } from './../services/session.service';
 import { UtilService } from './../services/util.service';
 import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
 import { LibResponse } from '../models/library/lib-response.model';
-import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
+import { NoItemFoundComponent } from "../shared/no-item-found/no-item-found.component";
 import { FormsModule, NgForm } from '@angular/forms';
 import { PaginationData } from '../models/pagination-data.model';
 import { WebService } from '../services/web.service';
-import { PaginationComponent } from "../templates/pagination/pagination.component";
+import { PaginationComponent } from "../shared/pagination/pagination.component";
 import { Router, RouterLink } from '@angular/router';
-import { IconsModule } from '../templates/icons/icons.module';
+import { IconsModule } from '../shared/icons/icons.module';
 import { LibGroup } from '../models/lib-group.model';
 import { DeviceService } from '../services/device.service';
 

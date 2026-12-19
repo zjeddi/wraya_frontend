@@ -9,7 +9,7 @@ import { CommonModule } from '@angular/common';
 import { SpinnerService } from '../../services/spinner.service';
 import { SessionService } from '../../services/session.service';
 import { DisableRightClickDirective } from '../../services/directives/disable-right-click.directive';
-import { SpinnerComponent } from "../../templates/spinner/spinner.component";
+import { SpinnerComponent } from "../../shared/spinner/spinner.component";
 
 @Component({
   selector: 'app-front-page',

@@ -1,4 +1,4 @@
-import { StarTagComponent } from './../../templates/input-fields/star-tag.component';
+import { StarTagComponent } from './../../shared/input-fields/star-tag.component';
 export class NewsMetaItem {
     id: string = "";
     title: string = "";

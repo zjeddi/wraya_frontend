@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { GroupsBoxComponent } from "../../templates/groups-box/groups-box.component";
+import { GroupsBoxComponent } from "../../shared/groups-box/groups-box.component";
 import { SessionService } from '../../services/session.service';
 import { GroupItem } from '../../models/group-item.model';
 

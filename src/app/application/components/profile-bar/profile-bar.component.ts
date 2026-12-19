@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { IconsModule } from '../../../templates/icons/icons.module';
+import { IconsModule } from '../../../shared/icons/icons.module';
 
 @Component({
   selector: 'app-profile-bar',

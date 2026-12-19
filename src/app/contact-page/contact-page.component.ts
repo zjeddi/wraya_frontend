@@ -6,10 +6,10 @@ import { DeviceService } from '../services/device.service';
 import { UtilService } from '../services/util.service';
 import { FormsModule, NgForm } from '@angular/forms';
 import { AllowInputDirective } from '../services/directives/allow-input.directive';
-import { TextareaInputComponent } from "../templates/input-fields/textarea-input.component";
-import { TitleInputComponent } from '../templates/input-fields/title-input.component';
-import { MobileNumComponent } from '../templates/input-fields/mobile-num.component';
-import { IconsModule } from '../templates/icons/icons.module';
+import { TextareaInputComponent } from "../shared/input-fields/textarea-input.component";
+import { TitleInputComponent } from '../shared/input-fields/title-input.component';
+import { MobileNumComponent } from '../shared/input-fields/mobile-num.component';
+import { IconsModule } from '../shared/icons/icons.module';
 import { ProfanityFilter, WordList } from 'persian-text-guard';
 
 const profanityFilter = new ProfanityFilter(WordList.all);

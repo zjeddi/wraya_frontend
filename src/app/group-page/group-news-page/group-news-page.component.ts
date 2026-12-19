@@ -1,7 +1,7 @@
 import { GroupSettingsService } from './../../services/group-settings.service';
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { NewsGridComponent } from "../../templates/news-grid/news-grid.component";
-import { NoItemFoundComponent } from "../../templates/no-item-found/no-item-found.component";
+import { NewsGridComponent } from "../../shared/news-grid/news-grid.component";
+import { NoItemFoundComponent } from "../../shared/no-item-found/no-item-found.component";
 import { PaginationData } from '../../models/pagination-data.model';
 import { WebService } from '../../services/web.service';
 import { DeviceService } from '../../services/device.service';

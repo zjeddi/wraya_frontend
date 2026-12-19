@@ -1,12 +1,12 @@
 import { DateService } from './../services/date.service';
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
+import { NoItemFoundComponent } from "../shared/no-item-found/no-item-found.component";
 import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
 import { PaginationData } from '../models/pagination-data.model';
 import { SessionService } from '../services/session.service';
 import { DeviceService } from '../services/device.service';
-import { NewsGridComponent } from "../templates/news-grid/news-grid.component";
+import { NewsGridComponent } from "../shared/news-grid/news-grid.component";
 import { NewsMetaItem } from '../models/news/news-meta-item.model';
 
 @Component({

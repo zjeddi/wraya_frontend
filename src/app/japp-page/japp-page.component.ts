@@ -3,8 +3,8 @@ import { Router } from '@angular/router';
 import { DeviceService } from '../services/device.service';
 import { SessionService } from '../services/session.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { EnsueBoxComponent } from '../templates/ensue-box/ensue-box.component';
-import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
+import { EnsueBoxComponent } from '../shared/ensue-box/ensue-box.component';
+import { HtmBoxComponent } from "../shared/htm-box/htm-box.component";
 import { fadeInAnimation, slideInUpAnimation } from '../services/animations';
 
 @Component({

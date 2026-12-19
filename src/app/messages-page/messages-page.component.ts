@@ -2,11 +2,11 @@ import { SessionService } from './../services/session.service';
 import { WebService } from './../services/web.service';
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { Message } from '../models/message.model';
-import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
+import { NoItemFoundComponent } from "../shared/no-item-found/no-item-found.component";
 import { UtilService } from '../services/util.service';
 import { PageControl } from '../models/common/page-control.model';
-import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
-import { IconsModule } from '../templates/icons/icons.module';
+import { HtmBoxComponent } from "../shared/htm-box/htm-box.component";
+import { IconsModule } from '../shared/icons/icons.module';
 
 @Component({
     selector: 'messages-page',

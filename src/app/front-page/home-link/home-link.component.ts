@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { IconsModule } from '../../templates/icons/icons.module';
+import { IconsModule } from '../../shared/icons/icons.module';
 import { Router } from '@angular/router';
 
 @Component({

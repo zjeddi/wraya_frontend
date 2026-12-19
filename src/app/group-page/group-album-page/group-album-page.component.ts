@@ -2,7 +2,7 @@ import { Component, Input, OnChanges } from '@angular/core';
 import { WebService } from '../../services/web.service';
 import { UtilService } from '../../services/util.service';
 import { SessionService } from '../../services/session.service';
-import { PicturesBoxComponent } from "../../templates/pictures-box/pictures-box.component";
+import { PicturesBoxComponent } from "../../shared/pictures-box/pictures-box.component";
 
 @Component({
     selector: 'group-album-page',

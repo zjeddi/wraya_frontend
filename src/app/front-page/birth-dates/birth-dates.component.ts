@@ -1,6 +1,6 @@
 import { ToolIcon } from '../../models/tool-icon.model';
 import { Component, Input } from '@angular/core';
-import { ToolIconComponent } from "../../templates/tool-icon/tool-icon.component";
+import { ToolIconComponent } from "../../shared/tool-icon/tool-icon.component";
 import { BirthDate } from '../../models/birth-date.model';
 import { bdatesAnimation } from '../../services/animations';
 

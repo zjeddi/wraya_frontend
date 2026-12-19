@@ -1,8 +1,8 @@
 import { WebService } from './../services/web.service';
 import { Component } from '@angular/core';
 import { KarbargList } from '../models/report/karbarg-list.model';
-import { TitleTextComponent } from "../templates/title-text/title-text.component";
-import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
+import { TitleTextComponent } from "../shared/title-text/title-text.component";
+import { NoItemFoundComponent } from "../shared/no-item-found/no-item-found.component";
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { DeviceService } from '../services/device.service';
 import { AuthService } from '../services/auth.service';

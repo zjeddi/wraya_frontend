@@ -1,7 +1,7 @@
 import { Component, Input, OnChanges } from '@angular/core';
 import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
-import { HtmBoxComponent } from "../templates/htm-box/htm-box.component";
+import { HtmBoxComponent } from "../shared/htm-box/htm-box.component";
 import { SessionService } from '../services/session.service';
 import { fadeInAnimation } from '../services/animations';
 

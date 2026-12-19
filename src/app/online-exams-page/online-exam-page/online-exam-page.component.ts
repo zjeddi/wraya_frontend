@@ -10,7 +10,7 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { ExamInfo } from '../../models/exam/exam-info.model';
 import { SafeUrl } from '@angular/platform-browser';
 import { DisableRightClickDirective } from '../../services/directives/disable-right-click.directive';
-import { IconsModule } from '../../templates/icons/icons.module';
+import { IconsModule } from '../../shared/icons/icons.module';
 
 @Component({
     selector: 'online-exam-page',

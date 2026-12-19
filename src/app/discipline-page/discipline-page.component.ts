@@ -1,13 +1,13 @@
 import { AfterViewInit, Component, Input, OnChanges } from '@angular/core';
-import { TitleTextComponent } from "../templates/title-text/title-text.component";
-import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
+import { TitleTextComponent } from "../shared/title-text/title-text.component";
+import { NoItemFoundComponent } from "../shared/no-item-found/no-item-found.component";
 import { PrincipalData } from '../models/principal/principal-data.model';
 import { PageControl } from '../models/common/page-control.model';
 import { DeviceService } from '../services/device.service';
 import { WebService } from '../services/web.service';
 import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
-import { IconsModule } from '../templates/icons/icons.module';
+import { IconsModule } from '../shared/icons/icons.module';
 
 @Component({
     selector: 'discipline-page',

@@ -1,11 +1,11 @@
 import { AfterViewInit, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { NoItemFoundComponent } from "../templates/no-item-found/no-item-found.component";
+import { NoItemFoundComponent } from "../shared/no-item-found/no-item-found.component";
 import { WebService } from '../services/web.service';
 import { Router } from '@angular/router';
 import { ExamItem } from '../models/exam/exam-item.model';
 import { UtilService } from '../services/util.service';
 import { SessionService } from '../services/session.service';
-import { IconsModule } from '../templates/icons/icons.module';
+import { IconsModule } from '../shared/icons/icons.module';
 
 @Component({
     selector: 'online-exam-page',

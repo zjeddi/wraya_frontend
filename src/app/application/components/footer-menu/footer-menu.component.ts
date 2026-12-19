@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, IsActiveMatchOptions } from '@angular/router';
 import { SessionService } from '../../../services/session.service';
-import { IconsModule } from '../../../templates/icons/icons.module';
+import { IconsModule } from '../../../shared/icons/icons.module';
 import { ConstantService } from '../../../services/constant.service';
 
 @Component({
