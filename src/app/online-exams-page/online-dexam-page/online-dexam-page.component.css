@@ -143,9 +143,10 @@ ng-icon {
 }
 
 .OnlineDExam .HeaderMessage {
-    margin: 0;
+    margin: auto;
     padding: 10px 14px;
-    font-size: 1.15rem;
+    font-size: 1.3rem;
+    font-weight: 500;
     line-height: 1.8;
     overflow-wrap: anywhere;
 }

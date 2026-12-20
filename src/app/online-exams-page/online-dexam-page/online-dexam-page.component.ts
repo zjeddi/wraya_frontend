@@ -105,11 +105,11 @@ export class OnlineDexamPageComponent implements OnChanges, OnDestroy {
         }
         return;
       }
-      else if (this.exam.status === "Inactive") {
+      else if (this.exam.status === "Inactive" || this.exam.status === "Timeout") {
         this.showQuestionPanel = false;
         this.showOptionsPanel = false;
         if (this.exam.type === "DExam") {
-          this.msg = this.constantService.messages.inactiveExam;
+          this.msg = this.exam.status === "Inactive" ? this.constantService.messages.inactiveExam : this.constantService.messages.timeouExam;
         } else if (this.exam.type === "Homework") {
           this.msg = "گزينه ارسال تکليف فعال نيست";
         }
@@ -129,7 +129,13 @@ export class OnlineDexamPageComponent implements OnChanges, OnDestroy {
         this.exam.questionFile = this.sessionService.getStgPath(this.exam.questionFile, "exam", "");
         this.exam.comment = pdata.comment;
 
-        this.qfileUrl = this.securityService.getSafeUrl("https://stg1.webthinker.net/scripts/viewerjs_old/viewer.html?file=" + this.exam.questionFile);
+        const hide = this.exam.hideQuestionDownload ? "0" : "1";
+        this.qfileUrl = this.securityService.getSafeUrl(
+            "https://stg1.webthinker.net/scripts/viewerjs_v1/viewer.html?download=" + hide +
+            "&print=" + hide +
+            "&bookmark=" + hide +
+            "&file=" + encodeURIComponent(this.exam.questionFile)
+        );
         //this.qfileUrl = this.securityService.getSafeUrl("https://stg1.webthinker.net/scripts/viewerjs/index.html#" + this.exam.questionFile);
 
         this.showOptionsPanel = !this.exam.answernotrequired;
@@ -156,6 +162,7 @@ export class OnlineDexamPageComponent implements OnChanges, OnDestroy {
               this.exam.timeToAnswer = this.exam.time;
               this.exam.start = pdata.start;
               this.exam.clientTime = Date.now();
+              this.exam.hideQuestionDownload = pdata.hideQuestionDownload;
 
               if (this.exam.type === "DExam") {
                   this.startCounter();

@@ -1,3 +1,4 @@
+import { HadisItem } from './../../models/hadis-item.model';
 import { DeviceService } from '../../services/device.service';
 import { SecurityService } from '../../services/security.service';
 import { SessionService } from '../../services/session.service';
@@ -107,10 +108,10 @@ export class OnlineExamPageComponent implements OnChanges {
         this.showOptionsPanel = false;
         this.msg = this.constantService.messages.invalidExam;
       }
-      else if (this.exam.status === "Inactive") {
+      else if (this.exam.status === "Inactive" || this.exam.status === "Timeout") {
         this.showQuestionPanel = false;
         this.showOptionsPanel = false;
-        this.msg = this.constantService.messages.inactiveExam;
+        this.msg = this.exam.status === "Inactive" ? this.constantService.messages.inactiveExam : this.constantService.messages.timeouExam;
       }
       else {
         this.showQuestionPanel = true;
@@ -127,8 +128,15 @@ export class OnlineExamPageComponent implements OnChanges {
         this.exam.questionFileType = pdata.questionFileType;
         this.exam.questionFile = decodeURIComponent(pdata.questionFile);
         this.exam.questionFile = this.sessionService.getStgPath(this.exam.questionFile, "exam", "");
+        this.exam.hideQuestionDownload = pdata.hideQuestionDownload;
 
-        this.qfileUrl = this.securityService.getSafeUrl("https://stg1.webthinker.net/scripts/viewerjs_old/viewer.html?file=" + this.exam.questionFile);
+        const hide = this.exam.hideQuestionDownload ? "0" : "1";
+        this.qfileUrl = this.securityService.getSafeUrl(
+            "https://stg1.webthinker.net/scripts/viewerjs_v1/viewer.html?download=" + hide +
+            "&print=" + hide +
+            "&bookmark=" + hide +
+            "&file=" + encodeURIComponent(this.exam.questionFile)
+        );
         //this.qfileUrl = this.securityService.getSafeUrl("https://stg1.webthinker.net/scripts/viewerjs/index.html#" + this.exam.questionFile);
         
         const questions = parseInt(pdata.questions);

@@ -1,3 +1,4 @@
+import { JobApplicationFormSetting } from "../application/job-application-form-setting";
 import { MapLinks } from "../bootstrap/maplink/map-links.model";
 import { MenuItemData } from "../bootstrap/menu/menu-item-data.model";
 import { SlideItem } from "../bootstrap/slide-item.model";
@@ -28,7 +29,7 @@ export class Config {
     regmenu: number = 0;
     regitems: any;
     jappmenu: number = 0;
-    jappitems: any;
+    jappitems: JobApplicationFormSetting = new JobApplicationFormSetting();
     repcardmenu: number = 0;
     menus: Array<MenuItemData> = [];
     prtitles: Array<string> = [];

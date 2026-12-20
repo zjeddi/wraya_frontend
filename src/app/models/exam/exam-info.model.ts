@@ -17,6 +17,7 @@ export class ExamInfo extends ExamSubmitAnswerResult{
     spanedTime: number = 0;
     timeToAnswer: number = 0;
     answernotrequired: boolean = false;
+    hideQuestionDownload: boolean = false; 
     startTime: any;
     clientTime: any;
     lastRecordedTime: any;
