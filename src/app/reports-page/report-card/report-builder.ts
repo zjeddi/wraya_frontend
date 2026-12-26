@@ -209,7 +209,7 @@ export function buildReport(payload: ReportPayload, env: BuildEnv): ReportVm {
     family: item.family,
     img: item.img,
     themeHref: env.themeBaseUri + 'Theme' + theme + '/FStyle.css',
-    armSrc: env.stgRoot + '/t/repCardLogo.jpg?id=' + Date.now(),
+    armSrc: env.stgRoot + '/t/stamp.png?id=' + Date.now(),
     ktop: trust(opt.ktop.replace(/\n/g, "<br/>") ?? ''),
     kbtm: trust(opt.kbtm.replace(/\n/g, "<br/>") ?? ''),
   };
