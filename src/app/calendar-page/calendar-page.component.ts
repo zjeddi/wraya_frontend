@@ -71,4 +71,8 @@ export class CalendarPageComponent implements OnInit, AfterViewInit {
   ngAfterViewInit() {
     this.sessionService.setPageVisibleColumns(true, false, true, false, true, true, true);
   }
+
+  getHolidayCount(month: any): number {
+      return month.mdays.filter((day: any) => day.i === '0').length;
+  }
 }

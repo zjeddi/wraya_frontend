@@ -1,22 +1,47 @@
+
 <div class="UserCalenders">
-    <div ngbAccordion [closeOthers]="true">
+    <div ngbAccordion [closeOthers]="true" class="calendar-accordion">
         @for (month of calendar.months; track $index) {
-            <div ngbAccordionItem [collapsed]="!isActive(month)">
+            <div ngbAccordionItem [collapsed]="!isActive(month)" class="calendar-month">
                 <h2 ngbAccordionHeader>
-                    <button ngbAccordionButton>{{month.mname}}</button>
+                    <button ngbAccordionButton class="calendar-month-header">
+                        <span class="month-title">{{month.mname}}</span>
+
+                        <span class="month-count">
+                            {{getHolidayCount(month).toLocaleString('fa-IR')}} روز تعطیل
+                        </span>
+                    </button>
                 </h2>
+
                 <div ngbAccordionCollapse>
                     <div ngbAccordionBody>
                         <ng-template>
-                            <table class="table table-bordered bg-body">
+                            <div class="calendar-days">
                                 @for (day of month.mdays; track $index) {
-                                    <tr [style]="'vertical-align: top; color:' + day.color + ';' + day.style">
-                                        <td>{{($index + 1)}}</td>
-                                        <td>{{day.t}}</td>
-                                        <td [innerHTML]="day.c"></td>
-                                    </tr>
+                                    <div class="calendar-day"
+                                         [style.color]="day.color"
+                                         [style]="day.style">
+
+                                        <div class="day-number">
+                                            {{($index + 1).toLocaleString('fa-IR')}}
+                                        </div>
+
+                                        <div class="day-content">
+                                            @if (day.t) {
+                                                <div class="day-title">
+                                                    {{day.t}}
+                                                </div>
+                                            }
+
+                                            @if (day.c) {
+                                                <div class="day-description"
+                                                     [innerHTML]="day.c">
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
                                 }
-                            </table>
+                            </div>
                         </ng-template>
                     </div>
                 </div>
