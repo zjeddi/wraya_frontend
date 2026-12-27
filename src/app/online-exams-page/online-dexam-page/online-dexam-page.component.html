@@ -503,7 +503,7 @@
 
                                 @if (exam.status === 'Active') {
                                     <div>
-                                        <div class="ExamComment">{{exam.comment}}</div>
+                                        <htm-box class="ExamComment" [context]="exam.comment"></htm-box>
 
                                         @if (exam.type === 'DExam') {
                                             <div class="TimerContainer">

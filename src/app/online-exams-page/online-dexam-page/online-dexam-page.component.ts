@@ -14,13 +14,15 @@ import { SafeUrl } from '@angular/platform-browser';
 import { IconsModule } from '../../shared/icons/icons.module';
 import { createCornerEditor } from 'scanic';
 import type { CornerEditor, CornerPoints } from 'scanic';
+import { HtmBoxComponent } from "../../shared/htm-box/htm-box.component";
 
 @Component({
     selector: 'online-dexam-page',
     imports: [
-      FormsModule,
-      IconsModule
-    ],
+    FormsModule,
+    IconsModule,
+    HtmBoxComponent
+],
     templateUrl: './online-dexam-page.component.html',
     styleUrl: './online-dexam-page.component.css'
 })
@@ -127,7 +129,7 @@ export class OnlineDexamPageComponent implements OnChanges, OnDestroy {
         this.exam.questionFileType = pdata.questionFileType;
         this.exam.questionFile = decodeURIComponent(pdata.questionFile);
         this.exam.questionFile = this.sessionService.getStgPath(this.exam.questionFile, "exam", "");
-        this.exam.comment = pdata.comment;
+        this.exam.comment = this.utilService.nextlinetoBR(pdata.comment);
 
         const hide = this.exam.hideQuestionDownload ? "0" : "1";
         this.qfileUrl = this.securityService.getSafeUrl(
