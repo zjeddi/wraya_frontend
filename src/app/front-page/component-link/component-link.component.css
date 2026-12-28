@@ -143,7 +143,9 @@
 /* ---------- Phone ---------- */
 @media only screen and (max-width: 576px) {
 	.ImageLink {
-		width: 380px;
+        width: 100%;
+        margin: 16px 0;
+        box-sizing: border-box;
 	}
 }
 

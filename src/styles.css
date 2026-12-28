@@ -314,6 +314,7 @@ select:invalid {
 .MapPanelContent {
 	margin: auto;
 	max-width: 100% !important;
+    display: flow-root;
 }
 
 .PBtmDiv {
