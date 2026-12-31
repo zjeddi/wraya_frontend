@@ -1,13 +1,26 @@
 <div [className]="className">
 
+    @if (className === 'PageFooter') {
+        <section class="ContactSection">
+            <div class="ContactDetails">
+                <contact-info [contactInfo]="contactInfo"></contact-info>
+                @if (socialLinks.totalItems > 0) {
+                    <social-links [socialLinks]="socialLinks"></social-links>
+                }
+            </div>
+
+            @if (contactInfo.latitude && contactInfo.longitude) {
+                <div class="ContactMap">
+                    <div leaflet [leafletOptions]="mapOptions">
+                    </div>
+                </div>
+            }
+        </section>
+    }
+
     @for (pageItem of pageItems; track $index) {
 
-        @if (pageItem === 'نقشه سايت') {
-            <div style="height: 350px; width: 100%"
-                leaflet
-                [leafletOptions]="mapOptions">
-            </div>
-        } @else if (pageItem === 'اسلايد امکانات مدرسه') {
+        @if (pageItem === 'اسلايد امکانات مدرسه') {
             <facility-slides [info]="islides"></facility-slides>
         } @else if (pageItem === 'تصاوير مناسبت روز') {
             <occasion-items
@@ -18,41 +31,6 @@
             <school-counter
                 [counters]="schoolcounters">
             </school-counter>
-        } @else if (pageItem === 'سايت دوستان') {
-            <div class="PageFooterItem">
-                <div class="PageFooterTitle">
-                    {{ friendsTitle }}
-                </div>
-                <friends-box [friends]="friends"></friends-box>
-            </div>
-        } @else if (pageItem === 'بازديدکنندگان سايت') {
-            <div class="PageFooterItem">
-                <div class="PageFooterTitle">
-                    بازديدکنندگان
-                </div>
-                <counter-info [counter]="counter"></counter-info>
-            </div>
-        } @else if (pageItem === 'نمايش اوقات شرعي') {
-            <div class="PageFooterItem PrayFooter">
-                <div class="PageFooterTitle">
-                    اوقات شرعي
-                </div>
-                <pray-box [pray]="pray"></pray-box>
-            </div>
-        } @else if (pageItem === 'وضعيت آب و هوا') {
-            <div class="PageFooterItem">
-                <div class="PageFooterTitle">
-                    وضعيت آب و هوا
-                </div>
-                <weather-box [weather]="weather"></weather-box>
-            </div>
-        } @else if (pageItem === 'اطلاعات تماس') {
-            <div class="PageFooterItem">
-                <div class="PageFooterTitle">
-                    تماس با ما
-                </div>
-                <contact-info [contactInfo]="contactInfo"></contact-info>
-            </div>
         }
     }
 </div>

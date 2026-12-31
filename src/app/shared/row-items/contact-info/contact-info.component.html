@@ -1,50 +1,42 @@
 <address class="ContactBox">
-    @if (contactInfo.address) {
-        <div>
+    @if (geo) {
+        <a aria-label="مسيريابی" [target]="screenMode === 'xs' ? '' : '_blank'" [href]="mapLink()">
+            <div class="ContactRow">
+                <ng-icon name="matDirections"></ng-icon>
+                <span>{{ contactInfo.faddress }}</span>
+            </div>
+            @if (contactInfo.zip) {
+                <div class="ContactRow">
+                    <ng-icon name="bootstrapGeoAltFill"></ng-icon>
+                    <span>{{ contactInfo.zip }}</span>
+                </div>
+            }
+        </a>
+    } @else {
+        <div class="ContactRow">
             <ng-icon name="matDirections"></ng-icon>
-            <label class="Title">{{contactInfo.address}}</label>
+            <span>{{ contactInfo.faddress }}</span>
         </div>
     }
-    @if (contactInfo.zip) {
-        <div>
-            <ng-icon name="bootstrapGeoAltFill"></ng-icon>
-            <label class="Title">{{contactInfo.zip}}</label>
-        </div>
-    }
+
     @if (contactInfo.phone) {
-        <div>
-            <a aria-label="تماس" href="tel:{{contactInfo.mainPhone}}">
-                <ng-icon name="bootstrapTelephone"></ng-icon>
-            </a>
-            <a aria-label="تماس" href="tel:{{contactInfo.mainPhone}}">
-                <label class="Title">{{contactInfo.phone}}</label>
-            </a>
-        </div>
+        <a class="ContactRow" [href]="'tel:' + contactInfo.mainPhone">
+            <ng-icon name="bootstrapTelephone"></ng-icon>
+            <span>{{ contactInfo.phone }}</span>
+        </a>
     }
+
     @if (contactInfo.fax) {
-        <div>
+        <div class="ContactRow">
             <ng-icon name="bootstrapPrinter"></ng-icon>
-            <label class="Title">{{contactInfo.fax}}</label>
+            <span>{{ contactInfo.fax }}</span>
         </div>
     }
+
     @if (contactInfo.sms) {
-        <div>
-            <a aria-label="ارسال پيامک" href="sms:{{contactInfo.sms}}">
-                <ng-icon name="bootstrapChatText"></ng-icon>
-            </a>
-            <a aria-label="ارسال پيامک" href="sms:{{contactInfo.sms}}">
-                <label class="Title">{{contactInfo.sms}}</label>
-            </a>
-        </div>
-    }
-    @if (contactInfo.email) {
-        <div>
-            <a aria-label="ارسال پست الکترونيکی" href="mailto:{{contactInfo.email}}">
-                <ng-icon name="bootstrapEnvelope"></ng-icon>
-            </a>
-            <a aria-label="ارسال پست الکترونيکی" href="mailto:{{contactInfo.email}}">
-                <div class="Title">{{ contactInfo.email }}</div>
-            </a>
-        </div>
+        <a class="ContactRow" [href]="'sms:' + contactInfo.sms">
+            <ng-icon name="bootstrapChatText"></ng-icon>
+            <span>{{ contactInfo.sms }}</span>
+        </a>
     }
 </address>

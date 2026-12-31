@@ -122,26 +122,6 @@
     margin: 12px 0;
 }
 
-.AppTodayContent .PrayBox {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    clear: both;
-    margin: 20px auto 0;
-    width: 90%;
-    padding-top: 0;
-    box-sizing: border-box;
-}
-
-.AppTodayContent .WeatherBox {
-    display: none;
-    clear: both;
-    margin: 20px auto 0;
-    width: 90%;
-    padding-top: 20px;
-    box-sizing: border-box;
-}
-
 .HadisBox,
 .VerboseBox,
 .JokeBox,
@@ -169,10 +149,5 @@
 
     .AppTodayContent .TodayDate {
         font-size: 1.6em;
-    }
-
-    .AppTodayContent .PrayBox,
-    .AppTodayContent .WeatherBox {
-        width: 100%;
     }
 }

@@ -151,8 +151,6 @@ export class SessionService {
     this.data.joke = this.externalItemService.getJoke(tinfo.joke);
     this.data.successQuotation = this.externalItemService.getSuccessQuotation(tinfo.successquote);
     this.data.mashahir = this.externalItemService.getMashahir(tinfo.mashahir);
-    this.data.pray = this.externalItemService.getPray(tinfo.praydata);
-    this.data.weather = this.externalItemService.getWeather(tinfo.weatherdata);
   }
   
   setItems(deviceType: DeviceType) {
@@ -200,7 +198,7 @@ export class SessionService {
         } else if (str === "تصاوير روز") {
           addItem = (this.data.config.dimages.length > 0);
         } else if (str === "سايت دوستان") {
-          addItem = (this.data.friends.length > 0);
+          addItem = false;
         }  else if (str === "تبريک تولد") {
           addItem = (this.data.bdates.length > 0);
         } else if (str === "تبليغات") {

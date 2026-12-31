@@ -76,6 +76,7 @@ import {
   bootstrapGeoAltFill,
   bootstrapTelegram,
   bootstrapInstagram,
+  bootstrapEnvelopeAtFill,
 } from '@ng-icons/bootstrap-icons';
 
 import {
@@ -155,6 +156,7 @@ const icons = {
   bootstrapUiRadiosGrid,
   bootstrapQuestionCircle,
   bootstrapEnvelope,
+  bootstrapEnvelopeAtFill,
   bootstrapCaretDown,
   bootstrapCaretDownFill,
   bootstrapXLg,

@@ -1,8 +1,19 @@
+<span>ما را در شبکه‌های اجتماعی دنبال کنید </span>
+
 @if (enamad.id) {
     <div class="Enamad">
         <a aria-label="اينماد" referrerpolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id={{enamad.id}}&Code={{enamad.code}}">
-            <span [class]="getSocialIcon()">
+            <span>
                 <img referrerpolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id={{enamad.id}}&Code={{enamad.code}}" />
+            </span>
+        </a>
+    </div>
+}
+@if (socialLinks.email) {
+    <div class="Email">
+        <a aria-label="کانال تلگرام" title="کانال تلگرام" [href]="emailLink()" target="_blank">
+            <span>
+                <ng-icon name="bootstrapEnvelopeAtFill"></ng-icon>
             </span>
         </a>
     </div>
@@ -10,49 +21,49 @@
 @if (socialLinks.soroush) {
     <div class="Soroush">
         <a aria-label="کانال سروش" title="کانال سروش" [href]="soroushLink()" target="_blank">
-            <span [class]="getSocialIcon()"></span>
+            <span></span>
         </a>
     </div>
 }
 @if (socialLinks.eitaa) {
     <div class="Eitaa">
         <a aria-label="کانال ايتا" title="کانال ايتا" [href]="eitaaLink()" target="_blank">
-            <span [class]="getSocialIcon()"></span>
+            <span></span>
         </a>
     </div>
 }
 @if (socialLinks.baleh) {
     <div class="Baleh">
         <a aria-label="کانال بله" title="کانال بله" [href]="balehLink()" target="_blank">
-            <span [class]="getSocialIcon()"></span>
+            <span></span>
         </a>
     </div>
 }
 @if (socialLinks.gap) {
     <div class="Gap">
         <a aria-label="کانال گپ" title="کانال گپ" [href]="gapLink()" target="_blank">
-            <span [class]="getSocialIcon()"></span>
+            <span></span>
         </a>
     </div>
 }
 @if (socialLinks.igap) {
     <div class="Igap">
         <a aria-label="کانال آی گپ" title="کانال آی گپ" [href]="igapLink()" target="_blank">
-            <span [class]="getSocialIcon()"></span>
+            <span></span>
         </a>
     </div>
 }
 @if (socialLinks.rubika) {
     <div class="Rubika">
         <a aria-label="کانال روبيکا" title="کانال روبيکا" [href]="rubikaLink()" target="_blank">
-            <span [class]="getSocialIcon()"></span>
+            <span></span>
         </a>
     </div>
 }
 @if (socialLinks.aparat) {
     <div class="Aparat">
         <a aria-label="کانال آپارات" title="کانال آپارات" [href]="aparatLink()" target="_blank">
-            <span [class]="getSocialIcon()"></span>
+            <span></span>
         </a>
     </div>
 }
@@ -60,7 +71,7 @@
     <div class="Telegram">
         <a aria-label="کانال تلگرام" title="کانال تلگرام" [href]="telegramLink()" target="_blank">
             <span>
-                <ng-icon name="bootstrapTelegram" [class]="getSocialIcon()"></ng-icon>
+                <ng-icon name="bootstrapTelegram"></ng-icon>
             </span>
         </a>
     </div>
@@ -69,7 +80,7 @@
     <div class="Instagram" >
         <a aria-label="کانال اينستاگرام" title="کانال اينستاگرام" [href]="instagramLink()" target="_blank">
             <span>
-                <ng-icon name="bootstrapInstagram" [class]="getSocialIcon()"></ng-icon>
+                <ng-icon name="bootstrapInstagram"></ng-icon>
             </span>
         </a>
     </div>
@@ -77,29 +88,7 @@
 @if (socialLinks.shad) {
     <div class="Shad">
         <a aria-label="کانال شاد" title="کانال شاد" [href]="shadLink()" target="_blank">
-            <span [class]="getSocialIcon()"></span>
+            <span></span>
         </a>
-    </div>
-}
-<div class="Phone">
-    <a aria-label="تلفن تماس" title="تلفن" [href]="phoneLink()">
-        <span>
-            <ng-icon name="bootstrapTelephoneFill" [class]="getSocialIcon()" />
-        </span>
-    </a>
-</div>
-@if (address || geo) {
-    <div class="Zip" [title]="address">
-        @if (geo) {
-            <a aria-label="مسيريابی" [target]="screenMode === 'xs' ? '' : '_blank'" [href]="mapLink()">
-                <span>
-                    <ng-icon name="bootstrapGeoAltFill" [class]="getSocialIcon()"></ng-icon>
-                </span>
-            </a>
-        } @else {
-            <span>
-                <ng-icon name="bootstrapGeoAltFill" [class]="getSocialIcon()"></ng-icon>
-            </span>
-        }
     </div>
 }

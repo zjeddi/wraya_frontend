@@ -37,7 +37,7 @@ export class RegPageComponent implements OnInit, AfterViewInit {
 		modalRef.componentInstance.type = "0";
 		modalRef.componentInstance.showPrint = this.print;
 		modalRef.componentInstance.schoolName = this.sessionService.data.config.ftitle;
-		modalRef.componentInstance.schoolAddress = this.sessionService.data.config.contact.address;
+		modalRef.componentInstance.schoolAddress = this.sessionService.data.config.contact.faddress;
   }
 
   regFormPage() {

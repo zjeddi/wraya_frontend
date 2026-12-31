@@ -1,9 +1,0 @@
-<div class="FriendBox">
-    @for (friend of friends; track $index) {
-        @if (friend.route) {
-            <a aria-label="صفحه سايت" [routerLink]="friend.url" hreflang="fa-ir">{{friend.ftitle}}</a>
-        } @else {
-            <a aria-label="صفحه سايت" target="_blank" [href]="friend.url" hreflang="fa-ir">{{friend.ftitle}}</a>
-        }
-    }
-</div>

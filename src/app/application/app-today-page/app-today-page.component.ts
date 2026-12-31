@@ -9,9 +9,7 @@ import { HadisBoxComponent } from "../../shared/hadis-box/hadis-box.component";
 import { VerboseBoxComponent } from "../../shared/verbose-box/verbose-box.component";
 import { JokeBoxComponent } from "../../shared/joke-box/joke-box.component";
 import { ToolIcon } from '../../models/tool-icon.model';
-import { PrayBoxComponent } from "../../shared/pray-box/pray-box.component";
 import { QuotationBoxComponent } from "../../shared/quotation-box/quotation-box.component";
-import { WeatherBoxComponent } from "../../shared/weather-box/weather-box.component";
 
 @Component({
   selector: 'app-today-page',
@@ -22,9 +20,7 @@ import { WeatherBoxComponent } from "../../shared/weather-box/weather-box.compon
     HadisBoxComponent, 
     VerboseBoxComponent, 
     JokeBoxComponent, 
-    PrayBoxComponent, 
     QuotationBoxComponent, 
-    WeatherBoxComponent
   ],
   templateUrl: './app-today-page.component.html',
   styleUrl: './app-today-page.component.css'
@@ -44,8 +40,6 @@ export class AppTodayPageComponent {
   showQuotation: boolean = false;
   football: boolean = false;
   showFootball: boolean = false;
-  showPray: boolean = false;
-  showWeather: boolean = false;
   showManagerNote: boolean = false;
   data!: SessionData;
   ayehIcon: ToolIcon = this.constantService.icons.ayehIcon;
@@ -63,8 +57,6 @@ export class AppTodayPageComponent {
     this.showVerbose = (this.data.appItems.indexOf("ضرب المثل روز") >= 0);
     this.showJoke = (this.data.appItems.indexOf("لطيفه روز") >= 0);
     this.showFootball = (this.data.appItems.indexOf("جدول ليگ برتر") >= 0);
-    this.showPray = (this.data.appItems.indexOf("نمايش اوقات شرعي") >= 0);
-    this.showWeather = (this.data.appItems.indexOf("وضعيت آب و هوا") >= 0);
     this.showManagerNote = (this.data.appItems.indexOf("سخن مدير") >= 0);
     this.showQuotation = (this.data.appItems.indexOf("جمله موفقيت") >= 0);
     this.setVisible(true, false, false, false, false, false, false);

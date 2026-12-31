@@ -5,12 +5,10 @@ import { HadisItem } from '../models/hadis-item.model';
 import { JokeItem } from '../models/joke-item.model';
 import { MashahirItem } from '../models/mashahir-item.model';
 import { ExternalNewsItem } from '../models/news/external-news-item.model';
-import { PrayInfo } from '../models/pray-info.model';
 import { QuotationItem } from '../models/quotation-item.model';
 import { VerboseItem } from '../models/verbose-item.model';
 import { SecurityService } from './security.service';
 import { Injectable } from '@angular/core';
-import { Weather } from '../models/weather.model';
 
 @Injectable({
   providedIn: 'root'
@@ -173,42 +171,6 @@ export class ExternalItemService {
       //console.log((ex as Error).message);
     }
   
-    return ret;
-  }
-
-  getWeather(weather: any): Weather {
-    let ret = new Weather();
-    try {
-      if (weather) {
-        ret.icon = weather.weather[0].icon;
-        ret.temp = weather.main.temp;
-        ret.humidity = weather.main.humidity;
-        ret.maxTemp = weather.main.temp_max;
-        ret.minTemp = weather.main.temp_min;
-      }
-    }
-    catch(ex) {
-      //console.log((ex as Error).message);
-    }
-    return ret;
-  }
-
-  getPray(pray: any): PrayInfo {
-    let ret = new PrayInfo();
-    try {
-      if (pray) {
-        ret.azanmaghreb = pray.azanmaghreb;
-        ret.azansobh = pray.azansobh;
-        ret.tolou = pray.tolou;
-        ret.azanzohr = pray.azanzohr;
-        ret.nimeshab = pray.nimeshab;
-        ret.ghoroob = pray.ghoroob;
-      }
-    }
-    catch(ex) {
-      //console.log((ex as Error).message);
-    }
-
     return ret;
   }
 

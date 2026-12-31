@@ -32,11 +32,11 @@
 </div>
 <hr/>
 <div class="Social">
-    @if (contactInfo.address) {
+    @if (contactInfo.faddress) {
         <div class="Address">
             <a [href]="mapLink()" [attr.aria-label]="'نمایش آدرس روی نقشه'">
                 <span class="Icon"></span>
-                <div class="Title">{{contactInfo.address}}</div>
+                <div class="Title">{{contactInfo.faddress}}</div>
             </a>
         </div>
     }
@@ -53,14 +53,6 @@
             <a [href]="smsLink()" [attr.aria-label]="'ارسال پیامک'">
                 <span class="Icon"></span>
                 <div class="Title">{{contactInfo.sms}}</div>
-            </a>
-        </div>
-    }
-    @if (contactInfo.email) {
-        <div class="Email">
-            <a [href]="emailLink()" [attr.aria-label]="'ارسال ایمیل'">
-                <span class="Icon"></span>
-                <div class="Title">{{contactInfo.email}}</div>
             </a>
         </div>
     }

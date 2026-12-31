@@ -70,18 +70,13 @@ export class AppContactPageComponent implements OnInit {
     return (value ?? "").replace(/[^\d+]/g, "");
   }
 
-  /** Uses the same number that is displayed on the page, with socialLinks as a fallback. */
   public phoneLink(): string {
-    const main = this.contactInfo?.mainPhone || this.socialLinks?.phone?.split(",")[0];
+    const main = this.contactInfo?.mainPhone;
     return "tel:" + this.cleanNumber(main);
   }
 
   public smsLink(): string {
     return "sms:" + this.cleanNumber(this.contactInfo?.sms);
-  }
-
-  public emailLink(): string {
-    return "mailto:" + (this.contactInfo?.email ?? "").trim();
   }
 
   /** geo: URIs are latitude,longitude (the original had them reversed). */

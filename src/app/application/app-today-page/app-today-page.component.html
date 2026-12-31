@@ -33,22 +33,6 @@
                 </div>
             }
             <hr/>
-            @if (showPray) {
-                <div class="PrayBox">
-                    <fieldset>
-                        <legend>اوقات شرعي</legend>
-                        <pray-box [pray]="data.pray"></pray-box>
-                    </fieldset>
-                </div>
-            }
-            @if (showWeather) {
-                <div class="WeatherBox">
-                    <fieldset>
-                        <legend>وضعيت آب و هوا</legend>
-                        <weather-box [weather]="data.weather"></weather-box>
-                    </fieldset>
-                </div>
-            }
         </div>
     }
 

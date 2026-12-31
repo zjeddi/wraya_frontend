@@ -15,12 +15,10 @@ import { MashahirItem } from "../mashahir-item.model";
 import { ExternalNewsItem } from "../news/external-news-item.model";
 import { NewsMetaItem } from "../news/news-meta-item.model";
 import { PicItem } from "../pic-item.model";
-import { PrayInfo } from "../pray-info.model";
 import { QuotationItem } from "../quotation-item.model";
 import { SocialLinks } from "../social-links.model";
 import { VerboseItem } from "../verbose-item.model";
 import { VoteItem } from "../vote-item.model";
-import { Weather } from "../weather.model";
 import { RegisterationData } from '../bootstrap/registeration-data.model';
 import { AppreciationItems } from '../appreciation/appreciation-items.model';
 import { TempData } from './temp-data.model';
@@ -38,7 +36,6 @@ export class SessionData {
     htm: string = "";
     loaded: boolean = false;
     counter: Counter = new Counter();
-    weather: Weather = new Weather();
     ip: string = "";
     ayeh: Ayeh = new Ayeh();
     pageorder: Array<string> = [];
@@ -53,7 +50,6 @@ export class SessionData {
     mashahir: MashahirItem = new MashahirItem();
     joke: JokeItem = new JokeItem();
     teams: Array<LeagueTeam> = [];
-    pray: PrayInfo = new PrayInfo();
     verbose: VerboseItem = new VerboseItem();
     successQuotation: QuotationItem = new QuotationItem();
     groups: Array<GroupItem> = [];

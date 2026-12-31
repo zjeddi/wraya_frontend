@@ -1,42 +1,35 @@
+
 <div class="Counter">
-    <div>
+    <div class="CounterItem">
         <label>امروز</label>
-        <label>{{counter.today}}</label>
+        <strong>{{ counter.today | number }}</strong>
     </div>
-    @if (counter.yesterday > 0) {
-        <div>
-            <label>ديروز</label>
-            <label>{{counter.yesterday}}</label>
-        </div>
-    }
+
     @if ((counter.week + counter.today) > counterThreshold) {
-        <div>
-            <label>اين هفته</label>
-            <label>{{(counter.week + counter.today) | number}}</label>
+        <div class="CounterItem">
+            <label>هفته</label>
+            <strong>{{ (counter.week + counter.today) | number }}</strong>
         </div>
     }
+
     @if ((counter.month + counter.today) > counterThreshold) {
-        <div>
-            <label>اين ماه</label>
-            <label>{{(counter.month + counter.today) | number}}</label>
+        <div class="CounterItem">
+            <label>ماه</label>
+            <strong>{{ (counter.month + counter.today) | number }}</strong>
         </div>
     }
-    @if (counter.lastmonth > counterThreshold) {
-        <div>
-            <label>ماه گذشته</label>
-            <label>{{counter.lastmonth | number}}</label>
-        </div>
-    }
+
     @if ((counter.year + counter.today) > counterThreshold) {
-        <div>
-            <label>امسال</label>
-            <label>{{counter.year + counter.today | number}}</label>
+        <div class="CounterItem">
+            <label>سال</label>
+            <strong>{{ (counter.year + counter.today) | number }}</strong>
         </div>
     }
+
     @if ((counter.total + counter.today) > counterThreshold) {
-        <div>
-            <label>بازديد کل</label>
-            <label>{{counter.total + counter.today | number}}</label>
+        <div class="CounterItem">
+            <label>مجموع بازدید</label>
+            <strong>{{ (counter.total + counter.today) | number }}</strong>
         </div>
     }
 </div>

@@ -14,7 +14,6 @@ import { SpinnerService } from './services/spinner.service';
 import { AuthService } from './services/auth.service';
 import { CacheService } from './services/cache.service';
 import { environment } from '../environments/environment';
-import { SocialLinksComponent } from "./shared/social-links/social-links.component";
 import { AppreciationLinkComponent } from "./shared/appreciation/appreciation-link/appreciation-link.component";
 import { MournLinkComponent } from "./front-page/mourn-link/mourn-link.component";
 import { CommonModule } from '@angular/common';
@@ -28,20 +27,19 @@ import { SpinnerComponent } from "./shared/spinner/spinner.component";
     templateUrl: './app.component.html',
     styleUrl: './app.component.css',
     imports: [
-    CommonModule,
-    FormsModule,
-    RouterOutlet,
-    RowItemsComponent,
-    MenuBarComponent,
-    LoginBarComponent,
-    PageHeaderComponent,
-    SocialLinksComponent,
-    AppreciationLinkComponent,
-    MournLinkComponent,
-    PageLogoHeaderComponent,
-    AppFrontPageComponent,
-    SpinnerComponent
-]
+      CommonModule,
+      FormsModule,
+      RouterOutlet,
+      RowItemsComponent,
+      MenuBarComponent,
+      LoginBarComponent,
+      PageHeaderComponent,
+      AppreciationLinkComponent,
+      MournLinkComponent,
+      PageLogoHeaderComponent,
+      AppFrontPageComponent,
+      SpinnerComponent
+    ]
 })
 export class AppComponent implements OnInit {
   @HostBinding('attr.app-version') appVersionAttr = environment.appVersion;

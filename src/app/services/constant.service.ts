@@ -51,7 +51,6 @@ AL5hJckMD+f/21m4aCc/kaL3sWcxrqUdkde3ID0v73RJS4ZU9/wNzkG1hWDOYzW+
     authenticationUri: this.webthinkerUri + "/wbutility/AuthenticateUser.aspx",
     webformUrl: this.webthinkerUri +"/wbutility/showForm.aspx",
     manaUrl: this.webthinkerUri +"/wbutility/showForm.aspx",
-    openWeatherMapUri: "https://openweathermap.org/img/w/",
     taddaborLink: "http://tadabbor.org/?page=tadabbor",
   };
 

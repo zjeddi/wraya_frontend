@@ -9,11 +9,11 @@ export class SocialLinks {
     aparat: string = "";
     telegram: string = "";
     instagram: string = "";
-    phone: string = "";
     enamad: string = "";
+    email: string = "";
 
     public get totalItems(): number {
-      let ret: number = 1;
+      let ret: number = 0;
       if (this.shad) ret++;
       if (this.soroush) ret++;
       if (this.eitaa) ret++;
@@ -25,6 +25,7 @@ export class SocialLinks {
       if (this.telegram) ret++;
       if (this.instagram) ret++;
       if (this.enamad) ret++;
+      if (this.email) ret++;
 
       return ret;
     }
