@@ -1,38 +1,34 @@
+
 :host {
-    --tile-bg: #ffffff;
+    --tile-bg: #fff;
     --tile-border: rgba(0, 0, 0, 0.08);
     --tile-radius: 8px;
     --focus-color: #3289a5;
 
-    margin-top: 20px;
     display: flex;
     flex-wrap: wrap;
-    justify-content: start;
+    justify-content: flex-start;
     align-items: center;
     gap: 12px;
-    padding: 12px 8px;
+    margin-top: 20px;
 }
 
+/* Social tiles */
 :host > div {
     display: flex;
+    flex: 0 0 44px;
     align-items: center;
     justify-content: center;
-    flex: 0 0 44px;
     width: 44px;
     height: 44px;
     box-sizing: border-box;
-
     background: var(--tile-bg);
     border: 1px solid var(--tile-border);
     border-radius: var(--tile-radius);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    text-align: center;
-
-    transition:
-        transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-        box-shadow 0.25s ease,
-        border-color 0.25s ease;
     animation: tile-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    transition: transform 0.25s ease, box-shadow 0.25s ease,
+                border-color 0.25s ease;
 }
 
 /* Staggered entrance */
@@ -45,6 +41,7 @@
 :host > div:nth-child(8) { animation-delay: 0.35s; }
 :host > div:nth-child(n+9) { animation-delay: 0.40s; }
 
+/* Links and icons */
 :host > div a {
     display: flex;
     align-items: center;
@@ -56,23 +53,21 @@
 
 :host > div span {
     display: block;
+    flex: 0 0 28px;
     width: 28px;
     height: 28px;
     margin: 0;
-    background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
-    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    background-size: contain;
+    transition: transform 0.25s ease;
 }
 
-/* Fixed icon sizes */
-.SmallIcon,
-.MediumIcon,
-.Icon {
+:host > div ng-icon {
+    display: block;
     width: 28px;
     height: 28px;
-    margin: 0;
-    border-radius: 5px;
+    padding: 0;
 }
 
 /* Enamad */
@@ -90,40 +85,16 @@
     height: 36px;
 }
 
-.Enamad span img {
+.Enamad img {
+    display: block;
     width: 100%;
     height: 100%;
-    display: block;
     object-fit: contain;
 }
 
-/* Contact and social icons */
-.Phone ng-icon,
-.Zip ng-icon,
-.Email ng-icon,
-.Telegram ng-icon,
-.Instagram ng-icon {
-    display: block;
-    width: 28px;
-    height: 28px;
-    padding: 0;
-}
-
-.Phone ng-icon {
-    color: #1c274c;
-}
-
-.Zip ng-icon {
-    color: #222;
-}
-
-.Telegram ng-icon {
-    color: #37aee2;
-}
-
-.Instagram ng-icon {
-    color: #9e3eaa;
-}
+/* Icon colors */
+.Telegram ng-icon { color: #37aee2; }
+.Instagram ng-icon { color: #9e3eaa; }
 
 /* Hover */
 @media (hover: hover) {
@@ -148,6 +119,57 @@
     outline-offset: 3px;
 }
 
+/* Animation */
+@keyframes tile-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    :host {
+        gap: 8px;
+    }
+
+    :host > div {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+    }
+
+    :host > div span {
+        flex-basis: 24px;
+        width: 24px;
+        height: 24px;
+    }
+
+    :host > div ng-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .Enamad span {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    :host > div,
+    :host > div span {
+        animation: none;
+        transition: none;
+    }
+}
+
 /* Soroush */
 .Soroush span {
     background-image: url("data:image/svg+xml,%3Csvg fill='%233289a5' viewBox='0 0 24 24' role='img' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m19.099 23.95-.524-.282-.12-.063-.083.035c-.222.093-.754.272-1.118.378a11.717 11.717 0 0 1-3.404.459 11.492 11.492 0 0 1-3.212-.485 11.786 11.786 0 0 1-5.284-3.299A11.578 11.578 0 0 1 1.4 16.701 10.57 10.57 0 0 1 .751 15c-.31-1.06-.45-2.005-.467-3.14-.012-.785.031-1.377.154-2.107a11.68 11.68 0 0 1 3.005-6.056 11.812 11.812 0 0 1 3.777-2.69 11.694 11.694 0 0 1 3.665-.96c.123-.013.26-.028.304-.034.046-.007.377-.012.816-.012h.737l.382.045c.72.086.948.122 1.414.224.938.207 1.803.512 2.67.94.499.247.74.386 1.215.697a11.412 11.412 0 0 1 2.16 1.818c.435.466.721.822 1.08 1.345a11.628 11.628 0 0 1 1.992 5.345c.101.91.08 2.055-.056 2.998-.136.94-.441 2.02-.819 2.898a11.855 11.855 0 0 1-2.016 3.161 13.9 13.9 0 0 1-1.176 1.158l-.05.042-.002 1.414c0 .778-.006 1.488-.011 1.578l-.01.163-.05.087-.051.087H19.3c-.111 0-.113-.001-.202-.05zM12.2 19.366a6.88 6.88 0 0 0 3.573-1.429c.39-.307.797-.72 1.09-1.107.291-.387.467-.709.647-1.185.376-.994.43-2.024.17-3.205a5.5 5.5 0 0 0-.347-1.058 10.294 10.294 0 0 0-.522-1.038c-.01-.014-.015-.029-.011-.032.017-.017-.307-.477-.763-1.085-.628-.837-.883-1.212-1.092-1.608-.19-.36-.298-.64-.348-.9a2.445 2.445 0 0 1-.018-.56 2.27 2.27 0 0 1 .826-1.482l.043-.033-.023-.023c-.031-.03-.106-.039-.384-.04a4.494 4.494 0 0 0-2.053.483c-.389.191-.7.396-1.035.682-.153.13-.473.447-.473.468a.718.718 0 0 1-.085.122 5.035 5.035 0 0 0-.983 2.132c-.051.27-.066.47-.067.894 0 .76.047.997.448 2.288.23.74.316 1.092.374 1.527a5.19 5.19 0 0 1-.005 1.007 3.349 3.349 0 0 1-.944 1.868 3.293 3.293 0 0 1-2.035.972 3.768 3.768 0 0 1-1.198-.082 2.278 2.278 0 0 1-.495-.173c-.15-.067-.392-.155-.4-.146-.007.006.123.202.2.304.188.25.468.533.841.852.285.244.3.256.467.373a6.994 6.994 0 0 0 3.674 1.24c.212.01.71-.005.928-.026z'/%3E%3C/svg%3E");
@@ -165,7 +187,7 @@
 
 /* Gap */
 .Gap span {
-    background-image: url('data:image/png;base64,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');
+    background-image: url('data:image/png;base64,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');
 }
 
 /* Igap */
@@ -186,34 +208,4 @@
 /* Aparat */
 .Aparat span {
     background-image: url("data:image/svg+xml,%3Csvg fill='%23ed145b' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.001 1.594c-9.27-.003-13.913 11.203-7.36 17.758a10.403 10.403 0 0 0 17.76-7.355c0-5.744-4.655-10.401-10.4-10.403zM6.11 6.783c.501-2.598 3.893-3.294 5.376-1.103 1.483 2.19-.422 5.082-3.02 4.582A2.97 2.97 0 0 1 6.11 6.783zm4.322 8.988c-.504 2.597-3.897 3.288-5.377 1.096-1.48-2.192.427-5.08 3.025-4.579a2.97 2.97 0 0 1 2.352 3.483zm1.26-2.405c-1.152-.223-1.462-1.727-.491-2.387.97-.66 2.256.18 2.04 1.334a1.32 1.32 0 0 1-1.548 1.053zm6.198 3.838c-.501 2.598-3.893 3.293-5.376 1.103-1.484-2.191.421-5.082 3.02-4.583a2.97 2.97 0 0 1 2.356 3.48zm-1.967-5.502c-2.598-.501-3.293-3.896-1.102-5.38 2.19-1.483 5.081.422 4.582 3.02a2.97 2.97 0 0 1-3.48 2.36zM13.59 23.264l2.264.61a3.715 3.715 0 0 0 4.543-2.636l.64-2.402a11.383 11.383 0 0 1-7.448 4.428zm7.643-19.665L18.87 2.97a11.376 11.376 0 0 1 4.354 7.62l.65-2.459A3.715 3.715 0 0 0 21.231 3.6zM.672 13.809l-.541 2.04a3.715 3.715 0 0 0 2.636 4.543l2.107.562a11.38 11.38 0 0 1-4.203-7.145zM10.357.702 8.15.126a3.715 3.715 0 0 0-4.547 2.637l-.551 2.082A11.376 11.376 0 0 1 10.358.702z'/%3E%3C/svg%3E");
-}
-
-/* Animation */
-@keyframes tile-in {
-    from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.9);
-    }
-
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    :host {
-        gap: 10px;
-        padding: 10px 6px;
-    }
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-    :host > div,
-    :host > div span {
-        animation: none;
-        transition: none;
-    }
 }

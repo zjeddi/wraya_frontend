@@ -53,6 +53,7 @@ facility-slides {
 
 @media (max-width: 767.98px) {
     .ContactSection {
+        font-size: smaller;
         grid-template-columns: minmax(0, 1fr);
         gap: 16px;
     }

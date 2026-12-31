@@ -1,41 +1,46 @@
+
 <address class="ContactBox">
     @if (geo) {
-        <a aria-label="مسيريابی" [target]="screenMode === 'xs' ? '' : '_blank'" [href]="mapLink()">
+        <a class="MapLink" aria-label="مسیریابی" [target]="screenMode === 'xs' ? '' : '_blank'" [href]="mapLink()">
             <div class="ContactRow">
-                <ng-icon name="matDirections"></ng-icon>
-                <span>{{ contactInfo.faddress }}</span>
+                <ng-icon class="AddressIcon" name="matDirections"></ng-icon>
+                <span>
+                    {{ contactInfo.faddress }}
+                    @if (contactInfo.zip) {
+                        &nbsp;&nbsp;کدپستی : {{ contactInfo.zip }}
+                    }
+                </span>
             </div>
-            @if (contactInfo.zip) {
-                <div class="ContactRow">
-                    <ng-icon name="bootstrapGeoAltFill"></ng-icon>
-                    <span>{{ contactInfo.zip }}</span>
-                </div>
-            }
         </a>
     } @else {
         <div class="ContactRow">
             <ng-icon name="matDirections"></ng-icon>
-            <span>{{ contactInfo.faddress }}</span>
+            <span>
+                {{ contactInfo.faddress }}
+                @if (contactInfo.zip) {
+                        کد پستی : {{ contactInfo.zip }}
+                }
+            </span>
         </div>
     }
 
     @if (contactInfo.phone) {
         <a class="ContactRow" [href]="'tel:' + contactInfo.mainPhone">
-            <ng-icon name="bootstrapTelephone"></ng-icon>
+            <span class="ContactLabel">تلفن:</span>
             <span>{{ contactInfo.phone }}</span>
         </a>
     }
 
     @if (contactInfo.fax) {
         <div class="ContactRow">
-            <ng-icon name="bootstrapPrinter"></ng-icon>
+            <span class="ContactLabel">دورنگار:</span>
             <span>{{ contactInfo.fax }}</span>
         </div>
     }
 
     @if (contactInfo.sms) {
         <a class="ContactRow" [href]="'sms:' + contactInfo.sms">
-            <ng-icon name="bootstrapChatText"></ng-icon>
+            <span class="ContactLabel">پیامک:</span>
             <span>{{ contactInfo.sms }}</span>
         </a>
     }

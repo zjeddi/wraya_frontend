@@ -1,4 +1,5 @@
-<span>ما را در شبکه‌های اجتماعی دنبال کنید </span>
+<span class="title d-none d-lg-inline">ما را در شبکه‌های اجتماعی دنبال کنید</span>
+<span class="title d-lg-none">شبکه‌های اجتماعی</span>
 
 @if (enamad.id) {
     <div class="Enamad">
@@ -11,7 +12,7 @@
 }
 @if (socialLinks.email) {
     <div class="Email">
-        <a aria-label="کانال تلگرام" title="کانال تلگرام" [href]="emailLink()" target="_blank">
+        <a aria-label="کانال تلگرام" title="کانال تلگرام" [href]="emailLink()">
             <span>
                 <ng-icon name="bootstrapEnvelopeAtFill"></ng-icon>
             </span>

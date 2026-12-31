@@ -15,7 +15,6 @@ export class SocialLinksComponent implements OnChanges {
   @Input() socialLinks: SocialLinks = new SocialLinks();
   enamad = {id: "", code: ""};
   showInstagram: boolean = false;
-  screenMode!: string;
 
   constructor(private sessionService: SessionService) {
     this.showInstagram = this.sessionService.data.config.showInstagram;
