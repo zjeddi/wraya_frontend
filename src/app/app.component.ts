@@ -21,6 +21,7 @@ import { PageHeaderComponent } from "./shared/page-header/page-header.component"
 import { PageLogoHeaderComponent } from "./shared/page-header/page-logo-header/page-logo-header.component";
 import { AppFrontPageComponent } from "./application/app-front-page/app-front-page.component";
 import { SpinnerComponent } from "./shared/spinner/spinner.component";
+import { PageFooterComponent } from './shared/page-footer/page-footer.component';
 
 @Component({
     selector: 'app-root',
@@ -38,7 +39,8 @@ import { SpinnerComponent } from "./shared/spinner/spinner.component";
       MournLinkComponent,
       PageLogoHeaderComponent,
       AppFrontPageComponent,
-      SpinnerComponent
+      SpinnerComponent,
+      PageFooterComponent
     ]
 })
 export class AppComponent implements OnInit {

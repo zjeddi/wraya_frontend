@@ -1,34 +1,16 @@
 <div [className]="className">
-    @if (className === 'PageFooter') {
-        <section class="ContactSection">
-            <div class="ContactDetails">
-                <contact-info [contactInfo]="contactInfo"></contact-info>
-                @if (socialLinks.totalItems > 0) {
-                    <social-links [socialLinks]="socialLinks"></social-links>
-                }
-            </div>
-
-            @if (contactInfo.latitude && contactInfo.longitude) {
-                <div class="ContactMap">
-                    <div leaflet [leafletOptions]="mapOptions">
-                    </div>
-                </div>
-            }
-        </section>
-    } @else {
-        @for (pageItem of pageItems; track $index) {
-            @if (pageItem === 'اسلايد امکانات مدرسه') {
-                <facility-slides [info]="islides"></facility-slides>
-            } @else if (pageItem === 'تصاوير مناسبت روز') {
-                <occasion-items
-                    [info]="occasions"
-                    [showtitle]="false">
-                </occasion-items>
-            } @else if (pageItem === 'شمارنده افتخارات مدرسه') {
-                <school-counter
-                    [counters]="schoolcounters">
-                </school-counter>
-            }
+    @for (pageItem of pageItems; track $index) {
+        @if (pageItem === 'اسلايد امکانات مدرسه') {
+            <facility-slides [info]="islides"></facility-slides>
+        } @else if (pageItem === 'تصاوير مناسبت روز') {
+            <occasion-items
+                [info]="occasions"
+                [showtitle]="false">
+            </occasion-items>
+        } @else if (pageItem === 'شمارنده افتخارات مدرسه') {
+            <school-counter
+                [counters]="schoolcounters">
+            </school-counter>
         }
     }
 </div>

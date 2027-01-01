@@ -1,4 +1,4 @@
-import { ScreenMode } from './../../../models/enums/ScreenMode';
+import { ScreenMode } from '../../../models/enums/ScreenMode';
 import { Component, Input } from '@angular/core';
 import { ContactInfo } from '../../../models/contact-info.model';
 import { IconsModule } from '../../icons/icons.module';

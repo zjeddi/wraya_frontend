@@ -1,0 +1,17 @@
+<div class="PageFooter">
+    <section class="ContactSection">
+        <div class="ContactDetails">
+            <contact-info [contactInfo]="contactInfo"></contact-info>
+            @if (socialLinks.totalItems > 0) {
+                <social-links [socialLinks]="socialLinks"></social-links>
+            }
+        </div>
+
+        @if (contactInfo.latitude && contactInfo.longitude) {
+            <div class="ContactMap">
+                <div leaflet [leafletOptions]="mapOptions">
+                </div>
+            </div>
+        }
+    </section>
+</div>
