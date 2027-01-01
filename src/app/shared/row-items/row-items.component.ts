@@ -17,13 +17,13 @@ import { SocialLinks } from '../../models/social-links.model';
     templateUrl: './row-items.component.html',
     styleUrl: './row-items.component.css',
     imports: [
-      LeafletModule,
-      FacilitySlidesComponent,
-      OccasionItemsComponent,
-      SchoolCounterComponent,
-      ContactInfoComponent,
-      SocialLinksComponent
-    ]
+    LeafletModule,
+    FacilitySlidesComponent,
+    OccasionItemsComponent,
+    SchoolCounterComponent,
+    ContactInfoComponent,
+    SocialLinksComponent,
+]
 })
 export class RowItemsComponent {
   @Input() className: string = "";
@@ -42,15 +42,10 @@ export class RowItemsComponent {
     private sessionService: SessionService) { }
 
   async ngOnInit() {
-    this.screenMode = this.deviceService.screenMode;
-    this.occasions = this.sessionService.data.occasions;
-    this.islides = this.sessionService.data.config.islides;
-
     if (this.className === "PageFooter") {
+      this.socialLinks = this.sessionService.data.socialLinks;
       this.counter = this.sessionService.data.counter;
       this.contactInfo = this.sessionService.data.config.contact;
-      this.schoolcounters = this.sessionService.data.config.schoolcounters;
-      this.socialLinks = this.sessionService.data.socialLinks;
 
       const latitude = Number(this.contactInfo.latitude);
       const longitude = Number(this.contactInfo.longitude);
@@ -82,6 +77,10 @@ export class RowItemsComponent {
           center: latLng(parseFloat(this.contactInfo.longitude), parseFloat(this.contactInfo.latitude))
         }
       }
+    } else {
+      this.occasions = this.sessionService.data.occasions;
+      this.islides = this.sessionService.data.config.islides;
+      this.schoolcounters = this.sessionService.data.config.schoolcounters;
     }
   }
 

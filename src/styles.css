@@ -334,6 +334,7 @@ article {
     font-size: 1.2em;
     font-weight: 500;
     line-height: 1.8;
+    color: white;
     text-shadow: 2px 1px 3px rgba(196, 196, 196, 0.8);
     letter-spacing: 0.2px;
 }

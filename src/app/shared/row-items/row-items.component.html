@@ -1,5 +1,4 @@
 <div [className]="className">
-
     @if (className === 'PageFooter') {
         <section class="ContactSection">
             <div class="ContactDetails">
@@ -16,21 +15,20 @@
                 </div>
             }
         </section>
-    }
-
-    @for (pageItem of pageItems; track $index) {
-
-        @if (pageItem === 'اسلايد امکانات مدرسه') {
-            <facility-slides [info]="islides"></facility-slides>
-        } @else if (pageItem === 'تصاوير مناسبت روز') {
-            <occasion-items
-                [info]="occasions"
-                [showtitle]="false">
-            </occasion-items>
-        } @else if (pageItem === 'شمارنده افتخارات مدرسه') {
-            <school-counter
-                [counters]="schoolcounters">
-            </school-counter>
+    } @else {
+        @for (pageItem of pageItems; track $index) {
+            @if (pageItem === 'اسلايد امکانات مدرسه') {
+                <facility-slides [info]="islides"></facility-slides>
+            } @else if (pageItem === 'تصاوير مناسبت روز') {
+                <occasion-items
+                    [info]="occasions"
+                    [showtitle]="false">
+                </occasion-items>
+            } @else if (pageItem === 'شمارنده افتخارات مدرسه') {
+                <school-counter
+                    [counters]="schoolcounters">
+                </school-counter>
+            }
         }
     }
 </div>
